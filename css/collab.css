@@ -1,0 +1,82 @@
+/* Samenwerken: compact introduction and two calm, editorial columns. */
+.collab {
+    padding-top: clamp(120px, 9vw, 150px);
+}
+.collab .collab__hero {
+    padding-bottom: clamp(28px, 3vw, 44px);
+}
+.collab .collab__hero-copy {
+    margin-top: clamp(20px, 1.8vw, 28px);
+}
+.collab .collab__hero-copy p + p {
+    margin-top: .8em;
+}
+.collab > .studio {
+    padding-top: clamp(20px, 2vw, 32px);
+    padding-bottom: clamp(44px, 4vw, 64px);
+}
+.collab__section--partnerships {
+    background: var(--accent);
+    padding-block: clamp(44px, 4.5vw, 72px);
+}
+.collab__section--partnerships > h2 {
+    max-width: 24ch;
+    margin-bottom: clamp(30px, 3.5vw, 50px);
+    text-wrap: balance;
+}
+.collab__section--partnerships .collab-types {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(32px, 5vw, 80px);
+    row-gap: 18px;
+    border: 0;
+}
+.collab__section--partnerships .collab-type {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    gap: normal;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+}
+.collab__section--partnerships .collab-type::before {
+    display: none;
+}
+.collab__section--partnerships .collab-type h3 {
+    min-height: 0;
+    max-width: 19ch;
+    margin: 0;
+    font-size: clamp(26px, 2.5vw, 38px);
+    font-weight: 700;
+    line-height: 1.05;
+    text-wrap: balance;
+}
+.collab__section--partnerships .collab-type p {
+    max-width: 44ch;
+}
+.collab__section--partnerships .collab-type :is(h3, p),
+.collab__section--partnerships .collab-type:hover :is(h3, p) {
+    transform: none;
+    transition: none;
+}
+@media (max-width: 720px) {
+    .collab { padding-top: 104px; }
+    .collab .collab__hero-copy { margin-top: 20px; }
+    .collab .collab__hero-image { margin-top: 24px; }
+    .collab__section--partnerships .collab-types {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+    .collab__section--partnerships .collab-type {
+        display: block;
+        grid-row: auto;
+    }
+    .collab__section--partnerships .collab-type h3 {
+        min-height: 0;
+        max-width: none;
+        margin-bottom: 12px;
+        text-wrap: initial;
+    }
+}

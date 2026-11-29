@@ -659,8 +659,8 @@ h2,
 /* Word-pop span — inline-block zodat transform werkt */
 .word-pop {
     display: inline-block;
-    will-change: transform;
-    transition: transform 0.05s linear;
+    max-width: 100%;
+    transition: none;
 }
 
 /* Word-chips binnen de subtekst — dimmed naar zwart */
@@ -3846,6 +3846,25 @@ body.page--studio .studio__split .studio__body p {
     width: clamp(72px, 7vw, 110px);
     height: auto;
     filter: brightness(0) invert(75%);
+}
+/* A shared light touch for interactive controls; no hover-only content on touch. */
+.sas-zoom, .gp-gallery figure { overflow: hidden; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :is(.home-expertise__link, .home-selection__all, .collab-more__link, .footer__cta, .filter-btn) {
+        transition-property: transform, background, color, translate, rotate;
+        transition-duration: .22s;
+    }
+    :is(.home-expertise__link, .home-selection__all, .collab-more__link, .footer__cta, .filter-btn):is(:hover, :focus-visible) {
+        translate: 0 -2px;
+        rotate: -1deg;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .word-pop { transform: none !important; }
+    :is(.pillars__thumb, .work-item__media, .ch__media, .home-case__media, .studio__do-visual, .sas-zoom, .gp-gallery figure) :is(img, video) {
+        transform: none !important;
+        transition: none !important;
+    }
 }
 @media (max-width: 720px) {
     .about-footer__copy {

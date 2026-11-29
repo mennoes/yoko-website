@@ -490,84 +490,121 @@ function initWorkParallax() {
 
 // ===== TEXT REPULSION: woorden reageren los op de muis =====
 function initTextRepulsion() {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
+    if (document.body.dataset.textMotionReady) return;
+    document.body.dataset.textMotionReady = 'true';
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const enabled = () => fine.matches && !reduced.matches && !document.hidden;
     const selector = [
-        '.reel-sub__text',
-        '.reel-sub__body--dark',
-        '.pillars__text',
-        '.ch__desc',
-        '.studio__headline',
-        '.studio__h2',
-        '.home-work-intro__title',
-        '.page-header__title',
-        '.footer__title',
-        '.footer__team-title',
-        '.nav__links a'
+        'h1', 'h2', 'h3', 'p', 'a', '.filter-btn',
+        '.reel-sub__text', '.reel-sub__body--dark', '.pillars__text',
+        '.ch__desc', '.studio__headline', '.studio__h2',
+        '.home-work-intro__title', '.home-work-intro__body',
+        '.page-header__title', '.footer h2', '.footer__team-title',
+        '.nav__links a', '.cta-link', '.home-expertise__link',
+        '.home-selection__all', '.collab-more__link', '.home-crew__about',
+        '.home-case__caption', '.work-item__title', '.work-item__summary'
     ].join(', ');
-    const containers = Array.from(document.querySelectorAll(selector));
-    if (!containers.length) return;
     const INFLUENCE = 120;
     const PUSH = 1.5;
-    const ROT = 2.5; // graden
+    const ROT = 2.5;
     const EASE = 0.1;
-
-    // split elke tekst-container in <span class="word-pop"> per woord
-    const words = [];
-    containers.forEach(el => {
-        // niet dubbel splitsen (bv. reel-sub__text gebruikt al word-chip via initWordReveal)
-        if (el.dataset.wordRepulse) return;
-        el.dataset.wordRepulse = '1';
-        const existingChips = el.querySelectorAll('.word-chip');
-        if (existingChips.length) {
-            existingChips.forEach(c => { c.classList.add('word-pop'); words.push({ el: c, x: 0, y: 0, r: 0, tx: 0, ty: 0, tr: 0 }); });
-            return;
-        }
-        const html = el.innerHTML.replace(/<br\s*\/?>/gi, '\n');
-        const stripped = html.replace(/<[^>]+>/g, '');
-        const parts = stripped.split(/(\s+)/);
-        el.innerHTML = parts.map(p => {
-            if (p === '\n') return '<br>';
-            if (/\S/.test(p)) return `<span class="word-pop">${p}</span>`;
-            return p;
-        }).join('');
-        el.querySelectorAll('.word-pop').forEach(s => words.push({ el: s, x: 0, y: 0, r: 0, tx: 0, ty: 0, tr: 0 }));
-    });
-
-    if (!words.length) return;
-
+    const groups = new Map();
+    const visible = new Set();
     const mouse = { x: -9999, y: -9999, active: false };
-    window.addEventListener('mousemove', (e) => {
-        mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
+    let raf = 0;
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) visible.add(entry.target);
+            else { visible.delete(entry.target); reset(groups.get(entry.target)); }
+        });
+        wake();
     });
+    function reset(words = []) {
+        words.forEach(w => { w.x = w.y = w.r = 0; w.el.style.removeProperty('transform'); });
+    }
+    function register(root) {
+        if (!enabled() || !(root instanceof Element) || root.closest('svg, .word-pop, .word-chip')) return;
+        const containers = [...(root.matches(selector) ? [root] : []), ...root.querySelectorAll(selector)];
+        containers.filter(el => !el.parentElement?.closest(selector)).forEach(el => {
+            if (groups.has(el)) return;
+            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+                acceptNode(node) {
+                    return /\S/.test(node.textContent) && !node.parentElement.closest('svg, script, style, code, textarea, [contenteditable], [aria-hidden="true"], .word-pop, .word-chip, .cta-arrow')
+                        ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+                }
+            });
+            const nodes = [];
+            while (walker.nextNode()) nodes.push(walker.currentNode);
+            nodes.forEach(node => {
+                const fragment = document.createDocumentFragment();
+                // Split regular whitespace only. NBSP groups, <br>, links and emphasis survive.
+                node.textContent.split(/([ \t\r\n]+)/).forEach(part => {
+                    if (!part) return;
+                    if (/^[ \t\r\n]+$/.test(part)) fragment.append(document.createTextNode(part));
+                    else { const span = document.createElement('span'); span.className = 'word-pop'; span.textContent = part; fragment.append(span); }
+                });
+                node.replaceWith(fragment);
+            });
+            el.querySelectorAll('.word-chip').forEach(chip => chip.classList.add('word-pop'));
+            const words = [...el.querySelectorAll('.word-pop')].map(word => ({ el: word, x: 0, y: 0, r: 0 }));
+            if (!words.length) return;
+            el.dataset.wordRepulse = '1';
+            groups.set(el, words);
+            observer.observe(el);
+        });
+    }
+    function wake() {
+        if (!raf && enabled() && visible.size) raf = requestAnimationFrame(frame);
+    }
+    window.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; wake();
+    }, { passive: true });
+    const leave = () => { mouse.active = false; wake(); };
+    document.documentElement.addEventListener('pointerleave', leave);
+    window.addEventListener('blur', leave);
+    window.addEventListener('scroll', leave, { passive: true });
+    function refreshMotion() {
+        if (enabled()) { register(document.body); wake(); }
+        else { cancelAnimationFrame(raf); raf = 0; groups.forEach(reset); }
+    }
+    fine.addEventListener('change', refreshMotion);
+    reduced.addEventListener('change', refreshMotion);
+    document.addEventListener('visibilitychange', refreshMotion);
+    // Also register text in asynchronously rendered Home/Work grids and team sections.
+    new MutationObserver(changes => {
+        changes.forEach(change => change.addedNodes.forEach(node => register(node)));
+        groups.forEach((words, el) => {
+            if (!el.isConnected) { observer.unobserve(el); visible.delete(el); groups.delete(el); }
+        });
+    }).observe(document.body, { childList: true, subtree: true });
+    register(document.body);
 
     function frame() {
-        for (const w of words) {
-            const r = w.el.getBoundingClientRect();
-            const cx = r.left + r.width / 2;
-            const cy = r.top + r.height / 2;
-            const dx = cx - mouse.x;
-            const dy = cy - mouse.y;
-            const dist = Math.hypot(dx, dy);
-            if (mouse.active && dist < INFLUENCE) {
-                const force = (1 - dist / INFLUENCE);
-                const ang = Math.atan2(dy, dx);
-                w.tx = Math.cos(ang) * force * PUSH;
-                w.ty = Math.sin(ang) * force * PUSH;
-                // rotatie volgt horizontale offset van muis t.o.v. woord
-                w.tr = -(dx / INFLUENCE) * force * ROT;
-            } else {
-                w.tx = 0; w.ty = 0; w.tr = 0;
-            }
-            w.x += (w.tx - w.x) * EASE;
-            w.y += (w.ty - w.y) * EASE;
-            w.r += (w.tr - w.r) * EASE;
-            w.el.style.transform = `translate3d(${w.x.toFixed(2)}px, ${w.y.toFixed(2)}px, 0) rotate(${w.r.toFixed(2)}deg)`;
-        }
-        requestAnimationFrame(frame);
+        raf = 0;
+        if (!enabled()) return;
+        let moving = false;
+        visible.forEach(el => (groups.get(el) || []).forEach(w => {
+            const box = w.el.getBoundingClientRect();
+            const dx = box.left + box.width / 2 - mouse.x;
+            const dy = box.top + box.height / 2 - mouse.y;
+            const distance = Math.hypot(dx, dy);
+            const force = mouse.active && distance < INFLUENCE ? 1 - distance / INFLUENCE : 0;
+            const angle = Math.atan2(dy, dx);
+            const tx = Math.cos(angle) * force * PUSH;
+            const ty = Math.sin(angle) * force * PUSH;
+            const tr = -(dx / INFLUENCE) * force * ROT;
+            w.x += (tx - w.x) * EASE;
+            w.y += (ty - w.y) * EASE;
+            w.r += (tr - w.r) * EASE;
+            if (force || Math.abs(w.x) + Math.abs(w.y) + Math.abs(w.r) > .025) {
+                moving = true;
+                w.el.style.transform = `translate3d(${w.x.toFixed(2)}px, ${w.y.toFixed(2)}px, 0) rotate(${w.r.toFixed(2)}deg)`;
+            } else w.el.style.removeProperty('transform');
+        }));
+        if (moving) wake();
     }
-    frame();
 }
 
 // ===== NAV CONTRAST: invert wanneer donkere content onder nav zit =====
@@ -654,26 +691,29 @@ function initSmoothScroll() {
 
 // ===== TILE MAGNET: case-beeld volgt licht de muis =====
 function initTileMagnet() {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const tiles = document.querySelectorAll('.pillars__thumb, .work-item__media, .ch__media');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || reduced.matches) return;
+    const tiles = document.querySelectorAll('.pillars__thumb, .work-item__media, .ch__media, .home-case__media, .studio__do-visual, .sas-zoom, .gp-gallery figure');
     tiles.forEach(tile => {
         if (tile.dataset.magnet) return;   // niet dubbel initialiseren
-        const img = tile.querySelector('img, video');
-        if (!img) return;
+        const images = [...tile.querySelectorAll('img, video')].filter(img => !img.controls);
+        if (!images.length) return;
         tile.dataset.magnet = '1';
-        img.style.transition = 'transform 0.4s cubic-bezier(0.2,0.8,0.2,1)';
-        img.style.willChange = 'transform';
+        images.forEach(img => { img.style.transition = 'transform 0.4s cubic-bezier(0.2,0.8,0.2,1)'; });
         tile.addEventListener('mousemove', (e) => {
+            if (reduced.matches) return;
             const r = tile.getBoundingClientRect();
             const dx = ((e.clientX - r.left) / r.width - 0.5) * 2;   // -1..1
             const dy = ((e.clientY - r.top) / r.height - 0.5) * 2;
-            img.style.transition = 'transform 0.1s linear';
-            img.style.transform = `scale(1.06) translate(${dx * 10}px, ${dy * 10}px)`;
+            images.forEach(img => {
+                img.style.transition = 'transform 0.1s linear';
+                img.style.transform = `scale(1.06) translate(${dx * 7}px, ${dy * 7}px)`;
+            });
         });
         tile.addEventListener('mouseleave', () => {
-            img.style.transition = 'transform 0.5s cubic-bezier(0.2,0.8,0.2,1)';
-            img.style.transform = '';
+            images.forEach(img => { img.style.transition = 'transform 0.5s cubic-bezier(0.2,0.8,0.2,1)'; img.style.transform = ''; });
         });
+        reduced.addEventListener('change', () => { if (reduced.matches) images.forEach(img => img.style.removeProperty('transform')); });
     });
 }
 

@@ -97,3 +97,6 @@
 /* Eén zin die de drie diensten samenvat, boven de kaarten. */
 body[class] .studio__lead { color: var(--dark); max-width: 46ch; margin: 0 0 clamp(24px, 3vw, 44px); font-size: clamp(21px, 1.9vw, 30px); line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
 .studio__block--wide .studio__h2 { margin-bottom: clamp(12px, 1.4vw, 20px); }
+
+/* Samenwerkvormen: één korte zin per vorm, groot genoeg om in één blik te lezen. */
+body[class] .collab__section--partnerships .collab-type p { max-width: 30ch; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.3; letter-spacing: -.018em; }

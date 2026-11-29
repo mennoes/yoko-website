@@ -26,3 +26,12 @@
     .next-cases.is-pulling .next-case { transform: none !important; }
     .next-case-opening { transition: none; }
 }
+
+/* Onder een case staat geen grote footer meer: de twee vervolgcases zijn het einde van de pagina.
+   Daaronder alleen één kleine regel met contact. */
+.next-cases { padding-bottom: clamp(28px, 3vw, 44px); }
+.case-foot { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px clamp(18px, 2.4vw, 36px); align-items: baseline; padding: 0 var(--pad-x) clamp(20px, 2vw, 28px); background: var(--cream); color: var(--dark); font-size: 14px; line-height: 1.4; }
+.case-foot a { color: inherit; text-decoration: none; }
+.case-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.case-foot p { margin: 0 0 0 auto; opacity: .6; }
+@media (max-width: 640px) { .case-foot p { margin-left: 0; flex-basis: 100%; } }

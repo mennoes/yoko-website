@@ -81,3 +81,9 @@
 .page--sas #case-hero { padding: var(--case-hero-height) 0 0; background: transparent !important; }
 .page--sas .sas-hero video { aspect-ratio: auto; object-fit: cover; }
 @media (max-width: 800px) { .page--sas #case-hero { padding-top: var(--case-hero-height); } }
+
+/* Styleframes en fragmenten staan op hetzelfde blauw als het resultaat eronder: één doorlopend vlak. */
+body.page--sas main .sas-process { margin-bottom: 0; }
+.sas-frames { display: flow-root; padding-top: clamp(48px, 6vw, 96px); background: var(--sas-lilac); color: var(--sas-ink); }
+body.page--sas .sas-frames > .sas-gallery:last-child { margin-bottom: clamp(8px, 1vw, 16px); }
+body.page--sas .sas-result { border-top: 0; }

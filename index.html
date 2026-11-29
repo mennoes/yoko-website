@@ -10,6 +10,7 @@
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="stylesheet" href="css/style.css?v=186">
     <link rel="stylesheet" href="css/nav-desktop.css?v=8">
+    <link rel="stylesheet" href="css/home.css?v=1">
     <style>
         .home-work-intro__body--continuous { max-width: none; }
         .home-work-intro__desktop-line { display: block; }
@@ -112,146 +113,42 @@
 
     <div class="page-flow">
 
-    <!-- ===== HOOFDSTUKKEN MET CASES ===== -->
-    <section class="pillars" id="work">
+    <!-- ===== WERK: SELECTIE LOS VAN EXPERTISE ===== -->
+    <section class="home-selection" id="home-work" aria-label="Uitgelicht werk">
+        <div class="home-case-grid" id="home-selected-grid"></div>
+    </section>
 
-        <!-- 01 Vorm -->
-        <div class="ch ch--free">
-            <!-- rij 1: tekst + UvNL -->
-            <div class="ch__row ch__lead-row ch__lead-row--media-left" style="--cols: 65fr 35fr;">
-                <div class="ch__text ch__text--left">
-                    <p class="ch__desc js-word-reveal">We geven jouw merk een gezicht dat overal werkt, grafisch en in animatie.</p>
-                </div>
-                <a class="ch__item js-fade" href="universiteit-van-nederland.html">
-                    <div class="ch__media" style="aspect-ratio: 16 / 9;">
-                        <video data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/universiteit-van-nederland/thumb.jpg">
-                            <source data-src="assets/cases/universiteit-van-nederland/UvNL_Billboard%2016x9-site.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <span class="ch__client"><strong>Universiteit van Nederland</strong> — Al tien jaar vaste visuele partner.</span>
-                </a>
-            </div>
-            <!-- rij 2: twee wisselende cases -->
-            <div class="ch__row ch__random-row" style="--cols: 35fr 65fr;">
-                <a class="ch__item js-fade" data-case-id="polarsteps" href="polarsteps.html">
-                    <div class="ch__media" style="aspect-ratio: 4 / 5;">
-                        <img src="assets/cases/polarsteps/thumb.jpg" alt="Polarsteps">
-                    </div>
-                    <span class="ch__client"><strong>Polarsteps</strong> — Een reisidentiteit die beweegt.</span>
-                </a>
-                <a class="ch__item js-fade" data-case-id="zin" href="zin-in-morgen.html">
-                    <div class="ch__media">
-                        <video data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/zin/thumb.jpg">
-                            <source data-src="assets/cases/zin/Logo%20zin.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <span class="ch__client"><strong>Zin</strong> — Volledige rebranding, daarna vaste partner en templates voor de redactie.</span>
-                </a>
-            </div>
-            <div class="ch__row ch__pool-row" hidden>
-                <a class="ch__item" data-case-id="kinderen-voor-kinderen" href="case.html?slug=kinderen-voor-kinderen">
-                    <div class="ch__media">
-                        <video data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/kinderen-voor-kinderen/thumb.jpg">
-                            <source data-src="assets/cases/kinderen-voor-kinderen/KvK-LogoLoops.mp4?v=3" type="video/mp4">
-                        </video>
-                    </div>
-                    <span class="ch__client"><strong>Kinderen voor Kinderen</strong> — Een speelse visuele wereld.</span>
-                </a>
-                <a class="ch__item" data-case-id="zero-density" href="#">
-                    <div class="ch__media" style="background:#1B1E26;"></div>
-                    <span class="ch__client"><strong>Zero Density</strong> — Merk en motion in één systeem.</span>
-                </a>
-            </div>
+    <section class="home-expertise" aria-labelledby="home-expertise-title">
+        <h2 class="home-section-label" id="home-expertise-title">Wat we doen</h2>
+        <div class="home-expertise__grid">
+            <article class="home-expertise__item">
+                <h3>01 — Identiteit</h3>
+                <p>We geven jouw merk een gezicht dat overal werkt, grafisch én in animatie.</p>
+            </article>
+            <article class="home-expertise__item">
+                <h3>02 — Animatie & vormgeving</h3>
+                <p>Wil je iets vertellen? Ingewikkelde materie, scherpe journalistiek, groot onderzoek of een goed&nbsp;idee.</p>
+            </article>
+            <article class="home-expertise__item">
+                <h3>03 — Tools</h3>
+                <p>Veel maken kost tijd. We bouwen tools waarmee je team sneller en op schaal content kan maken.</p>
+            </article>
         </div>
+        <a class="home-expertise__link" href="samenwerken.html">Meer over samenwerken ↗</a>
+    </section>
 
-        <!-- 02 Verhaal -->
-        <div class="ch ch--free">
-            <!-- rij 1: Greenpeace + tekst rechts -->
-            <div class="ch__row ch__lead-row ch__lead-row--media-right" style="--cols: 40fr 60fr;">
-                <a class="ch__item js-fade" href="greenpeace.html">
-                    <div class="ch__media" style="aspect-ratio: 16 / 9;">
-                        <video data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/greenpeace/thumb.jpg">
-                            <source data-src="assets/cases/greenpeace/Tippingpoint_header_lq.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <span class="ch__client"><strong>Greenpeace</strong> — Klimaatverhalen die urgentie voelbaar maken.</span>
-                </a>
-                <div class="ch__text ch__text--left">
-                    <p class="ch__desc js-word-reveal">Wil je iets vertellen? Ingewikkelde materie, scherpe journalistiek, groot onderzoek of een goed&nbsp;idee.</p>
-                </div>
-            </div>
-            <!-- rij 2: twee wisselende cases -->
-            <div class="ch__row ch__random-row" style="--cols: 65fr 35fr;">
-                <a class="ch__item js-fade" data-case-id="afhaalchinees" href="afhaalchinees.html">
-                    <div class="ch__media ch__media--afhaalchinees">
-                        <img src="assets/cases/afhaalchinees-thumb.png" alt="De Afhaalchinees">
-                    </div>
-                    <span class="ch__client"><strong>De Afhaalchinees</strong> — Bekroonde vormgeving voor Omroep ZWART.</span>
-                </a>
-                <a class="ch__item js-fade" data-case-id="sas" href="sas.html">
-                    <div class="ch__media ch__media--swap">
-                        <img src="assets/cases/sas-default.png" alt="SAS">
-                        <video class="ch__swap-hover" data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/sas/animation-04.webp" aria-label="SAS-ICU, abstracte vormen in animatie">
-                            <source data-src="assets/cases/sas/animation-04.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <span class="ch__client"><strong>SAS</strong> — Een verhaal dat technisch én helder blijft.</span>
-                </a>
-            </div>
-            <!-- rij 3: Nieuwsuur (klein, links zoals SAS) + Rewind (groot, rechts zoals Greenpeace) -->
-            <div class="ch__row" style="--cols: 35fr 60fr;">
-                <a class="ch__item js-fade" data-case-id="nieuwsuur" href="#">
-                    <div class="ch__media ch__media--logo" style="background:#006aff; aspect-ratio: 4 / 5;">
-                        <img src="assets/cases/nieuwsuur-logo.svg" alt="Nieuwsuur">
-                    </div>
-                    <span class="ch__client"><strong>Nieuwsuur</strong> — Heldere graphics voor dagelijkse journalistiek.</span>
-                </a>
-                <a class="ch__item js-fade" data-case-id="rewind" href="rewind.html">
-                    <div class="ch__media" style="aspect-ratio: 16 / 9;">
-                        <img src="assets/cases/rewind/rewind-hero.jpg" alt="Rewind">
-                    </div>
-                    <span class="ch__client"><strong>Rewind</strong> — Nieuwsanimaties die jongeren vasthouden.</span>
-                </a>
-            </div>
-            <div class="ch__row ch__pool-row" hidden>
-            </div>
+    <section class="home-crew" aria-labelledby="home-crew-title">
+        <div class="home-crew__header">
+            <h2 class="home-crew__title" id="home-crew-title">Vier makers. Eén Yoko.</h2>
+            <p class="home-crew__hint">Beweeg over ons heen.<br>Of tik om alles bij elkaar te brengen.</p>
         </div>
+        <div class="home-crew__grid" id="home-crew-grid"></div>
+    </section>
 
-        <!-- 03 Systeem -->
-        <div class="ch ch--free">
-            <!-- rij 1: tekst + Planningstool -->
-            <div class="ch__row ch__lead-row" style="--cols: 35fr 65fr;">
-                <div class="ch__text ch__text--left">
-                    <p class="ch__desc js-word-reveal">Veel maken kost tijd. We bouwen tools waarmee je team sneller en op schaal content kan maken.</p>
-                </div>
-                <a class="ch__item js-fade" href="tools.html">
-                    <div class="ch__media" style="background:#1F3A34; aspect-ratio: 16 / 9;"></div>
-                    <span class="ch__client"><strong>Planningstool</strong> — Plannen zoals wij echt werken.</span>
-                </a>
-            </div>
-            <!-- rij 2: twee wisselende tools -->
-            <div class="ch__row ch__random-row" style="--cols: 65fr 35fr;">
-                <a class="ch__item js-fade" data-case-id="titelbalk" href="https://mennoes.github.io/uvnl/uvnl-titelbalk.html" target="_blank" rel="noopener noreferrer">
-                    <div class="ch__media" style="background:#3A2E1F;"></div>
-                    <span class="ch__client"><strong>Titelbalk generator</strong> — Eén titel, direct ieder formaat.</span>
-                </a>
-                <a class="ch__item js-fade" data-case-id="knrm" href="tools.html">
-                    <div class="ch__media" style="background:#003F8A; aspect-ratio: 4 / 5;"></div>
-                    <span class="ch__client"><strong>KNRM Hotspotkaart</strong> — Risicoplekken helder op de kaart.</span>
-                </a>
-            </div>
-            <div class="ch__row ch__pool-row" hidden>
-                <a class="ch__item" data-case-id="ai-presentaties" href="tools.html">
-                    <div class="ch__media" style="background:#2E2A3F;"></div>
-                    <span class="ch__client"><strong>AI-presentaties</strong> — Sneller presenteren in vaste stijl.</span>
-                </a>
-                <a class="ch__item" data-case-id="editing" href="tools.html">
-                    <div class="ch__media" style="background:#2B2B2B;"></div>
-                    <span class="ch__client"><strong>Editing tool</strong> — Slimmer monteren met automatisering.</span>
-                </a>
-            </div>
-        </div>
-
+    <section class="home-selection home-selection--more" aria-labelledby="home-more-title">
+        <h2 class="home-selection__heading" id="home-more-title">Meer werk.</h2>
+        <div class="home-case-grid" id="home-more-grid"></div>
+        <a class="home-selection__all" href="work.html">Bekijk al het werk ↗</a>
     </section>
 
     <!-- ===== OPDRACHTGEVERS ===== -->
@@ -320,6 +217,7 @@
     <script>window.YOKO_CONFIG = { mode: 'homepage', maxItems: 12 };</script>
     <script src="js/lottie.min.js?v=1"></script>
     <script src="js/main.js?v=51"></script>
+    <script src="js/home.js?v=1"></script>
     <script>
         (() => {
             const trigger = document.querySelector('#homeReelTrigger');

@@ -80,3 +80,11 @@
         text-wrap: initial;
     }
 }
+
+/* Maximaal twee vlakkleuren op de pagina: licht en blauw. "Zo pakken we het aan" is daarom blauw
+   in plaats van zwart, met donkere tekst en lijnen. */
+.collab__section--process { color: var(--dark); background: var(--accent); border-top: 1px solid rgba(32, 32, 32, .18); }
+.collab__section--process .collab-process { border-color: rgba(32, 32, 32, .22); }
+.collab__section--process .collab-step { border-color: rgba(32, 32, 32, .22); }
+.collab__section--process .collab-step > span { opacity: .6; }
+.collab__section--process .collab-step p, body.page--studio .collab__section--process .collab-step p { color: var(--dark); }

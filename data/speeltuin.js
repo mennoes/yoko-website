@@ -1,30 +1,34 @@
-/* Los werk voor de Speeltuin. Elk item is één tegel op het canvas.
+/* Los werk voor de Speeltuin. Elk item is één tegel op het canvas: één tegel per project.
 
-   src      pad naar het beeld of de video (korte, lichte loop: liefst onder 1 MB)
+   src      korte, lichte loop voor de tegel (zonder geluid, liefst onder 1 MB)
+   full     de volledige versie, met geluid; die speelt als je de tegel opent
    type     "video" of "image"
    w, h     afmetingen in pixels (bepalen de verhouding van de tegel)
-   poster   alleen bij video: stilstaand beeld dat direct zichtbaar is
+   poster   stilstaand beeld dat direct zichtbaar is
    project  naam van het project, staat vet onder de tegel
-   text     korte regel eronder, bijvoorbeeld wat het is en voor wie
-
-   Voorbeeld:
-   { src: 'assets/speeltuin/radio10-wipe.mp4', type: 'video', w: 1280, h: 720,
-     poster: 'assets/speeltuin/radio10-wipe.jpg', project: 'Radio 10', text: 'Wipe voor tv en online' },
+   text     korte regel eronder
 */
 window.YOKO_SPEELTUIN = [
-    {"src": "assets/speeltuin/r10-leader.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/r10-leader.webp", "project": "Radio 10", "text": "Leader"},
-    {"src": "assets/speeltuin/knrm-intro.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/knrm-intro.webp", "project": "KNRM", "text": "Intro"},
-    {"src": "assets/speeltuin/zomerschool-leader.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/zomerschool-leader.webp", "project": "Zomerschool", "text": "Leader"},
-    {"src": "assets/speeltuin/jules-unlimited.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/jules-unlimited.webp", "project": "Jules Unlimited", "text": "Leader"},
-    {"src": "assets/speeltuin/logo-elementen.mp4", "type": "video", "w": 720, "h": 720, "poster": "assets/speeltuin/logo-elementen.webp", "project": "Insify", "text": "Logo-animatie"},
-    {"src": "assets/speeltuin/dokter-in-de-zaal.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/dokter-in-de-zaal.webp", "project": "Is er een dokter in de zaal?", "text": "Leader"},
-    {"src": "assets/speeltuin/r10-eindkaart.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/r10-eindkaart.webp", "project": "Radio 10", "text": "Eindkaart"},
-    {"src": "assets/speeltuin/masterclass.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/masterclass.webp", "project": "MAX Masterclass", "text": "Leader"},
-    {"src": "assets/speeltuin/argos.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/argos.webp", "project": "Argos", "text": "Logo-animatie"},
-    {"src": "assets/speeltuin/wzdw.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/wzdw.webp", "project": "Wat zegt de Wetenschap?", "text": "Leader en vormgeving"},
-    {"src": "assets/speeltuin/filemon.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/filemon.webp", "project": "Filemon Slaat Door", "text": "Leader"},
-    {"src": "assets/speeltuin/polarsteps-social.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/polarsteps-social.webp", "project": "Polarsteps", "text": "Social"},
-    {"src": "assets/speeltuin/leader-02.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/leader-02.webp", "project": "Evenblij met Sara Kroos", "text": "Leader"},
-    {"src": "assets/speeltuin/het-lab.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/het-lab.webp", "project": "Het Lab", "text": "Vormgeving"},
-    {"src": "assets/speeltuin/r10-wipe.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/r10-wipe.webp", "project": "Radio 10", "text": "Wipe"},
+    {"src": "assets/speeltuin/radio10.mp4", "type": "video", "w": 720, "h": 720, "poster": "assets/speeltuin/radio10.webp", "project": "Radio 10", "text": "Leader, wipes en eindkaart", "full": "assets/speeltuin/radio10-full.mp4"},
+    {"src": "assets/speeltuin/knrm-intro.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/knrm-intro.webp", "project": "KNRM", "text": "Intro", "full": "assets/speeltuin/knrm-intro-full.mp4"},
+    {"src": "assets/speeltuin/argos.mp4", "type": "video", "w": 720, "h": 720, "poster": "assets/speeltuin/argos.webp", "project": "Argos", "text": "Leader en vormgeving", "full": "assets/speeltuin/argos-full.mp4"},
+    {"src": "assets/speeltuin/zomerschool-leader.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/zomerschool-leader.webp", "project": "Zomerschool", "text": "Leader", "full": "assets/speeltuin/zomerschool-leader-full.mp4"},
+    {"src": "assets/speeltuin/insify.mp4", "type": "video", "w": 720, "h": 720, "poster": "assets/speeltuin/insify.webp", "project": "Insify", "text": "Campagne-animaties", "full": "assets/speeltuin/insify-full.mp4"},
+    {"src": "assets/speeltuin/jules-unlimited.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/jules-unlimited.webp", "project": "Jules Unlimited", "text": "Leader", "full": "assets/speeltuin/jules-unlimited-full.mp4"},
+    {"src": "assets/speeltuin/zero-density.mp4", "type": "video", "w": 600, "h": 800, "poster": "assets/speeltuin/zero-density.webp", "project": "Zero Density", "text": "3D-animatie", "full": "assets/speeltuin/zero-density-full.mp4"},
+    {"src": "assets/speeltuin/dokter-in-de-zaal.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/dokter-in-de-zaal.webp", "project": "Is er een dokter in de zaal?", "text": "Leader", "full": "assets/speeltuin/dokter-in-de-zaal-full.mp4"},
+    {"src": "assets/speeltuin/krajicek.mp4", "type": "video", "w": 720, "h": 720, "poster": "assets/speeltuin/krajicek.webp", "project": "Krajicek Foundation", "text": "Vormgeving Let’s Play Cup", "full": "assets/speeltuin/krajicek-full.mp4"},
+    {"src": "assets/speeltuin/masterclass.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/masterclass.webp", "project": "MAX Masterclass", "text": "Leader", "full": "assets/speeltuin/masterclass-full.mp4"},
+    {"src": "assets/speeltuin/wonen-zuid.mp4", "type": "video", "w": 720, "h": 540, "poster": "assets/speeltuin/wonen-zuid.webp", "project": "Wonen Zuid", "text": "Animatie", "full": "assets/speeltuin/wonen-zuid-full.mp4"},
+    {"src": "assets/speeltuin/wzdw.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/wzdw.webp", "project": "Wat zegt de Wetenschap?", "text": "Leader en vormgeving", "full": "assets/speeltuin/wzdw-full.mp4"},
+    {"src": "assets/speeltuin/reference-man.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/reference-man.webp", "project": "Reference Man", "text": "Vormgeving", "full": "assets/speeltuin/reference-man-full.mp4"},
+    {"src": "assets/speeltuin/filemon.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/filemon.webp", "project": "Filemon Slaat Door", "text": "Leader", "full": "assets/speeltuin/filemon-full.mp4"},
+    {"src": "assets/speeltuin/ish.mp4", "type": "video", "w": 720, "h": 720, "poster": "assets/speeltuin/ish.webp", "project": "ISH Dance Collective", "text": "Vormgeving", "full": "assets/speeltuin/ish-full.mp4"},
+    {"src": "assets/speeltuin/polarsteps-social.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/polarsteps-social.webp", "project": "Polarsteps", "text": "Social", "full": "assets/speeltuin/polarsteps-social-full.mp4"},
+    {"src": "assets/speeltuin/medialogica.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/medialogica.webp", "project": "Medialogica", "text": "Infographics", "full": "assets/speeltuin/medialogica-full.mp4"},
+    {"src": "assets/speeltuin/leader-02.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/leader-02.webp", "project": "Evenblij met Sara Kroos", "text": "Leader", "full": "assets/speeltuin/leader-02-full.mp4"},
+    {"src": "assets/speeltuin/stichting-lezen.mp4", "type": "video", "w": 720, "h": 720, "poster": "assets/speeltuin/stichting-lezen.webp", "project": "Stichting Lezen", "text": "Animatie bij interviews", "full": "assets/speeltuin/stichting-lezen-full.mp4"},
+    {"src": "assets/speeltuin/het-lab.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/het-lab.webp", "project": "Het Lab", "text": "Vormgeving", "full": "assets/speeltuin/het-lab-full.mp4"},
+    {"src": "assets/speeltuin/faces-of-science.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/faces-of-science.webp", "project": "Faces of Science", "text": "Leader en vormgeving", "full": "assets/speeltuin/faces-of-science-full.mp4"},
+    {"src": "assets/speeltuin/liayn.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/liayn.webp", "project": "Laugh Is All You Need", "text": "Leader", "full": "assets/speeltuin/liayn-full.mp4"},
 ];

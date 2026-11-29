@@ -67,3 +67,24 @@
 /* Speeltuin als vijfde knop in de filterrij op de Werk-pagina: een link, geen filter. */
 .filter-btn--link { display: inline-flex; align-items: center; gap: .4em; text-decoration: none; }
 .filter-btn--link > span { font-size: .85em; }
+
+/* Zoomen en titel zonder vlak */
+.is-canvas .pg__canvas { transform-origin: 0 0; will-change: transform; }
+/* Bovenaan een rustige balk in de paginakleur: logo, titel en menu. Het werk begint eronder,
+   zodat er nergens tekst of een vlak over het werk heen ligt. */
+.is-canvas .pg { top: var(--pg-bar, 88px); }
+.is-canvas .pg__intro { position: fixed; top: 0; left: calc(var(--pad-x) + 215px); bottom: auto; height: var(--pg-bar, 88px); display: flex; align-items: baseline; gap: 14px; margin: 0; padding: 30px 0 0; background: none; }
+.is-canvas .pg__intro h1 { margin: 0; font-size: 26px; line-height: 1.1; letter-spacing: -.03em; }
+.is-canvas .pg__intro p { font-size: 17px; line-height: 1.1; }
+@media (max-width: 1100px) { .is-canvas .pg__intro p { display: none; } }
+@media (max-width: 640px) {
+    .is-canvas .pg { --pg-bar: 72px; top: 72px; }
+    .is-canvas .pg__intro { left: auto; right: 76px; bottom: auto; height: 72px; padding-top: 24px; }
+    .is-canvas .pg__intro h1 { font-size: 20px; }
+}
+.pg__zoom { display: none; }
+.is-canvas .pg__zoom { position: absolute; z-index: 3; right: var(--pad-x); bottom: calc(clamp(20px, 3vw, 40px) + 58px); display: inline-flex; border: 1.5px solid var(--dark); border-radius: 999px; background: var(--cream); overflow: hidden; }
+.is-canvas .pg__zoom button { width: 46px; height: 40px; padding: 0; border: 0; background: none; color: var(--dark); font: 400 24px/1 var(--font); cursor: pointer; }
+.is-canvas .pg__zoom button + button { border-left: 1.5px solid var(--dark); }
+.is-canvas .pg__zoom button:hover:not(:disabled) { background: var(--dark); color: var(--cream); }
+.is-canvas .pg__zoom button:disabled { opacity: .3; cursor: default; }

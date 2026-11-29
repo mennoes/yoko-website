@@ -1,6 +1,7 @@
 /* Speeltuin: een eindeloos canvas met los werk uit data/speeltuin.js. De tegels staan in kolommen die
    in beide richtingen doorlopen; slepen, scrollen en de pijltjestoetsen verschuiven het vlak.
-   Onder elke tegel staat het project met een korte regel. Een klik zonder slepen opent het werk groot. */
+   Uitzoomen kan met de knoppen, met ctrl/cmd + scrollen, met knijpen op een trackpad of touchscreen
+   en met de toetsen + en -. Een klik zonder slepen opent het werk groot, in de volledige versie. */
 (() => {
     const stage = document.getElementById('playground');
     const canvas = document.getElementById('playgroundCanvas');
@@ -9,15 +10,35 @@
     if (!items.length) { document.body.classList.add('is-empty'); return; }
 
     const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-    // Te weinig werk voor een vol vlak? Dan herhalen we de reeks, zodat het canvas nergens leeg is.
-    const MIN_TILES = 24;
-    const list = [];
-    while (list.length < Math.max(MIN_TILES, items.length)) list.push(...items);
-    canvas.innerHTML = list.map(item => {
+    const ZOOM_MIN = 0.4, ZOOM_MAX = 1;
+    const PLAY_FROM = 0.7;      // verder uitgezoomd staan er te veel tegels in beeld om allemaal te laten spelen
+    const GAP = 20, CAPTION = 58;
+    const baseCol = () => {
+        const width = window.innerWidth;
+        return Math.max(width < 700 ? 190 : 280, Math.ceil(width / ((width < 700 ? 4 : 6) - 2.2)));
+    };
+    // Genoeg tegels om ook helemaal uitgezoomd het hele vlak te vullen; de reeks herhaalt zich daarvoor.
+    const needed = () => {
+        const col = baseCol();
+        const cols = Math.ceil(window.innerWidth / ZOOM_MIN / (col + GAP)) + 2;
+        const rows = Math.ceil(window.innerHeight / ZOOM_MIN / (col * 0.56 + CAPTION + GAP)) + 3;
+        return cols * rows;
+    };
+    // Elke herhaling staat in een andere volgorde, zodat hetzelfde project niet vlak naast zichzelf belandt.
+    const count = items.length;
+    const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+    const stride = [7, 5, 3, 1].find(step => gcd(step, count) === 1);
+    const order = [];
+    const target = Math.max(24, count, needed());
+    for (let round = 0; order.length < target; round++) {
+        for (let i = 0; i < count; i++) order.push((i * (round % 2 ? stride : 1) + round * 5) % count);
+    }
+    canvas.innerHTML = order.map(position => {
+        const item = items[position];
         const media = item.type === 'video'
             ? `<video muted loop playsinline preload="none"${item.poster ? ` poster="${escape(item.poster)}"` : ''} data-src="${escape(item.src)}"></video>`
             : `<img src="${escape(item.src)}" alt="" draggable="false">`;
-        return `<figure class="pg-tile" tabindex="0" data-src="${escape(item.src)}" data-type="${escape(item.type || 'image')}" data-ratio="${(item.h || 9) / (item.w || 16)}">
+        return `<figure class="pg-tile" tabindex="0" data-item="${position}" data-ratio="${(item.h || 9) / (item.w || 16)}">
             <span class="pg-tile__media">${media}</span>
             <figcaption><strong>${escape(item.project)}</strong><span>${escape(item.text)}</span></figcaption>
         </figure>`;
@@ -25,19 +46,22 @@
     const tiles = [...canvas.querySelectorAll('.pg-tile')];
 
     const dialog = document.getElementById('playgroundDialog');
-    const GAP = 20, CAPTION = 58;
+    const zoomOut = document.getElementById('playgroundZoomOut');
+    const zoomIn = document.getElementById('playgroundZoomIn');
     let cols = 6, colWidth = 0, patternWidth = 0;
     let layout = [], colHeights = [];
-    let x = 0, y = 0, vx = 0, vy = 0, frame = 0;
+    let x = 0, y = 0, vx = 0, vy = 0, frame = 0, zoom = 1;
     let dragging = false, moved = 0, lastX = 0, lastY = 0, lastTime = 0;
+    const pointers = new Map();
+    let pinchDistance = 0, hovered = null;
 
     const mod = (value, size) => ((value % size) + size) % size;
 
     const build = () => {
-        const width = stage.clientWidth, height = stage.clientHeight;
-        cols = width < 700 ? 4 : 6;
-        // Het patroon is altijd breder dan het scherm, zodat een tegel nooit twee keer in beeld is.
-        colWidth = Math.max(width < 700 ? 190 : 280, Math.ceil(width / (cols - 2.2)));
+        const width = stage.clientWidth / zoom, height = stage.clientHeight / zoom;
+        colWidth = baseCol();
+        // Het patroon is altijd breder dan wat er in beeld is, zodat een tegel nooit twee keer naast zichzelf staat.
+        cols = Math.max(stage.clientWidth < 700 ? 4 : 6, Math.ceil(width / (colWidth + GAP)) + 2);
         patternWidth = cols * (colWidth + GAP);
         colHeights = new Array(cols).fill(0);
         layout = tiles.map((tile, index) => {
@@ -50,13 +74,13 @@
             tile.querySelector('.pg-tile__media').style.height = `${mediaHeight}px`;
             return entry;
         });
-        // Elke kolom moet hoger zijn dan het scherm plus één tegel.
         colHeights = colHeights.map(total => Math.max(total, height + colWidth * 1.4));
         render();
     };
 
     const render = () => {
-        const width = stage.clientWidth, height = stage.clientHeight;
+        const width = stage.clientWidth / zoom, height = stage.clientHeight / zoom;
+        canvas.style.transform = `scale(${zoom})`;
         layout.forEach((entry, index) => {
             const stagger = entry.col % 2 ? colHeights[entry.col] * 0.37 : 0;   // kolommen verspringen
             const left = mod(entry.col * (colWidth + GAP) + x + colWidth, patternWidth) - colWidth;
@@ -65,17 +89,43 @@
             const tile = tiles[index];
             tile.style.transform = `translate3d(${left}px, ${top}px, 0)`;
             tile.style.visibility = visible ? 'visible' : 'hidden';
-            // Video's laden en spelen alleen zolang ze in beeld zijn.
+            // Video's laden en spelen alleen zolang ze in beeld zijn. Ver uitgezoomd speelt alleen de tegel onder de muis.
             const video = tile.querySelector('video');
             if (!video) return;
-            if (visible) {
+            if (visible && (zoom >= PLAY_FROM || tile === hovered)) {
                 if (!video.getAttribute('src')) video.src = video.dataset.src;
                 if (video.paused) video.play().catch(() => {});
             } else if (!video.paused) {
                 video.pause();
             }
         });
+        if (zoomOut) zoomOut.disabled = zoom <= ZOOM_MIN + 0.001;
+        if (zoomIn) zoomIn.disabled = zoom >= ZOOM_MAX - 0.001;
     };
+
+    // Zoomen rond een punt op het scherm: wat daar staat, blijft daar staan.
+    const setZoom = (next, anchorX = stage.clientWidth / 2, anchorY = stage.clientHeight / 2) => {
+        next = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, next));
+        if (Math.abs(next - zoom) < 0.0005) return;
+        x += anchorX / next - anchorX / zoom;
+        y += anchorY / next - anchorY / zoom;
+        zoom = next;
+        build();
+    };
+    let zoomFrame = 0;
+    const zoomTo = goal => {
+        // Knoppen en toetsen zoomen vloeiend in een paar stappen.
+        cancelAnimationFrame(zoomFrame);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setZoom(goal); return; }
+        const step = () => {
+            const delta = goal - zoom;
+            if (Math.abs(delta) < 0.004) { setZoom(goal); return; }
+            setZoom(zoom + delta * 0.22);
+            zoomFrame = requestAnimationFrame(step);
+        };
+        step();
+    };
+    const clampZoom = value => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, value));
 
     const glide = () => {
         // Na het loslaten schuift het vlak nog even door.
@@ -88,34 +138,59 @@
 
     const openTile = tile => {
         if (!dialog || !tile) return;
+        const item = items[Number(tile.dataset.item)];
+        if (!item) return;
         const holder = dialog.querySelector('.pg-dialog__media');
-        const isVideo = tile.dataset.type === 'video';
-        holder.innerHTML = isVideo
-            ? `<video src="${escape(tile.dataset.src)}" controls autoplay loop playsinline></video>`
-            : `<img src="${escape(tile.dataset.src)}" alt="">`;
-        dialog.querySelector('.pg-dialog__caption strong').textContent = tile.querySelector('figcaption strong').textContent;
-        dialog.querySelector('.pg-dialog__caption span').textContent = tile.querySelector('figcaption span').textContent;
+        // Groot bekijken toont de volledige versie, met geluid als die er is.
+        holder.innerHTML = item.type === 'video'
+            ? `<video src="${escape(item.full || item.src)}"${item.poster ? ` poster="${escape(item.poster)}"` : ''} controls autoplay${item.full ? '' : ' loop'} playsinline></video>`
+            : `<img src="${escape(item.full || item.src)}" alt="">`;
+        dialog.querySelector('.pg-dialog__caption strong').textContent = item.project;
+        dialog.querySelector('.pg-dialog__caption span').textContent = item.text;
         dialog.showModal();
     };
 
+    const isControl = target => target.closest('.pg__back, .pg__zoom');
     stage.addEventListener('pointerdown', event => {
-        if (event.button || event.target.closest('.pg__back')) return;
+        if (event.button || isControl(event.target)) return;
         stopGlide();
+        pointers.set(event.pointerId, [event.clientX, event.clientY]);
+        stage.setPointerCapture(event.pointerId);
+        if (pointers.size === 2) {
+            const [a, b] = [...pointers.values()];
+            pinchDistance = Math.hypot(a[0] - b[0], a[1] - b[1]);
+            dragging = false; moved = 99;
+            return;
+        }
         dragging = true; moved = 0; vx = vy = 0;
         lastX = event.clientX; lastY = event.clientY; lastTime = performance.now();
         stage.classList.add('is-dragging');
-        stage.setPointerCapture(event.pointerId);
     });
     stage.addEventListener('pointermove', event => {
-        if (!dragging) return;
-        const dx = event.clientX - lastX, dy = event.clientY - lastY;
+        if (pointers.has(event.pointerId)) pointers.set(event.pointerId, [event.clientX, event.clientY]);
+        if (pointers.size === 2 && pinchDistance) {
+            const [a, b] = [...pointers.values()];
+            const distance = Math.hypot(a[0] - b[0], a[1] - b[1]);
+            setZoom(zoom * distance / pinchDistance, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+            pinchDistance = distance;
+            return;
+        }
+        if (!dragging) {
+            // Ver uitgezoomd: de tegel onder de muis komt tot leven.
+            const tile = event.target.closest?.('.pg-tile') || null;
+            if (tile !== hovered) { hovered = tile; if (zoom < PLAY_FROM) render(); }
+            return;
+        }
+        const dx = (event.clientX - lastX) / zoom, dy = (event.clientY - lastY) / zoom;
         const now = performance.now(), dt = Math.max(1, now - lastTime);
-        x += dx; y += dy; moved += Math.abs(dx) + Math.abs(dy);
+        x += dx; y += dy; moved += Math.abs(event.clientX - lastX) + Math.abs(event.clientY - lastY);
         vx = dx / dt * 16; vy = dy / dt * 16;
         lastX = event.clientX; lastY = event.clientY; lastTime = now;
         render();
     });
     const release = event => {
+        pointers.delete(event.pointerId);
+        if (pointers.size < 2) pinchDistance = 0;
         if (!dragging) return;
         dragging = false;
         stage.classList.remove('is-dragging');
@@ -132,18 +207,27 @@
     stage.addEventListener('wheel', event => {
         event.preventDefault();
         stopGlide();
-        x -= event.deltaX; y -= event.deltaY;
+        if (event.ctrlKey || event.metaKey) {
+            // Knijpen op een trackpad komt binnen als ctrl + scrollen.
+            setZoom(zoom * Math.exp(-event.deltaY * 0.01), event.clientX, event.clientY);
+            return;
+        }
+        x -= event.deltaX / zoom; y -= event.deltaY / zoom;
         render();
     }, { passive: false });
     window.addEventListener('keydown', event => {
         if (dialog?.open) return;
         if (event.key === 'Enter' && document.activeElement?.classList.contains('pg-tile')) { openTile(document.activeElement); return; }
+        if (event.key === '-' || event.key === '_') { zoomTo(clampZoom(zoom - 0.2)); return; }
+        if (event.key === '+' || event.key === '=') { zoomTo(clampZoom(zoom + 0.2)); return; }
         const step = { ArrowLeft: [120, 0], ArrowRight: [-120, 0], ArrowUp: [0, 120], ArrowDown: [0, -120] }[event.key];
         if (!step) return;
         event.preventDefault();
-        x += step[0]; y += step[1];
+        x += step[0] / zoom; y += step[1] / zoom;
         render();
     });
+    zoomOut?.addEventListener('click', () => zoomTo(clampZoom(zoom - 0.3)));
+    zoomIn?.addEventListener('click', () => zoomTo(clampZoom(zoom + 0.3)));
     dialog?.querySelector('.pg-dialog__close').addEventListener('click', () => dialog.close());
     dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
     dialog?.addEventListener('close', () => { dialog.querySelector('.pg-dialog__media').innerHTML = ''; });

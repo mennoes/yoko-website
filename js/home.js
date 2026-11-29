@@ -54,6 +54,11 @@
                 let angle;
                 do { angle = Math.random() * 18 - 9; } while (Math.abs(angle - lastAngle) < 4);
                 lastAngle = angle;
+                // Nooit over de uitlegtekst rechts: daar aangekomen stapelt het werk zich links ervan op.
+                const text = row.querySelector('.exp-row__text');
+                const cardWidth = Math.min(270, Math.max(170, window.innerWidth * 0.17));
+                const limit = text ? text.offsetLeft - cardWidth * 0.56 - 18 : Infinity;
+                if (x > limit) x = limit - Math.random() * 46;
                 card.style.left = `${x}px`;
                 card.style.top = `${y}px`;
                 card.style.setProperty('--tilt', `${angle.toFixed(1)}deg`);

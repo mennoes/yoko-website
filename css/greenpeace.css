@@ -67,3 +67,25 @@
 @media (prefers-reduced-motion: reduce) {
     .gp-process__swap img:last-child { transition: none; }
 }
+
+/* Eén rustige opbouw, zoals de UvNL-case: overal dezelfde achtergrond, dezelfde twee kolommen
+   (titel links, tekst of film rechts) en dezelfde tussenruimte in elk beeldgrid. */
+.page--greenpeace { --gp-cols: minmax(0, .7fr) minmax(0, 1.3fr); --gp-gap: clamp(28px, 5vw, 80px); --gp-media-gap: clamp(12px, 2vw, 28px); --gp-rule: 1px solid rgba(32, 32, 32, .14); }
+.page--greenpeace .case-narrative__section { background: transparent; color: inherit; border-top: var(--gp-rule); }
+.page--greenpeace .case-narrative__inner { grid-template-columns: var(--gp-cols); gap: var(--gp-gap); max-width: none; }
+.page--greenpeace .case-narrative__label { max-width: none; }
+.gp-case-intro, .gp-project { grid-template-columns: var(--gp-cols); gap: var(--gp-gap); }
+.gp-project { border-top: var(--gp-rule); }
+.gp-project__copy { max-width: 38ch; }
+.gp-film .yt-embed { border-radius: 0; }
+.gp-gallery, .gp-process, .gp-film-pair { gap: var(--gp-media-gap); }
+.gp-process { padding-top: 0; background: transparent; color: inherit; }
+.gp-process__video, .gp-process__swap { background: #d6d2ca; }
+.gp-process__swap:focus-visible { outline-color: var(--dark); }
+.gp-film-pair h3 { font-size: clamp(22px, 2vw, 28px); }
+/* Onder een hoofdstukkop sluit het beeld direct aan, zonder extra witruimte ertussen. */
+.page--greenpeace .case-narrative__section + :is(.gp-process, .gp-film-pair, .gp-gallery) { margin-top: calc(-1 * clamp(8px, 1.4vw, 24px)); }
+@media (max-width: 800px) {
+    .page--greenpeace .case-narrative__inner, .gp-case-intro, .gp-project { grid-template-columns: 1fr; gap: 20px; }
+    .gp-project__copy { max-width: 52ch; }
+}

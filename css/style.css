@@ -662,6 +662,7 @@ h2,
     max-width: 100%;
     transition: none;
 }
+.word-pop__phrase { font: inherit !important; transform: none !important; }
 
 /* Word-chips binnen de subtekst — dimmed naar zwart */
 .reel-sub .word-chip {

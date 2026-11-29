@@ -544,7 +544,14 @@ function initTextRepulsion() {
                     if (/^[ \t\r\n]+$/.test(part)) fragment.append(document.createTextNode(part));
                     else { const span = document.createElement('span'); span.className = 'word-pop'; span.textContent = part; fragment.append(span); }
                 });
-                node.replaceWith(fragment);
+                // A layout parent drops standalone whitespace text nodes. Keep one
+                // original text run together so button labels retain their spaces.
+                if (['flex', 'inline-flex', 'grid', 'inline-grid'].includes(getComputedStyle(node.parentElement).display)) {
+                    const phrase = document.createElement('span');
+                    phrase.className = 'word-pop__phrase';
+                    phrase.append(fragment);
+                    node.replaceWith(phrase);
+                } else node.replaceWith(fragment);
             });
             el.querySelectorAll('.word-chip').forEach(chip => chip.classList.add('word-pop'));
             const words = [...el.querySelectorAll('.word-pop')].map(word => ({ el: word, x: 0, y: 0, r: 0 }));

@@ -3138,7 +3138,7 @@ body.cursor-on-yellow .contact-form__btn {
     display: block;
     width: 100%;
     height: clamp(420px, 72svh, 900px);
-    background: var(--af-red) url("../assets/cases/afhaalchinees-thumb.png") center / cover no-repeat;
+    background: var(--af-red) url("../assets/cases/afhaalchinees-thumb.webp") center / cover no-repeat;
 }
 .page--case :is(.uvn-hero__img, .ps-hero__img, .gp-hero__video, .rewind-hero__img) {
     position: relative;

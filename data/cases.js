@@ -16,7 +16,7 @@ window.YOKO_CASES = {
       ],
       "summary": "Complex wetenschappelijk onderzoek vertaald naar een helder animatieverhaal. Een brug tussen wetenschap en praktijk.",
       "description": "Voor SAS-ICU maakten we een animatie die complexe kennis toegankelijk maakt en laat zien waarom het onderzoek ertoe doet.",
-      "thumbnail": "assets/cases/sas-default.png",
+      "thumbnail": "assets/cases/sas-default.webp",
       "video_preview": "assets/cases/sas/animation-04.mp4",
       "accent_color": "#C7CCFF",
       "size": "small",
@@ -120,7 +120,7 @@ window.YOKO_CASES = {
       ],
       "summary": "Bekroonde vormgeving voor Omroep ZWART.",
       "description": "Voor twee seizoenen van de Omroep ZWART-documentaireserie De Afhaalchinees maken we alle grafische vormgeving en animatie, in nauwe samenwerking met maker Qian van Binsbergen.",
-      "thumbnail": "assets/cases/afhaalchinees-thumb.png",
+      "thumbnail": "assets/cases/afhaalchinees-thumb.webp",
       "video_preview": null,
       "accent_color": "#C1272D",
       "size": "large",
@@ -128,7 +128,7 @@ window.YOKO_CASES = {
       "assets": [
         {
           "type": "image",
-          "src": "assets/cases/afhaalchinees-thumb.png",
+          "src": "assets/cases/afhaalchinees-thumb.webp",
           "alt": "De Afhaalchinees"
         }
       ]

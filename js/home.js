@@ -32,25 +32,48 @@
         });
         initLazyAutoplayVideos();
         // Wat we doen: beweeg je over een regel, dan trekt er een reeks werk voorbij, als een tijdlijn.
+        // Beelden en korte video's wisselen elkaar af; elk stuk ligt net anders gedraaid.
         document.querySelectorAll('.exp-row').forEach(row => {
             const items = JSON.parse(row.dataset.previews || '[]');
-            const image = row.querySelector('.exp-row__preview img');
+            const preview = row.querySelector('.exp-row__preview');
+            const image = preview?.querySelector('img');
+            const video = preview?.querySelector('video');
             const label = row.querySelector('.exp-row__preview-label');
             const ticks = row.querySelector('.exp-row__ticks');
-            if (!items.length || !image) return;
+            if (!items.length || !image || !video) return;
             ticks.innerHTML = items.map(() => '<i></i>').join('');
-            let current = -1, loaded = false;
+            let current = -1, loaded = false, lastTilt = 0;
+            const tilt = () => {
+                // Steeds een andere hoek, nooit bijna dezelfde als de vorige.
+                let angle;
+                do { angle = Math.random() * 16 - 8; } while (Math.abs(angle - lastTilt) < 3 || Math.abs(angle) < 1.5);
+                lastTilt = angle;
+                preview.style.setProperty('--tilt', `${angle.toFixed(1)}deg`);
+                preview.style.setProperty('--lift', `${(Math.random() * 24 - 12).toFixed(0)}px`);
+            };
             const show = index => {
                 if (index === current) return;
                 current = index;
-                image.src = items[index][0];
-                label.textContent = items[index][1];
+                const [src, name, type] = items[index];
+                const isVideo = type === 'video';
+                preview.classList.toggle('is-video', isVideo);
+                if (isVideo) {
+                    if (video.getAttribute('src') !== src) video.src = src;
+                    video.play().catch(() => {});
+                } else {
+                    video.pause();
+                    image.src = src;
+                }
+                label.textContent = name;
                 [...ticks.children].forEach((tick, i) => tick.classList.toggle('is-on', i === index));
+                tilt();
             };
+            // Speelt een video niet af in deze browser, dan blijft het vorige beeld staan.
+            video.addEventListener('error', () => preview.classList.remove('is-video'));
             row.addEventListener('pointerenter', () => {
                 if (loaded) return;
-                loaded = true;   // de beelden pas ophalen als iemand echt over de regel gaat
-                items.forEach(([src]) => { new Image().src = src; });
+                loaded = true;   // beelden pas ophalen als iemand echt over de regel gaat
+                items.forEach(([src, , type]) => { if (type !== 'video') new Image().src = src; });
             });
             row.addEventListener('pointermove', event => {
                 const box = row.getBoundingClientRect();
@@ -58,7 +81,10 @@
                 row.style.setProperty('--mx', `${(Math.min(Math.max(position, .22), .86) * 100).toFixed(1)}%`);
                 show(Math.floor(position * items.length));
             });
-            show(0);
+            row.addEventListener('pointerleave', () => video.pause());
+            const firstImage = items.findIndex(item => item[2] !== 'video');
+            if (firstImage >= 0) image.src = items[firstImage][0];
+            tilt();
         });
         initScrollFade();
         initTileMagnet();

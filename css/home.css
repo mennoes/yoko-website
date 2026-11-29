@@ -198,3 +198,12 @@
 .exp-row__ticks i.is-on { opacity: 1; }
 @media (hover: hover) { .exp-row:hover .exp-row__ticks { opacity: 1; } }
 @media (max-width: 860px) { .exp-row__ticks { display: none; } }
+
+/* Elk stuk werk ligt net anders: de hoek en hoogte komen uit het script en wisselen per beeld. */
+.exp-row .exp-row__preview, .exp-row:nth-child(even) .exp-row__preview { transform: translate(-50%, calc(-50% + var(--lift, 0px))) rotate(var(--tilt, -4deg)) scale(.86); }
+@media (hover: hover) {
+    .exp-row:hover .exp-row__preview, .exp-row:nth-child(even):hover .exp-row__preview { transform: translate(-50%, calc(-50% + var(--lift, 0px))) rotate(var(--tilt, -4deg)) scale(1); }
+}
+.exp-row__preview video { display: none; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #d6d2ca; box-shadow: 0 18px 40px rgba(0, 0, 0, .18); }
+.exp-row__preview.is-video video { display: block; }
+.exp-row__preview.is-video img { display: none; }

@@ -1,7 +1,17 @@
 /* Greenpeace: image-led case, compact editorial text. */
 .page--greenpeace { --case-hero-height: clamp(280px, 44svh, 560px); }
+/* This case scrolls normally: never pin the header behind the opening copy. */
+.page--greenpeace #case-hero { height: var(--case-hero-height); padding-top: 0; }
+.page--greenpeace #case-hero > .gp-hero__video { position: absolute !important; height: 100% !important; }
+.page--greenpeace main { background: var(--cream); }
 .gp-case-intro { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(28px, 5vw, 80px); padding: clamp(36px, 4.5vw, 68px) var(--pad-x); align-items: start; }
 .gp-case-intro__copy { max-width: 43ch; }
+.gp-case-intro__story { max-width: 60ch; font-size: clamp(19px, 1.5vw, 26px); line-height: 1.42; letter-spacing: -.018em; }
+.gp-case-intro__story p + p { margin-top: .85em; }
+.gp-project { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(28px, 5vw, 80px); padding: clamp(36px, 4.5vw, 68px) var(--pad-x) clamp(24px, 3vw, 44px); align-items: start; }
+.gp-project__copy { max-width: 43ch; }
+.gp-project h2 { font-size: clamp(23px, 2.3vw, 34px); line-height: 1.1; letter-spacing: -.025em; margin-bottom: 18px; }
+.gp-project__copy p { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; }
 .gp-kicker { font-size: 14px; font-weight: 700; margin-bottom: 18px; }
 .gp-case-intro h1 { font-size: clamp(30px, 3vw, 44px); line-height: 1.06; letter-spacing: -.035em; margin: 0 0 24px; }
 .gp-case-intro__copy > p:not(.gp-kicker) { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; margin-top: 18px; }
@@ -13,6 +23,7 @@
 .page--greenpeace .case-narrative__inner { grid-template-columns: minmax(160px, .45fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
 .page--greenpeace .case-narrative__label { font-size: clamp(22px, 2vw, 30px); line-height: 1.12; letter-spacing: -.025em; max-width: 22ch; }
 .page--greenpeace .case-narrative__copy { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; max-width: 65ch; }
+.page--greenpeace .case-narrative__copy { padding-top: 0; }
 .page--greenpeace .case-narrative__copy p + p { margin-top: .85em; }
 .gp-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); padding: 0 var(--pad-x) clamp(32px, 4vw, 60px); }
 .gp-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
@@ -20,7 +31,7 @@
 .gp-gallery--squares img { aspect-ratio: 1; }
 .gp-feature-film { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .5fr); gap: clamp(24px, 4vw, 60px); align-items: center; padding: 0 var(--pad-x) clamp(36px, 5vw, 72px); }
 .gp-feature-film .yt-embed { border-radius: 0; }
-.gp-feature-film h3, .gp-film-pair h3 { font-size: clamp(23px, 2.3vw, 34px); line-height: 1.1; margin-bottom: 12px; letter-spacing: -.025em; }
+.gp-feature-film h2, .gp-feature-film h3, .gp-film-pair h3 { font-size: clamp(23px, 2.3vw, 34px); line-height: 1.1; margin-bottom: 12px; letter-spacing: -.025em; }
 .gp-feature-film p, .gp-film-pair p { font-size: clamp(16px, 1.2vw, 19px); line-height: 1.45; max-width: 48ch; }
 .gp-process { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); padding: clamp(24px, 3vw, 44px) var(--pad-x); background: #00553c; color: var(--cream); }
 .gp-process figure { min-width: 0; }
@@ -37,7 +48,8 @@
 .page--greenpeace .yt-embed__play::before { border-width: 10px 0 10px 17px; }
 @media (max-width: 800px) {
     .page--greenpeace { --case-hero-height: clamp(260px, 40svh, 430px); }
-    .gp-case-intro { grid-template-columns: 1fr; gap: 28px; }
+    .gp-case-intro, .gp-project { grid-template-columns: 1fr; gap: 28px; }
+    .gp-case-intro__story { font-size: 18px; line-height: 1.45; }
     .gp-case-intro__copy { max-width: 52ch; }
     .gp-case-intro h1 { max-width: 25ch; }
     .page--greenpeace .case-narrative__inner { grid-template-columns: 1fr; gap: 16px; }

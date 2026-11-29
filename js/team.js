@@ -2,9 +2,9 @@
 (() => {
     const people = [
         { slug: 'menno', name: 'Menno', role: 'AI & tools', mark: 'AI' },
-        { slug: 'anne-fleur', name: 'Anne-Fleur', role: 'Animatie', mark: '↗', ok: true },
-        { slug: 'vincent', name: 'Vincent', role: 'Concept, 3D & animatie', mark: '3D' },
-        { slug: 'odette', name: 'Odette', role: 'Ontwerp & animatie', mark: 'Aa', ok: true },
+        { slug: 'anne-fleur', name: 'Anne-Fleur', role: 'Illustratie en animatie', mark: '↗', ok: true },
+        { slug: 'vincent', name: 'Vincent', role: '3D en animatie', mark: '3D' },
+        { slug: 'odette', name: 'Odette', role: 'Animatie', mark: 'Aa', ok: true },
     ];
     function person(item) {
         return `<article class="crew-person crew-person--${item.slug}">

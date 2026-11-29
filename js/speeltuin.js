@@ -24,25 +24,23 @@
         const rows = Math.ceil(window.innerHeight / ZOOM_MIN / (col * 0.56 + CAPTION + GAP)) + 3;
         return cols * rows;
     };
-    // Elke herhaling staat in een andere volgorde, zodat hetzelfde project niet vlak naast zichzelf belandt.
+    // De tegels zijn lege houders; welke tegel welk project toont, hangt af van de indeling (zie build).
     const count = items.length;
-    const gcd = (a, b) => (b ? gcd(b, a % b) : a);
-    const stride = [7, 5, 3, 1].find(step => gcd(step, count) === 1);
-    const order = [];
-    const target = Math.max(24, count, needed());
-    for (let round = 0; order.length < target; round++) {
-        for (let i = 0; i < count; i++) order.push((i * (round % 2 ? stride : 1) + round * 5) % count);
-    }
-    canvas.innerHTML = order.map(position => {
+    const target = Math.max(24, needed());
+    canvas.innerHTML = new Array(target).fill(
+        '<figure class="pg-tile" tabindex="0" data-item="-1"><span class="pg-tile__media"></span><figcaption><strong></strong><span></span></figcaption></figure>'
+    ).join('');
+    const fill = (tile, position) => {
+        if (Number(tile.dataset.item) === position) return;
         const item = items[position];
-        const media = item.type === 'video'
+        tile.dataset.item = position;
+        tile.dataset.ratio = (item.h || 9) / (item.w || 16);
+        tile.querySelector('.pg-tile__media').innerHTML = item.type === 'video'
             ? `<video muted loop playsinline preload="none"${item.poster ? ` poster="${escape(item.poster)}"` : ''} data-src="${escape(item.src)}"></video>`
             : `<img src="${escape(item.src)}" alt="" draggable="false">`;
-        return `<figure class="pg-tile" tabindex="0" data-item="${position}" data-ratio="${(item.h || 9) / (item.w || 16)}">
-            <span class="pg-tile__media">${media}</span>
-            <figcaption><strong>${escape(item.project)}</strong><span>${escape(item.text)}</span></figcaption>
-        </figure>`;
-    }).join('');
+        tile.querySelector('figcaption strong').textContent = item.project;
+        tile.querySelector('figcaption span').textContent = item.text;
+    };
     const tiles = [...canvas.querySelectorAll('.pg-tile')];
 
     const dialog = document.getElementById('playgroundDialog');
@@ -64,16 +62,25 @@
         cols = Math.max(stage.clientWidth < 700 ? 4 : 6, Math.ceil(width / (colWidth + GAP)) + 2);
         patternWidth = cols * (colWidth + GAP);
         colHeights = new Array(cols).fill(0);
-        layout = tiles.map((tile, index) => {
-            const col = index % cols;
-            const mediaHeight = Math.round(colWidth * Number(tile.dataset.ratio));
-            const h = mediaHeight + CAPTION;
-            const entry = { col, top: colHeights[col], h };
-            colHeights[col] += h + GAP;
-            tile.style.width = `${colWidth}px`;
-            tile.querySelector('.pg-tile__media').style.height = `${mediaHeight}px`;
-            return entry;
-        });
+        // Elke kolom loopt de projecten op volgorde af en begint een flink stuk verder dan de kolom ernaast.
+        // Zo staat hetzelfde project nooit vlak naast of onder zichzelf, op elk zoomniveau.
+        const rows = Math.max(3, Math.min(count, Math.floor(tiles.length / cols),
+            Math.ceil(height / (colWidth * 0.56 + CAPTION + GAP)) + 3));
+        const shift = Math.max(1, Math.round(count * 0.38));
+        layout = new Array(tiles.length).fill(null);
+        for (let col = 0; col < cols; col++) {
+            for (let row = 0; row < rows; row++) {
+                const index = col * rows + row;
+                const tile = tiles[index];
+                fill(tile, (col * shift + row) % count);
+                const mediaHeight = Math.round(colWidth * Number(tile.dataset.ratio));
+                const h = mediaHeight + CAPTION;
+                layout[index] = { col, top: colHeights[col], h };
+                colHeights[col] += h + GAP;
+                tile.style.width = `${colWidth}px`;
+                tile.querySelector('.pg-tile__media').style.height = `${mediaHeight}px`;
+            }
+        }
         colHeights = colHeights.map(total => Math.max(total, height + colWidth * 1.4));
         render();
     };
@@ -82,6 +89,7 @@
         const width = stage.clientWidth / zoom, height = stage.clientHeight / zoom;
         canvas.style.transform = `scale(${zoom})`;
         layout.forEach((entry, index) => {
+            if (!entry) { tiles[index].style.visibility = 'hidden'; tiles[index].querySelector('video')?.pause(); return; }
             const stagger = entry.col % 2 ? colHeights[entry.col] * 0.37 : 0;   // kolommen verspringen
             const left = mod(entry.col * (colWidth + GAP) + x + colWidth, patternWidth) - colWidth;
             const top = mod(entry.top + stagger + y + entry.h, colHeights[entry.col]) - entry.h;

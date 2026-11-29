@@ -11,7 +11,7 @@
 window.YOKO_SPEELTUIN = [
     {"src": "assets/speeltuin/radio10.mp4", "type": "video", "w": 720, "h": 720, "poster": "assets/speeltuin/radio10.webp", "project": "Radio 10", "text": "Leader, wipes en eindkaart", "full": "assets/speeltuin/radio10-full.mp4"},
     {"src": "assets/speeltuin/knrm-intro.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/knrm-intro.webp", "project": "KNRM", "text": "Intro", "full": "assets/speeltuin/knrm-intro-full.mp4"},
-    {"src": "assets/speeltuin/argos.mp4", "type": "video", "w": 720, "h": 720, "poster": "assets/speeltuin/argos.webp", "project": "Argos", "text": "Leader en vormgeving", "full": "assets/speeltuin/argos-full.mp4"},
+    {"src": "assets/speeltuin/argos.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/argos.webp", "project": "Argos", "text": "Logo-animatie", "full": "assets/speeltuin/argos-full.mp4"},
     {"src": "assets/speeltuin/zomerschool-leader.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/zomerschool-leader.webp", "project": "Zomerschool", "text": "Leader", "full": "assets/speeltuin/zomerschool-leader-full.mp4"},
     {"src": "assets/speeltuin/insify.mp4", "type": "video", "w": 720, "h": 720, "poster": "assets/speeltuin/insify.webp", "project": "Insify", "text": "Campagne-animaties", "full": "assets/speeltuin/insify-full.mp4"},
     {"src": "assets/speeltuin/jules-unlimited.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/jules-unlimited.webp", "project": "Jules Unlimited", "text": "Leader", "full": "assets/speeltuin/jules-unlimited-full.mp4"},
@@ -27,7 +27,6 @@ window.YOKO_SPEELTUIN = [
     {"src": "assets/speeltuin/polarsteps-social.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/polarsteps-social.webp", "project": "Polarsteps", "text": "Social", "full": "assets/speeltuin/polarsteps-social-full.mp4"},
     {"src": "assets/speeltuin/medialogica.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/medialogica.webp", "project": "Medialogica", "text": "Infographics", "full": "assets/speeltuin/medialogica-full.mp4"},
     {"src": "assets/speeltuin/leader-02.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/leader-02.webp", "project": "Evenblij met Sara Kroos", "text": "Leader", "full": "assets/speeltuin/leader-02-full.mp4"},
-    {"src": "assets/speeltuin/stichting-lezen.mp4", "type": "video", "w": 720, "h": 720, "poster": "assets/speeltuin/stichting-lezen.webp", "project": "Stichting Lezen", "text": "Animatie bij interviews", "full": "assets/speeltuin/stichting-lezen-full.mp4"},
     {"src": "assets/speeltuin/het-lab.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/het-lab.webp", "project": "Het Lab", "text": "Vormgeving", "full": "assets/speeltuin/het-lab-full.mp4"},
     {"src": "assets/speeltuin/faces-of-science.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/faces-of-science.webp", "project": "Faces of Science", "text": "Leader en vormgeving", "full": "assets/speeltuin/faces-of-science-full.mp4"},
     {"src": "assets/speeltuin/liayn.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/liayn.webp", "project": "Laugh Is All You Need", "text": "Leader", "full": "assets/speeltuin/liayn-full.mp4"},

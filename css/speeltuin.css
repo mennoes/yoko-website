@@ -70,17 +70,21 @@
 
 /* Zoomen en titel zonder vlak */
 .is-canvas .pg__canvas { transform-origin: 0 0; will-change: transform; }
-/* Bovenaan een rustige balk in de paginakleur: logo, titel en menu. Het werk begint eronder,
-   zodat er nergens tekst of een vlak over het werk heen ligt. */
-.is-canvas .pg { top: var(--pg-bar, 88px); }
-.is-canvas .pg__intro { position: fixed; top: 0; left: calc(var(--pad-x) + 215px); bottom: auto; height: var(--pg-bar, 88px); display: flex; align-items: baseline; gap: 14px; margin: 0; padding: 30px 0 0; background: none; }
-.is-canvas .pg__intro h1 { margin: 0; font-size: 26px; line-height: 1.1; letter-spacing: -.03em; }
-.is-canvas .pg__intro p { font-size: 17px; line-height: 1.1; }
-@media (max-width: 1100px) { .is-canvas .pg__intro p { display: none; } }
+/* Boven de menubalk, onder een balk in de paginakleur met de titel links en de knoppen rechts.
+   Het werk staat ertussen, zodat er nergens tekst of een vlak over het werk heen ligt. */
+.is-canvas .pg { --pg-bar: 88px; --pg-foot: 76px; top: var(--pg-bar); bottom: var(--pg-foot); }
+.is-canvas .pg__intro { position: fixed; top: auto; left: var(--pad-x); bottom: 0; height: var(--pg-foot); display: flex; align-items: center; gap: 16px; margin: 0; padding: 0; background: none; }
+.is-canvas .pg__intro h1 { margin: 0; font-size: 28px; line-height: 1; letter-spacing: -.03em; }
+.is-canvas .pg__intro p { font-size: 17px; line-height: 1; }
+.is-canvas .pg__back { position: fixed; right: var(--pad-x); bottom: 17px; }
+.is-canvas .pg__zoom { position: fixed !important; right: calc(var(--pad-x) + 196px) !important; bottom: 17px !important; }
+@media (max-width: 900px) { .is-canvas .pg__intro p { display: none; } }
 @media (max-width: 640px) {
-    .is-canvas .pg { --pg-bar: 72px; top: 72px; }
-    .is-canvas .pg__intro { left: auto; right: 76px; bottom: auto; height: 72px; padding-top: 24px; }
-    .is-canvas .pg__intro h1 { font-size: 20px; }
+    .is-canvas .pg { --pg-bar: 72px; --pg-foot: 68px; }
+    .is-canvas .pg__intro { right: auto; bottom: 0; }
+    .is-canvas .pg__intro h1 { font-size: 22px; }
+    .is-canvas .pg__back { bottom: 14px; }
+    .is-canvas .pg__zoom { display: none !important; }
 }
 .pg__zoom { display: none; }
 .is-canvas .pg__zoom { position: absolute; z-index: 3; right: var(--pad-x); bottom: calc(clamp(20px, 3vw, 40px) + 58px); display: inline-flex; border: 1.5px solid var(--dark); border-radius: 999px; background: var(--cream); overflow: hidden; }

@@ -188,3 +188,5 @@
 @media (prefers-reduced-motion: reduce) {
     .exp-row__title, .exp-row__arrow, .exp-row__preview { transition: none; }
 }
+
+.home-clients__mark--text .is-lower { text-transform: lowercase; letter-spacing: -.04em; font-size: 1.25em; }

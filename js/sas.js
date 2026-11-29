@@ -38,7 +38,7 @@ playButton?.addEventListener('click', () => {
 });
 
 // Enlarge all stills and looping clips, keeping the complete-film players separate.
-const zoomMedia = Array.from(document.querySelectorAll('.sas-hero > video, .sas-gallery > img, .sas-gallery > video, .sas-process__grid figure > img, .sas-process__grid figure > video'));
+const zoomMedia = Array.from(document.querySelectorAll('.sas-gallery > img, .sas-gallery > video, .sas-process__grid figure > img, .sas-process__grid figure > video'));
 const lightbox = document.createElement('dialog');
 lightbox.className = 'sas-lightbox';
 lightbox.setAttribute('aria-label', 'SAS-ICU beeldmateriaal vergroot');

@@ -107,3 +107,22 @@
     .do-panel__cols { grid-template-columns: minmax(0, 1fr); }
     .do-panel .svc-steps--compact, .do-panel .svc-cases--row { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Het uitklapblok bevat de volledige uitleg: er is geen aparte pagina meer om naar door te klikken. */
+.do-panel__lead { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(20px, 4vw, 72px); align-items: baseline; width: 100%; padding-bottom: clamp(24px, 3vw, 40px); border-bottom: 1px solid rgba(32, 32, 32, .14); }
+.do-panel__lead h3 { margin: 0; font-size: clamp(30px, 3.2vw, 48px); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+.do-panel__lead p { max-width: 40ch; font-size: clamp(19px, 1.6vw, 25px); line-height: 1.35; letter-spacing: -.018em; color: inherit; }
+.do-panel .svc-list--plain { grid-template-columns: minmax(0, 1fr); max-width: none; }
+.do-panel .svc-steps--row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.2vw, 32px); margin-top: 0; }
+.do-panel .svc-cases--row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.do-panel .svc-cases--one { grid-template-columns: minmax(0, 420px); margin-bottom: 24px; }
+.do-panel .do-panel__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 960px) {
+    .do-panel .svc-steps--row, .do-panel .svc-cases--row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+    .do-panel__lead, .do-panel .do-panel__cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+    .do-panel .svc-steps--row, .do-panel .svc-cases--row { grid-template-columns: minmax(0, 1fr); }
+}

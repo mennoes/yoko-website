@@ -175,7 +175,7 @@
         }
     </style>
     <link rel="stylesheet" href="css/rhythm.css?v=2">
-    <link rel="stylesheet" href="css/next-cases.css?v=1">
+    <link rel="stylesheet" href="css/next-cases.css?v=2">
 </head>
 <body class="page--case page--afhaalchinees">
 
@@ -271,6 +271,21 @@
     </dialog>
 
 
+    <!-- VOLGENDE CASES: de linker opent vanzelf als je blijft scrollen -->
+    <section class="next-cases" aria-labelledby="next-cases-title">
+        <h2 class="next-cases__title" id="next-cases-title">Volgende cases</h2>
+        <div class="next-cases__grid">
+        <a class="next-case next-case--auto" href="zin-in-morgen.html" data-next-auto>
+            <span class="next-case__media"><img src="assets/home/case-zin-in-morgen.webp" alt="" width="1200" height="750" loading="lazy"><span class="next-case__hint" aria-hidden="true">Blijf scrollen om te openen</span><span class="next-case__progress" aria-hidden="true"><i></i></span></span>
+            <span class="next-case__caption"><strong>Zin</strong> — Volledige rebranding, daarna vaste partner en templates voor de redactie.</span>
+        </a>
+        <a class="next-case" href="rewind.html">
+            <span class="next-case__media"><img src="assets/home/case-rewind.webp" alt="" width="1200" height="750" loading="lazy"><span class="next-case__progress" aria-hidden="true"><i></i></span></span>
+            <span class="next-case__caption"><strong>HUMAN / Rewind</strong> — Nieuwsanimaties die jongeren vasthouden.</span>
+        </a>
+        </div>
+    </section>
+
     <!-- FOOTER -->
     <footer class="footer" id="contact">
         <section class="footer__quick-contact" aria-label="Contact met Studio Yoko">
@@ -287,25 +302,10 @@
         <p class="footer__legal">©<span data-current-year>2026</span> Studio Yoko BV&nbsp;&nbsp;·&nbsp;&nbsp;Privacy&nbsp;&nbsp;·&nbsp;&nbsp;Juridisch</p>
     </footer>
 
-    <!-- VOLGENDE CASES: de linker opent vanzelf als je blijft scrollen -->
-    <section class="next-cases" aria-labelledby="next-cases-title">
-        <h2 class="next-cases__title" id="next-cases-title">Volgende cases</h2>
-        <div class="next-cases__grid">
-        <a class="next-case next-case--auto" href="zin-in-morgen.html" data-next-auto>
-            <span class="next-case__media"><img src="assets/home/case-zin-in-morgen.webp" alt="" width="1200" height="750" loading="lazy"><span class="next-case__hint" aria-hidden="true">Blijf scrollen om te openen</span><span class="next-case__progress" aria-hidden="true"><i></i></span></span>
-            <span class="next-case__caption"><strong>Zin</strong> — Volledige rebranding, daarna vaste partner en templates voor de redactie.</span>
-        </a>
-        <a class="next-case" href="rewind.html">
-            <span class="next-case__media"><img src="assets/home/case-rewind.webp" alt="" width="1200" height="750" loading="lazy"><span class="next-case__progress" aria-hidden="true"><i></i></span></span>
-            <span class="next-case__caption"><strong>HUMAN / Rewind</strong> — Nieuwsanimaties die jongeren vasthouden.</span>
-        </a>
-        </div>
-    </section>
-
     <script src="data/cases.js?v=8"></script>
     <script src="js/lottie.min.js?v=1"></script>
     <script src="js/main.js?v=58"></script>
-    <script src="js/next-cases.js?v=1"></script>
+    <script src="js/next-cases.js?v=2"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const targets = document.querySelectorAll('.js-fade');

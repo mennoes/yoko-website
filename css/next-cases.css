@@ -1,6 +1,6 @@
 /* Twee vervolgcases onder elke case. De linker opent vanzelf als je aan het einde blijft scrollen:
    hij komt mee omhoog en groeit, de rechter wijkt, en bij het openen vult het beeld het scherm. */
-.next-cases { --next-progress: 0; position: relative; z-index: 2; padding: clamp(48px, 5.5vw, 88px) var(--pad-x) clamp(72px, 9vw, 140px); background: var(--cream); color: var(--dark); overflow: hidden; }
+.next-cases { --next-progress: 0; position: relative; z-index: 2; padding: clamp(48px, 5.5vw, 88px) var(--pad-x) clamp(56px, 6vw, 96px); border-top: 1px solid rgba(32, 32, 32, .14); background: var(--cream); color: var(--dark); overflow: hidden; }
 .next-cases__title { margin: 0 0 clamp(24px, 2.6vw, 40px); font-size: clamp(32px, 3vw, 42px); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
 .next-cases__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 36px); align-items: start; }
 .next-case { display: block; color: inherit; text-decoration: none; transform-origin: left bottom; will-change: transform; }

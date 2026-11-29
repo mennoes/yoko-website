@@ -76,3 +76,8 @@
     .sas-gallery--pair { grid-template-columns: 1fr; }
     .page--sas #case-hero { padding-top: 88px; }
 }
+
+/* Zelfde schermbrede, vastgezette kop als de andere cases (geen ingekaderde video op lila). */
+.page--sas #case-hero { padding: var(--case-hero-height) 0 0; background: transparent !important; }
+.page--sas .sas-hero video { aspect-ratio: auto; object-fit: cover; }
+@media (max-width: 800px) { .page--sas #case-hero { padding-top: var(--case-hero-height); } }

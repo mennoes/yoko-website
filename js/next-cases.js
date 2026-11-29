@@ -5,9 +5,10 @@
     const auto = section?.querySelector('[data-next-auto]');
     if (!section || !auto) return;
 
-    const NEEDED = 720;      // hoeveel je moet doorscrollen voordat de case opent
+    const NEEDED = 1700;     // hoeveel je moet doorscrollen voordat de case opent
+    const DWELL = 600;       // eerst even onderaan zijn: wie gewoon uitscrolt, opent niets
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let progress = 0, lastPull = 0, frame = 0, opening = false, touchY = null;
+    let progress = 0, lastPull = 0, frame = 0, opening = false, touchY = null, bottomSince = 0;
 
     const atBottom = () => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
     const render = () => {
@@ -17,7 +18,7 @@
     const settle = now => {
         // Stop je met scrollen, dan zakt de case rustig terug.
         if (opening) return;
-        if (now - lastPull > 260 && progress > 0) progress = Math.max(0, progress - 0.035);
+        if (now - lastPull > 180 && progress > 0) progress = Math.max(0, progress - 0.05);
         render();
         frame = progress > 0 ? requestAnimationFrame(settle) : 0;
     };
@@ -38,6 +39,7 @@
     };
     const pull = distance => {
         if (opening || distance <= 0 || !atBottom()) return;
+        if (!bottomSince || performance.now() - bottomSince < DWELL) return;
         lastPull = performance.now();
         progress = Math.min(1, progress + distance / NEEDED);
         render();
@@ -45,7 +47,14 @@
         if (progress >= 1) open(auto);
     };
 
-    window.addEventListener('scroll', () => section.classList.toggle('is-armed', atBottom()), { passive: true });
+    const arm = () => {
+        const bottom = atBottom();
+        if (bottom && !bottomSince) bottomSince = performance.now();
+        if (!bottom) bottomSince = 0;
+        section.classList.toggle('is-armed', bottom);
+    };
+    window.addEventListener('scroll', arm, { passive: true });
+    arm();
     window.addEventListener('wheel', event => {
         if (!atBottom() || event.deltaY <= 0) return;
         event.preventDefault();
@@ -55,7 +64,7 @@
     window.addEventListener('touchmove', event => {
         if (touchY === null) return;
         const y = event.touches[0]?.clientY ?? touchY;
-        pull((touchY - y) * 2.2);
+        pull((touchY - y) * 1.6);
         touchY = y;
     }, { passive: true });
     window.addEventListener('keydown', event => {

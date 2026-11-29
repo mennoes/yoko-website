@@ -32,4 +32,6 @@
     stacked.addEventListener('change', () => place(tabs.find(tab => tab.classList.contains('is-open')) || tabs[0]));
     const fromHash = tabs.find(tab => tab.dataset.doTab === location.hash.slice(1));
     select(fromHash || tabs[0]);
+    // Kom je vanaf Home op één van de drie binnen, dan staat die open en in beeld.
+    if (fromHash) requestAnimationFrame(() => grid.scrollIntoView({ block: 'start' }));
 })();

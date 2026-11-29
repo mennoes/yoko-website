@@ -131,3 +131,20 @@
 @media (prefers-reduced-motion: no-preference) and (max-width: 720px) {
     .home-expertise__grid.is-pipeline .home-expertise__item::before { transform: scaleY(0); }
 }
+
+/* Routelijn: een slingerend pad dat de drie stappen aan elkaar rijgt (getekend in js/home.js).
+   Zonder JavaScript blijft de rechte lijn hierboven staan. */
+.home-expertise__road { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.home-expertise__road path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.home-expertise__grid.has-road::after, .home-expertise__grid.has-road .home-expertise__item::before { display: none; }
+.home-expertise__grid.has-road .home-expertise__item { padding-top: 112px; }
+.home-expertise__grid.has-road .home-expertise__item::after { top: var(--dot-y, 0); left: var(--dot-x, 0); z-index: 1; }
+@media (max-width: 720px) {
+    .home-expertise__grid.has-road .home-expertise__item { padding-top: 0; padding-left: 56px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .home-expertise__grid.is-pipeline .home-expertise__road-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s cubic-bezier(.65, 0, .35, 1); }
+    .home-expertise__grid.is-pipeline .home-expertise__road-arrow { opacity: 0; transition: opacity .3s ease 2.1s; }
+    .home-expertise__grid.is-pipeline.is-drawn .home-expertise__road-line { stroke-dashoffset: 0; }
+    .home-expertise__grid.is-pipeline.is-drawn .home-expertise__road-arrow { opacity: 1; }
+}

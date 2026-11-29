@@ -4,7 +4,7 @@
         ['menno', 'Menno', 'AI & tools', 'AI', 3, .15, .67, 3],
         ['anne-fleur', 'Anne-Fleur', 'Illustratie en animatie', '↗', -6, .075, .78, 1.5],
         ['vincent', 'Vincent', '3D en animatie', '3D', 5, .065, .82, 1.1],
-        ['odette', 'Odette', 'Animatie', 'Aa', -4, .12, .65, 3.7],
+        ['odette', 'Odette', 'Animatie', '▶', -4, .12, .65, 3.7],
         ['network', 'Ons netwerk', 'Extra makers voor grotere producties', '+', 2, .09, .76, 2],
     ];
     function visitOrder() {
@@ -114,11 +114,11 @@
         return `<article class="crew-person crew-person--${slug}"><button class="crew-person__stage" type="button" aria-label="Beweeg het karakter van ${name}" aria-pressed="false">
             <span class="crew-piece crew-piece--paper" data-layer="paper" aria-hidden="true"></span>
             <span class="crew-piece crew-piece--type" data-layer="type" aria-hidden="true">${mark}</span>
-            <span class="crew-piece crew-piece--head" data-layer="head"><img src="${slug === 'network' ? 'assets/cursor-ok.svg' : `assets/team/${slug}-cutout.webp`}" alt="${name}" width="480" height="560" loading="lazy"></span>
+            <span class="crew-piece crew-piece--head" data-layer="head"><img src="${slug === 'network' ? 'assets/hand-ok-filled.svg' : `assets/team/${slug}-cutout.webp`}" alt="${name}" width="480" height="560" loading="lazy"></span>
             <span class="crew-piece crew-piece--body" aria-hidden="true">${slug === 'anne-fleur' ? drawing() : photoBody(slug,uid)}</span>
             <span class="crew-piece crew-piece--object" data-layer="object" aria-hidden="true">${prop(slug,uid)}</span>
             ${keyframe(i)}
-            ${i === 1 || i === 3 ? '<span class="crew-piece crew-piece--ok" data-layer="ok" aria-hidden="true"><img src="assets/cursor-ok.svg" alt="" width="520" height="569" loading="lazy"></span>' : ''}
+            ${i === 1 || i === 3 ? '<span class="crew-piece crew-piece--ok" data-layer="ok" aria-hidden="true"><img src="assets/hand-ok-filled.svg" alt="" width="520" height="569" loading="lazy"></span>' : ''}
         </button><div class="crew-person__caption"><h3>${name}</h3><p>${role}</p></div></article>`;
     }
     function init() {

@@ -33,6 +33,41 @@
         initLazyAutoplayVideos();
         const pipeline = document.querySelector('.home-expertise__grid');
         if (pipeline && 'IntersectionObserver' in window) {
+            // Routelijn: slingert van stap naar stap in plaats van kaarsrecht te lopen.
+            const steps = [...pipeline.querySelectorAll('.home-expertise__item')];
+            pipeline.insertAdjacentHTML('beforeend', '<svg class="home-expertise__road" aria-hidden="true"><path class="home-expertise__road-line" pathLength="1"/><path class="home-expertise__road-arrow"/></svg>');
+            const road = pipeline.querySelector('.home-expertise__road');
+            const [roadLine, roadArrow] = road.querySelectorAll('path');
+            pipeline.classList.add('has-road');
+            const drawRoad = () => {
+                const width = pipeline.clientWidth, height = pipeline.clientHeight, radius = 6.5;
+                if (!width || !height) return;
+                const vertical = window.matchMedia('(max-width: 720px)').matches;
+                const lanes = vertical ? [9, 31] : [74, 20];
+                const points = steps.map((step, index) => vertical
+                    ? [lanes[index % 2], step.offsetTop + radius + 2]
+                    : [step.offsetLeft + radius, lanes[index % 2]]);
+                const end = vertical ? [lanes[steps.length % 2], height - 3] : [width - 3, lanes[steps.length % 2]];
+                let d = `M${points[0][0]},${points[0][1]}`;
+                [...points.slice(1), end].forEach((point, index) => {
+                    const [x0, y0] = points[index], [x1, y1] = point;
+                    d += vertical
+                        ? ` C${x0},${y0 + (y1 - y0) / 2} ${x1},${y1 - (y1 - y0) / 2} ${x1},${y1}`
+                        : ` C${x0 + (x1 - x0) / 2},${y0} ${x1 - (x1 - x0) / 2},${y1} ${x1},${y1}`;
+                });
+                road.setAttribute('viewBox', `0 0 ${width} ${height}`);
+                roadLine.setAttribute('d', d);
+                roadArrow.setAttribute('d', vertical
+                    ? `M${end[0] - 8},${end[1] - 9} L${end[0]},${end[1]} L${end[0] + 8},${end[1] - 9}`
+                    : `M${end[0] - 9},${end[1] - 8} L${end[0]},${end[1]} L${end[0] - 9},${end[1] + 8}`);
+                steps.forEach((step, index) => {
+                    step.style.setProperty('--dot-x', `${points[index][0] - step.offsetLeft - radius}px`);
+                    step.style.setProperty('--dot-y', `${points[index][1] - step.offsetTop - radius}px`);
+                });
+            };
+            drawRoad();
+            if ('ResizeObserver' in window) new ResizeObserver(drawRoad).observe(pipeline);
+            window.addEventListener('resize', drawRoad, { passive: true });
             pipeline.classList.add('is-pipeline');
             const observer = new IntersectionObserver(entries => {
                 if (!entries.some(entry => entry.isIntersecting)) return;

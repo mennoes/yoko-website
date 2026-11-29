@@ -1,3 +1,7 @@
+// Eén volgorde voor het werk: de eerste vier staan bovenaan Home, de volgende vier onder "Meer werk".
+// De Werk-pagina begint met dezelfde acht.
+const HOME_CASE_ORDER = ['greenpeace', 'sas', 'polarsteps', 'universiteit-van-nederland', 'afhaalchinees', 'zin-in-morgen', 'rewind', 'kinderen-voor-kinderen'];
+
 /* ============================================================
    STUDIO YOKO — Main JavaScript
    ============================================================ */
@@ -1075,9 +1079,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     } else if (gridSingle) {
         let cases = await loadCases();
         if (CONFIG.mode === 'work') {
-            // Meest recente werk eerst. "Doorlopend" telt als nu; bij een reeks jaren telt het laatste.
+            // Zelfde volgorde als op Home; al het overige werk daarna, meest recente eerst.
+            // "Doorlopend" telt als nu; bij een reeks jaren telt het laatste.
             const recency = c => /doorlopend/i.test(String(c.year)) ? 9999 : Math.max(0, ...(String(c.year).match(/\d{4}/g) || []).map(Number));
-            cases = cases.map((c, index) => [c, index]).sort((a, b) => recency(b[0]) - recency(a[0]) || a[1] - b[1]).map(pair => pair[0]);
+            const homeRank = c => { const rank = HOME_CASE_ORDER.indexOf(c.slug); return rank === -1 ? HOME_CASE_ORDER.length : rank; };
+            cases = cases.map((c, index) => [c, index]).sort((a, b) => homeRank(a[0]) - homeRank(b[0]) || recency(b[0]) - recency(a[0]) || a[1] - b[1]).map(pair => pair[0]);
         }
         renderWorkGrid(cases, gridSingle);
         if (CONFIG.mode === 'work') {

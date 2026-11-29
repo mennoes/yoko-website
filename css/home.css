@@ -104,14 +104,29 @@
 .home-selection__all > [aria-hidden="true"] { font-size: .85em; }
 .home-selection:not(.home-selection--more) { padding-bottom: clamp(40px, 5vw, 72px); }
 
-/* Opdrachtgevers: zelfde breedte en linkerlijn als de rest van de pagina, vier gelijke kolommen. */
+/* Opdrachtgevers: zes per rij over de volle paginabreedte. Het eerste logo lijnt links uit,
+   het laatste rechts, de rest staat gecentreerd in gelijke kolommen. Elk logo krijgt een
+   eigen breedte (--w) zodat ze optisch even zwaar zijn. */
 .home-clients .worked-for__title, .home-clients__grid { max-width: none; margin-inline: 0; }
-.home-clients__grid { gap: clamp(20px, 2.4vw, 36px) clamp(24px, 3vw, 48px); }
-.home-clients__mark { justify-content: flex-start; }
-.home-clients__mark svg, .home-clients__mark--nieuwsuur span { width: 100%; }
-.home-clients__mark svg { transform-origin: left center; }
-.home-clients__mark--nieuwsuur span { mask-position: left center; -webkit-mask-position: left center; }
+.home-clients__grid { --logo-scale: 1; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 56px) clamp(16px, 2vw, 32px); }
+.home-clients__mark { justify-content: center; height: 72px; }
 .home-clients__mark:nth-child(n) { grid-column: auto; }
+.home-clients__mark svg { width: calc(var(--w) * var(--logo-scale)); max-width: 100%; height: auto; aspect-ratio: var(--r); transform-origin: center; }
+.home-clients__mark--nieuwsuur span { width: calc(168px * var(--logo-scale)); max-width: 100%; height: auto; aspect-ratio: 183.679 / 47.027; mask-position: center; -webkit-mask-position: center; }
+.home-clients__mark--omdenken img { width: calc(62px * var(--logo-scale)); height: auto; aspect-ratio: 1; }
+@media (min-width: 1001px) {
+    .home-clients__mark:nth-child(6n + 1) { justify-content: flex-start; }
+    .home-clients__mark:nth-child(6n) { justify-content: flex-end; }
+    .home-clients__mark:nth-child(6n + 1) svg { transform-origin: left center; }
+    .home-clients__mark:nth-child(6n) svg { transform-origin: right center; }
+}
+@media (max-width: 1000px) {
+    .home-clients__grid { --logo-scale: .9; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+    .home-clients__grid { --logo-scale: .8; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 16px; }
+    .home-clients__mark { height: 60px; }
+}
 
 /* Wat we doen als productielijn: één merkteken gaat door drie fasen. Het wordt ontworpen,
    komt in beweging en rolt daarna in alle formaten van de band. */

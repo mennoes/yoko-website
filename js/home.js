@@ -21,9 +21,9 @@
     }
     document.addEventListener('DOMContentLoaded', async () => {
         const projects = await loadCases();
-        const leadSlugs = ['greenpeace', 'sas', 'polarsteps', 'universiteit-van-nederland'];
+        const leadSlugs = HOME_CASE_ORDER.slice(0, 4);
         const lead = leadSlugs.map(slug => projects.find(item => item.slug === slug)).filter(Boolean);
-        const moreSlugs = ['afhaalchinees', 'zin-in-morgen', 'rewind', 'kinderen-voor-kinderen'];
+        const moreSlugs = HOME_CASE_ORDER.slice(4);
         const remaining = moreSlugs.map(slug => projects.find(item => item.slug === slug)).filter(Boolean);
         document.querySelector('#home-selected-grid').innerHTML = lead.map(card).join('');
         document.querySelector('#home-more-grid').innerHTML = remaining.map(card).join('');

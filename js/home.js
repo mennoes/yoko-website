@@ -2,7 +2,7 @@
 (() => {
     const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
     const overrides = {
-        greenpeace: { thumbnail: 'assets/cases/greenpeace/pfas/poster.webp', video_preview: 'assets/cases/greenpeace/pfas/preview.mp4', summary: 'PFAS in beeld voor Greenpeace.' },
+        greenpeace: { thumbnail: 'assets/cases/greenpeace/pfas/poster.webp', video_preview: 'assets/cases/greenpeace/pfas/preview.mp4?v=2', summary: 'PFAS in beeld voor Greenpeace.' },
         sas: { thumbnail: 'assets/cases/sas/animation-04.webp', summary: 'Van wetenschappelijk onderzoek naar een eigen beeldtaal.' },
         'universiteit-van-nederland': { summary: 'Al tien jaar vaste visuele partner.' },
         polarsteps: { summary: 'Een reisidentiteit die beweegt.' },
@@ -31,35 +31,26 @@
         }
         return result;
     }
-    const svg = content => `<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${content}</svg>`;
-    const objects = {
-        robot: svg('<rect x="17" y="24" width="66" height="56" rx="12" fill="#b0c6eb"/><path d="M50 24V10M13 40H5v26h8M87 40h8v26h-8"/><circle cx="50" cy="8" r="5" fill="#edeae4"/><circle cx="35" cy="45" r="6" fill="currentColor"/><circle cx="65" cy="45" r="6" fill="currentColor"/><path d="M32 65h36M43 59v12M56 59v12"/>'),
-        pencil: svg('<path d="M18 80 28 53 73 8 92 27 47 72Z" fill="#edeae4"/><path d="m28 53 19 19M67 14l19 19M18 80l17-6"/><path d="M7 92q22-16 37-8t34-6"/>'),
-        cube: svg('<path d="m50 7 39 23v44L50 96 11 74V30Z" fill="#c79bcf"/><path d="m11 30 39 23 39-23M50 53v43M30 19l39 23"/>'),
-        star: svg('<path d="m50 4 10 25 26-16-9 29 20 10-27 10 13 28-28-16-15 23-5-29L6 70l21-20L8 31l29 4Z" fill="#edeae4"/><circle cx="44" cy="48" r="3" fill="currentColor"/><circle cx="60" cy="48" r="3" fill="currentColor"/><path d="M42 59q9 9 19-1"/>'),
-    };
     const people = [
-        { slug: 'menno', name: 'Menno', role: 'AI & tools', color: '#b0c6eb', object: 'robot', face: '50% 35%' },
-        { slug: 'anne-fleur', name: 'Anne-Fleur', role: 'Animatie', color: '#c79bcf', object: 'pencil', face: '50% 28%' },
-        { slug: 'vincent', name: 'Vincent', role: 'Concept, 3D & animatie', color: '#edeae4', object: 'cube', face: '55% 30%' },
-        { slug: 'odette', name: 'Odette', role: 'Ontwerp & animatie', color: '#b0c6eb', object: 'star', face: '52% 34%' },
+        { slug: 'menno', name: 'Menno', role: 'AI & tools', mark: 'AI' },
+        { slug: 'anne-fleur', name: 'Anne-Fleur', role: 'Animatie', mark: '↗' },
+        { slug: 'vincent', name: 'Vincent', role: 'Concept, 3D & animatie', mark: '3D' },
+        { slug: 'odette', name: 'Odette', role: 'Ontwerp & animatie', mark: 'Aa' },
     ];
     function person(item) {
         return `<article class="crew-person">
-            <button class="crew-person__stage" type="button" aria-label="Breng de collage van ${item.name} bij elkaar" aria-pressed="false" style="--face-position:${item.face}">
-                <span class="crew-piece crew-piece--head"><img src="assets/team/${item.slug}.webp" alt="${item.name}" width="240" height="240" loading="lazy"></span>
-                <span class="crew-piece crew-piece--body">${svg(`<path d="M22 5h56l16 86q-44 14-88 0Z" fill="${item.color}"/><path d="M39 6q11 23 23 0"/><path d="m40 44 10 16 14-23"/>`)}</span>
-                <span class="crew-piece crew-piece--arm-left">${svg(`<path d="M83 4Q30 20 31 66l-9 18q-5 12 7 12l13-17Q52 35 94 27Z" fill="${item.color}"/>`)}</span>
-                <span class="crew-piece crew-piece--arm-right">${svg(`<path d="M14 4q50 12 55 52l13 13q18 15 2 20L60 72Q47 39 6 28Z" fill="${item.color}"/>`)}</span>
-                <span class="crew-piece crew-piece--legs">${svg('<path d="M12 4h30l-2 68 9 13H8l5-15Zm46 0h28l-1 67 13 14H57l3-16Z" fill="#202020"/><path d="M8 91h40M56 91h42"/>')}</span>
-                <span class="crew-piece crew-piece--object">${objects[item.object]}</span>
+            <button class="crew-person__stage" type="button" aria-label="Breng de fotocollage van ${item.name} bij elkaar" aria-pressed="false">
+                <span class="crew-piece crew-piece--paper" aria-hidden="true"></span>
+                <span class="crew-piece crew-piece--type" aria-hidden="true">${item.mark}</span>
+                <span class="crew-piece crew-piece--head"><img src="assets/team/${item.slug}-cutout.webp" alt="${item.name}" width="480" height="560" loading="lazy"></span>
+                <span class="crew-piece crew-piece--objects" aria-hidden="true"><img src="assets/team/${item.slug}-objects.webp" alt="" width="600" height="600" loading="lazy"></span>
             </button>
             <div class="crew-person__caption"><h3>${item.name}</h3><p>${item.role}</p></div>
         </article>`;
     }
     document.addEventListener('DOMContentLoaded', async () => {
         const projects = await loadCases();
-        const leadSlugs = ['greenpeace', 'sas', 'universiteit-van-nederland', 'polarsteps'];
+        const leadSlugs = ['greenpeace', 'sas', 'polarsteps', 'universiteit-van-nederland'];
         const lead = leadSlugs.map(slug => projects.find(item => item.slug === slug)).filter(Boolean);
         const remaining = shuffle(projects.filter(item => !leadSlugs.includes(item.slug)));
         document.querySelector('#home-selected-grid').innerHTML = lead.map(card).join('');

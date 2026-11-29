@@ -7,6 +7,21 @@
         ['odette', 'Odette', 'Animatie', 'Aa', -4, .12, .65, 3.7],
         ['network', 'Ons netwerk', 'Extra makers voor grotere producties', '+', 2, .09, .76, 2],
     ];
+    function visitOrder() {
+        const core = people.filter(person => person[0] !== 'network');
+        for (let i = core.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [core[i], core[j]] = [core[j], core[i]];
+        }
+        try {
+            const key = 'yoko-team-order';
+            const signature = () => core.map(person => person[0]).join(',');
+            // Avoid an accidental identical order on two successive visits.
+            if (sessionStorage.getItem(key) === signature()) core.push(core.shift());
+            sessionStorage.setItem(key, signature());
+        } catch (_) { /* The collage also works with browser storage disabled. */ }
+        return [...core, people.find(person => person[0] === 'network')];
+    }
     // Percentages in the source sheet. Every joint is independently transformed.
     const bodies = {
         menno: [416, [
@@ -110,12 +125,13 @@
         const reduced = matchMedia('(prefers-reduced-motion: reduce)');
         const scenes = [];
         let pointer = null, frame = 0, lastTime = 0;
+        const order = visitOrder();
         document.querySelectorAll('[data-yoko-team]').forEach((grid,g) => {
             if (grid.dataset.teamReady) return;
             grid.dataset.teamReady = 'true';
-            grid.innerHTML = people.map((p,i) => person(p,i,g)).join('');
+            grid.innerHTML = order.map(p => person(p,people.indexOf(p),g)).join('');
             grid.querySelectorAll('.crew-person__stage').forEach((button,i) => {
-                const s = { button, person: people[i], visible: false, hover: false, focus: false, pinned: false, x: 0, y: 0, vx: 0, vy: 0, keyX: 0, keyY: 0, holdTime: 0, phase: i*1.7 };
+                const s = { button, person: order[i], visible: false, hover: false, focus: false, pinned: false, x: 0, y: 0, vx: 0, vy: 0, keyX: 0, keyY: 0, holdTime: 0, phase: people.indexOf(order[i])*1.7 };
                 s.parts = [...button.querySelectorAll('[data-joint]')].map((el,n) => ({ el, origin: el.dataset.origin.split(',').map(Number), swing: +el.dataset.swing, phase: n*1.37 }));
                 s.layers = [...button.querySelectorAll('[data-layer]')];
                 button.addEventListener('pointerenter', () => { s.hover = true; });

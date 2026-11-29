@@ -1,0 +1,94 @@
+/* Shared typography and vertical rhythm. Loaded last on every page.
+   Only type and vertical spacing: no columns, ordering, widths, media ratios,
+   sticky behavior, hero heights, or application-preview controls are changed. */
+:root {
+    --yoko-title-page: clamp(34px, 3.3vw, 52px);
+    --yoko-title-section: clamp(32px, 3vw, 42px);
+    --yoko-title-card: clamp(22px, 2vw, 28px);
+    --yoko-space-section: clamp(36px, 4vw, 64px);
+    --yoko-space-heading: clamp(20px, 2vw, 28px);
+    --yoko-space-tight: clamp(20px, 2vw, 32px);
+    --yoko-space-page-start: clamp(104px, 9vw, 144px);
+    --type-section-title: var(--yoko-title-section);
+}
+
+/* Page introductions. Image-overlay heroes and the live titlebar demo are separate roles. */
+body[class] :is(
+    .home-work-intro__title, .about-intro .about-intro__lead,
+    .collab__hero h1, .tools-hero__title, .page-header__title,
+    .case-narrative__title, .gp-case-intro h1
+) {
+    font-size: var(--yoko-title-page);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -.035em;
+}
+body[class] :is(.case-narrative__title, .gp-case-intro h1) {
+    margin-bottom: var(--yoko-space-heading);
+}
+
+/* Comparable section headings, including case chapters and the shared footer. */
+body[class] :is(
+    .home-section-label, .home-selection__heading, .home-crew__title,
+    .worked-for__title, .studio__h2, .collab__section > h2,
+    .collab-more h2, .case-narrative__label, .sas-section-heading h2,
+    .gp-project h2, .gp-feature-film h2, .af-season__title,
+    .af-awards__title, .uvn-overview-head__title, .uvn-services h2,
+    .uvn-deliverables-heading h2, .zin-choices__copy h2,
+    .tool-entry__name, .tools-cta__title, .footer__title,
+    .footer__team-title, .footer__quick-contact h2
+) {
+    font-size: var(--yoko-title-section);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -.03em;
+}
+body[class] :is(
+    .studio__do h3, .collab-type h3, .collab-step h3,
+    .gp-film-pair h3
+) {
+    font-size: var(--yoko-title-card);
+    line-height: 1.1;
+    letter-spacing: -.025em;
+}
+
+/* Heading-to-copy spacing, without adding margins inside two-column chapter grids. */
+body[class] :is(
+    .home-section-label, .home-selection__heading, .worked-for__title,
+    .studio__h2, .collab__section > h2, .gp-project h2,
+    .gp-feature-film h2, .zin-choices__copy h2,
+    .sas-section-heading, .tool-entry__name, .tools-cta__title
+) { margin-bottom: var(--yoko-space-heading); }
+body[class] .home-crew__header { margin-bottom: var(--yoko-space-heading); }
+body[class] .home-crew__title { margin: 0; }
+body[class] .sas-section-heading h2 { margin-bottom: 0; }
+body[class] :is(.gp-film-pair h3, .studio__do h3, .collab-step h3) { margin-bottom: 16px; }
+
+/* Content sections share a single vertical rhythm; horizontal layout is untouched. */
+body[class] :is(
+    .case-narrative__intro, .case-narrative__section, .case-split,
+    .uvn-split, .uvn-services, .gp-case-intro, .gp-process,
+    .sas-process, .sas-film, .software-intro, .af-season, .af-awards,
+    .zin-choices, .collab__section, .collab-more, .studio,
+    .home-crew, .tool-entry, .tools-cta
+) { padding-block: var(--yoko-space-section); }
+/* Retire the old important-only Afhaalchinees spacing exception. */
+body.page--afhaalchinees .af-work-intro { padding-block: var(--yoko-space-section) !important; }
+body[class] .uvn-overview-challenge { padding-top: var(--yoko-space-section); }
+body[class] .gp-project { padding-top: var(--yoko-space-section); padding-bottom: var(--yoko-space-heading); }
+body[class] :is(.gp-gallery, .gp-feature-film, .gp-film-pair) { padding-bottom: var(--yoko-space-section); }
+body[class] :is(.sas-gallery, .sas-process) { margin-bottom: var(--yoko-space-section); }
+body[class] .rewind-gallery-row { margin-bottom: var(--yoko-space-section); }
+body[class] .home-selection--more { padding-block: var(--yoko-space-section); }
+body[class] .home-expertise { padding-bottom: var(--yoko-space-section); }
+body[class] .home-clients { padding-block: var(--yoko-space-section); }
+body[class] .footer:not(.footer--mini) { padding-top: var(--yoko-space-section); }
+
+/* Navigation clearance is one rule, separate from ordinary section spacing. */
+body[class] :is(.about-carousel-intro, .collab, .tools-hero, .page-header) { padding-top: var(--yoko-space-page-start); }
+body[class] :is(.about-carousel-intro, .tools-hero, .page-header) { padding-bottom: var(--yoko-space-section); }
+body[class] .about-intro + .studio { padding-top: 0; }
+/* Preserve the compact Home/collaboration transitions already approved. */
+body[class] .collab__hero { padding-bottom: var(--yoko-space-heading); }
+body[class] .collab > .studio { padding-top: var(--yoko-space-tight); }
+body[class] .collab__hero-copy { margin-top: var(--yoko-space-heading); }

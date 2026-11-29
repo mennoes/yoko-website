@@ -22,6 +22,8 @@ Small animation-workflow references sit among the cutouts: Menno has a hold squa
 
 The fifth character, “Ons netwerk”, represents extra makers brought in for larger productions. It has no invented human portrait: the original Yoko OK-hand is its head, with a mixed-source jacket, robotic and 3D limbs, linked-node cutout and anchor-point symbol. It uses existing transparent assets and the same independent-joint interaction. Layout: five across on desktop, three plus two on tablet, two plus two with the network centered beneath on mobile.
 
+The four core makers are shuffled once when the page opens, not while viewing or hovering. “Ons netwerk” always stays last. Identity-specific portraits, roles, limbs, keyframes and motion parameters remain linked to the person, independently of their position in the grid.
+
 ## Character bodies
 
 The existing head assets are unchanged. Each body was generated separately with the built-in image tool on a transparent background, with no head or face, then compressed to `*-body.webp`.

@@ -2,6 +2,7 @@
 
    src      korte, lichte loop voor de tegel (zonder geluid, liefst onder 1 MB)
    full     de volledige versie, met geluid; die speelt als je de tegel opent
+   slides   in plaats van full: meerdere video's [{src, label}], die openen als carrousel
    type     "video" of "image"
    w, h     afmetingen in pixels (bepalen de verhouding van de tegel)
    poster   stilstaand beeld dat direct zichtbaar is
@@ -29,7 +30,7 @@ window.YOKO_SPEELTUIN = [
     {"src": "assets/speeltuin/filemon.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/filemon.webp", "project": "Filemon Slaat Door", "text": "Leader", "full": "assets/speeltuin/filemon-full.mp4"},
     {"src": "assets/speeltuin/ish.mp4", "type": "video", "w": 720, "h": 720, "poster": "assets/speeltuin/ish.webp", "project": "ISH Dance Collective", "text": "Vormgeving", "full": "assets/speeltuin/ish-full.mp4"},
     {"src": "assets/speeltuin/polarsteps-social.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/polarsteps-social.webp", "project": "Polarsteps", "text": "Social", "full": "assets/speeltuin/polarsteps-social-full.mp4"},
-    {"src": "assets/speeltuin/medialogica.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/medialogica.webp", "project": "Medialogica", "text": "Infographics", "full": "assets/speeltuin/medialogica-full.mp4"},
+    {"src": "assets/speeltuin/medialogica.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/medialogica.webp", "project": "Medialogica", "text": "Animaties en infographics", "slides": [{"src": "assets/speeltuin/medialogica-lobby.mp4", "label": "Lobbybelangen"}, {"src": "assets/speeltuin/medialogica-telegraaf.mp4", "label": "De voorpagina"}, {"src": "assets/speeltuin/medialogica-contracten.mp4", "label": "Geheime contracten"}, {"src": "assets/speeltuin/medialogica-full.mp4", "label": "Europese subsidie"}, {"src": "assets/speeltuin/medialogica-vindicat-1.mp4", "label": "Vindicat in het nieuws"}, {"src": "assets/speeltuin/medialogica-vindicat-2.mp4", "label": "Vindicat: de berichtgeving"}, {"src": "assets/speeltuin/medialogica-maccabi.mp4", "label": "Maccabi: reacties op X"}]},
     {"src": "assets/speeltuin/leader-02.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/leader-02.webp", "project": "Evenblij met Sara Kroos", "text": "Leader", "full": "assets/speeltuin/leader-02-full.mp4"},
     {"src": "assets/speeltuin/wzdw-palestina.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/wzdw-palestina.webp", "project": "Wat zegt de Wetenschap?", "text": "Palestina", "full": "assets/speeltuin/wzdw-palestina-full.mp4"},
     {"src": "assets/speeltuin/het-lab.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/het-lab.webp", "project": "Het Lab", "text": "Vormgeving", "full": "assets/speeltuin/het-lab-full.mp4"},

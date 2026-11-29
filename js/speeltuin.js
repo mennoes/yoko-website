@@ -144,19 +144,46 @@
     };
     const stopGlide = () => { if (frame) cancelAnimationFrame(frame); frame = 0; };
 
+    // Groot bekijken toont de volledige versie, met geluid. Heeft een project meerdere video's,
+    // dan is het een carrousel: pijlen, puntjes, pijltjestoetsen, en na afloop door naar de volgende.
+    let slides = [], slide = 0, current = null;
+    const holder = dialog?.querySelector('.pg-dialog__media');
+    const nav = dialog?.querySelector('.pg-dialog__nav');
+    const showSlide = index => {
+        slide = (index + slides.length) % slides.length;
+        const entry = slides[slide];
+        const many = slides.length > 1;
+        holder.innerHTML = current.type === 'video'
+            ? `<video src="${escape(entry.src)}" controls autoplay playsinline${many || current.full ? '' : ' loop'}></video>`
+            : `<img src="${escape(entry.src)}" alt="">`;
+        if (many) holder.querySelector('video')?.addEventListener('ended', () => showSlide(slide + 1));
+        dialog.querySelector('.pg-dialog__caption span').textContent = many && entry.label ? entry.label : current.text;
+        if (nav) {
+            nav.hidden = !many;
+            nav.querySelector('.pg-dialog__count').textContent = `${slide + 1} / ${slides.length}`;
+            nav.querySelector('.pg-dialog__dots').innerHTML = slides.map((_, i) => `<button type="button" data-slide="${i}" aria-label="Video ${i + 1}"${i === slide ? ' aria-current="true"' : ''}></button>`).join('');
+        }
+    };
     const openTile = tile => {
         if (!dialog || !tile) return;
-        const item = items[Number(tile.dataset.item)];
-        if (!item) return;
-        const holder = dialog.querySelector('.pg-dialog__media');
-        // Groot bekijken toont de volledige versie, met geluid als die er is.
-        holder.innerHTML = item.type === 'video'
-            ? `<video src="${escape(item.full || item.src)}"${item.poster ? ` poster="${escape(item.poster)}"` : ''} controls autoplay${item.full ? '' : ' loop'} playsinline></video>`
-            : `<img src="${escape(item.full || item.src)}" alt="">`;
-        dialog.querySelector('.pg-dialog__caption strong').textContent = item.project;
-        dialog.querySelector('.pg-dialog__caption span').textContent = item.text;
+        current = items[Number(tile.dataset.item)];
+        if (!current) return;
+        slides = Array.isArray(current.slides) && current.slides.length ? current.slides : [{ src: current.full || current.src }];
+        dialog.querySelector('.pg-dialog__caption strong').textContent = current.project;
         dialog.showModal();
+        showSlide(0);
     };
+    nav?.addEventListener('click', event => {
+        const dot = event.target.closest('[data-slide]');
+        if (dot) showSlide(Number(dot.dataset.slide));
+        else if (event.target.closest('.pg-dialog__prev')) showSlide(slide - 1);
+        else if (event.target.closest('.pg-dialog__next')) showSlide(slide + 1);
+    });
+    dialog?.addEventListener('keydown', event => {
+        if (slides.length < 2) return;
+        if (event.key === 'ArrowRight') { event.preventDefault(); showSlide(slide + 1); }
+        if (event.key === 'ArrowLeft') { event.preventDefault(); showSlide(slide - 1); }
+    });
 
     const isControl = target => target.closest('.pg__back, .pg__zoom');
     stage.addEventListener('pointerdown', event => {

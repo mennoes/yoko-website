@@ -92,3 +92,14 @@
 .is-canvas .pg__zoom button + button { border-left: 1.5px solid var(--dark); }
 .is-canvas .pg__zoom button:hover:not(:disabled) { background: var(--dark); color: var(--cream); }
 .is-canvas .pg__zoom button:disabled { opacity: .3; cursor: default; }
+
+/* Carrousel in het grote venster: pijlen, puntjes en een teller onder de video. */
+.pg-dialog__nav { display: flex; align-items: center; gap: 14px; padding: 12px 18px 0; }
+.pg-dialog__nav[hidden] { display: none; }
+.pg-dialog__nav > button { width: 42px; height: 36px; padding: 0; border: 1.5px solid currentColor; border-radius: 999px; background: none; color: inherit; font: 400 20px/1 var(--font); cursor: pointer; }
+.pg-dialog__nav > button:hover { background: var(--dark); color: var(--cream); border-color: var(--dark); }
+.pg-dialog__dots { display: flex; gap: 8px; align-items: center; }
+.pg-dialog__dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: currentColor; opacity: .25; cursor: pointer; transition: opacity .2s ease, transform .2s ease; }
+.pg-dialog__dots button:hover { opacity: .6; }
+.pg-dialog__dots button[aria-current="true"] { opacity: 1; transform: scale(1.25); }
+.pg-dialog__count { margin-left: auto; font-size: 15px; opacity: .65; font-variant-numeric: tabular-nums; }

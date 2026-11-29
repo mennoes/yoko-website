@@ -98,3 +98,36 @@
     .home-expertise__item p { max-width: 34ch; font-size: 18px; }
     .home-expertise__more { padding-top: 16px; }
 }
+
+/* Wat we doen als pijplijn: één doorlopende lijn van begin tot op schaal, met een stip per stap. */
+.home-expertise__grid { --exp-gap: clamp(24px, 3vw, 48px); --exp-dot: 13px; position: relative; gap: var(--exp-gap); }
+.home-expertise__item { position: relative; padding-top: 34px; border-top: 0; }
+.home-expertise__item::before { content: ""; position: absolute; top: calc(var(--exp-dot) / 2 - 1px); left: 0; right: calc(-1 * var(--exp-gap)); height: 2px; background: currentColor; transform-origin: left center; }
+.home-expertise__item:last-child::before { right: 2px; }
+.home-expertise__item::after { content: ""; position: absolute; top: 0; left: 0; width: var(--exp-dot); height: var(--exp-dot); border-radius: 50%; background: currentColor; }
+.home-expertise__grid::after { content: ""; position: absolute; top: calc(var(--exp-dot) / 2 - 6px); right: 2px; width: 12px; height: 12px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
+.home-expertise__num { opacity: 1; }
+.home-expertise__num .home-expertise__step { margin-right: .5em; opacity: .55; }
+.home-expertise__item:hover::after { background: var(--highlight); box-shadow: 0 0 0 2px currentColor; }
+@media (max-width: 720px) {
+    .home-expertise__grid { --exp-gap: 36px; }
+    .home-expertise__item { padding-top: 0; padding-left: 34px; }
+    .home-expertise__item::before { top: 4px; bottom: calc(-1 * var(--exp-gap)); left: calc(var(--exp-dot) / 2 - 1px); right: auto; width: 2px; height: auto; transform-origin: center top; }
+    .home-expertise__item:last-child::before { right: auto; bottom: 2px; }
+    .home-expertise__item::after { top: 2px; }
+    .home-expertise__grid::after { top: auto; right: auto; bottom: 2px; left: calc(var(--exp-dot) / 2 - 6px); transform: rotate(135deg); }
+}
+/* De lijn tekent zichzelf zodra de sectie in beeld komt. Zonder JavaScript staat hij er gewoon. */
+@media (prefers-reduced-motion: no-preference) {
+    .home-expertise__grid.is-pipeline .home-expertise__item::before { transform: scaleX(0); transition: transform .7s cubic-bezier(.65, 0, .35, 1); }
+    .home-expertise__grid.is-pipeline .home-expertise__item::after { transform: scale(0); transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+    .home-expertise__grid.is-pipeline::after { opacity: 0; transition: opacity .3s ease 2.1s; }
+    .home-expertise__grid.is-pipeline .home-expertise__item:nth-child(2)::before, .home-expertise__grid.is-pipeline .home-expertise__item:nth-child(2)::after { transition-delay: .7s; }
+    .home-expertise__grid.is-pipeline .home-expertise__item:nth-child(3)::before, .home-expertise__grid.is-pipeline .home-expertise__item:nth-child(3)::after { transition-delay: 1.4s; }
+    .home-expertise__grid.is-pipeline.is-drawn .home-expertise__item::before { transform: none; }
+    .home-expertise__grid.is-pipeline.is-drawn .home-expertise__item::after { transform: none; }
+    .home-expertise__grid.is-pipeline.is-drawn::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 720px) {
+    .home-expertise__grid.is-pipeline .home-expertise__item::before { transform: scaleY(0); }
+}

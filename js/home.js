@@ -31,6 +31,16 @@
             video.addEventListener('playing', () => video.classList.add('is-playing'));
         });
         initLazyAutoplayVideos();
+        const pipeline = document.querySelector('.home-expertise__grid');
+        if (pipeline && 'IntersectionObserver' in window) {
+            pipeline.classList.add('is-pipeline');
+            const observer = new IntersectionObserver(entries => {
+                if (!entries.some(entry => entry.isIntersecting)) return;
+                pipeline.classList.add('is-drawn');
+                observer.disconnect();
+            }, { threshold: 0.25 });
+            observer.observe(pipeline);
+        }
         initScrollFade();
         initTileMagnet();
     });

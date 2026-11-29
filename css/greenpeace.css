@@ -70,7 +70,7 @@
 
 /* Eén rustige opbouw, zoals de UvNL-case: overal dezelfde achtergrond, dezelfde twee kolommen
    (titel links, tekst of film rechts) en dezelfde tussenruimte in elk beeldgrid. */
-.page--greenpeace { --gp-cols: minmax(0, .7fr) minmax(0, 1.3fr); --gp-gap: clamp(28px, 5vw, 80px); --gp-media-gap: clamp(12px, 2vw, 28px); --gp-rule: 1px solid rgba(32, 32, 32, .14); }
+.page--greenpeace { --gp-cols: minmax(0, .7fr) minmax(0, 1.3fr); --gp-gap: clamp(28px, 5vw, 80px); --gp-media-gap: clamp(12px, 2vw, 28px); --gp-rule: 1px solid color-mix(in srgb, var(--dark) 14%, transparent); }
 .page--greenpeace .case-narrative__section { background: transparent; color: inherit; border-top: var(--gp-rule); }
 .page--greenpeace .case-narrative__inner { grid-template-columns: var(--gp-cols); gap: var(--gp-gap); max-width: none; }
 .page--greenpeace .case-narrative__label { max-width: none; }
@@ -106,12 +106,12 @@
 .gp-intro__copy .gp-lead { margin-bottom: .6em; font-size: clamp(21px, 1.7vw, 27px); font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
 .gp-intro__media video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #d6d2ca; }
 
-.gp-chapter { padding: var(--gp-pad-y) var(--pad-x); border-top: 1px solid rgba(32, 32, 32, .14); }
+.gp-chapter { padding: var(--gp-pad-y) var(--pad-x); border-top: 1px solid color-mix(in srgb, var(--dark) 14%, transparent); }
 .gp-chapter__head { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: var(--gp-col-gap); align-items: start; margin-bottom: clamp(32px, 3.6vw, 56px); }
 .gp-chapter__copy { max-width: 46ch; }
 .gp-chapter__copy p + p, .gp-split__copy p + p { margin-top: .8em; }
 
-.gp-split { display: grid; grid-template-columns: minmax(260px, .62fr) minmax(0, 1.38fr); gap: var(--gp-col-gap); align-items: start; padding: var(--gp-pad-y) var(--pad-x); border-top: 1px solid rgba(32, 32, 32, .14); }
+.gp-split { display: grid; grid-template-columns: minmax(260px, .62fr) minmax(0, 1.38fr); gap: var(--gp-col-gap); align-items: start; padding: var(--gp-pad-y) var(--pad-x); border-top: 1px solid color-mix(in srgb, var(--dark) 14%, transparent); }
 .gp-split--flip { grid-template-columns: minmax(0, 1.38fr) minmax(260px, .62fr); }
 .gp-split--flip .gp-split__copy { order: 2; }
 .gp-split__copy { position: sticky; top: clamp(72px, 8vw, 112px); max-width: 34ch; }

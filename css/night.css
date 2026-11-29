@@ -1,0 +1,38 @@
+/* Nachtmodus. De site heeft twee themakleuren, --cream (vlak) en --dark (tekst); 's nachts wisselen
+   die van rol. Gekleurde vlakken (blauw, geel, de kleuren van een case) blijven zoals ze zijn en
+   krijgen daarom lokaal de dagkleuren terug. Staat aan via <html data-theme="night">. */
+.nav__theme { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; opacity: .85; transition: opacity .2s ease, transform .3s ease; }
+.nav__theme:hover { opacity: 1; transform: rotate(18deg); }
+.nav__theme:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.nav__theme svg { display: block; }
+
+html.is-theme-switching body, html.is-theme-switching body * { transition: background-color .4s ease, color .4s ease, border-color .4s ease !important; }
+
+html[data-theme="night"] {
+    color-scheme: dark;
+    --cream: #151515;
+    --dark: #edeae4;
+    --dot: #2c2b29;
+}
+
+/* Lichte, gekleurde vlakken: binnen deze blokken gelden de dagkleuren, zodat tekst donker blijft. */
+html[data-theme="night"] :is(
+    .home-crew, .page-handoff, .filter-btn--active, .studio__do, .sas-result, .sas-frames,
+    .page--sas #case-hero, .uvn-deliverable-card, .af-work-intro, .af-season, .af-inline-quote,
+    .zin-style-scroll, .zin-result, .rewind-result, .case-info, .collab__section--process,
+    .contact-form__btn
+) {
+    --cream: #edeae4;
+    --dark: #202020;
+    color: #202020;
+}
+/* Vlakken die altijd donker zijn (footer, donkere casedelen): dagkleuren terug, eigen tekstkleur blijft. */
+html[data-theme="night"] :is(.footer, .sas-process, .cs--dark, .tool-entry--dark) {
+    --cream: #edeae4;
+    --dark: #202020;
+}
+/* Logo en menu: licht op de donkere pagina. */
+html[data-theme="night"] .nav .nav__logo-ani, html[data-theme="night"] .nav .nav__logo img { filter: brightness(0) invert(.93) !important; }
+html[data-theme="night"] .home-clients { background: var(--cream); }
+/* De blauwe paginatint van de dag vervalt: 's nachts is de pagina donker, blauw blijft voor losse vlakken. */
+html[data-theme="night"], html[data-theme="night"] body { --page-tint-opacity: 0 !important; }

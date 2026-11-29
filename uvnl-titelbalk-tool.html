@@ -2,6 +2,7 @@
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
+    <script>try{if(localStorage.getItem('yoko-theme')==='night')document.documentElement.setAttribute('data-theme','night')}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UvNL Titelbalk Generator — Studio Yoko</title>
     <meta name="description" content="Een tool waarmee de redactie van Universiteit van Nederland vanuit één titel automatisch alle socialformaten maakt.">
@@ -19,7 +20,7 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="css/style.css?v=192">
+    <link rel="stylesheet" href="css/style.css?v=194">
     <style>
         .page--titlebar-tool {
             --tool-green:#004f3b;
@@ -28,7 +29,7 @@
             --tool-cream:#f2eadf;
         }
         .software-hero { min-height:82svh; display:flex; align-items:center; padding:clamp(112px,11vw,164px) var(--pad-x) clamp(54px,6vw,88px); background:var(--cream); }
-        .titlebar-app { width:100%; display:grid; grid-template-columns:minmax(250px,.7fr) minmax(0,1.3fr); gap:clamp(12px,1.4vw,24px); padding:clamp(12px,1.4vw,24px); background:#e7dfd5; border:1px solid rgba(0,79,59,.16); box-shadow:0 24px 70px rgba(32,32,32,.12); }
+        .titlebar-app { width:100%; display:grid; grid-template-columns:minmax(250px,.7fr) minmax(0,1.3fr); gap:clamp(12px,1.4vw,24px); padding:clamp(12px,1.4vw,24px); background:#e7dfd5; border:1px solid rgba(0,79,59,.16); box-shadow:0 24px 70px color-mix(in srgb, var(--dark) 12%, transparent); }
         .titlebar-app__controls { display:flex; flex-direction:column; gap:18px; padding:clamp(20px,2.5vw,38px); background:#f8f4ee; color:var(--tool-green); }
         .titlebar-app__controls h1 { max-width:9ch; margin:0; font-size:clamp(34px,4vw,66px); font-weight:400; line-height:.94; letter-spacing:-.035em; }
         .titlebar-app__controls p { max-width:32ch; margin:0; font-size:clamp(15px,1.15vw,18px); line-height:1.45; }
@@ -68,7 +69,7 @@
         .page--titlebar-tool .case-next__link { padding:clamp(38px,4vw,62px) var(--pad-x); flex-direction:row; align-items:center; justify-content:space-between; }
         .page--titlebar-tool .case-next__title { font-size:clamp(34px,4vw,64px); font-weight:400; letter-spacing:-.03em; }
         .page--titlebar-tool .case-next__arrow { margin:0; }
-        .software-footer { display:flex; justify-content:space-between; gap:24px; padding:clamp(34px,4vw,58px) var(--pad-x); background:var(--cream); color:var(--dark); border-top:1px solid rgba(32,32,32,.12); }
+        .software-footer { display:flex; justify-content:space-between; gap:24px; padding:clamp(34px,4vw,58px) var(--pad-x); background:var(--cream); color:var(--dark); border-top:1px solid color-mix(in srgb, var(--dark) 12%, transparent); }
         .software-footer a { color:inherit; font-size:clamp(22px,2.5vw,38px); text-decoration:none; }
         .software-footer p { margin:0; align-self:flex-end; font-size:12px; opacity:.55; }
         @media(max-width:900px) { .titlebar-app,.software-intro__inner { grid-template-columns:1fr; } .titlebar-app__controls h1 { max-width:none; } }
@@ -92,7 +93,8 @@
         }
     </style>
     <link rel="stylesheet" href="css/rhythm.css?v=3">
-    <link rel="stylesheet" href="css/next-cases.css?v=3">
+    <link rel="stylesheet" href="css/night.css?v=1">
+    <link rel="stylesheet" href="css/next-cases.css?v=5">
 </head>
 <body class="page--case page--titlebar-tool">
     <nav class="nav" id="nav">
@@ -155,7 +157,7 @@
 
     <script src="data/cases.js?v=8"></script>
     <script src="js/lottie.min.js?v=1"></script>
-    <script src="js/main.js?v=58"></script>
+    <script src="js/main.js?v=60"></script>
     <script src="js/next-cases.js?v=3"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {

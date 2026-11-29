@@ -2,6 +2,7 @@
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
+    <script>try{if(localStorage.getItem('yoko-theme')==='night')document.documentElement.setAttribute('data-theme','night')}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zin — Studio Yoko</title>
     <meta name="description" content="Van tv-programma naar social merk — voor KRO-NCRV bepaalden we opnieuw waar Zin in Morgen voor staat en bouwden we een complete visuele taal die de redactie zelfstandig in de lucht houdt.">
@@ -19,7 +20,7 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="css/style.css?v=192">
+    <link rel="stylesheet" href="css/style.css?v=194">
     <style>
         .zin-hero {
             min-height: 60svh;
@@ -70,7 +71,7 @@
         .zin-reels__item:nth-child(1) { --reel-x:-5px; --reel-r:-1.1deg; }
         .zin-reels__item:nth-child(2) { --reel-x:0px; --reel-r:.8deg; }
         .zin-reels__item:nth-child(3) { --reel-x:5px; --reel-r:1.15deg; }
-        .zin-reels__item:hover { z-index:2; transform:translate(var(--reel-x),-10px) rotate(var(--reel-r)) scale(1.018); filter:drop-shadow(0 16px 20px rgba(32,32,32,.12)); }
+        .zin-reels__item:hover { z-index:2; transform:translate(var(--reel-x),-10px) rotate(var(--reel-r)) scale(1.018); filter:drop-shadow(0 16px 20px color-mix(in srgb, var(--dark) 12%, transparent)); }
         .zin-statement { padding:clamp(48px,5vw,78px) var(--pad-x); background:var(--accent); color:var(--dark); }
         .zin-statement p { max-width:24ch; margin:0; font-size:clamp(34px,4.6vw,76px); font-weight:700; line-height:1; letter-spacing:0; }
         .zin-choices { background:var(--cream); padding:clamp(38px,5vw,76px) var(--pad-x); }
@@ -86,10 +87,10 @@
         .zin-choices__stage.is-matrix-fullscreen video { width:100%; height:100%; object-fit:contain; }
         .zin-choices__stage video { width:100%; aspect-ratio:16/9; display:block; object-fit:cover; object-position:top; background:#fff; }
         .zin-choices__progress { position:relative; width:100%; height:38px; margin:8px 0 0; cursor:ew-resize; touch-action:none; user-select:none; outline:none; }
-        .zin-choices__progress::before { content:""; position:absolute; inset:12px 0 auto; height:6px; border-radius:99px; background:rgba(32,32,32,.16); }
+        .zin-choices__progress::before { content:""; position:absolute; inset:12px 0 auto; height:6px; border-radius:99px; background:color-mix(in srgb, var(--dark) 16%, transparent); }
         .zin-choices__progress-fill { position:absolute; left:0; top:12px; width:calc(var(--matrix-progress) * 100%); height:6px; border-radius:99px; background:#202020; pointer-events:none; }
         .zin-choices__progress-thumb { position:absolute; left:calc(var(--matrix-progress) * 100%); top:4px; width:22px; height:22px; border:2px solid #202020; border-radius:50%; background:var(--cream); box-shadow:0 1px 5px rgba(0,0,0,.18); transform:translateX(-50%); pointer-events:none; }
-        .zin-choices__progress:focus-visible .zin-choices__progress-thumb { box-shadow:0 0 0 4px rgba(32,32,32,.18); }
+        .zin-choices__progress:focus-visible .zin-choices__progress-thumb { box-shadow:0 0 0 4px color-mix(in srgb, var(--dark) 18%, transparent); }
         .zin-choices__hint { display:none; margin:2px 0 0; font-size:14px; line-height:1.35; opacity:.7; }
         .zin-result { background:var(--highlight); color:var(--dark); }
         .zin-style-scroll { width:100%; min-width:0; margin:clamp(18px,2vw,30px) 0 0; overflow:hidden; padding:clamp(18px,2vw,30px); background:#f7f6f2; }
@@ -102,11 +103,11 @@
         .zin-style-scroll__control:hover { color:var(--cream); background:#202020; }
         .zin-style-scroll__next:hover { color:var(--cream); background:#202020; transform:translateX(4px); }
         .zin-style-scroll__canvas { position:relative; min-width:0; min-height:0; }
-        .zin-style-scroll__track { display:flex; gap:clamp(12px,1.2vw,22px); width:100%; max-width:100%; overflow-x:auto; padding:0 9vw clamp(14px,1.2vw,20px) 0; scroll-behavior:smooth; scroll-snap-type:x proximity; scrollbar-width:thin; scrollbar-color:#202020 rgba(32,32,32,.14); -webkit-overflow-scrolling:touch; overscroll-behavior-inline:contain; cursor:grab; touch-action:auto; user-select:none; }
+        .zin-style-scroll__track { display:flex; gap:clamp(12px,1.2vw,22px); width:100%; max-width:100%; overflow-x:auto; padding:0 9vw clamp(14px,1.2vw,20px) 0; scroll-behavior:smooth; scroll-snap-type:x proximity; scrollbar-width:thin; scrollbar-color:#202020 color-mix(in srgb, var(--dark) 14%, transparent); -webkit-overflow-scrolling:touch; overscroll-behavior-inline:contain; cursor:grab; touch-action:auto; user-select:none; }
         .zin-style-scroll__track.is-wheel-scrolling { scroll-behavior:auto; scroll-snap-type:none; }
         .zin-style-scroll__track:active,.zin-style-scroll__track.is-dragging { cursor:grabbing; scroll-behavior:auto; }
         .zin-style-scroll__track::-webkit-scrollbar { height:7px; }
-        .zin-style-scroll__track::-webkit-scrollbar-track { background:rgba(32,32,32,.14); }
+        .zin-style-scroll__track::-webkit-scrollbar-track { background:color-mix(in srgb, var(--dark) 14%, transparent); }
         .zin-style-scroll__track::-webkit-scrollbar-thumb { background:#202020; border-radius:99px; }
         .zin-style-scroll__item { flex:0 0 min(72vw,1180px); width:min(72vw,1180px); max-width:calc(100vw - (2 * var(--pad-x))); height:auto; aspect-ratio:16/9; display:block; object-fit:cover; scroll-snap-align:start; scroll-snap-stop:always; pointer-events:none; user-select:none; -webkit-user-drag:none; }
         body.has-presentation-overlay { overflow:hidden; }
@@ -136,7 +137,8 @@
         }
     </style>
     <link rel="stylesheet" href="css/rhythm.css?v=3">
-    <link rel="stylesheet" href="css/next-cases.css?v=3">
+    <link rel="stylesheet" href="css/night.css?v=1">
+    <link rel="stylesheet" href="css/next-cases.css?v=5">
 </head>
 <body class="page--case page--zin">
 
@@ -324,7 +326,7 @@
 
     <script src="data/cases.js?v=8"></script>
     <script src="js/lottie.min.js?v=1"></script>
-    <script src="js/main.js?v=58"></script>
+    <script src="js/main.js?v=60"></script>
     <script src="js/next-cases.js?v=3"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {

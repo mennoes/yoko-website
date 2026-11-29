@@ -1095,3 +1095,34 @@ document.addEventListener('DOMContentLoaded', async () => {
         initTileMagnet();
     }
 });
+
+// Nachtmodus: een schakelaar in het menu. De keuze wordt onthouden; zonder keuze is de site licht.
+(() => {
+    const KEY = 'yoko-theme';
+    const root = document.documentElement;
+    const isNight = () => root.getAttribute('data-theme') === 'night';
+    const MOON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.4 14.3A8.6 8.6 0 0 1 9.7 3.6a.6.6 0 0 0-.8-.7 9.8 9.8 0 1 0 12.2 12.2.6.6 0 0 0-.7-.8Z"/></svg>';
+    const SUN = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></g></svg>';
+    const init = () => {
+        const links = document.querySelector('.nav__links');
+        if (!links || links.querySelector('.nav__theme')) return;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'nav__theme';
+        const paint = () => {
+            button.innerHTML = isNight() ? SUN : MOON;
+            button.setAttribute('aria-label', isNight() ? 'Dagmodus aanzetten' : 'Nachtmodus aanzetten');
+            button.setAttribute('aria-pressed', String(isNight()));
+        };
+        button.addEventListener('click', () => {
+            root.classList.add('is-theme-switching');
+            if (isNight()) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'night');
+            try { localStorage.setItem(KEY, isNight() ? 'night' : 'day'); } catch (error) { /* privévenster */ }
+            paint();
+            setTimeout(() => root.classList.remove('is-theme-switching'), 450);
+        });
+        paint();
+        links.append(button);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

@@ -2,6 +2,7 @@
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
+    <script>try{if(localStorage.getItem('yoko-theme')==='night')document.documentElement.setAttribute('data-theme','night')}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HEY U! — Studio Yoko</title>
     <meta name="description" content="Voor de Universiteit van Nederland ontwikkelde Studio Yoko HEY U!: een herkenbaar format waarin wetenschappers vragen van kijkers beantwoorden.">
@@ -19,7 +20,7 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="css/style.css?v=192">
+    <link rel="stylesheet" href="css/style.css?v=194">
     <style>
         .uvn-hero {
             min-height: 60svh;
@@ -73,7 +74,7 @@
         .page--uvn .case-next { min-height:0!important; padding:clamp(48px,6vw,92px) var(--pad-x); background:var(--cream)!important; }
         .page--uvn .case-next::after { display:none; }
         .page--uvn .case-next__link { display:grid!important; min-height:0!important; padding:0!important; grid-template-columns:minmax(0,1fr) auto; gap:clamp(12px,1.4vw,20px); color:var(--dark); }
-        .page--uvn .case-next__label { grid-column:1/-1; display:block!important; color:rgba(32,32,32,.55); text-shadow:none; }
+        .page--uvn .case-next__label { grid-column:1/-1; display:block!important; color:color-mix(in srgb, var(--dark) 55%, transparent); text-shadow:none; }
         .page--uvn .case-next__bg { position:relative!important; z-index:auto!important; inset:auto; grid-column:1/-1; display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; opacity:1; filter:none; transform:none; }
         .page--uvn .case-next__link:hover .case-next__bg { opacity:1; transform:none; }
         .page--uvn .case-next.is-entering .case-next__link { opacity:0; transform:translateY(-10px); transition:opacity .38s ease,transform .5s cubic-bezier(.22,1,.36,1); }
@@ -111,7 +112,8 @@
 
     </style>
     <link rel="stylesheet" href="css/rhythm.css?v=3">
-    <link rel="stylesheet" href="css/next-cases.css?v=3">
+    <link rel="stylesheet" href="css/night.css?v=1">
+    <link rel="stylesheet" href="css/next-cases.css?v=5">
 </head>
 <body class="page--case page--uvn page--heyu">
 
@@ -227,7 +229,7 @@
 
     <script src="data/cases.js?v=8"></script>
     <script src="js/lottie.min.js?v=1"></script>
-    <script src="js/main.js?v=58"></script>
+    <script src="js/main.js?v=60"></script>
     <script src="js/next-cases.js?v=3"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {

@@ -1,6 +1,6 @@
 /* Twee vervolgcases onder elke case. De linker opent vanzelf als je aan het einde blijft scrollen:
    hij komt mee omhoog en groeit, de rechter wijkt, en bij het openen vult het beeld het scherm. */
-.next-cases { --next-progress: 0; position: relative; z-index: 2; padding: clamp(48px, 5.5vw, 88px) var(--pad-x) clamp(56px, 6vw, 96px); border-top: 1px solid rgba(32, 32, 32, .14); background: var(--cream); color: var(--dark); overflow: hidden; }
+.next-cases { --next-progress: 0; position: relative; z-index: 2; padding: clamp(48px, 5.5vw, 88px) var(--pad-x) clamp(56px, 6vw, 96px); border-top: 1px solid color-mix(in srgb, var(--dark) 14%, transparent); background: var(--cream); color: var(--dark); overflow: hidden; }
 .next-cases__title { margin: 0 0 clamp(24px, 2.6vw, 40px); font-size: clamp(32px, 3vw, 42px); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
 .next-cases__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 36px); align-items: start; }
 .next-case { display: block; color: inherit; text-decoration: none; transform-origin: left bottom; will-change: transform; }
@@ -9,7 +9,7 @@
 .next-case:hover .next-case__media img { transform: scale(1.02); }
 .next-case__caption { display: block; margin-top: 14px; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.35; letter-spacing: -.012em; }
 .next-case__hint { position: absolute; left: 12px; bottom: 16px; padding: 8px 12px; background: var(--cream); color: var(--dark); font-size: 14px; line-height: 1; opacity: 0; transform: translateY(6px); transition: opacity .25s ease, transform .25s ease; }
-.next-case__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(32, 32, 32, .18); opacity: 0; transition: opacity .25s ease; }
+.next-case__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: color-mix(in srgb, var(--dark) 18%, transparent); opacity: 0; transition: opacity .25s ease; }
 .next-case__progress i { display: block; width: 100%; height: 100%; background: var(--dark); transform-origin: left center; transform: scaleX(var(--next-progress)); }
 /* Zodra je onderaan bent, kondigt de linker zich aan. */
 .next-cases.is-armed .next-case__hint, .next-cases.is-armed .next-case__progress { opacity: 1; transform: none; }

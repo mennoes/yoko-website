@@ -2,6 +2,7 @@
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
+    <script>try{if(localStorage.getItem('yoko-theme')==='night')document.documentElement.setAttribute('data-theme','night')}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rewind — Studio Yoko</title>
     <meta name="description" content="Voor Rewind vertalen we wekelijks ingewikkelde journalistieke thema's naar animaties die een jonge doelgroep bereiken op TikTok, Instagram en YouTube.">
@@ -19,7 +20,7 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="css/style.css?v=192">
+    <link rel="stylesheet" href="css/style.css?v=194">
     <style>
         .rewind-hero {
             min-height: 42svh;
@@ -57,7 +58,8 @@
         @media(max-width:720px){.page--rewind{--rewind-mobile-pad:20px}.page--rewind .case-narrative__intro,.page--rewind .case-narrative__section,.rewind-statement{padding-left:var(--rewind-mobile-pad);padding-right:var(--rewind-mobile-pad)}.page--rewind .case-narrative__intro{padding-top:32px;padding-bottom:36px}.page--rewind .case-narrative__title{font-size:clamp(38px,12vw,54px)}.page--rewind .case-narrative__copy,.page--rewind .case-narrative__intro-copy{font-size:17px;line-height:1.45}.rewind-gallery-row{width:calc(100% - (2 * var(--rewind-mobile-pad)));grid-template-columns:1fr}.rewind-gallery-row__item :is(img,video){aspect-ratio:4/5}}
     </style>
     <link rel="stylesheet" href="css/rhythm.css?v=3">
-    <link rel="stylesheet" href="css/next-cases.css?v=3">
+    <link rel="stylesheet" href="css/night.css?v=1">
+    <link rel="stylesheet" href="css/next-cases.css?v=5">
 </head>
 <body class="page--case page--rewind">
 
@@ -187,7 +189,7 @@
 
     <script src="data/cases.js?v=8"></script>
     <script src="js/lottie.min.js?v=1"></script>
-    <script src="js/main.js?v=58"></script>
+    <script src="js/main.js?v=60"></script>
     <script src="js/next-cases.js?v=3"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {

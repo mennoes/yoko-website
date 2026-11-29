@@ -2,6 +2,7 @@
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
+    <script>try{if(localStorage.getItem('yoko-theme')==='night')document.documentElement.setAttribute('data-theme','night')}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Afhaalchinees — Studio Yoko</title>
     <meta name="description" content="Voor twee seizoenen van De Afhaalchinees maken we alle grafische vormgeving en animatie, in nauwe samenwerking met maker Qian van Binsbergen.">
@@ -19,7 +20,7 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="css/style.css?v=192">
+    <link rel="stylesheet" href="css/style.css?v=194">
     <style>
         :root { --af-red:var(--dark); --af-blue:var(--accent); --af-yellow:var(--highlight); }
         .af-hero {
@@ -72,7 +73,7 @@
         .af-overview { width:max-content; display:flex; align-items:center; gap:clamp(8px,1vw,18px); padding-inline:var(--pad-x); will-change:transform; }
         .af-overview img,
         .af-overview video { flex:0 0 auto; width:auto; height:min(62vh,660px); display:block; object-fit:contain; background:var(--dark); }
-        .af-overview-insight { width:100%; flex:none; display:block; padding:clamp(26px,2.8vw,44px) var(--pad-x); border-top:1px solid rgba(32,32,32,.12); background:var(--cream); opacity:0; transform:translateY(8px); transition:opacity .22s ease,transform .22s ease; }
+        .af-overview-insight { width:100%; flex:none; display:block; padding:clamp(26px,2.8vw,44px) var(--pad-x); border-top:1px solid color-mix(in srgb, var(--dark) 12%, transparent); background:var(--cream); opacity:0; transform:translateY(8px); transition:opacity .22s ease,transform .22s ease; }
         .af-overview-insight.is-visible { opacity:1; transform:none; }
         .af-story-grid { width:calc(100% - (2 * var(--pad-x))); margin-inline:auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,1vw,18px); padding:clamp(8px,1vw,18px); background:var(--af-blue); }
         .af-story-grid img,
@@ -175,7 +176,8 @@
         }
     </style>
     <link rel="stylesheet" href="css/rhythm.css?v=3">
-    <link rel="stylesheet" href="css/next-cases.css?v=3">
+    <link rel="stylesheet" href="css/night.css?v=1">
+    <link rel="stylesheet" href="css/next-cases.css?v=5">
 </head>
 <body class="page--case page--afhaalchinees">
 
@@ -296,7 +298,7 @@
 
     <script src="data/cases.js?v=8"></script>
     <script src="js/lottie.min.js?v=1"></script>
-    <script src="js/main.js?v=58"></script>
+    <script src="js/main.js?v=60"></script>
     <script src="js/next-cases.js?v=3"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {

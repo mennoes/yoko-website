@@ -31,6 +31,12 @@
             video.addEventListener('playing', () => video.classList.add('is-playing'));
         });
         initLazyAutoplayVideos();
+        // Wat we doen: het voorbeeldbeeld volgt de muis langs de regel.
+        document.querySelectorAll('.exp-row').forEach(row => row.addEventListener('pointermove', event => {
+            const box = row.getBoundingClientRect();
+            const x = Math.min(Math.max((event.clientX - box.left) / box.width, .22), .86);
+            row.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+        }));
         initScrollFade();
         initTileMagnet();
     });

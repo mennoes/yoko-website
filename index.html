@@ -23,7 +23,7 @@
     <link rel="preload" href="assets/fonts/Aeonik-Bold.otf" as="font" type="font/otf" crossorigin>
     <link rel="stylesheet" href="css/style.css?v=191">
     <link rel="stylesheet" href="css/nav-desktop.css?v=8">
-    <link rel="stylesheet" href="css/home.css?v=22">
+    <link rel="stylesheet" href="css/home.css?v=23">
     <link rel="stylesheet" href="css/team.css?v=5">
     <style>
         .home-work-intro__body--continuous { max-width: none; }
@@ -135,30 +135,28 @@
     </section>
 
     <section class="home-expertise" aria-labelledby="home-expertise-title">
-        <div class="home-expertise__header">
-            <h2 class="home-section-label" id="home-expertise-title">Wat we doen</h2>
-        </div>
-        <div class="home-expertise__grid">
-            <a class="home-expertise__item" href="samenwerken.html#identiteit">
-                <span class="home-expertise__stage"><img src="assets/home/wat-identiteit.webp" alt="Huisstijl van Universiteit van Nederland: het logo op groen met 3D-vormen" width="1280" height="800" loading="lazy"></span>
-                <span class="home-expertise__num"><span class="home-expertise__step" aria-hidden="true">01</span> Begin</span>
-                <h3>Motion identiteit</h3>
-                <p>We geven je kanaal, programma of format een gezicht dat gemaakt is om te bewegen.</p>
-                <span class="home-expertise__more">Zo werkt het <span aria-hidden="true">↗</span></span>
+        <h2 class="home-section-label" id="home-expertise-title">Wat we doen</h2>
+        <div class="exp-list">
+            <a class="exp-row" href="samenwerken.html#identiteit">
+                <span class="exp-row__n"><span class="exp-row__num">01</span> Begin</span>
+                <h3 class="exp-row__title">Motion identiteit</h3>
+                <p class="exp-row__text">We geven je kanaal, programma of format een gezicht dat gemaakt is om te bewegen.</p>
+                <span class="exp-row__arrow" aria-hidden="true">→</span>
+                <span class="exp-row__preview" aria-hidden="true"><img src="assets/home/case-zin-in-morgen.webp" alt="" width="1200" height="750" loading="lazy"></span>
             </a>
-            <a class="home-expertise__item" href="samenwerken.html#verhaal">
-                <span class="home-expertise__stage"><img src="assets/home/wat-animatie.webp" alt="Animatie voor Universiteit van Nederland: een krater met maatvoering in de huisstijl" width="1280" height="800" loading="lazy"></span>
-                <span class="home-expertise__num"><span class="home-expertise__step" aria-hidden="true">02</span> Productie</span>
-                <h3>Animatie &amp; vormgeving</h3>
-                <p>Wil je iets vertellen? Ingewikkelde materie, scherpe journalistiek, groot onderzoek of een goed&nbsp;idee.</p>
-                <span class="home-expertise__more">Zo werkt het <span aria-hidden="true">↗</span></span>
+            <a class="exp-row" href="samenwerken.html#verhaal">
+                <span class="exp-row__n"><span class="exp-row__num">02</span> Productie</span>
+                <h3 class="exp-row__title">Animatie &amp; vormgeving</h3>
+                <p class="exp-row__text">Wil je iets vertellen? Ingewikkelde materie, scherpe journalistiek, groot onderzoek of een goed&nbsp;idee.</p>
+                <span class="exp-row__arrow" aria-hidden="true">→</span>
+                <span class="exp-row__preview" aria-hidden="true"><img src="assets/home/case-afhaalchinees.webp" alt="" width="1200" height="750" loading="lazy"></span>
             </a>
-            <a class="home-expertise__item" href="samenwerken.html#tools">
-                <span class="home-expertise__stage"><img src="assets/home/wat-tools.webp" alt="De titelbalkgenerator: één titel in drie socialformaten" width="1280" height="800" loading="lazy"></span>
-                <span class="home-expertise__num"><span class="home-expertise__step" aria-hidden="true">03</span> Op schaal</span>
-                <h3>Tools</h3>
-                <p>Veel maken kost tijd. We bouwen tools waarmee je team sneller en op schaal content kan maken.</p>
-                <span class="home-expertise__more">Zo werkt het <span aria-hidden="true">↗</span></span>
+            <a class="exp-row" href="samenwerken.html#tools">
+                <span class="exp-row__n"><span class="exp-row__num">03</span> Op schaal</span>
+                <h3 class="exp-row__title">Tools</h3>
+                <p class="exp-row__text">Veel maken kost tijd. We bouwen tools waarmee je team sneller en op schaal content kan maken.</p>
+                <span class="exp-row__arrow" aria-hidden="true">→</span>
+                <span class="exp-row__preview" aria-hidden="true"><img src="assets/home/wat-tools.webp" alt="" width="1200" height="750" loading="lazy"></span>
             </a>
         </div>
         <div class="home-expertise__footer">
@@ -246,7 +244,7 @@
     <script src="js/lottie.min.js?v=1"></script>
     <script src="js/main.js?v=58"></script>
     <script src="js/team-puppets.js?v=6"></script>
-    <script src="js/home.js?v=13"></script>
+    <script src="js/home.js?v=14"></script>
     <script>
         (() => {
             const trigger = document.querySelector('#homeReelTrigger');

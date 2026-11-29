@@ -31,60 +31,51 @@
             video.addEventListener('playing', () => video.classList.add('is-playing'));
         });
         initLazyAutoplayVideos();
-        // Wat we doen: beweeg je over een regel, dan trekt er een reeks werk voorbij, als een tijdlijn.
-        // Beelden en korte video's wisselen elkaar af; elk stuk ligt net anders gedraaid.
+        // Wat we doen: beweeg je over een regel, dan laat de muis een spoor van werk achter.
+        // Elk stuk valt net anders neer, blijft even liggen en verdwijnt weer; zo zie je er veel na elkaar.
         document.querySelectorAll('.exp-row').forEach(row => {
             const items = JSON.parse(row.dataset.previews || '[]');
-            const preview = row.querySelector('.exp-row__preview');
-            const image = preview?.querySelector('img');
-            const video = preview?.querySelector('video');
-            const label = row.querySelector('.exp-row__preview-label');
-            const ticks = row.querySelector('.exp-row__ticks');
-            if (!items.length || !image || !video) return;
-            ticks.innerHTML = items.map(() => '<i></i>').join('');
-            let current = -1, loaded = false, lastTilt = 0;
-            const tilt = () => {
-                // Steeds een andere hoek, nooit bijna dezelfde als de vorige.
+            const trail = row.querySelector('.exp-trail');
+            if (!items.length || !trail || !window.matchMedia('(hover: hover)').matches) return;
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const STEP = 110;      // afstand die de muis moet afleggen voor een volgend stuk
+            const LIFE = 1100;     // hoe lang een stuk blijft liggen
+            let next = 0, lastX = null, lastY = null, lastAngle = 0, loaded = false;
+
+            const drop = (x, y) => {
+                const [src, , type] = items[next];
+                next = (next + 1) % items.length;
+                const card = document.createElement('span');
+                card.className = 'exp-trail__item';
+                const media = document.createElement(type === 'video' ? 'video' : 'img');
+                if (type === 'video') { media.muted = true; media.loop = true; media.playsInline = true; media.autoplay = true; }
+                media.src = src;
+                card.append(media);
                 let angle;
-                do { angle = Math.random() * 16 - 8; } while (Math.abs(angle - lastTilt) < 3 || Math.abs(angle) < 1.5);
-                lastTilt = angle;
-                preview.style.setProperty('--tilt', `${angle.toFixed(1)}deg`);
-                preview.style.setProperty('--lift', `${(Math.random() * 24 - 12).toFixed(0)}px`);
+                do { angle = Math.random() * 18 - 9; } while (Math.abs(angle - lastAngle) < 4);
+                lastAngle = angle;
+                card.style.left = `${x}px`;
+                card.style.top = `${y}px`;
+                card.style.setProperty('--tilt', `${angle.toFixed(1)}deg`);
+                trail.append(card);
+                if (type === 'video') media.play().catch(() => card.remove());
+                setTimeout(() => card.classList.add('is-leaving'), LIFE);
+                setTimeout(() => card.remove(), LIFE + 450);
             };
-            const show = index => {
-                if (index === current) return;
-                current = index;
-                const [src, name, type] = items[index];
-                const isVideo = type === 'video';
-                preview.classList.toggle('is-video', isVideo);
-                if (isVideo) {
-                    if (video.getAttribute('src') !== src) video.src = src;
-                    video.play().catch(() => {});
-                } else {
-                    video.pause();
-                    image.src = src;
-                }
-                label.textContent = name;
-                [...ticks.children].forEach((tick, i) => tick.classList.toggle('is-on', i === index));
-                tilt();
-            };
-            // Speelt een video niet af in deze browser, dan blijft het vorige beeld staan.
-            video.addEventListener('error', () => preview.classList.remove('is-video'));
             row.addEventListener('pointerenter', () => {
+                lastX = lastY = null;
                 if (loaded) return;
                 loaded = true;   // beelden pas ophalen als iemand echt over de regel gaat
                 items.forEach(([src, , type]) => { if (type !== 'video') new Image().src = src; });
             });
             row.addEventListener('pointermove', event => {
+                if (reduced) return;
                 const box = row.getBoundingClientRect();
-                const position = Math.min(Math.max((event.clientX - box.left) / box.width, 0), .9999);
-                row.style.setProperty('--mx', `${(Math.min(Math.max(position, .22), .86) * 100).toFixed(1)}%`);
-                show(Math.floor(position * items.length));
+                const x = event.clientX - box.left, y = event.clientY - box.top;
+                if (lastX !== null && Math.hypot(x - lastX, y - lastY) < STEP) return;
+                lastX = x; lastY = y;
+                drop(x, y);
             });
-            row.addEventListener('pointerleave', () => video.pause());
-            const firstImage = items.findIndex(item => item[2] !== 'video');
-            if (firstImage >= 0) image.src = items[firstImage][0];
-            tilt();
         });
         initScrollFade();
         initTileMagnet();

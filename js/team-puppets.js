@@ -68,6 +68,16 @@
         };
         return `<svg viewBox="0 0 80 80" aria-hidden="true">${shapes[slug]}</svg>`;
     }
+    function keyframe(index) {
+        const modes = ['hold', 'linear', 'bezier', 'ease'];
+        const shapes = [
+            '<path d="M3 59H17V5H61" fill="none" stroke="#242426" stroke-width="2" stroke-dasharray="3 3"/><path d="M13 13H51V51H13Z" fill="#b1c7e8" stroke="#242426" stroke-width="3"/>',
+            '<path d="M2 32H62" stroke="#242426" stroke-width="2"/><path d="M32 7 57 32 32 57 7 32Z" fill="#c493c8" stroke="#242426" stroke-width="3"/>',
+            '<path d="M5 53 59 11" fill="none" stroke="#242426" stroke-width="2"/><circle cx="5" cy="53" r="4" fill="#edeae4" stroke="#242426" stroke-width="2"/><circle cx="59" cy="11" r="4" fill="#edeae4" stroke="#242426" stroke-width="2"/><path d="M32 17 47 32 32 47 17 32Z" fill="#b1c7e8" stroke="#242426" stroke-width="3"/>',
+            '<path d="M3 59C29 59 35 5 61 5" fill="none" stroke="#242426" stroke-width="2" stroke-dasharray="3 3"/><path d="M12 10H52L41 32 52 54H12L23 32Z" fill="#c493c8" stroke="#242426" stroke-width="3"/>',
+        ];
+        return `<span class="crew-piece crew-piece--keyframe" data-layer="keyframe" data-motion="${modes[index]}" aria-hidden="true"><svg viewBox="0 0 64 64">${shapes[index]}</svg></span>`;
+    }
     function person([slug,name,role,mark],i,grid) {
         const uid = `puppet-${grid}-${i}`;
         return `<article class="crew-person crew-person--${slug}"><button class="crew-person__stage" type="button" aria-label="Beweeg het karakter van ${name}" aria-pressed="false">
@@ -76,6 +86,7 @@
             <span class="crew-piece crew-piece--head" data-layer="head"><img src="assets/team/${slug}-cutout.webp" alt="${name}" width="480" height="560" loading="lazy"></span>
             <span class="crew-piece crew-piece--body" aria-hidden="true">${slug === 'anne-fleur' ? drawing() : photoBody(slug,uid)}</span>
             <span class="crew-piece crew-piece--object" data-layer="object" aria-hidden="true">${prop(slug,uid)}</span>
+            ${keyframe(i)}
             ${i === 1 || i === 3 ? '<span class="crew-piece crew-piece--ok" data-layer="ok" aria-hidden="true"><img src="assets/cursor-ok.svg" alt="" width="520" height="569" loading="lazy"></span>' : ''}
         </button><div class="crew-person__caption"><h3>${name}</h3><p>${role}</p></div></article>`;
     }
@@ -88,7 +99,7 @@
             grid.dataset.teamReady = 'true';
             grid.innerHTML = people.map((p,i) => person(p,i,g)).join('');
             grid.querySelectorAll('.crew-person__stage').forEach((button,i) => {
-                const s = { button, person: people[i], visible: false, hover: false, focus: false, pinned: false, x: 0, y: 0, vx: 0, vy: 0, phase: i*1.7 };
+                const s = { button, person: people[i], visible: false, hover: false, focus: false, pinned: false, x: 0, y: 0, vx: 0, vy: 0, keyX: 0, keyY: 0, holdTime: 0, phase: i*1.7 };
                 s.parts = [...button.querySelectorAll('[data-joint]')].map((el,n) => ({ el, origin: el.dataset.origin.split(',').map(Number), swing: +el.dataset.swing, phase: n*1.37 }));
                 s.layers = [...button.querySelectorAll('[data-layer]')];
                 button.addEventListener('pointerenter', () => { s.hover = true; });
@@ -138,6 +149,26 @@
                 s.layers.forEach(el => {
                     const name = el.dataset.layer;
                     if (name === 'head') el.style.transform = `perspective(550px) rotateX(${-s.y*11}deg) rotateY(${s.x*21}deg) rotateZ(${angle+s.x*4}deg)`;
+                    else if (name === 'keyframe') {
+                        const mode = el.dataset.motion;
+                        const x = active ? nx : 0, y = active ? ny : 0;
+                        if (mode === 'hold') {
+                            // Hold: wait, then jump. No spring between the positions.
+                            if (time-s.holdTime > 180) {
+                                s.keyX = Math.round(x*2)/2;
+                                s.keyY = Math.round(y*2)/2;
+                                s.holdTime = time;
+                            }
+                        } else if (mode === 'linear') {
+                            s.keyX = x; s.keyY = y;
+                        } else {
+                            const follow = 1-Math.exp(-dt*(mode === 'ease' ? .09 : .045));
+                            s.keyX += (x-s.keyX)*follow;
+                            s.keyY += (y-s.keyY)*follow;
+                        }
+                        const arc = mode === 'bezier' ? s.keyX*s.keyX*5 : 0;
+                        el.style.transform = `translate3d(${s.keyX*12}px,${s.keyY*9-arc}px,0) rotate(${mode === 'hold' ? 0 : s.keyX*6}deg)`;
+                    }
                     else {
                         const factor = { paper:-5,type:8,object:-12,ok:8 }[name], base = { paper:-8,type:-10,object:12,ok:-18 }[name];
                         el.style.transform = `translate3d(${s.x*factor}px,${s.y*factor+Math.sin(t+factor)*energy*2}px,0) rotate(${base+s.x*factor+Math.sin(t)*energy*(name==='ok'?12:2)}deg)`;

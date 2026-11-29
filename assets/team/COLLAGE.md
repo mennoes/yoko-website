@@ -18,6 +18,8 @@ Bodies are now seven independently animated pieces: torso, upper arms, forearms/
 
 Each character has different spring stiffness, damping, phase and speed: stepped robotic response for Menno, fluid drawing for Anne-Fleur, slower depth/parallax for Vincent, more energetic counter-motion for Odette. Pointer position controls the individual pieces; keyboard focus and tapping can also animate a pose. Animation stops offscreen and respects reduced motion.
 
+Small animation-workflow references sit among the cutouts: Menno has a hold square and stepped path; Anne-Fleur a linear diamond; Vincent a diamond with Bezier handles; Odette an Easy Ease hourglass and easing curve. Their pointer responses differ too: sampled jumps, direct movement, a slow curved follow and a smooth eased follow. All are native SVG, not raster assets. Symbol reference: https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/animation-keyframes/keyframe-interpolation.html
+
 ## Character bodies
 
 The existing head assets are unchanged. Each body was generated separately with the built-in image tool on a transparent background, with no head or face, then compressed to `*-body.webp`.

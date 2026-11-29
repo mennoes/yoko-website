@@ -35,3 +35,14 @@
 .case-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .case-foot p { margin: 0 0 0 auto; opacity: .6; }
 @media (max-width: 640px) { .case-foot p { margin-left: 0; flex-basis: 100%; } }
+
+/* De case onder de muis is aan de beurt: de beweging komt uit het script (per kaart, verend),
+   hier staan alleen het label en de voortgangsbalk van de gekozen kaart. */
+.next-cases { overflow: visible; }
+.next-case { transform-origin: 50% 60%; }
+.next-cases.is-pulling .next-case--auto, .next-cases.is-pulling .next-case:not(.next-case--auto) { transform: none; opacity: 1; }
+.next-cases.is-armed .next-case__hint, .next-cases.is-armed .next-case__progress { opacity: 0; transform: translateY(6px); }
+.next-cases.is-armed .next-case.is-target .next-case__hint, .next-cases.is-armed .next-case.is-target .next-case__progress { opacity: 1; transform: none; }
+.next-case__progress i { transform: scaleX(var(--case-progress, 0)); }
+.next-case:hover .next-case__media img { transform: none; }
+html { overflow-x: clip; }

@@ -70,11 +70,14 @@
                 latest = card;
             };
             const leave = (card, delay) => {
+                if (card.dataset.leaving) return;
+                card.dataset.leaving = '1';
                 setTimeout(() => card.classList.add('is-leaving'), delay);
-                setTimeout(() => card.remove(), delay + 450);
+                setTimeout(() => card.remove(), delay + 1150);
             };
             row.addEventListener('pointerleave', () => {
-                if (latest) leave(latest, 150);
+                // Alles wat er nog ligt gaat na elkaar weg, het oudste eerst.
+                [...trail.children].forEach((card, index) => leave(card, 120 + index * 70));
                 latest = null;
             });
             row.addEventListener('pointerenter', () => {

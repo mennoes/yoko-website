@@ -193,3 +193,9 @@ body[class] .do-row__note { margin-top: 16px; font-size: 15px; line-height: 1.4;
 @media (max-width: 800px) { .svc-section--quiet { grid-template-columns: 1fr; } .svc-section--quiet .svc-list { columns: 1; } }
 body[class] .svc .svc-lede .svc-lede__statement { max-width: 22ch; font-size: clamp(32px, 4.2vw, 68px) !important; font-weight: 700; line-height: 1.02 !important; letter-spacing: -.04em; }
 body[class] .svc .svc-lede .svc-lede__body p { font-size: clamp(18px, 1.45vw, 23px) !important; line-height: 1.45 !important; max-width: none; }
+
+/* Onderaan twee gelijke kolommen: wanneer het past en wat je krijgt. Zelfde kop, zelfde lijst. */
+.svc-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 112px); align-items: start; }
+.svc-pair .svc-list, .svc-pair .svc-list--plain { display: block; max-width: none; margin-top: clamp(20px, 2.4vw, 36px); }
+.svc-pair .svc-not { grid-column: auto; max-width: 46ch; margin-top: 22px; }
+@media (max-width: 800px) { .svc-pair { grid-template-columns: 1fr; } }

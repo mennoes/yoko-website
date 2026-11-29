@@ -117,20 +117,19 @@
     .home-clients__grid { --logo-scale: .8; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 16px; }
     .home-clients__mark { height: 60px; }
 }
-/* Hover: het logo onder de muis beweegt, de rest wijkt. Vier bewegingen wisselen elkaar af. */
+/* Hover: het logo onder de muis schuift een fractie omhoog, de rest wijkt terug. */
+.home-clients__mark { transition: opacity .25s ease, transform .35s cubic-bezier(.2, .8, .2, 1); }
 @media (hover: hover) {
     .home-clients__grid:hover .home-clients__mark:not(:hover) { opacity: .4; }
+    .home-clients__mark:hover { transform: translateY(-4px); }
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .home-clients__mark:hover { animation: logo-jump .7s cubic-bezier(.3, 1.5, .5, 1); }
-    .home-clients__mark:nth-child(4n + 2):hover { animation: logo-wiggle .7s ease-in-out; }
-    .home-clients__mark:nth-child(4n + 3):hover { animation: logo-pop .6s cubic-bezier(.3, 1.6, .5, 1); }
-    .home-clients__mark:nth-child(4n):hover { animation: logo-tilt .8s cubic-bezier(.3, 1.4, .5, 1); }
+@media (prefers-reduced-motion: reduce) {
+    .home-clients__mark { transition: opacity .25s ease; }
+    .home-clients__mark:hover { transform: none; }
 }
-@keyframes logo-jump { 0% { transform: none; } 30% { transform: translateY(-14px) scale(1.04, .96); } 55% { transform: translateY(0) scale(.97, 1.05); } 75% { transform: translateY(-5px); } 100% { transform: none; } }
-@keyframes logo-wiggle { 0%, 100% { transform: none; } 20% { transform: rotate(-7deg); } 40% { transform: rotate(6deg); } 60% { transform: rotate(-4deg); } 80% { transform: rotate(2deg); } }
-@keyframes logo-pop { 0% { transform: none; } 40% { transform: scale(1.18); } 70% { transform: scale(.95); } 100% { transform: none; } }
-@keyframes logo-tilt { 0% { transform: perspective(500px) rotateY(0); } 50% { transform: perspective(500px) rotateY(180deg) scale(1.06); } 100% { transform: perspective(500px) rotateY(360deg); } }
+/* Omroep ZWART staat als woord gezet tot het echte logobestand er is. */
+.home-clients__mark--text { color: var(--accent); font-size: clamp(20px, 1.9vw, 30px); font-weight: 900; line-height: .95; letter-spacing: -.02em; text-align: center; text-transform: uppercase; }
+.home-clients__mark--text small { display: block; font-size: .42em; font-weight: 700; letter-spacing: .14em; margin-bottom: .25em; }
 
 /* Wat we doen: drie fasen, getoond met echt werk voor één klant. Pijlen maken er één lijn van. */
 .home-expertise__header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; margin-bottom: clamp(20px, 2vw, 28px); }

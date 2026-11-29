@@ -68,8 +68,9 @@
     const joint = (name,x,y,swing,content) => `<g data-joint="${name}" data-origin="${x},${y}" data-swing="${swing}">${content}</g>`;
     function drawing() {
         // Real, editable ink linework; no photographic body underneath.
-        const ink = 'fill="#f4efe3" stroke="#242426" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
-        const line = 'fill="none" stroke="#242426" stroke-width="1" stroke-linecap="round"';
+        // Alleen een omlijning: geen vulling en geen arcering.
+        const ink = 'fill="none" stroke="#242426" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+        const line = 'fill="none" stroke="none"';
         return `<svg viewBox="0 0 200 300" aria-hidden="true" class="crew-puppet crew-puppet--drawing">
             ${joint('leg-l',82,123,-7,`<path ${ink} d="M68 112Q57 146 57 174L42 266Q51 276 70 272L91 185 106 124Z"/><path ${line} d="m71 144-7 36m15-3-14 66m-15 8 20 4m-5-105-4 7m1 0-4 7"/><path ${ink} d="m43 266-7 12-17 8q-4 8 7 9l46-2-2-21Z"/><path ${line} d="m39 279 17 2m-20 2 16 2m-30 5 47-1"/>`)}
             ${joint('leg-r',116,123,8,`<path ${ink} d="m101 117 31-4q13 45 8 77l11 78q-10 9-27 3l-13-73-19-45Z"/><path ${line} d="m118 145 10 33m-11 16 15 59m-6 2 21-3m-21-104 5 8m-3-3 5 8"/><path ${ink} d="m126 268-1 23q10 6 26 3l24-1q7-6-3-10l-22-12Z"/><path ${line} d="m143 281 14-3m-8 7 14-3m-35 8 45-1"/>`)}
@@ -78,6 +79,24 @@
             ${joint('torso',100,28,3,`<path ${ink} d="m81 7 15 9h11l15-9 12 13-1 31 6 63q-27 14-74 0l6-64-5-30Z"/><path ${line} d="m82 8q12 20 39 1M78 27l-3 24m49-24 4 24m-54 58q29 8 55-1M78 69l-5 23m49-13 5 21m-43-74 8 5m-8 3 12 3m18 63 7 4m-8 1 7 4"/>`)}
             ${joint('hand-l',36,69,-20,`<path ${ink} d="m29 68q7-3 14 5l12 21 17-5 6-8q3-3 4 0l-1 8 10-5q5-1 3 3l-11 9q-8 5-13 3l-16 9q-8 2-12-6Z"/><path ${line} d="m56 96-4 7m24-10 8-5m-10 8 9-5"/>`)}
             ${joint('hand-r',157,70,24,`<path ${ink} d="m151 73 13 3 13-24q11-1 17-9l4-8q0-4-3-2l-6 10 3-16q0-4-3-2l-4 15V22q-2-4-4 0l-1 17-4-15q-3-3-4 1l3 17-7-5q-5-1-3 3l6 11Z"/><path ${line} d="m175 44 9 5m-8-5 3-7"/>`)}
+        </svg>`;
+    }
+    function cubes() {
+        // Vincent: een lijf dat volledig uit isometrische kubussen is opgebouwd.
+        const cube = (x, y, s) => {
+            const a = +(s * .866).toFixed(1), h = s / 2;
+            return `<g stroke="#242426" stroke-width="1.2" stroke-linejoin="round"><path fill="#c8d0fb" d="M${x} ${y}l${a} ${h}-${a} ${h}-${a}-${h}Z"/><path fill="#6560ef" d="M${x - a} ${y + h}l${a} ${h}v${s}l-${a}-${h}Z"/><path fill="#34309c" d="M${x + a} ${y + h}l-${a} ${h}v${s}l${a}-${h}Z"/></g>`;
+        };
+        // Onderste kubus eerst, zodat elke kubus bovenop de vorige staat.
+        const stack = (x, y, s, count, drift = 0) => Array.from({ length: count }, (_, i) => count - 1 - i).map(i => cube(x + drift * i, y + s * i, s)).join('');
+        return `<svg viewBox="0 0 200 300" aria-hidden="true" class="crew-puppet crew-puppet--drawing crew-puppet--cubes">
+            ${joint('leg-l',82,112,-7, stack(82,102,20,8))}
+            ${joint('leg-r',118,112,8, stack(118,102,20,8))}
+            ${joint('arm-l',56,22,-14, stack(48,14,16,3,-1))}
+            ${joint('arm-r',144,22,13, stack(152,14,16,3,1))}
+            ${joint('torso',100,28,3, stack(100,2,36,2))}
+            ${joint('hand-l',46,64,-20, stack(45,62,16,2,-3))}
+            ${joint('hand-r',154,64,24, stack(155,62,16,2,3))}
         </svg>`;
     }
     function photoBody(slug,uid) {
@@ -96,6 +115,7 @@
             vincent: `<defs><linearGradient id="${uid}-cube" x2="1" y2="1"><stop stop-color="#c8d0fb"/><stop offset=".5" stop-color="#6560ef"/><stop offset="1" stop-color="#222537"/></linearGradient></defs><path d="m40 3 34 19-2 40-34 17L5 59 7 21Z" fill="url(#${uid}-cube)" stroke="#e6e5f4" stroke-width="2"/><path d="m7 21 32 19 35-18M39 40l-1 39" fill="none" stroke="#e6e5f4" stroke-width="2"/>`,
             odette: '<path d="M8 7h64v66H8Z" fill="#edeae4" stroke="#242426" stroke-width="2"/><path d="M17 7v66M63 7v66" stroke="#242426"/><path d="M23 18h34v44H23Z" fill="#b7c8e4"/><path d="m29 52 8-25 15 24Z" fill="#242426"/><path d="M10 15h5m-5 12h5m-5 12h5m-5 12h5m-5 12h5m50-48h5m-5 12h5m-5 12h5m-5 12h5m-5 12h5" stroke="#242426" stroke-width="4"/>',
         };
+        if (slug === 'vincent') return '<span class="crew-cube"><span class="crew-cube__box"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>';
         return `<svg viewBox="0 0 80 80" aria-hidden="true">${shapes[slug]}</svg>`;
     }
     function keyframe(index) {
@@ -115,7 +135,7 @@
             <span class="crew-piece crew-piece--paper" data-layer="paper" aria-hidden="true"></span>
             <span class="crew-piece crew-piece--type" data-layer="type" aria-hidden="true">${mark}</span>
             <span class="crew-piece crew-piece--head" data-layer="head"><img src="${slug === 'network' ? 'assets/hand-ok-filled.svg' : `assets/team/${slug}-cutout.webp`}" alt="${name}" width="480" height="560" loading="lazy"></span>
-            <span class="crew-piece crew-piece--body" aria-hidden="true">${slug === 'anne-fleur' ? drawing() : photoBody(slug,uid)}</span>
+            <span class="crew-piece crew-piece--body" aria-hidden="true">${slug === 'anne-fleur' ? drawing() : slug === 'vincent' ? cubes() : photoBody(slug,uid)}</span>
             <span class="crew-piece crew-piece--object" data-layer="object" aria-hidden="true">${prop(slug,uid)}</span>
             ${keyframe(i)}
             ${i === 1 || i === 3 ? '<span class="crew-piece crew-piece--ok" data-layer="ok" aria-hidden="true"><img src="assets/hand-ok-filled.svg" alt="" width="520" height="569" loading="lazy"></span>' : ''}

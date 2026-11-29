@@ -35,19 +35,21 @@
         if (pipeline && 'IntersectionObserver' in window) {
             // Routelijn: slingert van stap naar stap in plaats van kaarsrecht te lopen.
             const steps = [...pipeline.querySelectorAll('.home-expertise__item')];
-            pipeline.insertAdjacentHTML('beforeend', '<svg class="home-expertise__road" aria-hidden="true"><path class="home-expertise__road-line" pathLength="1"/><path class="home-expertise__road-arrow"/></svg>');
+            pipeline.insertAdjacentHTML('beforeend', '<svg class="home-expertise__road" aria-hidden="true"><path class="home-expertise__road-line" pathLength="1"/><path class="home-expertise__road-arrow"/></svg><span class="home-expertise__tag home-expertise__tag--start" aria-hidden="true">Start</span><span class="home-expertise__tag home-expertise__tag--end" aria-hidden="true">Klaar</span><span class="home-expertise__traveller" aria-hidden="true"></span>');
+            const tagStart = pipeline.querySelector('.home-expertise__tag--start'), tagEnd = pipeline.querySelector('.home-expertise__tag--end');
+            const traveller = pipeline.querySelector('.home-expertise__traveller');
             const road = pipeline.querySelector('.home-expertise__road');
             const [roadLine, roadArrow] = road.querySelectorAll('path');
             pipeline.classList.add('has-road');
             const drawRoad = () => {
-                const width = pipeline.clientWidth, height = pipeline.clientHeight, radius = 6.5;
+                const width = pipeline.clientWidth, height = pipeline.clientHeight, radius = 14;
                 if (!width || !height) return;
                 const vertical = window.matchMedia('(max-width: 720px)').matches;
-                const lanes = vertical ? [9, 31] : [74, 20];
+                const lanes = vertical ? [15, 39] : [78, 24];
                 const points = steps.map((step, index) => vertical
-                    ? [lanes[index % 2], step.offsetTop + radius + 2]
+                    ? [lanes[index % 2], step.offsetTop + radius - 4]
                     : [step.offsetLeft + radius, lanes[index % 2]]);
-                const end = vertical ? [lanes[steps.length % 2], height - 3] : [width - 3, lanes[steps.length % 2]];
+                const end = vertical ? [lanes[steps.length % 2], height - 34] : [width - 3, lanes[steps.length % 2]];
                 let d = `M${points[0][0]},${points[0][1]}`;
                 [...points.slice(1), end].forEach((point, index) => {
                     const [x0, y0] = points[index], [x1, y1] = point;
@@ -60,6 +62,9 @@
                 roadArrow.setAttribute('d', vertical
                     ? `M${end[0] - 8},${end[1] - 9} L${end[0]},${end[1]} L${end[0] + 8},${end[1] - 9}`
                     : `M${end[0] - 9},${end[1] - 8} L${end[0]},${end[1]} L${end[0] - 9},${end[1] + 8}`);
+                traveller.style.offsetPath = `path('${d}')`;
+                Object.assign(tagStart.style, vertical ? { left: '0px', top: '0px', right: 'auto' } : { left: '0px', top: `${points[0][1] - radius - 34}px`, right: 'auto' });
+                Object.assign(tagEnd.style, vertical ? { left: `${Math.max(0, end[0] - 30)}px`, top: `${height - 24}px`, right: 'auto' } : { left: 'auto', right: '0px', top: `${end[1] + 16}px` });
                 steps.forEach((step, index) => {
                     step.style.setProperty('--dot-x', `${points[index][0] - step.offsetLeft - radius}px`);
                     step.style.setProperty('--dot-y', `${points[index][1] - step.offsetTop - radius}px`);

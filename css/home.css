@@ -148,3 +148,44 @@
     .home-expertise__grid.is-pipeline.is-drawn .home-expertise__road-line { stroke-dashoffset: 0; }
     .home-expertise__grid.is-pipeline.is-drawn .home-expertise__road-arrow { opacity: 1; }
 }
+
+/* "Bekijk al het werk": zelfde maat als de andere knoppen, ook direct onder het eerste grid. */
+.home-selection__all { gap: 12px; align-items: center; margin-top: clamp(28px, 3vw, 44px); padding: 10px 18px; border-width: 1.5px; font-size: clamp(17px, 1.4vw, 21px); }
+.home-selection__all > [aria-hidden="true"] { font-size: .85em; }
+.home-selection:not(.home-selection--more) { padding-bottom: clamp(40px, 5vw, 72px); }
+
+/* Opdrachtgevers: zelfde breedte en linkerlijn als de rest van de pagina, vier gelijke kolommen. */
+.home-clients .worked-for__title, .home-clients__grid { max-width: none; margin-inline: 0; }
+.home-clients__grid { gap: clamp(20px, 2.4vw, 36px) clamp(24px, 3vw, 48px); }
+.home-clients__mark { justify-content: flex-start; }
+.home-clients__mark svg, .home-clients__mark--nieuwsuur span { width: 100%; }
+.home-clients__mark svg { transform-origin: left center; }
+.home-clients__mark--nieuwsuur span { mask-position: left center; -webkit-mask-position: left center; }
+.home-clients__mark:nth-child(n) { grid-column: auto; }
+
+/* Routelijn als reis: genummerde haltes, een start- en eindlabel en een stip die de route aflegt. */
+.home-expertise__grid.has-road .home-expertise__item::after { width: 28px; height: 28px; display: grid; place-items: center; color: var(--cream); background: var(--dark); font-size: 13px; font-weight: 700; line-height: 1; }
+.home-expertise__grid.has-road .home-expertise__item:nth-child(1)::after { content: "1"; }
+.home-expertise__grid.has-road .home-expertise__item:nth-child(2)::after { content: "2"; }
+.home-expertise__grid.has-road .home-expertise__item:nth-child(3)::after { content: "3"; }
+.home-expertise__grid.has-road .home-expertise__item:hover::after { color: var(--dark); background: var(--highlight); box-shadow: 0 0 0 2px var(--dark); }
+.home-expertise__grid.has-road .home-expertise__step { display: none; }
+.home-expertise__tag { position: absolute; z-index: 1; padding: 4px 9px; border: 1.5px solid currentColor; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
+.home-expertise__tag--end { color: var(--cream); background: var(--dark); border-color: var(--dark); }
+.home-expertise__traveller { position: absolute; top: 0; left: 0; z-index: 2; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 2px solid var(--dark); border-radius: 50%; background: var(--highlight); offset-rotate: 0deg; offset-distance: 0%; opacity: 0; pointer-events: none; }
+@media (max-width: 720px) {
+    .home-expertise__grid.has-road { padding-block: 34px 38px; }
+    .home-expertise__grid.has-road .home-expertise__item { padding-left: 64px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .home-expertise__grid.is-pipeline .home-expertise__tag { opacity: 0; transition: opacity .35s ease; }
+    .home-expertise__grid.is-pipeline .home-expertise__tag--end { transition-delay: 2.2s; }
+    .home-expertise__grid.is-pipeline.is-drawn .home-expertise__tag { opacity: 1; }
+    .home-expertise__grid.is-drawn .home-expertise__traveller { animation: expertise-travel 7s cubic-bezier(.45, 0, .55, 1) 2.4s infinite; }
+}
+@keyframes expertise-travel {
+    0% { offset-distance: 0%; opacity: 0; }
+    6% { opacity: 1; }
+    88% { opacity: 1; }
+    96%, 100% { offset-distance: 100%; opacity: 0; }
+}

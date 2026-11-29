@@ -3886,3 +3886,9 @@ body.page--studio .studio__split .studio__body p {
     white-space: nowrap;
     border: 0;
 }
+
+/* "Volgende pagina"-blok: de titel blijft groot, maar zonder schermvullende witruimte erboven en eronder. */
+.page-handoff { min-height: 0; padding-block: clamp(56px, 6vw, 96px); }
+@media (max-width: 800px) {
+    .page--home .page-handoff { min-height: 0; padding-block: 44px; }
+}

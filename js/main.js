@@ -1073,7 +1073,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderWorkGrid(bottom, gridBottom, /* skipFilter */ true);
         initScrollFade();
     } else if (gridSingle) {
-        const cases = await loadCases();
+        let cases = await loadCases();
+        if (CONFIG.mode === 'work') {
+            // Meest recente werk eerst. "Doorlopend" telt als nu; bij een reeks jaren telt het laatste.
+            const recency = c => /doorlopend/i.test(String(c.year)) ? 9999 : Math.max(0, ...(String(c.year).match(/\d{4}/g) || []).map(Number));
+            cases = cases.map((c, index) => [c, index]).sort((a, b) => recency(b[0]) - recency(a[0]) || a[1] - b[1]).map(pair => pair[0]);
+        }
         renderWorkGrid(cases, gridSingle);
         if (CONFIG.mode === 'work') {
             appendToolTiles(gridSingle);

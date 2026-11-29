@@ -60,3 +60,16 @@
 @media (prefers-reduced-motion: reduce) {
     .crew-piece, .crew-piece img { transition: none !important; animation: none !important; }
 }
+
+/* Vincent: echte 3D-kubus die ronddraait. */
+.crew-cube { display: block; width: 100%; height: 100%; container-type: size; perspective: 600px; }
+.crew-cube__box { position: absolute; top: 22cqw; left: 22cqw; width: 56cqw; height: 56cqw; transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(38deg); animation: crew-cube-spin 9s linear infinite; }
+.crew-cube__box i { position: absolute; inset: 0; border: 1.5px solid #242426; }
+.crew-cube__box i:nth-child(1) { background: #6560ef; transform: translateZ(28cqw); }
+.crew-cube__box i:nth-child(2) { background: #34309c; transform: rotateY(90deg) translateZ(28cqw); }
+.crew-cube__box i:nth-child(3) { background: #6560ef; transform: rotateY(180deg) translateZ(28cqw); }
+.crew-cube__box i:nth-child(4) { background: #34309c; transform: rotateY(-90deg) translateZ(28cqw); }
+.crew-cube__box i:nth-child(5) { background: #c8d0fb; transform: rotateX(90deg) translateZ(28cqw); }
+.crew-cube__box i:nth-child(6) { background: #222537; transform: rotateX(-90deg) translateZ(28cqw); }
+@keyframes crew-cube-spin { to { transform: rotateX(-24deg) rotateY(398deg); } }
+@media (prefers-reduced-motion: reduce) { .crew-cube__box { animation: none; } }

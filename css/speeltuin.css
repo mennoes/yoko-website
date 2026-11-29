@@ -103,3 +103,29 @@
 .pg-dialog__dots button:hover { opacity: .6; }
 .pg-dialog__dots button[aria-current="true"] { opacity: 1; transform: scale(1.25); }
 .pg-dialog__count { margin-left: auto; font-size: 15px; opacity: .65; font-variant-numeric: tabular-nums; }
+
+/* Doorgang van Werk naar de Speeltuin: het werk drijft al voorbij in kolommen, als voorproef van het canvas.
+   Scroll je door, dan komt het dichterbij; bij het openen vult het werk het scherm. */
+.page-handoff--playground { --handoff-progress: 0; min-height: min(80svh, 780px); overflow: hidden; isolation: isolate; }
+.page-handoff--playground > :not(.handoff-tiles) { position: relative; z-index: 2; transition: opacity .3s ease, transform .5s cubic-bezier(.3, .7, .2, 1); }
+.handoff-tiles { position: absolute; z-index: 1; top: -30%; bottom: -30%; right: calc(var(--pad-x) * .4); width: min(47%, 820px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); transform: rotate(-7deg) scale(calc(1 + var(--handoff-progress) * .14)); transform-origin: 50% 50%; transition: transform .6s cubic-bezier(.3, .7, .2, 1); pointer-events: none; }
+.handoff-tiles__col { display: flex; flex-direction: column; animation: handoff-drift 44s linear infinite; will-change: transform; }
+.handoff-tiles__col:nth-child(2) { animation-duration: 58s; animation-direction: reverse; }
+.handoff-tiles__col:nth-child(3) { animation-duration: 50s; }
+.handoff-tiles__col img { display: block; width: 100%; height: auto; margin-bottom: clamp(10px, 1.2vw, 18px); background: rgba(0, 0, 0, .08); box-shadow: 0 10px 28px rgba(0, 0, 0, .14); }
+@keyframes handoff-drift { to { transform: translateY(-50%); } }
+.page-handoff--playground.is-armed .handoff-tiles__col { animation-duration: 20s; }
+/* Openen: het werk komt naar je toe en vult het beeld, de tekst wijkt. */
+.page-handoff--playground.is-entering .handoff-tiles { transform: rotate(0deg) scale(2.6); transition-duration: .55s; }
+.page-handoff--playground.is-entering > :not(.handoff-tiles) { opacity: 0; transform: translateX(-40px); }
+.page-handoff--playground::after { content: ""; position: fixed; inset: 0; z-index: 2000; background: var(--cream); opacity: 0; pointer-events: none; transition: opacity .3s ease .28s; }
+.page-handoff--playground.is-entering::after { opacity: 1; }
+@media (max-width: 760px) {
+    /* Smal scherm: tekst boven, het werk drijft eronder voorbij. */
+    .page-handoff--playground { min-height: 74svh; justify-content: flex-start; }
+    .handoff-tiles { top: 50%; bottom: -60%; left: -12%; right: -12%; width: auto; transform-origin: 50% 0; overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .handoff-tiles__col { animation: none; }
+    .handoff-tiles, .page-handoff--playground::after { transition: none; }
+}

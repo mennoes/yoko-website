@@ -990,8 +990,31 @@ function initScrollHandoff() {
         if (!destination || navigating) return;
         navigating = true;
         handoff.classList.add('is-entering');
-        window.location.href = destination;
+        // De doorgang naar de Speeltuin speelt eerst zijn overgang af.
+        const animated = handoff.classList.contains('page-handoff--playground')
+            && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        setTimeout(() => { window.location.href = destination; }, animated ? 620 : 0);
     };
+
+    if (handoff.classList.contains('page-handoff--playground')) {
+        // Voorproef van het canvas: posters van het losse werk, in drie kolommen die langzaam voorbij drijven.
+        const tiles = handoff.querySelector('.handoff-tiles');
+        const work = Array.isArray(window.YOKO_SPEELTUIN) ? window.YOKO_SPEELTUIN.filter(item => item.poster) : [];
+        if (tiles && work.length) {
+            const columns = [[], [], []];
+            work.forEach((item, index) => columns[index % 3].push(item));
+            tiles.innerHTML = columns.map(column => {
+                const images = column.map(item => `<img src="${item.poster}" alt="" width="${item.w}" height="${item.h}" loading="lazy" decoding="async">`).join('');
+                return `<span class="handoff-tiles__col">${images}${images}</span>`;   // dubbel, zodat de lus naadloos is
+            }).join('');
+        }
+        handoff.addEventListener('click', event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
+            event.preventDefault();
+            enterNextPage();
+        });
+        window.addEventListener('pageshow', () => { navigating = false; handoff.classList.remove('is-entering'); });
+    }
 
     const atHandoffStop = () => {
         if (handoff.classList.contains('case-next')) {
@@ -1018,6 +1041,7 @@ function initScrollHandoff() {
         if (Date.now() - bottomSince < 350) return;
 
         wheelDistance += event.deltaY;
+        handoff.style.setProperty('--handoff-progress', Math.min(1, wheelDistance / 180).toFixed(2));
         if (wheelDistance >= 180) {
             enterNextPage();
         }

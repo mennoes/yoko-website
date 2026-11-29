@@ -322,6 +322,7 @@
             margin: 0 auto;
         }
     </style>
+    <link rel="stylesheet" href="css/greenpeace.css?v=1">
 </head>
 <body class="page--case page--greenpeace">
 
@@ -345,14 +346,19 @@
     </section>
 
     <main style="--case-accent:#00553C">
-    <section class="case-narrative__intro">
-        <div class="case-narrative__intro-inner js-fade">
-            <h2 class="case-narrative__title">Complexe onderwerpen helder uitgelegd</h2>
-            <p class="case-narrative__lead">Voor Greenpeace maken we campagnes die uitleggen hoe het zit, in plaats van alleen te roepen dat het misgaat.</p>
-            <div class="case-narrative__intro-copy">
-                <p>We duiken in het onderzoek, kiezen wat ertoe doet, schrijven het verhaal samen met Greenpeace en vinden de beelden die het laten blijven hangen.</p>
-            </div>
+    <section class="gp-case-intro">
+        <div class="gp-case-intro__copy js-fade">
+            <p class="gp-kicker">Greenpeace</p>
+            <h1>Complexe onderwerpen helder uitgelegd</h1>
+            <p>Voor Greenpeace maken we campagnes die uitleggen hoe het zit, in plaats van alleen te roepen dat het misgaat.</p>
+            <p>We duiken in het onderzoek, kiezen wat ertoe doet, schrijven het verhaal samen met Greenpeace en vinden de beelden die het laten blijven hangen.</p>
         </div>
+        <figure class="gp-film js-fade" id="pfas">
+            <video controls playsinline preload="none" poster="assets/cases/greenpeace/pfas/poster.webp" aria-label="Greenpeace PFAS — volledige film zonder ondertitels">
+                <source src="assets/cases/greenpeace/pfas/film.mp4?v=2" type="video/mp4">
+            </video>
+            <figcaption><strong>PFAS</strong> — Wat is PFAS en waarom is het een probleem? Voor Greenpeace brengen we het verhaal in beeld met vormgeving en animatie.</figcaption>
+        </figure>
     </section>
 
     <section class="case-narrative__section case-narrative__section--accent">
@@ -365,12 +371,28 @@
         </div>
     </section>
 
+    <section class="gp-gallery" aria-label="Beeldtaal uit de PFAS-film">
+        <figure class="js-fade"><img src="assets/cases/greenpeace/gallery/pfas-collage.webp" alt="PFAS — collage, rastertextuur en typografie uit de animatie" width="1600" height="900" loading="lazy"></figure>
+        <figure class="js-fade"><img src="assets/cases/greenpeace/gallery/pfas-water.webp" alt="PFAS — water en vervuiling verbeeld in mixed media" width="1600" height="900" loading="lazy"></figure>
+    </section>
+
     <section class="case-narrative__section">
         <div class="case-narrative__inner js-fade">
             <h2 class="case-narrative__label">Ons inzicht</h2>
             <div class="case-narrative__copy">
                 <p>Meer informatie maakt een verhaal niet duidelijker. Wij zoeken in alle research de lijn die iemand nodig heeft: wat moet je weten, wat kan weg en welk beeld laat het kwartje vallen?</p><p>Zo wordt een abstract kantelpunt een begrijpelijk en urgent verhaal.</p>
             </div>
+        </div>
+    </section>
+
+    <section class="gp-feature-film">
+        <div class="js-fade"><div class="yt-embed js-yt" data-id="pqdlJDh1NCI" role="button" tabindex="0" aria-label="Speel Tipping point af">
+    <img class="yt-embed__thumb" src="assets/cases/greenpeace/tippingpoint-still.png" alt="Tipping point — filmstill" loading="lazy">
+    <span class="yt-embed__play" aria-hidden="true"></span>
+</div></div>
+        <div class="gp-feature-film__copy js-fade">
+            <h3>Tipping point</h3>
+            <p>Ontbossing van het Amazonewoud; we gaan te ver en bereiken een onherstelbaar kantelpunt.</p>
         </div>
     </section>
 
@@ -383,89 +405,55 @@
         </div>
     </section>
 
+    <section class="gp-process" aria-label="Van studiotafel en greenscreen naar de uiteindelijke collage">
+        <figure class="js-fade">
+            <video class="gp-process__video" data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/greenpeace/gallery/making-of.webp" aria-label="Maakproces op de studiotafel">
+                <source data-src="assets/cases/greenpeace/gallery/making-of.mp4" type="video/mp4">
+            </video>
+            <figcaption>Op de studiotafel — gefilmde elementen voor de collage.</figcaption>
+        </figure>
+        <figure class="js-fade">
+            <div class="gp-process__swap" tabindex="0" role="img" aria-label="Van greenscreen naar collage — beweeg over het beeld of gebruik het toetsenbord om het resultaat te zien">
+                <img src="assets/cases/greenpeace/voeten-af.png" alt="" loading="lazy">
+                <img src="assets/cases/greenpeace/voeten-erin.png" alt="" loading="lazy">
+            </div>
+            <figcaption>Van greenscreen naar collage. Beweeg over het beeld om te wisselen.</figcaption>
+        </figure>
+    </section>
+
     <section class="case-narrative__section">
         <div class="case-narrative__inner js-fade">
             <h2 class="case-narrative__label">Wat we maakten</h2>
             <div class="case-narrative__copy">
-                <p>We gebruikten die aanpak voor losse campagnes over <strong>het tipping point van het Amazonewoud, Rabobank en diepzeemijnbouw.</strong></p>
+                <p>We gebruikten die aanpak voor losse campagnes over <strong>PFAS, het tipping point van het Amazonewoud, Rabobank en diepzeemijnbouw.</strong></p>
                 <p>Elke productie bestaat uit een lange video voor de campagnepagina en kortere versies voor social en andere kanalen.</p>
             </div>
         </div>
     </section>
 
-    <!-- SERIE -->
-    <section class="gp-section">
-        <div class="gp-videos">
-
-            <div class="gp-video-row js-fade" id="pfas">
-                <div class="gp-video-row__text">
-                    <p class="gp-video__num">Nieuw werk</p>
-                    <h3 class="gp-video__title">PFAS</h3>
-                    <p class="gp-video__body">Wat is PFAS en waarom is het een probleem? Voor Greenpeace brengen we het verhaal in beeld met vormgeving en animatie.</p>
-                </div>
-                <video controls playsinline preload="none" poster="assets/cases/greenpeace/pfas/poster.webp" style="display:block;width:100%;aspect-ratio:16/9;background:#edeae4;border-radius:6px;" aria-label="Greenpeace PFAS — volledige film">
-                    <source src="assets/cases/greenpeace/pfas/film.mp4?v=2" type="video/mp4">
-                </video>
-            </div>
-
-            <div class="gp-video-row js-fade">
-                <div class="gp-video-row__text">
-                    <p class="gp-video__num">01</p>
-                    <h3 class="gp-video__title">Tipping point</h3>
-                    <p class="gp-video__body">Ontbossing van het Amazonewoud; we gaan te ver en bereiken een onherstelbaar kantelpunt.</p>
-                </div>
-                <div class="gp-video-media">
-                    <div class="yt-embed js-yt" data-id="pqdlJDh1NCI" role="button" tabindex="0" aria-label="Speel Tipping point video af">
-                        <img class="yt-embed__thumb" src="https://i.ytimg.com/vi/pqdlJDh1NCI/maxresdefault.jpg" alt="Tipping point videothumbnail" onerror="this.src='https://i.ytimg.com/vi/pqdlJDh1NCI/hqdefault.jpg'">
-                        <span class="yt-embed__play" aria-hidden="true"></span>
-                    </div>
-                    <img class="gp-video-media__overlay" src="assets/cases/greenpeace/forest-overlay.png" alt="" aria-hidden="true">
-                </div>
-            </div>
-
-            <div class="gp-video-row gp-video-row--flip js-fade">
-                <div class="gp-video-row__text">
-                    <p class="gp-video__num">02</p>
-                    <h3 class="gp-video__title">Rabobank</h3>
-                    <p class="gp-video__body">De bank heeft boeren jarenlang aangemoedigd tot schaalvergroting. Zadelde ze op met torenhoge leningen en liet ze vervolgens zitten met de schuld. De winst voor de bank, de rekening voor de boer en het klimaat.</p>
-                </div>
-                <div class="yt-embed js-yt" data-id="-fXRgGsRwj0" role="button" tabindex="0" aria-label="Speel Rabobank video af">
-                    <img class="yt-embed__thumb" src="https://i.ytimg.com/vi/-fXRgGsRwj0/maxresdefault.jpg" alt="Rabobank videothumbnail" onerror="this.src='https://i.ytimg.com/vi/-fXRgGsRwj0/hqdefault.jpg'">
-                    <span class="yt-embed__play" aria-hidden="true"></span>
-                </div>
-            </div>
-
-            <div class="gp-video-row js-fade">
-                <div class="gp-video-row__text">
-                    <p class="gp-video__num">03</p>
-                    <h3 class="gp-video__title">Diepzeemijnbouw</h3>
-                    <p class="gp-video__body">De dreiging van mijnbouw in de diepzee. Wat staat er op het spel in een gebied dat we nauwelijks kennen. Inzicht in een onderwerp dat bij veel mensen onder de radar blijft.</p>
-                </div>
-                <div class="yt-embed js-yt" data-id="lpmsgrXKJ7o" role="button" tabindex="0" aria-label="Speel Diepzeemijnbouw video af">
-                    <img class="yt-embed__thumb" src="https://i.ytimg.com/vi/lpmsgrXKJ7o/maxresdefault.jpg" alt="Diepzeemijnbouw videothumbnail" onerror="this.src='https://i.ytimg.com/vi/lpmsgrXKJ7o/hqdefault.jpg'">
-                    <span class="yt-embed__play" aria-hidden="true"></span>
-                </div>
-            </div>
-
-        </div>
+    <section class="gp-film-pair" aria-label="Meer films voor Greenpeace">
+        <article class="js-fade">
+            <div class="yt-embed js-yt" data-id="-fXRgGsRwj0" role="button" tabindex="0" aria-label="Speel Rabobank af">
+    <img class="yt-embed__thumb" src="https://i.ytimg.com/vi/-fXRgGsRwj0/maxresdefault.jpg" alt="Rabobank — filmstill" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/-fXRgGsRwj0/hqdefault.jpg'">
+    <span class="yt-embed__play" aria-hidden="true"></span>
+</div>
+            <h3>Rabobank</h3>
+            <p>De bank heeft boeren jarenlang aangemoedigd tot schaalvergroting. Zadelde ze op met torenhoge leningen en liet ze vervolgens zitten met de schuld. De winst voor de bank, de rekening voor de boer en het klimaat.</p>
+        </article>
+        <article class="js-fade">
+            <div class="yt-embed js-yt" data-id="lpmsgrXKJ7o" role="button" tabindex="0" aria-label="Speel Diepzeemijnbouw af">
+    <img class="yt-embed__thumb" src="https://i.ytimg.com/vi/lpmsgrXKJ7o/maxresdefault.jpg" alt="Diepzeemijnbouw — filmstill" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/lpmsgrXKJ7o/hqdefault.jpg'">
+    <span class="yt-embed__play" aria-hidden="true"></span>
+</div>
+            <h3>Diepzeemijnbouw</h3>
+            <p>De dreiging van mijnbouw in de diepzee. Wat staat er op het spel in een gebied dat we nauwelijks kennen. Inzicht in een onderwerp dat bij veel mensen onder de radar blijft.</p>
+        </article>
     </section>
 
-
-    <!-- MAKING OF -->
-    <section class="gp-making js-fade" aria-label="Making of">
-        <div class="gp-voeten" role="img" aria-label="Voeten op green screen, bij hover geplakt in de collage">
-            <img class="gp-voeten__af" src="assets/cases/greenpeace/voeten-af.png" alt="">
-            <img class="gp-voeten__erin" src="assets/cases/greenpeace/voeten-erin.png" alt="">
-        </div>
-        <figure class="gp-post gp-post--gif">
-            <img src="assets/cases/greenpeace/making-off.gif" alt="Making off — knutselwerk op de studiotafel">
-        </figure>
-        <figure class="gp-post gp-post--still">
-            <img src="assets/cases/greenpeace/tippingpoint-still.png" alt="Still uit Tipping point master">
-        </figure>
-        <figure class="gp-post gp-post--vissen">
-            <img src="assets/cases/greenpeace/vissen.png" alt="Vissen — visueel element uit de serie">
-        </figure>
+    <section class="gp-gallery gp-gallery--squares" aria-label="Ontwerpdetails uit Tipping point">
+        <figure class="js-fade"><img src="assets/cases/greenpeace/gallery/tippingpoint-1.webp" alt="Een molen van bos en een wereldbol — visuele metafoor uit Tipping point" width="1200" height="1200" loading="lazy"></figure>
+        <figure class="js-fade"><img src="assets/cases/greenpeace/gallery/tippingpoint-2.webp" alt="Archiefbeeld van een bosbrand verwerkt in een gelaagde collage" width="1200" height="1200" loading="lazy"></figure>
+        <figure class="js-fade"><img src="assets/cases/greenpeace/gallery/tippingpoint-3.webp" alt="Uitgeknipte handen tegen een groene zon — detail uit Tipping point" width="1200" height="1200" loading="lazy"></figure>
     </section>
 
     <section class="case-narrative__section case-narrative__section--accent">
@@ -476,7 +464,6 @@
             </div>
         </div>
     </section>
-
     </main>
 
     <!-- NEXT -->

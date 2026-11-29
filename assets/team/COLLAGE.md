@@ -11,3 +11,14 @@ Object-sheet prompt:
 > Four separate photographic cutout groups on a transparent 2×2 sheet: chrome robotic hand with circuit board and cable; pencil, film strip and torn paper; chrome sphere, cobalt glass cube and halftone paper; steel scissors, masking tape and violet torn paper. Adult editorial magazine collage, real material textures, no cartoons, icons, faces, bodies or drawn limbs.
 
 Published assets: `*-cutout.webp` and `*-objects.webp`. Original generated PNGs remain in the Codex generated-images folder. Hover/tap assembly is implemented in `css/home.css` and `js/home.js`.
+
+## Character bodies
+
+The existing head assets are unchanged. Each body was generated separately with the built-in image tool on a transparent background, with no head or face, then compressed to `*-body.webp`.
+
+Shared prompt: single headless adult-proportioned full body from neckline to both soles, both complete arms and legs, front facing, transparent alpha background, no backdrop, floor, text, logos or extra props. The existing photographic head is added in code.
+
+- Menno: photographic industrial robot body, weathered brushed steel, chrome joints, green circuit boards and cables, not a cute toy.
+- Anne-Fleur: sophisticated editorial ink-and-pencil body, expressive hand-drawn contours, muted violet top and dark wide trousers, not a children's cartoon.
+- Vincent: high-end sculptural 3D body, polished silver, translucent cobalt glass, matte lilac, geometric volumes and articulated joints.
+- Odette: real-photo magazine collage body, cobalt work jacket, photographic arms, dark trousers and shoes, tactile cut edges. The motion is applied in CSS, not baked into the head image.

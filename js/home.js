@@ -38,12 +38,12 @@
         { slug: 'odette', name: 'Odette', role: 'Ontwerp & animatie', mark: 'Aa' },
     ];
     function person(item) {
-        return `<article class="crew-person">
+        return `<article class="crew-person crew-person--${item.slug}">
             <button class="crew-person__stage" type="button" aria-label="Breng de fotocollage van ${item.name} bij elkaar" aria-pressed="false">
                 <span class="crew-piece crew-piece--paper" aria-hidden="true"></span>
                 <span class="crew-piece crew-piece--type" aria-hidden="true">${item.mark}</span>
                 <span class="crew-piece crew-piece--head"><img src="assets/team/${item.slug}-cutout.webp" alt="${item.name}" width="480" height="560" loading="lazy"></span>
-                <span class="crew-piece crew-piece--objects" aria-hidden="true"><img src="assets/team/${item.slug}-objects.webp" alt="" width="600" height="600" loading="lazy"></span>
+                <span class="crew-piece crew-piece--body" aria-hidden="true"><img src="assets/team/${item.slug}-body.webp" alt="" width="500" height="900" loading="lazy"></span>
             </button>
             <div class="crew-person__caption"><h3>${item.name}</h3><p>${item.role}</p></div>
         </article>`;

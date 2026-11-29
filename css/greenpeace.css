@@ -1,0 +1,57 @@
+/* Greenpeace: image-led case, compact editorial text. */
+.page--greenpeace { --case-hero-height: clamp(280px, 44svh, 560px); }
+.gp-case-intro { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(28px, 5vw, 80px); padding: clamp(36px, 4.5vw, 68px) var(--pad-x); align-items: start; }
+.gp-case-intro__copy { max-width: 43ch; }
+.gp-kicker { font-size: 14px; font-weight: 700; margin-bottom: 18px; }
+.gp-case-intro h1 { font-size: clamp(30px, 3vw, 44px); line-height: 1.06; letter-spacing: -.035em; margin: 0 0 24px; }
+.gp-case-intro__copy > p:not(.gp-kicker) { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; margin-top: 18px; }
+.gp-film { min-width: 0; }
+.gp-film video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #d6d2ca; }
+.gp-film figcaption, .gp-gallery figcaption, .gp-process figcaption { font-size: 14px; line-height: 1.35; margin-top: 12px; }
+.gp-film figcaption strong { font-weight: 700; }
+.page--greenpeace .case-narrative__section { padding: clamp(32px, 4vw, 60px) var(--pad-x); min-height: 0; }
+.page--greenpeace .case-narrative__inner { grid-template-columns: minmax(160px, .45fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
+.page--greenpeace .case-narrative__label { font-size: clamp(22px, 2vw, 30px); line-height: 1.12; letter-spacing: -.025em; max-width: 22ch; }
+.page--greenpeace .case-narrative__copy { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; max-width: 65ch; }
+.page--greenpeace .case-narrative__copy p + p { margin-top: .85em; }
+.gp-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); padding: 0 var(--pad-x) clamp(32px, 4vw, 60px); }
+.gp-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.gp-gallery--squares { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gp-gallery--squares img { aspect-ratio: 1; }
+.gp-feature-film { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .5fr); gap: clamp(24px, 4vw, 60px); align-items: center; padding: 0 var(--pad-x) clamp(36px, 5vw, 72px); }
+.gp-feature-film .yt-embed { border-radius: 0; }
+.gp-feature-film h3, .gp-film-pair h3 { font-size: clamp(23px, 2.3vw, 34px); line-height: 1.1; margin-bottom: 12px; letter-spacing: -.025em; }
+.gp-feature-film p, .gp-film-pair p { font-size: clamp(16px, 1.2vw, 19px); line-height: 1.45; max-width: 48ch; }
+.gp-process { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); padding: clamp(24px, 3vw, 44px) var(--pad-x); background: #00553c; color: var(--cream); }
+.gp-process figure { min-width: 0; }
+.gp-process__video, .gp-process__swap { display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #063e30; }
+.gp-process__video { object-fit: cover; }
+.gp-process__swap { position: relative; }
+.gp-process__swap img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gp-process__swap img:last-child { opacity: 0; transition: opacity .4s ease; }
+.gp-process__swap:is(:hover, :focus-visible) img:last-child { opacity: 1; }
+.gp-process__swap:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+.gp-film-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px); padding: 0 var(--pad-x) clamp(32px, 4vw, 60px); }
+.gp-film-pair .yt-embed { border-radius: 0; margin-bottom: 18px; }
+.page--greenpeace .yt-embed__play { width: 64px; height: 64px; }
+.page--greenpeace .yt-embed__play::before { border-width: 10px 0 10px 17px; }
+@media (max-width: 800px) {
+    .page--greenpeace { --case-hero-height: clamp(260px, 40svh, 430px); }
+    .gp-case-intro { grid-template-columns: 1fr; gap: 28px; }
+    .gp-case-intro__copy { max-width: 52ch; }
+    .gp-case-intro h1 { max-width: 25ch; }
+    .page--greenpeace .case-narrative__inner { grid-template-columns: 1fr; gap: 16px; }
+    .gp-feature-film { grid-template-columns: 1fr; }
+    .gp-feature-film__copy { max-width: 52ch; }
+}
+@media (max-width: 560px) {
+    .gp-gallery { grid-template-columns: 1fr; gap: 14px; }
+    .gp-gallery--squares { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gp-gallery--squares figure:last-child { grid-column: 1 / -1; }
+    .gp-gallery--squares figure:last-child img { aspect-ratio: 16 / 10; }
+    .gp-process, .gp-film-pair { grid-template-columns: 1fr; gap: 28px; }
+    .page--greenpeace .case-narrative__copy { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .gp-process__swap img:last-child { transition: none; }
+}

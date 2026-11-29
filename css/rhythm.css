@@ -30,12 +30,12 @@ body[class] :is(.case-narrative__title, .gp-case-intro h1) {
 /* Comparable section headings, including case chapters and the shared footer. */
 body[class] :is(
     .home-section-label, .home-selection__heading, .home-crew__title,
-    .worked-for__title, .studio__h2, .collab__section > h2,
+    .studio__h2, .collab__section > h2,
     .collab-more h2, .case-narrative__label, .sas-section-heading h2,
     .gp-project h2, .gp-feature-film h2, .af-season__title,
     .af-awards__title, .uvn-overview-head__title, .uvn-services h2,
     .uvn-deliverables-heading h2, .zin-choices__copy h2,
-    .tool-entry__name, .tools-cta__title, .footer__title,
+    .tool-entry__name, .tools-cta__title,
     .footer__team-title, .footer__quick-contact h2
 ) {
     font-size: var(--yoko-title-section);
@@ -92,3 +92,21 @@ body[class] .about-intro + .studio { padding-top: 0; }
 body[class] .collab__hero { padding-bottom: var(--yoko-space-heading); }
 body[class] .collab > .studio { padding-top: var(--yoko-space-tight); }
 body[class] .collab__hero-copy { margin-top: var(--yoko-space-heading); }
+
+/* Closing sections on dark (clients and the shared footer) are the page's sign-off:
+   they keep a larger display size and more air than ordinary section headings. */
+:root { --yoko-title-closing: clamp(36px, 4.2vw, 64px); }
+body[class] :is(.worked-for__title, .footer__title) {
+    font-size: var(--yoko-title-closing);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.035em;
+}
+body[class] .worked-for__title { margin-bottom: clamp(28px, 3.4vw, 52px); }
+/* Both footer columns start at the same height and read from the left. */
+body[class] .footer__cols > :is(.footer__team, .footer__contact) {
+    gap: clamp(26px, 2.8vw, 44px);
+    align-items: flex-start;
+    text-align: left;
+}
+body[class] .footer__cols > .footer__team .footer__photos { margin-inline: 0; }

@@ -88,3 +88,12 @@
 .collab__section--process .collab-step { border-color: rgba(32, 32, 32, .22); }
 .collab__section--process .collab-step > span { opacity: .6; }
 .collab__section--process .collab-step p, body.page--studio .collab__section--process .collab-step p { color: var(--dark); }
+
+/* Introtekst over de volle kolombreedte: minder regels, dus minder hoog. */
+.collab .collab__hero-copy, .collab .collab__hero-copy p { max-width: none; }
+@media (min-width: 961px) {
+    .collab .collab__hero { grid-template-columns: minmax(0, 1.1fr) minmax(340px, .9fr); align-items: center; }
+}
+/* Eén zin die de drie diensten samenvat, boven de kaarten. */
+body[class] .studio__lead { color: var(--dark); max-width: 46ch; margin: 0 0 clamp(24px, 3vw, 44px); font-size: clamp(21px, 1.9vw, 30px); line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
+.studio__block--wide .studio__h2 { margin-bottom: clamp(12px, 1.4vw, 20px); }

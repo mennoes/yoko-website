@@ -104,29 +104,33 @@
 .home-selection__all > [aria-hidden="true"] { font-size: .85em; }
 .home-selection:not(.home-selection--more) { padding-bottom: clamp(40px, 5vw, 72px); }
 
-/* Opdrachtgevers: zes per rij over de volle paginabreedte. Het eerste logo lijnt links uit,
-   het laatste rechts, de rest staat gecentreerd in gelijke kolommen. Elk logo krijgt een
-   eigen breedte (--w) zodat ze optisch even zwaar zijn. */
+/* Opdrachtgevers: vier per rij, elk logo gecentreerd in zijn kolom. Elk logo krijgt een eigen
+   breedte (--w) zodat ze optisch even zwaar zijn. */
 .home-clients .worked-for__title, .home-clients__grid { max-width: none; margin-inline: 0; }
-.home-clients__grid { --logo-scale: 1; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 56px) clamp(16px, 2vw, 32px); }
-.home-clients__mark { justify-content: center; height: 72px; }
+.home-clients__grid { --logo-scale: 1.15; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 56px) clamp(16px, 2vw, 32px); }
+.home-clients__mark { justify-content: center; height: 84px; transition: opacity .25s ease; }
 .home-clients__mark:nth-child(n) { grid-column: auto; }
 .home-clients__mark svg { width: calc(var(--w) * var(--logo-scale)); max-width: 100%; height: auto; aspect-ratio: var(--r); transform-origin: center; }
 .home-clients__mark--nieuwsuur span { width: calc(168px * var(--logo-scale)); max-width: 100%; height: auto; aspect-ratio: 183.679 / 47.027; mask-position: center; -webkit-mask-position: center; }
 .home-clients__mark--omdenken img { width: calc(62px * var(--logo-scale)); height: auto; aspect-ratio: 1; }
-@media (min-width: 1001px) {
-    .home-clients__mark:nth-child(6n + 1) { justify-content: flex-start; }
-    .home-clients__mark:nth-child(6n) { justify-content: flex-end; }
-    .home-clients__mark:nth-child(6n + 1) svg { transform-origin: left center; }
-    .home-clients__mark:nth-child(6n) svg { transform-origin: right center; }
-}
-@media (max-width: 1000px) {
-    .home-clients__grid { --logo-scale: .9; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
 @media (max-width: 720px) {
     .home-clients__grid { --logo-scale: .8; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 16px; }
     .home-clients__mark { height: 60px; }
 }
+/* Hover: het logo onder de muis beweegt, de rest wijkt. Vier bewegingen wisselen elkaar af. */
+@media (hover: hover) {
+    .home-clients__grid:hover .home-clients__mark:not(:hover) { opacity: .4; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .home-clients__mark:hover { animation: logo-jump .7s cubic-bezier(.3, 1.5, .5, 1); }
+    .home-clients__mark:nth-child(4n + 2):hover { animation: logo-wiggle .7s ease-in-out; }
+    .home-clients__mark:nth-child(4n + 3):hover { animation: logo-pop .6s cubic-bezier(.3, 1.6, .5, 1); }
+    .home-clients__mark:nth-child(4n):hover { animation: logo-tilt .8s cubic-bezier(.3, 1.4, .5, 1); }
+}
+@keyframes logo-jump { 0% { transform: none; } 30% { transform: translateY(-14px) scale(1.04, .96); } 55% { transform: translateY(0) scale(.97, 1.05); } 75% { transform: translateY(-5px); } 100% { transform: none; } }
+@keyframes logo-wiggle { 0%, 100% { transform: none; } 20% { transform: rotate(-7deg); } 40% { transform: rotate(6deg); } 60% { transform: rotate(-4deg); } 80% { transform: rotate(2deg); } }
+@keyframes logo-pop { 0% { transform: none; } 40% { transform: scale(1.18); } 70% { transform: scale(.95); } 100% { transform: none; } }
+@keyframes logo-tilt { 0% { transform: perspective(500px) rotateY(0); } 50% { transform: perspective(500px) rotateY(180deg) scale(1.06); } 100% { transform: perspective(500px) rotateY(360deg); } }
 
 /* Wat we doen: drie fasen, getoond met echt werk voor één klant. Pijlen maken er één lijn van. */
 .home-expertise__header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; margin-bottom: clamp(20px, 2vw, 28px); }

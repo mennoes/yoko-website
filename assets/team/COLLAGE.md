@@ -10,7 +10,13 @@ Object-sheet prompt:
 
 > Four separate photographic cutout groups on a transparent 2×2 sheet: chrome robotic hand with circuit board and cable; pencil, film strip and torn paper; chrome sphere, cobalt glass cube and halftone paper; steel scissors, masking tape and violet torn paper. Adult editorial magazine collage, real material textures, no cartoons, icons, faces, bodies or drawn limbs.
 
-Published assets: `*-cutout.webp`, `*-body.webp` and the earlier `*-objects.webp`. Original generated PNGs remain in the Codex generated-images folder. The shared character component is implemented in `css/team.css` and `js/team.js`, and appears on Home and About. Heads and small bodies stay connected; hovering, keyboard focus or tapping animates the pose. Anne-Fleur and Odette use the original Yoko OK-hand SVG as a gesture.
+Published assets: `*-cutout.webp`, `*-body.webp` and the earlier `*-objects.webp`. Original generated PNGs remain in the Codex generated-images folder. The shared character component is implemented in `css/team.css` and `js/team-puppets.js`, and appears on Home and About. Anne-Fleur and Odette use the original Yoko OK-hand SVG as a gesture.
+
+## Articulated cutouts
+
+Bodies are now seven independently animated pieces: torso, upper arms, forearms/hands and legs. Inline SVG clipping reuses the transparent photographic source without additional downloads. Anne-Fleur instead has actual hand-authored SVG ink linework (including folds and hatching), with no photographic body. Extra chip, pencil, cube and film-strip cutouts move independently. The original head images are unchanged; their image planes tilt in perspective toward the pointer, not reconstructed 3D faces.
+
+Each character has different spring stiffness, damping, phase and speed: stepped robotic response for Menno, fluid drawing for Anne-Fleur, slower depth/parallax for Vincent, more energetic counter-motion for Odette. Pointer position controls the individual pieces; keyboard focus and tapping can also animate a pose. Animation stops offscreen and respects reduced motion.
 
 ## Character bodies
 

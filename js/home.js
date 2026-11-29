@@ -6,11 +6,7 @@
         sas: { thumbnail: 'assets/cases/sas/animation-04.webp', summary: 'Van wetenschappelijk onderzoek naar een eigen beeldtaal.' },
         'universiteit-van-nederland': { summary: 'Al tien jaar vaste visuele partner.' },
         polarsteps: { summary: 'Een reisidentiteit die beweegt.' },
-        // These older cases have stills but no published preview export yet.
-        insify: { video_preview: null },
-        'zomerschool-vrt': { video_preview: null },
-        dikpijps: { video_preview: null },
-        knrm: { video_preview: null },
+        'kinderen-voor-kinderen': { client: 'Kinderen voor Kinderen', summary: 'Een speelse visuele wereld voor BNNVARA.' },
     };
     function card(project) {
         const item = { ...project, ...overrides[project.slug] };
@@ -23,22 +19,14 @@
             <span class="home-case__caption"><strong>${escape(item.client || item.title)}</strong>${item.summary ? ` — ${escape(item.summary)}` : ''}</span>
         </a>`;
     }
-    function shuffle(items) {
-        const result = [...items];
-        for (let i = result.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [result[i], result[j]] = [result[j], result[i]];
-        }
-        return result;
-    }
     document.addEventListener('DOMContentLoaded', async () => {
         const projects = await loadCases();
         const leadSlugs = ['greenpeace', 'sas', 'polarsteps', 'universiteit-van-nederland'];
         const lead = leadSlugs.map(slug => projects.find(item => item.slug === slug)).filter(Boolean);
-        const remaining = shuffle(projects.filter(item => !leadSlugs.includes(item.slug)));
+        const moreSlugs = ['afhaalchinees', 'zin-in-morgen', 'rewind', 'kinderen-voor-kinderen'];
+        const remaining = moreSlugs.map(slug => projects.find(item => item.slug === slug)).filter(Boolean);
         document.querySelector('#home-selected-grid').innerHTML = lead.map(card).join('');
-        // All remaining cases can appear here; show four per visit to keep the page compact.
-        document.querySelector('#home-more-grid').innerHTML = remaining.slice(0, 4).map(card).join('');
+        document.querySelector('#home-more-grid').innerHTML = remaining.map(card).join('');
         document.querySelectorAll('.home-case video').forEach(video => {
             video.addEventListener('playing', () => video.classList.add('is-playing'));
         });

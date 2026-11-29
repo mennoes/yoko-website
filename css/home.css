@@ -128,47 +128,22 @@
     .home-clients__mark { height: 60px; }
 }
 
-/* Wat we doen als productielijn: één merkteken gaat door drie fasen. Het wordt ontworpen,
-   komt in beweging en rolt daarna in alle formaten van de band. */
+/* Wat we doen: drie fasen, getoond met echt werk voor één klant. Pijlen maken er één lijn van. */
+.home-expertise__header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; margin-bottom: clamp(20px, 2vw, 28px); }
+.home-expertise__header .home-section-label { margin-bottom: 0; }
+.home-expertise__example { font-size: clamp(15px, 1.1vw, 17px); opacity: .65; }
 .home-expertise__grid { --exp-gap: clamp(28px, 3.4vw, 56px); gap: var(--exp-gap); }
 .home-expertise__item { position: relative; padding-top: 0; border-top: 0; }
-.home-expertise__stage { position: relative; display: block; margin-bottom: 20px; background: var(--dark); aspect-ratio: 16 / 10; }
-.home-expertise__stage svg { display: block; width: 100%; height: 100%; }
+.home-expertise__stage { position: relative; display: block; margin-bottom: 20px; }
+.home-expertise__stage img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #d6d2ca; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.home-expertise__stage { overflow: visible; }
+.home-expertise__item:hover .home-expertise__stage img { transform: scale(1.015); }
 .home-expertise__item:not(:last-child) .home-expertise__stage::after { content: "→"; position: absolute; top: 50%; right: calc(-1 * var(--exp-gap)); width: var(--exp-gap); color: var(--dark); font-size: clamp(20px, 1.9vw, 28px); line-height: 1; text-align: center; transform: translateY(-50%); }
 .home-expertise__num { margin-bottom: 14px; opacity: 1; }
 .home-expertise__num .home-expertise__step { margin-right: .5em; opacity: .55; }
-.exp-mark { fill: var(--highlight); }
-.exp-hole { fill: var(--dark); }
-.exp-guide { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
-.exp-frame { fill: none; stroke: var(--cream); stroke-width: 1.5; opacity: .9; }
-.exp-key { fill: var(--accent); }
 @media (max-width: 720px) {
     .home-expertise__grid { --exp-gap: 44px; }
     .home-expertise__item:not(:last-child) .home-expertise__stage::after { display: none; }
     .home-expertise__item:not(:last-child)::after { content: "↓"; position: absolute; left: 0; bottom: calc(-1 * var(--exp-gap) + 8px); font-size: 24px; line-height: 1; }
     .home-expertise__num { margin-bottom: 10px; }
 }
-@media (prefers-reduced-motion: no-preference) {
-    /* 1. Ontwerp: de hulplijnen draaien, het merkteken wordt neergezet. */
-    .exp-design .exp-guide--ring { transform-origin: 100px 60px; animation: exp-spin 14s linear infinite; }
-    .exp-design .exp-mark-group { transform-origin: 100px 60px; animation: exp-place 4.8s cubic-bezier(.34, 1.4, .64, 1) infinite; }
-    .exp-design .exp-swatch { animation: exp-pop 4.8s ease infinite; transform-box: fill-box; transform-origin: center; }
-    .exp-design .exp-swatch:nth-of-type(2) { animation-delay: .15s; }
-    .exp-design .exp-swatch:nth-of-type(3) { animation-delay: .3s; }
-    /* 2. Beweging: het merkteken stuitert over het pad, de afspeelkop loopt mee. */
-    .exp-motion .exp-mark-group { offset-path: path("M28 78 Q64 -6 100 62 T172 44"); offset-rotate: 0deg; animation: exp-travel 3.6s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
-    .exp-motion .exp-playhead { animation: exp-playhead 3.6s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
-    /* 3. Op schaal: het ene formaat na het andere rolt eruit. */
-    .exp-scale .exp-tile { transform-box: fill-box; transform-origin: center; animation: exp-stamp 5.4s cubic-bezier(.34, 1.4, .64, 1) infinite; }
-    .exp-scale .exp-tile:nth-of-type(2) { animation-delay: .22s; }
-    .exp-scale .exp-tile:nth-of-type(3) { animation-delay: .44s; }
-    .exp-scale .exp-tile:nth-of-type(4) { animation-delay: .66s; }
-    .exp-scale .exp-tile:nth-of-type(5) { animation-delay: .88s; }
-    .exp-scale .exp-tile:nth-of-type(6) { animation-delay: 1.1s; }
-}
-@keyframes exp-spin { to { transform: rotate(360deg); } }
-@keyframes exp-place { 0%, 8% { transform: scale(0) rotate(-40deg); } 30%, 88% { transform: none; } 100% { transform: scale(0) rotate(20deg); } }
-@keyframes exp-pop { 0%, 30% { transform: scale(0); } 42%, 88% { transform: none; } 100% { transform: scale(0); } }
-@keyframes exp-travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-@keyframes exp-playhead { from { transform: translateX(0); } to { transform: translateX(144px); } }
-@keyframes exp-stamp { 0%, 6% { transform: scale(0); opacity: 0; } 22%, 86% { transform: none; opacity: 1; } 100% { transform: scale(0); opacity: 0; } }

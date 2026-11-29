@@ -18,6 +18,13 @@
     font-weight: 700; font-style: normal; font-display: swap;
 }
 /* ===== TOKENS ===== */
+.footer__quick-contact { display:flex; justify-content:space-between; align-items:end; gap:32px; position:relative; z-index:1; margin-bottom:36px; }
+.footer__quick-contact h2 { font-size:clamp(28px,3vw,42px); font-weight:700; line-height:1.1; color:#c79bcf; margin:0 0 20px; }
+.footer__quick-contact a { display:inline-block; color:#edeae4; font-size:clamp(19px,2.2vw,32px); line-height:1.2; text-decoration:none; overflow-wrap:anywhere; }
+.footer__quick-contact a:hover { text-decoration:underline; text-underline-offset:5px; }
+.footer__quick-contact address { color:#c79bcf; font-size:17px; line-height:1.5; font-style:normal; }
+#contact { scroll-margin-top:80px; }
+@media(max-width:720px) { .footer__quick-contact { flex-direction:column; align-items:start; gap:24px; } }
 :root {
     --gray:   #b6b7bb;
     --dark:   #202020;

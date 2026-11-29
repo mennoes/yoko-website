@@ -31,23 +31,6 @@
         }
         return result;
     }
-    const people = [
-        { slug: 'menno', name: 'Menno', role: 'AI & tools', mark: 'AI' },
-        { slug: 'anne-fleur', name: 'Anne-Fleur', role: 'Animatie', mark: '↗' },
-        { slug: 'vincent', name: 'Vincent', role: 'Concept, 3D & animatie', mark: '3D' },
-        { slug: 'odette', name: 'Odette', role: 'Ontwerp & animatie', mark: 'Aa' },
-    ];
-    function person(item) {
-        return `<article class="crew-person crew-person--${item.slug}">
-            <button class="crew-person__stage" type="button" aria-label="Breng de fotocollage van ${item.name} bij elkaar" aria-pressed="false">
-                <span class="crew-piece crew-piece--paper" aria-hidden="true"></span>
-                <span class="crew-piece crew-piece--type" aria-hidden="true">${item.mark}</span>
-                <span class="crew-piece crew-piece--head"><img src="assets/team/${item.slug}-cutout.webp" alt="${item.name}" width="480" height="560" loading="lazy"></span>
-                <span class="crew-piece crew-piece--body" aria-hidden="true"><img src="assets/team/${item.slug}-body.webp" alt="" width="500" height="900" loading="lazy"></span>
-            </button>
-            <div class="crew-person__caption"><h3>${item.name}</h3><p>${item.role}</p></div>
-        </article>`;
-    }
     document.addEventListener('DOMContentLoaded', async () => {
         const projects = await loadCases();
         const leadSlugs = ['greenpeace', 'sas', 'polarsteps', 'universiteit-van-nederland'];
@@ -56,14 +39,6 @@
         document.querySelector('#home-selected-grid').innerHTML = lead.map(card).join('');
         // All remaining cases can appear here; show four per visit to keep the page compact.
         document.querySelector('#home-more-grid').innerHTML = remaining.slice(0, 4).map(card).join('');
-        document.querySelector('#home-crew-grid').innerHTML = people.map(person).join('');
-        document.querySelectorAll('.crew-person__stage').forEach(button => {
-            button.addEventListener('click', () => {
-                const pressed = button.getAttribute('aria-pressed') !== 'true';
-                button.setAttribute('aria-pressed', String(pressed));
-                button.classList.toggle('is-assembled', pressed);
-            });
-        });
         document.querySelectorAll('.home-case video').forEach(video => {
             video.addEventListener('playing', () => video.classList.add('is-playing'));
         });

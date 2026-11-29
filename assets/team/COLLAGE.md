@@ -10,7 +10,7 @@ Object-sheet prompt:
 
 > Four separate photographic cutout groups on a transparent 2×2 sheet: chrome robotic hand with circuit board and cable; pencil, film strip and torn paper; chrome sphere, cobalt glass cube and halftone paper; steel scissors, masking tape and violet torn paper. Adult editorial magazine collage, real material textures, no cartoons, icons, faces, bodies or drawn limbs.
 
-Published assets: `*-cutout.webp` and `*-objects.webp`. Original generated PNGs remain in the Codex generated-images folder. Hover/tap assembly is implemented in `css/home.css` and `js/home.js`.
+Published assets: `*-cutout.webp`, `*-body.webp` and the earlier `*-objects.webp`. Original generated PNGs remain in the Codex generated-images folder. The shared character component is implemented in `css/team.css` and `js/team.js`, and appears on Home and About. Heads and small bodies stay connected; hovering, keyboard focus or tapping animates the pose. Anne-Fleur and Odette use the original Yoko OK-hand SVG as a gesture.
 
 ## Character bodies
 

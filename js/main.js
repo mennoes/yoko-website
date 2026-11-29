@@ -237,7 +237,8 @@ function appendToolTiles(gridEl) {
 
 // 3-categorie filter + bijpassende tekst onder "Work"
 function initWorkCategories() {
-    const filterBtns = document.querySelectorAll('.filter-btn');
+    // Alleen echte filters; de Speeltuin-knop in dezelfde rij is een gewone link.
+    const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
     const desc = document.getElementById('cat-desc');
     if (!filterBtns.length) return;
 

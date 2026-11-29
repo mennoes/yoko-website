@@ -63,3 +63,7 @@
 .pg__empty { display: none; max-width: 30ch; margin: 0; font-size: clamp(22px, 2.4vw, 36px); line-height: 1.2; letter-spacing: -.02em; }
 .is-empty .pg__empty { display: block; }
 .is-empty .pg__hint { display: none; }
+
+/* Speeltuin als vijfde knop in de filterrij op de Werk-pagina: een link, geen filter. */
+.filter-btn--link { display: inline-flex; align-items: center; gap: .4em; text-decoration: none; }
+.filter-btn--link > span { font-size: .85em; }

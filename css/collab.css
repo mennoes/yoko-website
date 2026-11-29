@@ -103,3 +103,11 @@ body[class] .collab__section--partnerships .collab-type p { max-width: 30ch; fon
 
 /* Eén achtergrondkleur voor de hele pagina: het blok over samenwerkvormen is niet meer blauw. */
 .collab__section--partnerships { background: transparent; border-top: 1px solid color-mix(in srgb, var(--dark) 14%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--dark) 14%, transparent); }
+
+/* Kaarten nodigen uit: de link onderaan is een echte knop, en de hele kaart reageert. */
+.studio__do .studio__do-cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 11px 18px; border-radius: 999px; background: var(--dark); color: var(--cream); font-size: clamp(15px, 1.1vw, 17px); font-weight: 500; line-height: 1; opacity: 1; transition: gap .3s cubic-bezier(.2, .8, .2, 1), background .2s ease; }
+.studio__do .studio__do-cta .cta-arrow { color: inherit; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.studio__do:hover .studio__do-cta { opacity: 1; gap: 16px; }
+.studio__do:hover .studio__do-cta .cta-arrow { transform: translateX(4px); }
+.studio__do:focus-visible { outline: 3px solid var(--dark); outline-offset: 4px; }
+.studio__do .studio__do-cta { width: max-content; max-width: 100%; align-self: flex-start; }

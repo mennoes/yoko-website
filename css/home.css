@@ -7,7 +7,10 @@
 }
 .home-selection { padding: clamp(28px, 4vw, 64px) var(--pad-x) clamp(64px, 8vw, 120px); }
 #home-work { padding-bottom: clamp(20px, 2vw, 32px); }
-.home-selection__heading { font-size: clamp(24px, 3vw, 42px); line-height: 1.05; margin-bottom: 32px; }
+/* One shared scale for the four Home section headings. Hero/footer keep their hierarchy. */
+.page--home :is(.home-section-label, .home-selection__heading, .home-crew__title, .worked-for__title) { font-size: clamp(32px, 3vw, 42px); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
+.home-selection__heading { margin-bottom: 28px; }
+.page--home .home-crew__header { margin-bottom: 28px; }
 .home-case-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(32px, 4vw, 64px) clamp(20px, 3vw, 48px); align-items: start; }
 .home-case { grid-column: span 7; display: block; min-width: 0; color: var(--dark); text-decoration: none; }
 .home-case:nth-child(4n + 2), .home-case:nth-child(4n + 3) { grid-column: span 5; }
@@ -23,7 +26,7 @@
 .home-case__caption strong { font-weight: 700; }
 .home-case:focus-visible, .home-expertise a:focus-visible { outline: 3px solid var(--dark); outline-offset: 6px; }
 .home-expertise { padding: clamp(24px, 2.5vw, 40px) var(--pad-x) clamp(56px, 7vw, 112px); background: transparent; }
-.home-section-label { font-size: clamp(48px, 8.5vw, 128px); font-weight: 700; line-height: .98; letter-spacing: -.045em; margin-bottom: clamp(28px, 3.5vw, 50px); }
+.home-section-label { margin-bottom: 28px; }
 .home-expertise__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 70px); }
 .home-expertise__item { border: 0; padding-top: 0; }
 .home-expertise__item h3 { font-size: clamp(15px, 1.25vw, 20px); font-weight: 400; margin-bottom: 28px; }
@@ -37,7 +40,7 @@
 .home-selection__all:hover { background: var(--dark); color: var(--cream); }
 .home-selection__all:focus-visible { outline: 3px solid var(--dark); outline-offset: 5px; }
 .page--home .home-clients { padding-top: 48px; padding-bottom: 48px; }
-.home-clients .worked-for__title { font-size: clamp(28px, 3vw, 42px); margin-bottom: 28px; }
+.home-clients .worked-for__title { margin-bottom: 28px; }
 .home-clients__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 34px; align-items: center; }
 .home-clients__mark { display: flex; align-items: center; justify-content: center; min-width: 0; height: 78px; }
 /* Tight viewBoxes remove unequal blank margins without stretching any logo. */

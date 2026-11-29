@@ -40,7 +40,7 @@
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const STEP = 110;      // afstand die de muis moet afleggen voor een volgend stuk
             const LIFE = 1100;     // hoe lang een stuk blijft liggen
-            let next = 0, lastX = null, lastY = null, lastAngle = 0, loaded = false;
+            let next = 0, lastX = null, lastY = null, lastAngle = 0, loaded = false, latest = null;
 
             const drop = (x, y) => {
                 const [src, , type] = items[next];
@@ -59,9 +59,19 @@
                 card.style.setProperty('--tilt', `${angle.toFixed(1)}deg`);
                 trail.append(card);
                 if (type === 'video') media.play().catch(() => card.remove());
-                setTimeout(() => card.classList.add('is-leaving'), LIFE);
-                setTimeout(() => card.remove(), LIFE + 450);
+                // Het nieuwste stuk blijft liggen zolang je stilstaat; pas als er een volgend stuk
+                // bij komt, begint het vorige te vervagen.
+                if (latest) leave(latest, LIFE);
+                latest = card;
             };
+            const leave = (card, delay) => {
+                setTimeout(() => card.classList.add('is-leaving'), delay);
+                setTimeout(() => card.remove(), delay + 450);
+            };
+            row.addEventListener('pointerleave', () => {
+                if (latest) leave(latest, 150);
+                latest = null;
+            });
             row.addEventListener('pointerenter', () => {
                 lastX = lastY = null;
                 if (loaded) return;

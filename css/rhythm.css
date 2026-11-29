@@ -110,3 +110,44 @@ body[class] .footer__cols > :is(.footer__team, .footer__contact) {
     text-align: left;
 }
 body[class] .footer__cols > .footer__team .footer__photos { margin-inline: 0; }
+
+/* Geen kapitalen met spatiëring: labels en bijschriften staan in gewone letters. */
+body[class] .reel-sub__for-label,
+body[class] .reel-caption__heading,
+body[class] .reel-timeline__label,
+body[class] .work__label,
+body[class] .work-item__img-placeholder,
+body[class] .studio__label,
+body[class] .studio__do-ph-label,
+body[class] .about__label,
+body[class] .footer__label,
+body[class] .contact-form__label,
+body[class] .page-handoff__eyebrow,
+body[class] .case-hero__category,
+body[class] .case-meta__label,
+body[class] .case-tag,
+body[class] .case-related__label,
+body[class] .cs__label,
+body[class] .cs__meta-key,
+body[class] .pillars__label,
+body[class] .studio-collage__label,
+body[class] .ch__num,
+body[class] .case-narrative__eyebrow,
+body[class] .collab-more__label,
+body[class] .page--case .case-next__label,
+body[class] .sas-eyebrow,
+body[class] .svc-next__eyebrow,
+body[class] .af-hero__meta span,
+body[class] .af-season__number,
+body[class] .af-awards__photo figcaption,
+body[class] .tools-hero__label,
+body[class] .tool-entry__num,
+body[class] .tool-entry__label,
+body[class] .tool-entry__placeholder,
+body[class] .gp-hero__meta span,
+body[class] .gp-label,
+body[class] .gp-video__num,
+body[class] .ps-hero__meta span {
+    text-transform: none;
+    letter-spacing: 0;
+}

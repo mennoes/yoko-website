@@ -168,3 +168,11 @@ body[class] .do-row__note { margin-top: 16px; font-size: 15px; line-height: 1.4;
 .do-row__details .do-row__gets { margin: 0; max-width: none; }
 .do-row__details .do-row__gets li:last-child { border-bottom: 0; }
 @media (max-width: 800px) { .do-row__details { max-width: none; } }
+
+/* Verdiepende pagina's: één achtergrondkleur, de naam van de dienst als grote kop. */
+.svc-section--tint { background: transparent; border-top: var(--svc-rule); }
+.svc-section--tint + .svc-section { border-top: var(--svc-rule); }
+.svc-hero h1 { font-size: clamp(44px, 5.4vw, 88px); }
+.svc-not { grid-column: 2; max-width: 44ch; margin-top: 18px; font-size: clamp(16px, 1.2vw, 19px) !important; opacity: .7; }
+.svc-next__eyebrow { letter-spacing: 0; text-transform: none; font-size: 15px; }
+@media (max-width: 800px) { .svc-not { grid-column: auto; max-width: none; } }

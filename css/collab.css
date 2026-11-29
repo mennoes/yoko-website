@@ -100,3 +100,6 @@ body[class] .studio__lead { color: var(--dark); max-width: 46ch; margin: 0 0 cla
 
 /* Samenwerkvormen: één korte zin per vorm, groot genoeg om in één blik te lezen. */
 body[class] .collab__section--partnerships .collab-type p { max-width: 30ch; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.3; letter-spacing: -.018em; }
+
+/* Eén achtergrondkleur voor de hele pagina: het blok over samenwerkvormen is niet meer blauw. */
+.collab__section--partnerships { background: transparent; border-top: 1px solid rgba(32, 32, 32, .14); border-bottom: 1px solid rgba(32, 32, 32, .14); }

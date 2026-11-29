@@ -6,7 +6,7 @@
         sas: { thumbnail: 'assets/cases/sas/animation-04.webp', summary: 'Van wetenschappelijk onderzoek naar een eigen beeldtaal.' },
         'universiteit-van-nederland': { summary: 'Al tien jaar vaste visuele partner.' },
         polarsteps: { summary: 'Een reisidentiteit die beweegt.' },
-        'kinderen-voor-kinderen': { client: 'Kinderen voor Kinderen', summary: 'Een speelse visuele wereld voor BNNVARA.' },
+        'kinderen-voor-kinderen': { client: 'Kinderen voor Kinderen', summary: 'Een speelse visuele wereld voor het grootste kinderkoor van Nederland.' },
     };
     function card(project) {
         const item = { ...project, ...overrides[project.slug] };

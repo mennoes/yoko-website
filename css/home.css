@@ -37,10 +37,15 @@
 .home-selection__all:focus-visible { outline: 3px solid var(--dark); outline-offset: 5px; }
 .page--home .home-clients { padding-top: 48px; padding-bottom: 48px; }
 .home-clients .worked-for__title { font-size: clamp(28px, 3vw, 42px); margin-bottom: 28px; }
-.home-clients__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 34px; align-items: center; }
-.home-clients__mark { display: flex; align-items: center; justify-content: center; min-width: 0; height: 70px; }
-.home-clients__mark svg { display: block; width: 100%; height: 100%; overflow: hidden; }
-.home-clients__mark--nieuwsuur span { display: block; width: 82%; height: 70%; background: var(--accent); mask: url('../assets/cases/nieuwsuur-logo.svg') center / contain no-repeat; -webkit-mask: url('../assets/cases/nieuwsuur-logo.svg') center / contain no-repeat; }
+.home-clients__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 34px; align-items: center; }
+.home-clients__mark { display: flex; align-items: center; justify-content: center; min-width: 0; height: 106px; }
+/* Tight viewBoxes remove unequal blank margins without stretching any logo. */
+.home-clients__mark svg { display: block; width: 100%; max-width: 250px; height: 100%; overflow: hidden; }
+.home-clients__mark--nieuwsuur span { display: block; width: 100%; max-width: 250px; height: 100%; background: var(--accent); mask: url('../assets/cases/nieuwsuur-logo.svg') center / contain no-repeat; -webkit-mask: url('../assets/cases/nieuwsuur-logo.svg') center / contain no-repeat; }
+/* Optical balance: dense/compact marks should not overpower lighter wordmarks. */
+.home-clients__mark:is([aria-label="NPO"], [aria-label="VPRO"]) svg { transform: scale(.9); }
+.home-clients__mark:is([aria-label="AD"], [aria-label="VRT"]) svg { transform: scale(.92); }
+.home-clients__mark[aria-label="NTR"] svg { transform: scale(.85); }
 @media (max-width: 1000px) {
     .home-expertise__grid { gap: 26px; }
     .home-expertise__item p { font-size: clamp(23px, 2.8vw, 30px); }
@@ -55,7 +60,7 @@
     .home-expertise__item p { font-size: 30px; max-width: 23ch; }
     .home-selection--more { padding-top: 56px; }
     .home-clients__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
-    .home-clients__mark { height: 60px; }
+    .home-clients__mark { height: 80px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .home-case__media :is(img, video) { transition: none; }

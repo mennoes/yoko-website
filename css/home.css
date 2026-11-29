@@ -47,6 +47,7 @@
 .home-clients__mark:is([aria-label="NPO"], [aria-label="VPRO"]) svg { transform: scale(.9); }
 .home-clients__mark:is([aria-label="AD"], [aria-label="VRT"]) svg { transform: scale(.92); }
 .home-clients__mark[aria-label="NTR"] svg { transform: scale(.85); }
+.home-clients__mark--omdenken img { display: block; width: 72px; height: 72px; max-width: 90%; object-fit: contain; }
 @media (max-width: 1000px) {
     .home-expertise__grid { gap: 26px; }
     .home-expertise__item p { font-size: clamp(23px, 2.8vw, 30px); }
@@ -62,6 +63,7 @@
     .home-selection--more { padding-top: 56px; }
     .home-clients__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
     .home-clients__mark { height: 64px; }
+    .home-clients__mark--omdenken img { width: 58px; height: 58px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .home-case__media :is(img, video) { transition: none; }

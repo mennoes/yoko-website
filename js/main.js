@@ -1031,6 +1031,8 @@ function initScrollHandoff() {
 
 // ===== INIT =====
 document.addEventListener('DOMContentLoaded', async () => {
+    // Jaartal in de footer loopt vanzelf mee
+    document.querySelectorAll('[data-current-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
     initNavLogo();
     initIntroSlideshow();
     initChapterStacking();

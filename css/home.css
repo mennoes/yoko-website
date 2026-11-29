@@ -99,56 +99,6 @@
     .home-expertise__more { padding-top: 16px; }
 }
 
-/* Wat we doen als pijplijn: één doorlopende lijn van begin tot op schaal, met een stip per stap. */
-.home-expertise__grid { --exp-gap: clamp(24px, 3vw, 48px); --exp-dot: 13px; position: relative; gap: var(--exp-gap); }
-.home-expertise__item { position: relative; padding-top: 34px; border-top: 0; }
-.home-expertise__item::before { content: ""; position: absolute; top: calc(var(--exp-dot) / 2 - 1px); left: 0; right: calc(-1 * var(--exp-gap)); height: 2px; background: currentColor; transform-origin: left center; }
-.home-expertise__item:last-child::before { right: 2px; }
-.home-expertise__item::after { content: ""; position: absolute; top: 0; left: 0; width: var(--exp-dot); height: var(--exp-dot); border-radius: 50%; background: currentColor; }
-.home-expertise__grid::after { content: ""; position: absolute; top: calc(var(--exp-dot) / 2 - 6px); right: 2px; width: 12px; height: 12px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
-.home-expertise__num { opacity: 1; }
-.home-expertise__num .home-expertise__step { margin-right: .5em; opacity: .55; }
-.home-expertise__item:hover::after { background: var(--highlight); box-shadow: 0 0 0 2px currentColor; }
-@media (max-width: 720px) {
-    .home-expertise__grid { --exp-gap: 36px; }
-    .home-expertise__item { padding-top: 0; padding-left: 34px; }
-    .home-expertise__item::before { top: 4px; bottom: calc(-1 * var(--exp-gap)); left: calc(var(--exp-dot) / 2 - 1px); right: auto; width: 2px; height: auto; transform-origin: center top; }
-    .home-expertise__item:last-child::before { right: auto; bottom: 2px; }
-    .home-expertise__item::after { top: 2px; }
-    .home-expertise__grid::after { top: auto; right: auto; bottom: 2px; left: calc(var(--exp-dot) / 2 - 6px); transform: rotate(135deg); }
-}
-/* De lijn tekent zichzelf zodra de sectie in beeld komt. Zonder JavaScript staat hij er gewoon. */
-@media (prefers-reduced-motion: no-preference) {
-    .home-expertise__grid.is-pipeline .home-expertise__item::before { transform: scaleX(0); transition: transform .7s cubic-bezier(.65, 0, .35, 1); }
-    .home-expertise__grid.is-pipeline .home-expertise__item::after { transform: scale(0); transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
-    .home-expertise__grid.is-pipeline::after { opacity: 0; transition: opacity .3s ease 2.1s; }
-    .home-expertise__grid.is-pipeline .home-expertise__item:nth-child(2)::before, .home-expertise__grid.is-pipeline .home-expertise__item:nth-child(2)::after { transition-delay: .7s; }
-    .home-expertise__grid.is-pipeline .home-expertise__item:nth-child(3)::before, .home-expertise__grid.is-pipeline .home-expertise__item:nth-child(3)::after { transition-delay: 1.4s; }
-    .home-expertise__grid.is-pipeline.is-drawn .home-expertise__item::before { transform: none; }
-    .home-expertise__grid.is-pipeline.is-drawn .home-expertise__item::after { transform: none; }
-    .home-expertise__grid.is-pipeline.is-drawn::after { opacity: 1; }
-}
-@media (prefers-reduced-motion: no-preference) and (max-width: 720px) {
-    .home-expertise__grid.is-pipeline .home-expertise__item::before { transform: scaleY(0); }
-}
-
-/* Routelijn: een slingerend pad dat de drie stappen aan elkaar rijgt (getekend in js/home.js).
-   Zonder JavaScript blijft de rechte lijn hierboven staan. */
-.home-expertise__road { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.home-expertise__road path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.home-expertise__grid.has-road::after, .home-expertise__grid.has-road .home-expertise__item::before { display: none; }
-.home-expertise__grid.has-road .home-expertise__item { padding-top: 112px; }
-.home-expertise__grid.has-road .home-expertise__item::after { top: var(--dot-y, 0); left: var(--dot-x, 0); z-index: 1; }
-@media (max-width: 720px) {
-    .home-expertise__grid.has-road .home-expertise__item { padding-top: 0; padding-left: 56px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-    .home-expertise__grid.is-pipeline .home-expertise__road-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s cubic-bezier(.65, 0, .35, 1); }
-    .home-expertise__grid.is-pipeline .home-expertise__road-arrow { opacity: 0; transition: opacity .3s ease 2.1s; }
-    .home-expertise__grid.is-pipeline.is-drawn .home-expertise__road-line { stroke-dashoffset: 0; }
-    .home-expertise__grid.is-pipeline.is-drawn .home-expertise__road-arrow { opacity: 1; }
-}
-
 /* "Bekijk al het werk": zelfde maat als de andere knoppen, ook direct onder het eerste grid. */
 .home-selection__all { gap: 12px; align-items: center; margin-top: clamp(28px, 3vw, 44px); padding: 10px 18px; border-width: 1.5px; font-size: clamp(17px, 1.4vw, 21px); }
 .home-selection__all > [aria-hidden="true"] { font-size: .85em; }
@@ -163,29 +113,47 @@
 .home-clients__mark--nieuwsuur span { mask-position: left center; -webkit-mask-position: left center; }
 .home-clients__mark:nth-child(n) { grid-column: auto; }
 
-/* Routelijn als reis: genummerde haltes, een start- en eindlabel en een stip die de route aflegt. */
-.home-expertise__grid.has-road .home-expertise__item::after { width: 28px; height: 28px; display: grid; place-items: center; color: var(--cream); background: var(--dark); font-size: 13px; font-weight: 700; line-height: 1; }
-.home-expertise__grid.has-road .home-expertise__item:nth-child(1)::after { content: "1"; }
-.home-expertise__grid.has-road .home-expertise__item:nth-child(2)::after { content: "2"; }
-.home-expertise__grid.has-road .home-expertise__item:nth-child(3)::after { content: "3"; }
-.home-expertise__grid.has-road .home-expertise__item:hover::after { color: var(--dark); background: var(--highlight); box-shadow: 0 0 0 2px var(--dark); }
-.home-expertise__grid.has-road .home-expertise__step { display: none; }
-.home-expertise__tag { position: absolute; z-index: 1; padding: 4px 9px; border: 1.5px solid currentColor; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
-.home-expertise__tag--end { color: var(--cream); background: var(--dark); border-color: var(--dark); }
-.home-expertise__traveller { position: absolute; top: 0; left: 0; z-index: 2; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 2px solid var(--dark); border-radius: 50%; background: var(--highlight); offset-rotate: 0deg; offset-distance: 0%; opacity: 0; pointer-events: none; }
+/* Wat we doen als productielijn: één merkteken gaat door drie fasen. Het wordt ontworpen,
+   komt in beweging en rolt daarna in alle formaten van de band. */
+.home-expertise__grid { --exp-gap: clamp(28px, 3.4vw, 56px); gap: var(--exp-gap); }
+.home-expertise__item { position: relative; padding-top: 0; border-top: 0; }
+.home-expertise__stage { position: relative; display: block; margin-bottom: 20px; background: var(--dark); aspect-ratio: 16 / 10; }
+.home-expertise__stage svg { display: block; width: 100%; height: 100%; }
+.home-expertise__item:not(:last-child) .home-expertise__stage::after { content: "→"; position: absolute; top: 50%; right: calc(-1 * var(--exp-gap)); width: var(--exp-gap); color: var(--dark); font-size: clamp(20px, 1.9vw, 28px); line-height: 1; text-align: center; transform: translateY(-50%); }
+.home-expertise__num { margin-bottom: 14px; opacity: 1; }
+.home-expertise__num .home-expertise__step { margin-right: .5em; opacity: .55; }
+.exp-mark { fill: var(--highlight); }
+.exp-hole { fill: var(--dark); }
+.exp-guide { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
+.exp-frame { fill: none; stroke: var(--cream); stroke-width: 1.5; opacity: .9; }
+.exp-key { fill: var(--accent); }
 @media (max-width: 720px) {
-    .home-expertise__grid.has-road { padding-block: 34px 38px; }
-    .home-expertise__grid.has-road .home-expertise__item { padding-left: 64px; }
+    .home-expertise__grid { --exp-gap: 44px; }
+    .home-expertise__item:not(:last-child) .home-expertise__stage::after { display: none; }
+    .home-expertise__item:not(:last-child)::after { content: "↓"; position: absolute; left: 0; bottom: calc(-1 * var(--exp-gap) + 8px); font-size: 24px; line-height: 1; }
+    .home-expertise__num { margin-bottom: 10px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-    .home-expertise__grid.is-pipeline .home-expertise__tag { opacity: 0; transition: opacity .35s ease; }
-    .home-expertise__grid.is-pipeline .home-expertise__tag--end { transition-delay: 2.2s; }
-    .home-expertise__grid.is-pipeline.is-drawn .home-expertise__tag { opacity: 1; }
-    .home-expertise__grid.is-drawn .home-expertise__traveller { animation: expertise-travel 7s cubic-bezier(.45, 0, .55, 1) 2.4s infinite; }
+    /* 1. Ontwerp: de hulplijnen draaien, het merkteken wordt neergezet. */
+    .exp-design .exp-guide--ring { transform-origin: 100px 60px; animation: exp-spin 14s linear infinite; }
+    .exp-design .exp-mark-group { transform-origin: 100px 60px; animation: exp-place 4.8s cubic-bezier(.34, 1.4, .64, 1) infinite; }
+    .exp-design .exp-swatch { animation: exp-pop 4.8s ease infinite; transform-box: fill-box; transform-origin: center; }
+    .exp-design .exp-swatch:nth-of-type(2) { animation-delay: .15s; }
+    .exp-design .exp-swatch:nth-of-type(3) { animation-delay: .3s; }
+    /* 2. Beweging: het merkteken stuitert over het pad, de afspeelkop loopt mee. */
+    .exp-motion .exp-mark-group { offset-path: path("M28 78 Q64 -6 100 62 T172 44"); offset-rotate: 0deg; animation: exp-travel 3.6s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+    .exp-motion .exp-playhead { animation: exp-playhead 3.6s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+    /* 3. Op schaal: het ene formaat na het andere rolt eruit. */
+    .exp-scale .exp-tile { transform-box: fill-box; transform-origin: center; animation: exp-stamp 5.4s cubic-bezier(.34, 1.4, .64, 1) infinite; }
+    .exp-scale .exp-tile:nth-of-type(2) { animation-delay: .22s; }
+    .exp-scale .exp-tile:nth-of-type(3) { animation-delay: .44s; }
+    .exp-scale .exp-tile:nth-of-type(4) { animation-delay: .66s; }
+    .exp-scale .exp-tile:nth-of-type(5) { animation-delay: .88s; }
+    .exp-scale .exp-tile:nth-of-type(6) { animation-delay: 1.1s; }
 }
-@keyframes expertise-travel {
-    0% { offset-distance: 0%; opacity: 0; }
-    6% { opacity: 1; }
-    88% { opacity: 1; }
-    96%, 100% { offset-distance: 100%; opacity: 0; }
-}
+@keyframes exp-spin { to { transform: rotate(360deg); } }
+@keyframes exp-place { 0%, 8% { transform: scale(0) rotate(-40deg); } 30%, 88% { transform: none; } 100% { transform: scale(0) rotate(20deg); } }
+@keyframes exp-pop { 0%, 30% { transform: scale(0); } 42%, 88% { transform: none; } 100% { transform: scale(0); } }
+@keyframes exp-travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes exp-playhead { from { transform: translateX(0); } to { transform: translateX(144px); } }
+@keyframes exp-stamp { 0%, 6% { transform: scale(0); opacity: 0; } 22%, 86% { transform: none; opacity: 1; } 100% { transform: scale(0); opacity: 0; } }

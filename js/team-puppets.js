@@ -5,6 +5,7 @@
         ['anne-fleur', 'Anne-Fleur', 'Illustratie en animatie', '↗', -6, .075, .78, 1.5],
         ['vincent', 'Vincent', '3D en animatie', '3D', 5, .065, .82, 1.1],
         ['odette', 'Odette', 'Animatie', 'Aa', -4, .12, .65, 3.7],
+        ['network', 'Ons netwerk', 'Extra makers voor grotere producties', '+', 2, .09, .76, 2],
     ];
     // Percentages in the source sheet. Every joint is independently transformed.
     const bodies = {
@@ -36,6 +37,19 @@
             ['hand-r','65,22 89,16 100,17 100,24 73,34 61,31',91,21,21],
         ]],
     };
+    // The network is deliberately a patchwork, not a fictional fifth team member.
+    bodies.network = [500, [
+        ['vincent','leg-l',-2], ['menno','leg-r',3],
+        ['menno','arm-l',9], ['vincent','arm-r',0],
+        ['odette','torso',0], ['menno','hand-l',9], ['vincent','hand-r',0],
+    ].map(([source,name,offset]) => {
+        const [,points,x,y,swing] = bodies[source][1].find(part => part[0] === name);
+        const shifted = points.split(' ').map(pair => {
+            const [px,py] = pair.split(',').map(Number);
+            return `${px+offset},${py}`;
+        }).join(' ');
+        return [name,shifted,x+offset,y,swing,source];
+    })];
     const joint = (name,x,y,swing,content) => `<g data-joint="${name}" data-origin="${x},${y}" data-swing="${swing}">${content}</g>`;
     function drawing() {
         // Real, editable ink linework; no photographic body underneath.
@@ -53,14 +67,15 @@
     }
     function photoBody(slug,uid) {
         const [width,parts] = bodies[slug];
-        return `<svg class="crew-puppet" viewBox="0 0 ${width} 900" aria-hidden="true">${parts.map(([name,points,x,y,swing],i) => {
+        return `<svg class="crew-puppet" viewBox="0 0 ${width} 900" aria-hidden="true">${parts.map(([name,points,x,y,swing,source],i) => {
             const id = `${uid}-${i}`;
             const polygon = points.split(' ').map(pair => { const [a,b] = pair.split(',').map(Number); return `${a*width/100},${b*9}`; }).join(' ');
-            return `<defs><clipPath id="${id}"><polygon points="${polygon}"/></clipPath></defs>${joint(name,x*width/100,y*9,swing,`<image href="assets/team/${slug}-body.webp" width="${width}" height="900" clip-path="url(#${id})"/>`)}`;
+            return `<defs><clipPath id="${id}"><polygon points="${polygon}"/></clipPath></defs>${joint(name,x*width/100,y*9,swing,`<image href="assets/team/${source || slug}-body.webp" width="${width}" height="900" preserveAspectRatio="none" clip-path="url(#${id})"/>`)}`;
         }).join('')}</svg>`;
     }
     function prop(slug,uid) {
         const shapes = {
+            network: '<path d="m14 20 49 5-24 39Z" fill="none" stroke="#242426" stroke-width="3"/><circle cx="14" cy="20" r="12" fill="#b1c7e8" stroke="#242426" stroke-width="2"/><circle cx="63" cy="25" r="12" fill="#c493c8" stroke="#242426" stroke-width="2"/><circle cx="39" cy="64" r="12" fill="#edeae4" stroke="#242426" stroke-width="2"/>',
             menno: '<rect x="13" y="13" width="54" height="54" rx="2" fill="#233a32" stroke="#edeae4" stroke-width="3"/><path d="M0 23h20M0 39h20M0 55h20m40-32h20M60 39h20M60 55h20M23 0v20M39 0v20M55 0v20M23 60v20M39 60v20M55 60v20" stroke="#c6c3ba" stroke-width="4"/><rect x="27" y="27" width="26" height="26" fill="#9fae8e"/>',
             'anne-fleur': '<path d="m50 6 12 7-28 50-15 12 2-20Z" fill="#edeae4" stroke="#242426" stroke-width="2"/><path d="m51 10 7 4-28 47-6-5Zm-30 48 10 6-12 11Z" fill="#242426"/>',
             vincent: `<defs><linearGradient id="${uid}-cube" x2="1" y2="1"><stop stop-color="#c8d0fb"/><stop offset=".5" stop-color="#6560ef"/><stop offset="1" stop-color="#222537"/></linearGradient></defs><path d="m40 3 34 19-2 40-34 17L5 59 7 21Z" fill="url(#${uid}-cube)" stroke="#e6e5f4" stroke-width="2"/><path d="m7 21 32 19 35-18M39 40l-1 39" fill="none" stroke="#e6e5f4" stroke-width="2"/>`,
@@ -69,12 +84,13 @@
         return `<svg viewBox="0 0 80 80" aria-hidden="true">${shapes[slug]}</svg>`;
     }
     function keyframe(index) {
-        const modes = ['hold', 'linear', 'bezier', 'ease'];
+        const modes = ['hold', 'linear', 'bezier', 'ease', 'bezier'];
         const shapes = [
             '<path d="M3 59H17V5H61" fill="none" stroke="#242426" stroke-width="2" stroke-dasharray="3 3"/><path d="M13 13H51V51H13Z" fill="#b1c7e8" stroke="#242426" stroke-width="3"/>',
             '<path d="M2 32H62" stroke="#242426" stroke-width="2"/><path d="M32 7 57 32 32 57 7 32Z" fill="#c493c8" stroke="#242426" stroke-width="3"/>',
             '<path d="M5 53 59 11" fill="none" stroke="#242426" stroke-width="2"/><circle cx="5" cy="53" r="4" fill="#edeae4" stroke="#242426" stroke-width="2"/><circle cx="59" cy="11" r="4" fill="#edeae4" stroke="#242426" stroke-width="2"/><path d="M32 17 47 32 32 47 17 32Z" fill="#b1c7e8" stroke="#242426" stroke-width="3"/>',
             '<path d="M3 59C29 59 35 5 61 5" fill="none" stroke="#242426" stroke-width="2" stroke-dasharray="3 3"/><path d="M12 10H52L41 32 52 54H12L23 32Z" fill="#c493c8" stroke="#242426" stroke-width="3"/>',
+            '<circle cx="32" cy="32" r="19" fill="#b1c7e8" stroke="#242426" stroke-width="2"/><path d="M32 3V61M3 32H61" stroke="#242426" stroke-width="3"/><circle cx="32" cy="32" r="4" fill="#edeae4"/>',
         ];
         return `<span class="crew-piece crew-piece--keyframe" data-layer="keyframe" data-motion="${modes[index]}" aria-hidden="true"><svg viewBox="0 0 64 64">${shapes[index]}</svg></span>`;
     }
@@ -83,7 +99,7 @@
         return `<article class="crew-person crew-person--${slug}"><button class="crew-person__stage" type="button" aria-label="Beweeg het karakter van ${name}" aria-pressed="false">
             <span class="crew-piece crew-piece--paper" data-layer="paper" aria-hidden="true"></span>
             <span class="crew-piece crew-piece--type" data-layer="type" aria-hidden="true">${mark}</span>
-            <span class="crew-piece crew-piece--head" data-layer="head"><img src="assets/team/${slug}-cutout.webp" alt="${name}" width="480" height="560" loading="lazy"></span>
+            <span class="crew-piece crew-piece--head" data-layer="head"><img src="${slug === 'network' ? 'assets/cursor-ok.svg' : `assets/team/${slug}-cutout.webp`}" alt="${name}" width="480" height="560" loading="lazy"></span>
             <span class="crew-piece crew-piece--body" aria-hidden="true">${slug === 'anne-fleur' ? drawing() : photoBody(slug,uid)}</span>
             <span class="crew-piece crew-piece--object" data-layer="object" aria-hidden="true">${prop(slug,uid)}</span>
             ${keyframe(i)}

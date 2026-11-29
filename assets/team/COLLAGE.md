@@ -20,6 +20,8 @@ Each character has different spring stiffness, damping, phase and speed: stepped
 
 Small animation-workflow references sit among the cutouts: Menno has a hold square and stepped path; Anne-Fleur a linear diamond; Vincent a diamond with Bezier handles; Odette an Easy Ease hourglass and easing curve. Their pointer responses differ too: sampled jumps, direct movement, a slow curved follow and a smooth eased follow. All are native SVG, not raster assets. Symbol reference: https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/animation-keyframes/keyframe-interpolation.html
 
+The fifth character, “Ons netwerk”, represents extra makers brought in for larger productions. It has no invented human portrait: the original Yoko OK-hand is its head, with a mixed-source jacket, robotic and 3D limbs, linked-node cutout and anchor-point symbol. It uses existing transparent assets and the same independent-joint interaction. Layout: five across on desktop, three plus two on tablet, two plus two with the network centered beneath on mobile.
+
 ## Character bodies
 
 The existing head assets are unchanged. Each body was generated separately with the built-in image tool on a transparent background, with no head or face, then compressed to `*-body.webp`.

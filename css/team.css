@@ -3,7 +3,7 @@
 .home-crew__header { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 34px; }
 .home-crew__title { font-size: clamp(32px, 4vw, 58px); line-height: 1; letter-spacing: -.035em; }
 .home-crew__about { color: inherit; font-size: 17px; text-underline-offset: 5px; }
-.home-crew__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); }
+.home-crew__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); }
 .crew-person { min-width: 0; }
 .crew-person__stage { display: block; position: relative; width: 100%; aspect-ratio: 1; padding: 0; border: 0; background: transparent; color: var(--dark); cursor: pointer; isolation: isolate; }
 .crew-person__stage:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 12px; }
@@ -32,16 +32,28 @@
 .crew-person--anne-fleur .crew-piece--type, .crew-person--odette .crew-piece--type { left: auto; right: 0; top: 10%; }
 .crew-person--vincent { --head-angle: 5deg; }
 .crew-person--odette { --head-angle: -4deg; }
+.crew-person--network { --head-angle: 2deg; }
+.crew-person--network .crew-piece--head { width: 43%; height: 39%; left: 28.5%; top: 6%; }
+.crew-person--network .crew-piece--head img { filter: drop-shadow(1px 1px 0 #edeae4); }
+.crew-person--network .crew-piece--type { left: auto; right: 0; top: 12%; }
+.crew-person--network .crew-piece--object { left: 0; top: 57%; }
+.crew-person--network .crew-piece--keyframe { top: 55%; right: 0; }
 .crew-person--odette .crew-piece--ok { left: 15%; right: auto; top: 37%; transform: rotate(16deg); }
 .crew-person__caption { margin-top: 18px; position: relative; }
 .crew-person__caption h3 { font-size: clamp(22px, 2vw, 30px); line-height: 1.1; margin-bottom: 6px; }
 .crew-person__caption p { font-size: clamp(14px, 1.15vw, 18px); line-height: 1.35; }
 .about-crew { margin-top: 0; }
+@media (min-width: 721px) and (max-width: 1100px) {
+    .home-crew__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 32px; }
+    .crew-person { grid-column: span 2; }
+    .crew-person:nth-child(4) { grid-column: 2 / span 2; }
+}
 @media (max-width: 1000px) { .home-crew { padding-inline: 32px; } }
 @media (max-width: 720px) {
     .home-crew__header { display: block; }
     .home-crew__about { display: inline-block; margin-top: 16px; }
     .home-crew__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+    .crew-person--network { grid-column: 1 / -1; width: calc((100% - 20px) / 2); justify-self: center; }
     .crew-piece--type { font-size: 24px; padding: 5px 7px; }
     .crew-person__caption { margin-top: 14px; }
 }

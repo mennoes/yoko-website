@@ -190,3 +190,11 @@
 }
 
 .home-clients__mark--text .is-lower { text-transform: lowercase; letter-spacing: -.04em; font-size: 1.25em; }
+
+/* Tijdlijn bij hover: een rij streepjes onder de regel, het actieve streepje hoort bij het beeld. */
+.exp-row__preview-label { position: absolute; left: 8px; bottom: 8px; padding: 6px 9px; background: var(--cream); color: var(--dark); font-size: 13px; line-height: 1; white-space: nowrap; }
+.exp-row__ticks { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 4px; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+.exp-row__ticks i { flex: 1; height: 4px; background: var(--dark); opacity: .15; transition: opacity .15s ease; }
+.exp-row__ticks i.is-on { opacity: 1; }
+@media (hover: hover) { .exp-row:hover .exp-row__ticks { opacity: 1; } }
+@media (max-width: 860px) { .exp-row__ticks { display: none; } }

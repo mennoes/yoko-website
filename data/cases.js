@@ -202,7 +202,7 @@ window.YOKO_CASES = {
       "slug": "heyu",
       "href": "heyu.html",
       "title": "HEY U",
-      "client": "Universiteit van Nederland",
+      "client": "HEY U!",
       "category": "Format & Concept",
       "year": "2024",
       "tags": [
@@ -348,7 +348,7 @@ window.YOKO_CASES = {
       "tags": [],
       "summary": "Los werk, door elkaar.",
       "description": "",
-      "thumbnail": "assets/cases/speeltuin/thumb.jpg",
+      "thumbnail": "assets/cases/speeltuin/thumb.jpg?v=2",
       "accent_color": "#dcb83e",
       "size": "medium",
       "featured": true,

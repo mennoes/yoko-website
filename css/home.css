@@ -278,3 +278,10 @@
 .handoff-rows { position: relative; left: auto; right: auto; bottom: auto; order: 10; width: 100vw; margin: clamp(24px, 4vw, 56px) calc(-1 * var(--pad-x)) 0; }
 .handoff-rows__row { animation-name: handoff-slide-3; }
 @keyframes handoff-slide-3 { to { transform: translateX(-33.333%); } }
+
+/* Echte logo's van Omroep ZWART en HUMAN, in de logokleur via een masker */
+.home-clients__mark:is(.home-clients__mark--zwart, .home-clients__mark--human) span { display: block; height: auto; max-width: 100%; background: var(--accent); mask: var(--logo) center / contain no-repeat; -webkit-mask: var(--logo) center / contain no-repeat; }
+.home-clients__mark--zwart span { --logo: url('../assets/client-zwart.png'); width: calc(150px * var(--logo-scale)); aspect-ratio: 1200 / 206; }
+.home-clients__mark--human span { --logo: url('../assets/client-human.svg'); width: calc(130px * var(--logo-scale)); aspect-ratio: 1188 / 286; }
+/* Omdenken groter */
+.home-clients__mark--omdenken img { width: calc(92px * var(--logo-scale)); }

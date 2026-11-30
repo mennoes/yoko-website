@@ -71,6 +71,18 @@
     <link rel="stylesheet" href="css/rhythm.css?v=3">
     <link rel="stylesheet" href="css/night.css?v=10">
     <link rel="stylesheet" href="css/next-cases.css?v=6">
+    <style>
+        .ps-film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #111; }
+        .ps-work { padding: clamp(48px, 6vw, 96px) var(--pad-x); }
+        .ps-work__group { margin: clamp(40px, 5vw, 72px) 0 18px; font-size: clamp(22px, 1.9vw, 28px); font-weight: 700; letter-spacing: -.025em; }
+        .ps-work__group:first-child { margin-top: 0; }
+        .ps-work__grid { columns: 3 280px; column-gap: clamp(14px, 1.6vw, 24px); }
+        .ps-work__item { margin: 0 0 clamp(14px, 1.6vw, 24px); break-inside: avoid; cursor: pointer; }
+        .ps-work__item--wide { column-span: all; }
+        .ps-work__item video { display: block; width: 100%; height: auto; background: #111; border-radius: 6px; }
+        .ps-work__item figcaption { margin-top: 8px; font-size: 15px; line-height: 1.3; opacity: .75; }
+        .ps-work__item.is-sound figcaption::after { content: "  \00B7  geluid aan"; }
+    </style>
 </head>
 <body class="page--case">
 
@@ -140,7 +152,16 @@
         </section>
 
         <section class="cs--flush js-fade">
-            <img src="assets/cases/polarsteps/thumb.jpg" alt="Polarsteps motion branding" style="width:100%; display:block;">
+            <video class="ps-film" controls playsinline preload="none" poster="assets/cases/polarsteps/work/brandmovie.webp" aria-label="Polarsteps brandfilm"><source src="assets/cases/polarsteps/work/brandmovie.mp4" type="video/mp4"></video>
+        </section>
+
+        <section class="ps-work" aria-label="Het werk voor Polarsteps">
+            <h3 class="ps-work__group">Motion branding</h3>
+            <div class="ps-work__grid"><figure class="ps-work__item"><video data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/polarsteps/work/overview.webp" aria-label="Brand page: overzicht"><source data-src="assets/cases/polarsteps/work/overview.mp4" type="video/mp4"></video><figcaption>Brand page: overzicht</figcaption></figure><figure class="ps-work__item"><video data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/polarsteps/work/smooth.webp" aria-label="Principe: Smooth"><source data-src="assets/cases/polarsteps/work/smooth.mp4" type="video/mp4"></video><figcaption>Principe: Smooth</figcaption></figure><figure class="ps-work__item"><video data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/polarsteps/work/rocky.webp" aria-label="Principe: Rocky"><source data-src="assets/cases/polarsteps/work/rocky.mp4" type="video/mp4"></video><figcaption>Principe: Rocky</figcaption></figure><figure class="ps-work__item"><video data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/polarsteps/work/compass.webp" aria-label="Concept: het kompas"><source data-src="assets/cases/polarsteps/work/compass.mp4" type="video/mp4"></video><figcaption>Concept: het kompas</figcaption></figure><figure class="ps-work__item"><video data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/polarsteps/work/device.webp" aria-label="De app in beweging"><source data-src="assets/cases/polarsteps/work/device.mp4" type="video/mp4"></video><figcaption>De app in beweging</figcaption></figure></div>
+            <h3 class="ps-work__group">Social en campagnes</h3>
+            <div class="ps-work__grid"><figure class="ps-work__item"><video data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/polarsteps/work/mercator.webp" aria-label="Mercator-kaart"><source data-src="assets/cases/polarsteps/work/mercator.mp4" type="video/mp4"></video><figcaption>Mercator-kaart</figcaption></figure><figure class="ps-work__item"><video data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/polarsteps/work/mercator-ad.webp" aria-label="Mercator-ad, Zuid-Amerika"><source data-src="assets/cases/polarsteps/work/mercator-ad.mp4" type="video/mp4"></video><figcaption>Mercator-ad, Zuid-Amerika</figcaption></figure><figure class="ps-work__item"><video data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/polarsteps/work/travel-together.webp" aria-label="Summer ad: Travel Together"><source data-src="assets/cases/polarsteps/work/travel-together.mp4" type="video/mp4"></video><figcaption>Summer ad: Travel Together</figcaption></figure><figure class="ps-work__item"><video data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/polarsteps/work/scratch-map.webp" aria-label="Summer ad: Scratch map"><source data-src="assets/cases/polarsteps/work/scratch-map.mp4" type="video/mp4"></video><figcaption>Summer ad: Scratch map</figcaption></figure><figure class="ps-work__item"><video data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/polarsteps/work/review-hands.webp" aria-label="Summer ad: reviews"><source data-src="assets/cases/polarsteps/work/review-hands.mp4" type="video/mp4"></video><figcaption>Summer ad: reviews</figcaption></figure></div>
+            <h3 class="ps-work__group">Op locatie</h3>
+            <div class="ps-work__grid"><figure class="ps-work__item"><video data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/polarsteps/work/obelisk.webp" aria-label="Luchthaven, Frankrijk"><source data-src="assets/cases/polarsteps/work/obelisk.mp4" type="video/mp4"></video><figcaption>Luchthaven, Frankrijk</figcaption></figure><figure class="ps-work__item"><video data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/polarsteps/work/dooh-fr.webp" aria-label="Luchthavenscherm, 30 seconden"><source data-src="assets/cases/polarsteps/work/dooh-fr.mp4" type="video/mp4"></video><figcaption>Luchthavenscherm, 30 seconden</figcaption></figure><figure class="ps-work__item ps-work__item--wide"><video data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/polarsteps/work/vakantiebeurs.webp" aria-label="Ledwand Vakantiebeurs"><source data-src="assets/cases/polarsteps/work/vakantiebeurs.mp4" type="video/mp4"></video><figcaption>Ledwand Vakantiebeurs</figcaption></figure><figure class="ps-work__item"><video data-lazy-autoplay muted loop playsinline preload="none" poster="assets/cases/polarsteps/work/spheres.webp" aria-label="Spheres"><source data-src="assets/cases/polarsteps/work/spheres.mp4" type="video/mp4"></video><figcaption>Spheres</figcaption></figure></div>
         </section>
 
         <section class="case-narrative__section case-narrative__section--accent">
@@ -202,6 +223,19 @@
             );
             targets.forEach(el => observer.observe(el));
         });
+    </script>
+    <script>
+    // Klik op een video: geluid aan en bediening tonen; nog een klik zet hem weer stil en zonder geluid.
+    document.querySelectorAll('.ps-work__item').forEach(item => {
+        const video = item.querySelector('video');
+        item.addEventListener('click', () => {
+            const on = !item.classList.contains('is-sound');
+            document.querySelectorAll('.ps-work__item.is-sound').forEach(other => { if (other !== item) { other.classList.remove('is-sound'); const v = other.querySelector('video'); v.muted = true; v.controls = false; } });
+            item.classList.toggle('is-sound', on);
+            video.muted = !on; video.controls = on;
+            if (on) { video.currentTime = 0; video.play().catch(() => {}); }
+        });
+    });
     </script>
 </body>
 </html>

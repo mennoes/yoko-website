@@ -129,3 +129,44 @@
     .handoff-tiles__col { animation: none; }
     .handoff-tiles, .page-handoff--playground::after { transition: none; }
 }
+
+/* Filter op pijler, midden in de balk onderaan. */
+.pg__filters { display: none; }
+.is-canvas .pg__filters { position: fixed; z-index: 3; left: 50%; bottom: 17px; transform: translateX(-50%); display: inline-flex; gap: 6px; }
+.is-canvas .pg__filters button { padding: 10px 16px; border: 1.5px solid var(--dark); border-radius: 999px; background: var(--cream); color: var(--dark); font: 400 clamp(15px, 1.05vw, 17px)/1.1 var(--font); white-space: nowrap; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.is-canvas .pg__filters button:hover { background: color-mix(in srgb, var(--dark) 10%, var(--cream)); }
+.is-canvas .pg__filters button[aria-pressed="true"] { background: var(--dark); color: var(--cream); }
+/* Met het filter in de balk is er geen plek meer voor de uitlegregel naast de titel. */
+.is-canvas .pg__intro p { display: none; }
+/* De overgang: wie niet meedoet krimpt weg, de nieuwe groep komt van klein naar groot binnen. */
+.is-canvas .pg-tile { transition: opacity .42s ease, scale .5s cubic-bezier(.3, .7, .2, 1); }
+.is-canvas .pg-tile.is-out { opacity: 0; scale: .5; }
+.is-canvas .pg-tile.is-kept { scale: .94; }
+.is-canvas .pg-tile.is-in-start { opacity: 0; scale: .78; transition: none; }
+@media (max-width: 1180px) {
+    /* Smaller scherm: het filter krijgt een eigen rij boven de balk, schuifbaar als het niet past. */
+    .is-canvas .pg { --pg-foot: 124px; }
+    .is-canvas .pg__filters { left: 0; right: 0; bottom: 70px; transform: none; padding: 0 var(--pad-x); overflow-x: auto; scrollbar-width: none; }
+    .is-canvas .pg__filters::-webkit-scrollbar { display: none; }
+    .is-canvas .pg__filters button { padding: 9px 14px; font-size: 15px; }
+}
+@media (max-width: 640px) { .is-canvas .pg { --pg-foot: 118px; } .is-canvas .pg__filters { bottom: 64px; } }
+@media (max-width: 1180px) {
+    /* de titel blijft onderin de balk staan, het filter op de rij erboven */
+    .is-canvas .pg__intro { height: 62px; }
+    .is-canvas .pg__filters { bottom: 66px; }
+}
+@media (max-width: 640px) { .is-canvas .pg__intro { height: 56px; } .is-canvas .pg__filters { bottom: 62px; } }
+
+/* Filter bovenaan in het midden van het Speeltuin-venster, over het werk heen. */
+.is-canvas .pg { --pg-foot: 76px; }
+.is-canvas .pg__filters { top: calc(var(--pg-bar, 88px) + 16px); bottom: auto; left: 50%; right: auto; transform: translateX(-50%); max-width: calc(100vw - 2 * var(--pad-x)); padding: 0; overflow-x: auto; scrollbar-width: none; }
+.is-canvas .pg__filters button { box-shadow: 0 6px 18px rgba(0, 0, 0, .12); }
+.is-canvas .pg__intro { height: var(--pg-foot); }
+.is-canvas .pg__intro p { display: block; }
+@media (max-width: 900px) { .is-canvas .pg__intro p { display: none; } }
+@media (max-width: 640px) {
+    .is-canvas .pg { --pg-foot: 68px; }
+    .is-canvas .pg__filters { top: calc(72px + 10px); left: 0; right: 0; transform: none; max-width: none; padding: 0 16px; }
+    .is-canvas .pg__intro { height: 68px; }
+}

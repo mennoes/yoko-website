@@ -95,11 +95,21 @@
         if (progress >= 1 && amount[target] > 0.9) open(cards[target]);
     };
 
+    // Een wiel-luisteraar die scrollen mag tegenhouden, remt de hele pagina af: de browser moet dan bij
+    // elke scrollbeweging op het script wachten. Daarom staat hij alleen aan zolang je helemaal onderaan bent.
+    const onWheel = event => {
+        if (!atBottom() || event.deltaY <= 0) return;
+        event.preventDefault();
+        pull(event.deltaY);
+    };
+    let wheelOn = false;
     const arm = () => {
         const bottom = atBottom();
         if (bottom && !bottomSince) bottomSince = performance.now();
         if (!bottom) bottomSince = 0;
         section.classList.toggle('is-armed', bottom);
+        if (bottom && !wheelOn) { window.addEventListener('wheel', onWheel, { passive: false }); wheelOn = true; }
+        if (!bottom && wheelOn) { window.removeEventListener('wheel', onWheel); wheelOn = false; }
     };
     window.addEventListener('scroll', arm, { passive: true });
     arm();
@@ -114,11 +124,6 @@
         if (event.clientY >= box.top) setTarget(event.clientX < box.left + box.width / 2 ? 0 : 1);
     }, { passive: true });
 
-    window.addEventListener('wheel', event => {
-        if (!atBottom() || event.deltaY <= 0) return;
-        event.preventDefault();
-        pull(event.deltaY);
-    }, { passive: false });
     window.addEventListener('touchstart', event => { touchY = atBottom() ? event.touches[0]?.clientY ?? null : null; }, { passive: true });
     window.addEventListener('touchmove', event => {
         if (touchY === null) return;

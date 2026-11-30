@@ -1034,7 +1034,8 @@ function initScrollHandoff() {
         }
     }, { passive: true });
 
-    window.addEventListener('wheel', event => {
+    // Deze luisteraar mag scrollen tegenhouden en remt daardoor de pagina af; hij staat alleen aan onderaan.
+    const onHandoffWheel = event => {
         if (!atHandoffStop() || event.deltaY <= 0) return;
         event.preventDefault();
         if (!bottomSince) bottomSince = Date.now();
@@ -1045,7 +1046,15 @@ function initScrollHandoff() {
         if (wheelDistance >= 180) {
             enterNextPage();
         }
-    }, { passive: false });
+    };
+    let handoffWheelOn = false;
+    const syncHandoffWheel = () => {
+        const stop = atHandoffStop();
+        if (stop && !handoffWheelOn) { window.addEventListener('wheel', onHandoffWheel, { passive: false }); handoffWheelOn = true; }
+        if (!stop && handoffWheelOn) { window.removeEventListener('wheel', onHandoffWheel); handoffWheelOn = false; }
+    };
+    window.addEventListener('scroll', syncHandoffWheel, { passive: true });
+    syncHandoffWheel();
 
     window.addEventListener('touchstart', event => {
         touchStartY = atHandoffStop() ? event.touches[0]?.clientY ?? null : null;

@@ -25,7 +25,8 @@
         return cols * rows;
     };
     // De tegels zijn lege houders; welke tegel welk project toont, hangt af van de indeling (zie build).
-    const count = items.length;
+    // Welke projecten nu meedoen: alles, of alleen één pijler (zie setFilter).
+    let pool = items.map((_, index) => index);
     const target = Math.max(24, needed());
     canvas.innerHTML = new Array(target).fill(
         '<figure class="pg-tile" tabindex="0" data-item="-1"><span class="pg-tile__media"></span><figcaption><strong></strong><span></span></figcaption></figure>'
@@ -64,7 +65,8 @@
         colHeights = new Array(cols).fill(0);
         // Elke kolom loopt de projecten op volgorde af en begint een flink stuk verder dan de kolom ernaast.
         // Zo staat hetzelfde project nooit vlak naast of onder zichzelf, op elk zoomniveau.
-        const rows = Math.max(3, Math.min(count, Math.floor(tiles.length / cols),
+        const count = pool.length;
+        const rows = Math.max(3, Math.min(Math.floor(tiles.length / cols),
             Math.ceil(height / (colWidth * 0.56 + CAPTION + GAP)) + 3));
         const shift = Math.max(1, Math.round(count * 0.38));
         layout = new Array(tiles.length).fill(null);
@@ -72,7 +74,7 @@
             for (let row = 0; row < rows; row++) {
                 const index = col * rows + row;
                 const tile = tiles[index];
-                fill(tile, (col * shift + row) % count);
+                fill(tile, pool[(col * shift + row) % count]);
                 const mediaHeight = Math.round(colWidth * Number(tile.dataset.ratio));
                 const h = mediaHeight + CAPTION;
                 layout[index] = { col, top: colHeights[col], h };
@@ -185,7 +187,7 @@
         if (event.key === 'ArrowLeft') { event.preventDefault(); showSlide(slide - 1); }
     });
 
-    const isControl = target => target.closest('.pg__back, .pg__zoom');
+    const isControl = target => target.closest('.pg__back, .pg__zoom, .pg__filters');
     stage.addEventListener('pointerdown', event => {
         if (event.button || isControl(event.target)) return;
         stopGlide();
@@ -266,6 +268,49 @@
     dialog?.querySelector('.pg-dialog__close').addEventListener('click', () => dialog.close());
     dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
     dialog?.addEventListener('close', () => { dialog.querySelector('.pg-dialog__media').innerHTML = ''; });
+
+    // Filter op pijler. De projecten die niet meedoen krimpen weg, van het midden naar buiten;
+    // daarna schuift de gekozen groep opnieuw het beeld in.
+    const filters = [...document.querySelectorAll('.pg__filters [data-cat]')];
+    let activeCat = 'all', switching = 0;
+    const distance = tile => {
+        const r = tile.getBoundingClientRect();
+        return Math.hypot(r.left + r.width / 2 - stage.clientWidth / 2, r.top + r.height / 2 - stage.clientHeight / 2);
+    };
+    const setFilter = cat => {
+        if (cat === activeCat) return;
+        const next = items.map((_, index) => index).filter(index => cat === 'all' || items[index].cat === cat);
+        if (!next.length) return;
+        activeCat = cat;
+        filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.cat === cat)));
+        stopGlide();
+        clearTimeout(switching);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { pool = next; build(); return; }
+        const keep = new Set(next);
+        const shown = tiles.filter(tile => tile.style.visibility === 'visible');
+        shown.forEach(tile => {
+            tile.style.transitionDelay = `${Math.round(distance(tile) * 0.22)}ms`;
+            tile.classList.add(keep.has(Number(tile.dataset.item)) ? 'is-kept' : 'is-out');
+        });
+        switching = setTimeout(() => {
+            pool = next;
+            tiles.forEach(tile => { tile.style.transitionDelay = '0ms'; tile.classList.remove('is-out', 'is-kept'); tile.classList.add('is-in-start'); });
+            build();
+            canvas.getBoundingClientRect();   // beginstand vastleggen voordat de tegels binnenkomen
+            tiles.forEach(tile => {
+                if (tile.style.visibility === 'visible') tile.style.transitionDelay = `${Math.round(distance(tile) * 0.3)}ms`;
+                tile.classList.remove('is-in-start');
+            });
+            switching = setTimeout(() => tiles.forEach(tile => { tile.style.transitionDelay = '0ms'; }), 1200);
+        }, 620);
+    };
+    filters.forEach(button => button.addEventListener('click', () => setFilter(button.dataset.cat)));
+    const wanted = new URLSearchParams(window.location.search).get('cat');
+    if (wanted && filters.some(button => button.dataset.cat === wanted)) {
+        pool = items.map((_, index) => index).filter(index => items[index].cat === wanted);
+        activeCat = wanted;
+        filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.cat === wanted)));
+    }
 
     document.body.classList.add('is-canvas');
     build();

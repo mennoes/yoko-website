@@ -21,7 +21,7 @@
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="stylesheet" href="css/style.css?v=193">
-    <link rel="stylesheet" href="css/speeltuin.css?v=7">
+    <link rel="stylesheet" href="css/speeltuin.css?v=9">
     <link rel="stylesheet" href="css/night.css?v=1">
 </head>
 <body class="page--speeltuin">
@@ -44,6 +44,12 @@
         </header>
         <div class="pg__canvas" id="playgroundCanvas"></div>
         <p class="pg__empty">Hier komt los werk te staan. Tot die tijd vind je alles bij de cases.</p>
+        <div class="pg__filters" role="group" aria-label="Filter op pijler">
+            <button type="button" data-cat="all" aria-pressed="true">Alles</button>
+            <button type="button" data-cat="identiteit" aria-pressed="false">Motion identiteit</button>
+            <button type="button" data-cat="animatie" aria-pressed="false">Animatie &amp; vormgeving</button>
+            <button type="button" data-cat="tools" aria-pressed="false">Tools</button>
+        </div>
         <div class="pg__zoom" role="group" aria-label="Zoomen">
             <button type="button" id="playgroundZoomOut" aria-label="Uitzoomen">−</button>
             <button type="button" id="playgroundZoomIn" aria-label="Inzoomen">+</button>
@@ -64,8 +70,8 @@
     </dialog>
 
     <script src="js/lottie.min.js?v=1"></script>
-    <script src="js/main.js?v=60"></script>
-    <script src="data/speeltuin.js?v=16"></script>
-    <script src="js/speeltuin.js?v=5"></script>
+    <script src="js/main.js?v=61"></script>
+    <script src="data/speeltuin.js?v=17"></script>
+    <script src="js/speeltuin.js?v=6"></script>
 </body>
 </html>

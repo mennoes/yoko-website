@@ -3910,3 +3910,5 @@ html.is-arriving main { animation: page-arrive-up .9s cubic-bezier(.2, .8, .2, 1
 @keyframes page-arrive-up { from { transform: translateY(28px); } }
 @media (prefers-reduced-motion: reduce) { html.is-arriving body, html.is-arriving main { animation: none; } }
 .footer__lead { color: var(--cream); opacity: .8; }
+/* Onderstreepte links met het woord-effect: één doorlopende lijn in plaats van losse streepjes */
+:is(p, li, span) a:has(.word-pop), a.svc-note__link:has(.word-pop) { text-decoration: none; background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat; padding-bottom: .08em; }

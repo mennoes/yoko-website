@@ -259,3 +259,7 @@ body[class] .svc .svc-manifest .svc-manifest__body { grid-column: 2; max-width: 
     .svc-next__link { grid-template-columns: minmax(0, 1fr); }
     .svc-next__link::after { grid-column: 1; grid-row: auto; width: 56px; height: 56px; font-size: 24px; margin-top: 8px; }
 }
+
+/* Hiërarchie op Motion identiteit: "Alles beweegt." is de grote uitspraak, de paginatitel is kleiner */
+.svc:has(.svc-manifest) .svc-hero h1 { font-size: clamp(34px, 3.4vw, 56px) !important; line-height: 1.02; margin-bottom: clamp(16px, 1.6vw, 24px); }
+.svc:has(.svc-manifest) .svc-hero__copy p:first-of-type { font-size: clamp(20px, 1.6vw, 26px); }

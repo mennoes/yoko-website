@@ -98,6 +98,7 @@
             const visible = left < width && top < height;
             const tile = tiles[index];
             tile.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+            tile._left = left; tile._top = top;
             tile.style.visibility = visible ? 'visible' : 'hidden';
             // Video's laden en spelen alleen zolang ze in beeld zijn. Ver uitgezoomd speelt alleen de tegel onder de muis.
             const video = tile.querySelector('video');
@@ -269,13 +270,14 @@
     dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
     dialog?.addEventListener('close', () => { dialog.querySelector('.pg-dialog__media').innerHTML = ''; });
 
-    // Filter op pijler. De projecten die niet meedoen krimpen weg, van het midden naar buiten;
-    // daarna schuift de gekozen groep opnieuw het beeld in.
+    // Filter op pijler, in één beweging. Projecten die blijven, houden hun eigen beeld: het middelste blijft
+    // precies staan, de andere schuiven naar hun nieuwe plek. Wat wegvalt lost op, wat erbij komt verschijnt.
     const filters = [...document.querySelectorAll('.pg__filters [data-cat]')];
     let activeCat = 'all', switching = 0;
-    const distance = tile => {
-        const r = tile.getBoundingClientRect();
-        return Math.hypot(r.left + r.width / 2 - stage.clientWidth / 2, r.top + r.height / 2 - stage.clientHeight / 2);
+    const centre = (left, top, h) => Math.hypot((left + colWidth / 2) * zoom - stage.clientWidth / 2, (top + h / 2) * zoom - stage.clientHeight / 2);
+    const settle = () => {
+        canvas.querySelectorAll('.pg-ghost').forEach(ghost => ghost.remove());
+        tiles.forEach(tile => { tile.style.transitionDelay = ''; tile.style.transition = ''; tile.style.translate = ''; tile.classList.remove('is-in-start'); });
     };
     const setFilter = cat => {
         if (cat === activeCat) return;
@@ -285,24 +287,80 @@
         filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.cat === cat)));
         stopGlide();
         clearTimeout(switching);
+        settle();
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { pool = next; build(); return; }
+
+        // Wat staat er nu in beeld, en met welk beeld-element?
         const keep = new Set(next);
-        const shown = tiles.filter(tile => tile.style.visibility === 'visible');
-        shown.forEach(tile => {
-            tile.style.transitionDelay = `${Math.round(distance(tile) * 0.22)}ms`;
-            tile.classList.add(keep.has(Number(tile.dataset.item)) ? 'is-kept' : 'is-out');
+        const old = tiles.filter(tile => tile.style.visibility === 'visible').map(tile => {
+            const media = tile.querySelector('.pg-tile__media');
+            return { item: Number(tile.dataset.item), left: tile._left, top: tile._top, h: media.offsetHeight,
+                node: media.firstElementChild, used: false, far: centre(tile._left, tile._top, media.offsetHeight) };
         });
-        switching = setTimeout(() => {
-            pool = next;
-            tiles.forEach(tile => { tile.style.transitionDelay = '0ms'; tile.classList.remove('is-out', 'is-kept'); tile.classList.add('is-in-start'); });
-            build();
-            canvas.getBoundingClientRect();   // beginstand vastleggen voordat de tegels binnenkomen
-            tiles.forEach(tile => {
-                if (tile.style.visibility === 'visible') tile.style.transitionDelay = `${Math.round(distance(tile) * 0.3)}ms`;
-                tile.classList.remove('is-in-start');
+        tiles.forEach(tile => { tile.dataset.item = -1; tile.querySelector('.pg-tile__media').replaceChildren(); });
+        pool = next;
+        build();
+
+        // Het blijvende project dat het dichtst bij het midden staat, blijft precies op zijn plek.
+        const anchor = old.filter(rec => keep.has(rec.item)).sort((p, q) => p.far - q.far)[0];
+        if (anchor) {
+            let best = null, bestFar = Infinity;
+            tiles.forEach((tile, index) => {
+                if (!layout[index] || Number(tile.dataset.item) !== anchor.item) return;
+                const far = Math.hypot(tile._left - anchor.left, tile._top - anchor.top);
+                if (far < bestFar) { bestFar = far; best = tile; }
             });
-            switching = setTimeout(() => tiles.forEach(tile => { tile.style.transitionDelay = '0ms'; }), 1200);
-        }, 620);
+            if (best) { x += anchor.left - best._left; y += anchor.top - best._top; render(); }
+        }
+
+        // Nieuwe tegels koppelen aan het dichtstbijzijnde oude beeld van hetzelfde project.
+        const shown = tiles.filter(tile => tile.style.visibility === 'visible')
+            .sort((p, q) => centre(p._left, p._top, 0) - centre(q._left, q._top, 0));
+        const moving = [], fresh = [];
+        shown.forEach(tile => {
+            const item = Number(tile.dataset.item);
+            let match = null, matchFar = Infinity;
+            old.forEach(rec => {
+                if (rec.used || rec.item !== item) return;
+                const far = Math.hypot(rec.left - tile._left, rec.top - tile._top);
+                if (far < matchFar) { matchFar = far; match = rec; }
+            });
+            if (!match) { fresh.push(tile); return; }
+            match.used = true;
+            if (match.node) tile.querySelector('.pg-tile__media').replaceChildren(match.node);
+            tile.style.transition = 'none';
+            tile.style.translate = `${match.left - tile._left}px ${match.top - tile._top}px`;
+            moving.push(tile);
+        });
+        // Wat niet terugkomt, blijft nog even als schim staan en lost op.
+        const ghosts = old.filter(rec => !rec.used).map(rec => {
+            const ghost = document.createElement('figure');
+            ghost.className = 'pg-tile pg-ghost';
+            ghost.style.width = `${colWidth}px`;
+            ghost.style.transform = `translate3d(${rec.left}px, ${rec.top}px, 0)`;
+            ghost.style.transitionDelay = `${Math.min(220, Math.round(rec.far * 0.12))}ms`;
+            const media = document.createElement('span');
+            media.className = 'pg-tile__media';
+            media.style.height = `${rec.h}px`;
+            if (rec.node) media.append(rec.node);
+            const caption = document.createElement('figcaption');
+            caption.innerHTML = '<strong></strong><span></span>';
+            caption.firstChild.textContent = items[rec.item]?.project || '';
+            caption.lastChild.textContent = items[rec.item]?.text || '';
+            ghost.append(media, caption);
+            canvas.append(ghost);
+            return ghost;
+        });
+        fresh.forEach(tile => tile.classList.add('is-in-start'));
+        canvas.getBoundingClientRect();   // beginstand vastleggen
+        ghosts.forEach(ghost => ghost.classList.add('is-out'));
+        moving.forEach(tile => { tile.style.transition = ''; tile.style.translate = '0px 0px'; });
+        fresh.forEach(tile => {
+            tile.style.transitionDelay = `${180 + Math.min(420, Math.round(centre(tile._left, tile._top, 0) * 0.3))}ms`;
+            tile.classList.remove('is-in-start');
+        });
+        render();   // de meeverhuisde video's spelen door
+        switching = setTimeout(settle, 1500);
     };
     filters.forEach(button => button.addEventListener('click', () => setFilter(button.dataset.cat)));
     const wanted = new URLSearchParams(window.location.search).get('cat');

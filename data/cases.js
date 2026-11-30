@@ -14,7 +14,7 @@ window.YOKO_CASES = {
         "zorg",
         "explainer"
       ],
-      "summary": "Complex wetenschappelijk onderzoek vertaald naar een helder animatieverhaal. Een brug tussen wetenschap en praktijk.",
+      "summary": "Van wetenschappelijk onderzoek naar een eigen beeldtaal.",
       "description": "Voor SAS-ICU maakten we een animatie die complexe kennis toegankelijk maakt en laat zien waarom het onderzoek ertoe doet.",
       "thumbnail": "assets/cases/sas-default.webp",
       "video_preview": "assets/cases/sas/animation-04.mp4",
@@ -176,7 +176,7 @@ window.YOKO_CASES = {
         "activism",
         "environment"
       ],
-      "summary": "Klimaatverhalen die urgentie voelbaar maken.",
+      "summary": "Milieuvraagstukken, helder in beeld.",
       "description": "Greenpeace vroeg Studio Yoko een explainer te maken die mensen aanzet tot actie. Geen saaie grafieken, maar urgente, kleurrijke animatie die de boodschap meteen raak is.\n\nWe kozen voor felle kleuren, snelle cuts en een directe tone of voice — passend bij de missie van Greenpeace.",
       "thumbnail": "assets/cases/greenpeace/thumb.jpg",
       "video_preview": "assets/cases/greenpeace/Tippingpoint_header_lq.mp4",
@@ -304,7 +304,7 @@ window.YOKO_CASES = {
       "id": 1,
       "slug": "kinderen-voor-kinderen",
       "title": "Kinderen voor Kinderen",
-      "client": "BNNVARA",
+      "client": "Kinderen voor Kinderen",
       "category": "Motion branding",
       "year": "2024",
       "tags": [
@@ -312,7 +312,7 @@ window.YOKO_CASES = {
         "broadcast",
         "ident"
       ],
-      "summary": "Een speelse visuele wereld.",
+      "summary": "Een speelse visuele wereld voor het grootste kinderkoor van Nederland.",
       "description": "Kinderen voor Kinderen is een van de meest geliefde kinderprogramma's van Nederland. Studio Yoko verzorgde de volledige animatie-identiteit voor het seizoen — van de intro tot de tussenstukjes.\n\nDe uitdaging was om een stijl te vinden die past bij de energie van de muziek en de beleving van kinderen: kleurrijk, snel, eerlijk. Samen met de redactie van BNNVARA ontwikkelden we een visuele taal die de show aanvult zonder te overheersen.\n\nHet resultaat is een volledig geanimeerde broadcast-identiteit die seizoen na seizoen terugkeert.",
       "thumbnail": "assets/cases/kinderen-voor-kinderen/thumb.jpg",
       "video_preview": "assets/cases/kinderen-voor-kinderen/KvK-LogoLoops.mp4?v=3",

@@ -20,7 +20,7 @@ html[data-theme="night"] body { background: radial-gradient(ellipse 80% 70% at 5
 
 /* Lichte, gekleurde vlakken: binnen deze blokken gelden de dagkleuren, zodat tekst donker blijft. */
 html[data-theme="night"] :is(
-    .home-crew, .page-handoff, .filter-btn--active, .studio__do, .sas-result, .sas-film, .sas-frames,
+    .home-crew, .page-handoff, .filter-btn--active, .sas-result, .sas-film, .sas-frames,
     .page--sas #case-hero, .uvn-deliverable-card, .af-work-intro, .af-season, .af-inline-quote,
     .zin-style-scroll, .zin-result, .rewind-result, .case-info, .collab__section--process,
     .contact-form__btn
@@ -74,3 +74,7 @@ html[data-theme="night"] .home-work-intro__title { color: #dcb83e; }
     /* Tekstlinks met pijl (contact, mail) */
     html[data-theme="night"] :is(.cta-link, .case-next__link, .footer__email):hover { color: #dcb83e !important; }
 }
+
+/* Kaarten bij Wat we doen op Samenwerken: donker vlak in plaats van wit */
+html[data-theme="night"] .studio__do { background: #323234 !important; color: var(--dark); box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
+@media (hover: hover) { html[data-theme="night"] .studio__do:hover .studio__do-cta { background: #dcb83e; color: #28282a; } }

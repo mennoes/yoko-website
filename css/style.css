@@ -3902,3 +3902,11 @@ body.page--studio .studio__split .studio__body p {
     cursor: url('../assets/cursor-thumb-white.svg?v=1') 15 8, pointer;
 }
 .footer__lead { margin: 10px 0 0; font-size: clamp(18px, 1.5vw, 24px); line-height: 1.35; letter-spacing: -.015em; }
+
+/* Binnenkomen na een doorgang: de pagina komt rustig op vanuit crème */
+html.is-arriving body { animation: page-arrive .7s ease both; }
+html.is-arriving main { animation: page-arrive-up .9s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes page-arrive { from { opacity: 0; } }
+@keyframes page-arrive-up { from { transform: translateY(28px); } }
+@media (prefers-reduced-motion: reduce) { html.is-arriving body, html.is-arriving main { animation: none; } }
+.footer__lead { color: var(--cream); opacity: .8; }

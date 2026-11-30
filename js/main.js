@@ -991,10 +991,39 @@ function initScrollHandoff() {
         navigating = true;
         handoff.classList.add('is-entering');
         // De doorgang naar de Speeltuin speelt eerst zijn overgang af.
-        const animated = handoff.classList.contains('page-handoff--playground')
+        const animated = (handoff.classList.contains('page-handoff--playground') || handoff.classList.contains('page-handoff--work'))
             && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        setTimeout(() => { window.location.href = destination; }, animated ? 620 : 0);
+        if (animated) { try { sessionStorage.setItem('yoko-arrive', '1'); } catch (e) {} }
+        setTimeout(() => { window.location.href = destination; }, animated ? 680 : 0);
     };
+
+    if (handoff.classList.contains('page-handoff--work')) {
+        // Voorproef van Werk: de cases schuiven in twee rijen voorbij; doorscrollen brengt ze dichterbij.
+        const rows = handoff.querySelector('.handoff-rows');
+        if (rows && typeof loadCases === 'function') {
+            loadCases().then(projects => {
+                const order = typeof HOME_CASE_ORDER !== 'undefined' ? HOME_CASE_ORDER : [];
+                const list = [...order.map(slug => projects.find(p => p.slug === slug)).filter(Boolean),
+                    ...projects.filter(p => !order.includes(p.slug))].filter(p => p.thumbnail);
+                // Alleen echte beelden: sommige cases hebben nog een piepklein placeholderplaatje.
+                const check = src => new Promise(done => { const img = new Image(); img.onload = () => done(img.naturalWidth >= 400 ? src : null); img.onerror = () => done(null); img.src = src; });
+                return Promise.all(list.map(p => check(p.thumbnail))).then(srcs => {
+                    const good = srcs.filter(Boolean);
+                    const half = Math.ceil(good.length / 2);
+                    rows.innerHTML = [good.slice(0, half), good.slice(half)].map(group => {
+                        const images = group.map(src => `<img src="${src}" alt="" decoding="async">`).join('');
+                        return `<span class="handoff-rows__row">${images}${images}${images}</span>`;
+                    }).join('');
+                });
+            }).catch(() => {});
+        }
+        handoff.addEventListener('click', event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
+            event.preventDefault();
+            enterNextPage();
+        });
+        window.addEventListener('pageshow', () => { navigating = false; handoff.classList.remove('is-entering'); });
+    }
 
     if (handoff.classList.contains('page-handoff--playground')) {
         // Voorproef van het canvas: posters van het losse werk, in drie kolommen die langzaam voorbij drijven.

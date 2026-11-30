@@ -254,3 +254,27 @@
 @media (prefers-reduced-motion: reduce) { .exp-trail__item.is-active:hover { scale: 1; } }
 .home-crew__lead { max-width: 38ch; margin: 10px 0 0; font-size: clamp(18px, 1.5vw, 24px); line-height: 1.35; letter-spacing: -.015em; }
 .home-work-intro__eyebrow { margin: 0 0 clamp(10px, 1vw, 16px); font-size: clamp(14px, 1.05vw, 17px); font-weight: 600; letter-spacing: -.005em; opacity: .7; }
+
+/* ===== Doorgang Home naar Werk: twee rijen cases schuiven voorbij =====
+   Doorscrollen brengt ze dichterbij; bij het openen vullen ze het beeld en komt Werk rustig binnen. */
+.page-handoff--work { --handoff-progress: 0; overflow: hidden; isolation: isolate; justify-content: flex-start; padding-top: clamp(72px, 9vw, 140px); }
+.page-handoff--work > :not(.handoff-rows) { position: relative; z-index: 2; transform: translateY(calc(var(--handoff-progress) * -28px)); transition: opacity .3s ease, transform .5s cubic-bezier(.3, .7, .2, 1); }
+.handoff-rows { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(28px, 5vw, 80px); display: grid; gap: clamp(10px, 1.2vw, 18px); transform-origin: 50% 100%; transform: translateY(calc(var(--handoff-progress) * -40px)) scale(calc(1 + var(--handoff-progress) * .1)); transition: transform .6s cubic-bezier(.3, .7, .2, 1); }
+.handoff-rows__row { display: flex; gap: clamp(10px, 1.2vw, 18px); width: max-content; animation: handoff-slide 70s linear infinite; will-change: transform; }
+.handoff-rows__row:nth-child(2) { animation-duration: 84s; animation-direction: reverse; }
+.handoff-rows__row img { display: block; height: clamp(90px, 10vw, 170px); width: auto; aspect-ratio: 16 / 10; object-fit: cover; background: rgba(0, 0, 0, .08); box-shadow: 0 12px 30px rgba(0, 0, 0, .14); }
+@keyframes handoff-slide { to { transform: translateX(-50%); } }
+.page-handoff--work.is-armed .handoff-rows__row { animation-duration: 28s; }
+.page-handoff--work.is-armed .handoff-rows__row:nth-child(2) { animation-duration: 34s; }
+.page-handoff--work.is-entering .handoff-rows { transform: translateY(-18%) scale(2.1); transition-duration: .62s; }
+.page-handoff--work.is-entering > :not(.handoff-rows) { opacity: 0; transform: translateY(-40px); }
+.page-handoff--work::after { content: ""; position: fixed; inset: 0; z-index: 2000; background: var(--cream); opacity: 0; pointer-events: none; transition: opacity .3s ease .34s; }
+.page-handoff--work.is-entering::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+    .handoff-rows__row { animation: none; }
+    .handoff-rows, .page-handoff--work::after { transition: none; }
+}
+/* Rijen onder de tekst, in de flow: nooit over de titel */
+.handoff-rows { position: relative; left: auto; right: auto; bottom: auto; order: 10; width: 100vw; margin: clamp(24px, 4vw, 56px) calc(-1 * var(--pad-x)) 0; }
+.handoff-rows__row { animation-name: handoff-slide-3; }
+@keyframes handoff-slide-3 { to { transform: translateX(-33.333%); } }

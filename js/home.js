@@ -119,3 +119,45 @@
         });
     });
 })();
+
+/* Hero: van ... tot ... wisselt als een carrousel */
+(function () {
+    const rots = document.querySelectorAll('.hero-rot');
+    if (!rots.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const sets = [...rots].map(el => {
+        const words = el.dataset.words.split('|');
+        el.textContent = '';
+        const w = document.createElement('span');
+        w.className = 'hero-rot__w';
+        w.textContent = words[0];
+        el.appendChild(w);
+        return { el, words, cur: w };
+    });
+    let i = 0;
+    function step(set) {
+        const el = set.el;
+        const next = document.createElement('span');
+        next.className = 'hero-rot__w is-next';
+        next.textContent = set.words[i % set.words.length];
+        el.appendChild(next);
+        el.style.width = el.getBoundingClientRect().width + 'px';
+        const target = next.getBoundingClientRect().width;
+        const old = set.cur;
+        set.cur = next;
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            el.style.width = target + 'px';
+            old.classList.add('is-out');
+            next.classList.add('is-in');
+        }));
+        setTimeout(() => {
+            old.remove();
+            next.classList.remove('is-next', 'is-in');
+            el.style.width = '';
+        }, 700);
+    }
+    setInterval(() => {
+        if (document.hidden) return;
+        i++;
+        sets.forEach((set, k) => setTimeout(() => step(set), k * 180));
+    }, 2800);
+})();

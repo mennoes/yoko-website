@@ -201,7 +201,7 @@
 
 /* Spoor van werk achter de muis: elk stuk valt neer, blijft even liggen en vervaagt. Geen bijschriften. */
 .exp-trail { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-.exp-trail__item { position: absolute; width: clamp(170px, 17vw, 270px); transform: translate(-50%, -50%) rotate(var(--tilt, 0deg)); animation: exp-trail-in .45s cubic-bezier(.2, .9, .2, 1) both; transition: opacity .4s ease, transform .45s cubic-bezier(.4, 0, .6, 1); }
+.exp-trail__item { position: absolute; width: clamp(170px, 17vw, 270px); transform: translate(-50%, -50%) rotate(var(--tilt, 0deg)); animation: exp-trail-in .45s cubic-bezier(.2, .9, .2, 1) backwards; transition: opacity .4s ease, transform .45s cubic-bezier(.4, 0, .6, 1); }
 .exp-trail__item :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #d6d2ca; box-shadow: 0 14px 34px rgba(0, 0, 0, .18); }
 .exp-trail__item.is-leaving { opacity: 0; transform: translate(-50%, -42%) rotate(var(--tilt, 0deg)) scale(.92); }
 @keyframes exp-trail-in { from { opacity: 0; transform: translate(-50%, -50%) rotate(calc(var(--tilt, 0deg) * 2.2)) scale(.55); } }
@@ -209,8 +209,12 @@
 @media (max-width: 860px) { .exp-trail { display: none; } }
 
 /* Zachter weg: het werk zakt langzaam weg, wordt kleiner en draait een beetje door, in plaats van ineens te verdwijnen. */
-.exp-trail__item { transition: opacity .9s cubic-bezier(.22, 1, .36, 1), transform 1.1s cubic-bezier(.22, 1, .36, 1), filter .9s ease; }
+.exp-trail__item { transition: opacity .9s ease-in-out, transform 1.1s cubic-bezier(.4, 0, .2, 1), filter .9s ease; }
 .exp-trail__item.is-leaving { opacity: 0; filter: blur(3px); transform: translate(-50%, -34%) rotate(calc(var(--tilt, 0deg) * 1.8)) scale(.8); }
 
 /* Herotekst: geen los woord op een eigen regel. */
 .home-work-intro__body--continuous { text-wrap: pretty; }
+
+/* Opdrachtgevers: het logo volgt de muis een stukje en veert terug. */
+.home-clients__mark > * { translate: var(--mx, 0px) var(--my, 0px); transition: translate .7s cubic-bezier(.2, 1.3, .3, 1); }
+.home-clients__mark.is-follow > * { transition: translate .18s ease-out; }

@@ -51,3 +51,26 @@ html[data-theme="night"] .nav .nav__logo:hover .nav__logo-ani svg path { fill: #
 html[data-theme="night"] .exp-row__title { transition: transform .35s cubic-bezier(.2, .8, .2, 1), color .25s ease, opacity .25s ease; }
 /* Nachtmodus: de hero-kop op Home in huisstijlgeel */
 html[data-theme="night"] .home-work-intro__title { color: #dcb83e; }
+
+/* ===== Nachtmodus: hover in huisstijlgeel ===== */
+@media (hover: hover) {
+    /* Menu bovenaan */
+    html[data-theme="night"] .nav__links a:hover,
+    html[data-theme="night"] .nav__theme:hover { color: #dcb83e; }
+    html[data-theme="night"] .nav__toggle:hover span { background: #dcb83e; }
+    /* Knoppen: geel vlak met antraciet tekst */
+    html[data-theme="night"] :is(
+        .home-work-intro__cta, .home-selection__all, .home-expertise__link, .collab-more__link,
+        .footer__cta, .filter-btn, .svc-button, .svc-button--solid, .pg__back, .pg__filters button,
+        .work__all-link, .work-playground-link, .studio__do-cta, .contact-form__btn, .pillar-dock__link,
+        .reel__trigger-label, .pg__zoom button:not(:disabled), .play-btn
+    ):hover {
+        background: #dcb83e !important; color: #28282a !important; border-color: #dcb83e !important;
+    }
+    html[data-theme="night"] .reel__trigger:hover .reel__trigger-label { background: #dcb83e !important; color: #28282a !important; }
+    /* Grote "volgende stap"-kaart */
+    html[data-theme="night"] .svc-next__link:hover { background: #dcb83e; color: #28282a; border-color: #dcb83e; }
+    html[data-theme="night"] .svc-next__link:hover::after { background: #28282a; color: #dcb83e; }
+    /* Tekstlinks met pijl (contact, mail) */
+    html[data-theme="night"] :is(.cta-link, .case-next__link, .footer__email):hover { color: #dcb83e !important; }
+}

@@ -211,3 +211,13 @@ body[class] .svc .svc-lede .svc-lede__body p { font-size: clamp(18px, 1.45vw, 23
 @media (prefers-reduced-motion: reduce) { .svc-manifest__move > span { animation: none; } }
 body[class] .svc .svc-manifest .svc-manifest__statement { max-width: none; font-size: clamp(64px, 11vw, 184px) !important; line-height: .92 !important; letter-spacing: -.05em; }
 body[class] .svc .svc-manifest .svc-manifest__body { font-size: clamp(21px, 1.8vw, 29px) !important; line-height: 1.3 !important; }
+/* Stappenbalk: duidelijk leesbaar, de huidige pagina gevuld */
+.svc-trail a { opacity: 1; border-color: color-mix(in srgb, var(--dark) 30%, transparent); color: var(--dark); }
+.svc-trail a span { opacity: .5; }
+.svc-trail a:hover { border-color: var(--dark); background: color-mix(in srgb, var(--dark) 6%, transparent); }
+.svc-trail a.is-current { color: var(--cream); background: var(--dark); border-color: var(--dark); font-weight: 600; }
+.svc-trail__arrow { opacity: .35; }
+/* Alleen het nummer gedimd; het woord-effect zet elk woord in een eigen span */
+.svc-trail a span { opacity: 1; }
+.svc-trail a > span:first-child { opacity: .5; }
+.svc-trail a.is-current > span:first-child { opacity: .65; }

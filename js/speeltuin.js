@@ -58,7 +58,8 @@
     const mod = (value, size) => ((value % size) + size) % size;
 
     const build = () => {
-        const width = stage.clientWidth / zoom, height = stage.clientHeight / zoom;
+        // De indeling is berekend voor helemaal uitgezoomd, zodat zoomen alleen schaalt en de stapel gelijk blijft.
+        const width = stage.clientWidth / ZOOM_MIN, height = stage.clientHeight / ZOOM_MIN;
         colWidth = baseCol();
         // Het patroon is altijd breder dan wat er in beeld is, zodat een tegel nooit twee keer naast zichzelf staat.
         cols = Math.max(stage.clientWidth < 700 ? 4 : 6, Math.ceil(width / (colWidth + GAP)) + 2);
@@ -122,7 +123,7 @@
         x += anchorX / next - anchorX / zoom;
         y += anchorY / next - anchorY / zoom;
         zoom = next;
-        build();
+        render();
     };
     let zoomFrame = 0;
     const zoomTo = goal => {

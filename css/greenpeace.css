@@ -140,3 +140,6 @@
 .page--greenpeace .gp-split__copy h2 { margin-bottom: clamp(18px, 2vw, 28px); }
 .page--greenpeace .gp-films h3 { margin-bottom: 8px; }
 .page--greenpeace .gp-grid .gp-process__swap img { height: 100%; }
+
+/* Ons inzicht: de vier momenten in het formaat van de film, 16:9. Het eerste beweegt. */
+.gp-grid--quad img, .gp-grid--quad video { aspect-ratio: 16 / 9; }

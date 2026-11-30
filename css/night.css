@@ -10,10 +10,13 @@ html.is-theme-switching body, html.is-theme-switching body * { transition: backg
 
 html[data-theme="night"] {
     color-scheme: dark;
-    --cream: #151515;
-    --dark: #edeae4;
-    --dot: #2c2b29;
+    /* Kleuren uit de huisstijl: antraciet vlak, koel lichtgrijs voor tekst en logo. */
+    --cream: #28282a;
+    --dark: #b6b7bb;
+    --dot: #343436;
 }
+/* Zoals in de huisstijl: het vlak is in het midden net iets lichter. */
+html[data-theme="night"] body { background: radial-gradient(ellipse 80% 70% at 50% 35%, #353536 0%, #28282a 70%) fixed #28282a; }
 
 /* Lichte, gekleurde vlakken: binnen deze blokken gelden de dagkleuren, zodat tekst donker blijft. */
 html[data-theme="night"] :is(
@@ -32,7 +35,7 @@ html[data-theme="night"] :is(.footer, .sas-process, .cs--dark, .tool-entry--dark
     --dark: #202020;
 }
 /* Logo en menu: licht op de donkere pagina. */
-html[data-theme="night"] .nav .nav__logo-ani, html[data-theme="night"] .nav .nav__logo img { filter: brightness(0) invert(.93) !important; }
+html[data-theme="night"] .nav .nav__logo-ani, html[data-theme="night"] .nav .nav__logo img { filter: brightness(0) invert(.72) !important; }
 html[data-theme="night"] .home-clients { background: var(--cream); }
 /* De blauwe paginatint van de dag vervalt: 's nachts is de pagina donker, blauw blijft voor losse vlakken. */
 html[data-theme="night"], html[data-theme="night"] body { --page-tint-opacity: 0 !important; }

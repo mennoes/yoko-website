@@ -263,42 +263,42 @@ window.YOKO_CASES = {
       ]
     },
     {
-          "id": 24,
-          "slug": "zero-density",
-          "title": "Zero Density",
-          "client": "Zero Density",
-          "category": "Brandmovie en campagne",
-          "year": "2024",
-          "tags": [
-                "brandmovie",
-                "campagne",
-                "broadcast"
-          ],
-          "summary": "Brandmovie en campagnes voor real-time virtuele studio's.",
-          "description": "Zero Density maakt real-time virtuele studio's voor grote broadcasters. Studio Yoko maakte de brandmovie, de LINO-campagne en de film voor IBC 2024.\n\nTo Imagine Next.",
-          "thumbnail": "assets/cases/zero-density/thumb.jpg",
-          "video_preview": "assets/cases/zero-density/preview.mp4",
-          "accent_color": "#FF4F1F",
-          "size": "medium",
-          "featured": true,
-          "assets": [
-                {
-                      "type": "video",
-                      "src": "assets/speeltuin/zero-density-full.mp4"
-                },
-                {
-                      "type": "video",
-                      "src": "assets/speeltuin/zero-density-lino-full.mp4"
-                },
-                {
-                      "type": "video",
-                      "src": "assets/speeltuin/zero-density-ibc24.mp4"
-                },
-                {
-                      "type": "video",
-                      "src": "assets/speeltuin/zero-density-social.mp4"
-                }
-          ]
+      "id": 24,
+      "slug": "zero-density",
+      "title": "Zero Density",
+      "client": "Zero Density",
+      "category": "Brandmovie en campagne",
+      "year": "2024",
+      "tags": [
+        "brandmovie",
+        "campagne",
+        "broadcast"
+      ],
+      "summary": "Brandmovie en campagnes voor real-time virtuele studio's.",
+      "description": "Zero Density maakt real-time virtuele studio's voor grote broadcasters. Studio Yoko maakte de brandmovie, de LINO-campagne en de film voor IBC 2024.\n\nTo Imagine Next.",
+      "thumbnail": "assets/cases/zero-density/thumb.jpg",
+      "video_preview": "assets/cases/zero-density/preview.mp4",
+      "accent_color": "#FF4F1F",
+      "size": "medium",
+      "featured": true,
+      "assets": [
+        {
+          "type": "video",
+          "src": "assets/speeltuin/zero-density-full.mp4"
+        },
+        {
+          "type": "video",
+          "src": "assets/speeltuin/zero-density-lino-full.mp4"
+        },
+        {
+          "type": "video",
+          "src": "assets/speeltuin/zero-density-ibc24.mp4"
+        },
+        {
+          "type": "video",
+          "src": "assets/speeltuin/zero-density-social.mp4"
+        }
+      ]
     },
     {
       "id": 1,
@@ -338,128 +338,21 @@ window.YOKO_CASES = {
       "autoplay_preview": true
     },
     {
-      "id": 6,
-      "slug": "insify",
-      "title": "Insify",
-      "client": "Insify",
-      "category": "Motion branding",
-      "year": "2024",
-      "tags": [
-        "motion branding",
-        "campagne",
-        "social"
-      ],
-      "summary": "Frisse motion voor een frisse verzekeraar.",
-      "description": "Insify is een Nederlandse verzekeringsstartup die de markt op zijn kop wil zetten. Studio Yoko ontwikkelde de volledige motion branding en een sociale mediacampagne.\n\nDe visuele taal is energiek, groen en direct — precies zoals het merk zichzelf positioneert. We maakten alles van logo-animaties tot social ads.",
-      "thumbnail": "assets/cases/insify/thumb.jpg",
-      "video_preview": "assets/cases/insify/preview.mp4",
-      "accent_color": "#8DC63F",
+      "id": 25,
+      "slug": "speeltuin",
+      "href": "speeltuin.html",
+      "title": "Speeltuin",
+      "client": "Speeltuin",
+      "category": "Los werk",
+      "year": "",
+      "tags": [],
+      "summary": "Los werk, door elkaar.",
+      "description": "",
+      "thumbnail": "assets/cases/speeltuin/thumb.jpg",
+      "accent_color": "#dcb83e",
       "size": "medium",
-      "featured": false,
-      "assets": [
-        {
-          "type": "image",
-          "src": "assets/cases/insify/01.jpg",
-          "alt": ""
-        },
-        {
-          "type": "video",
-          "src": "assets/cases/insify/main.mp4"
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "slug": "zomerschool-vrt",
-      "title": "Zomerschool",
-      "client": "VRT",
-      "category": "Brandmovies",
-      "year": "2023",
-      "tags": [
-        "brandmovie",
-        "ident",
-        "broadcast",
-        "kids"
-      ],
-      "summary": "Leren in de zomer, maar dan leuk.",
-      "description": "Zomerschool is een zomers educatief programma van de Vlaamse publieke omroep VRT. Studio Yoko maakte de volledige animatie-identiteit: vrolijk, kleurrijk en direct aansprekend voor kinderen.\n\nWe ontwikkelden een cast van geanimeerde karakters die de presentatoren door het programma begeleiden.",
-      "thumbnail": "assets/cases/zomerschool-vrt/thumb.jpg",
-      "video_preview": "assets/cases/zomerschool-vrt/preview.mp4",
-      "accent_color": "#FF6B6B",
-      "size": "small",
-      "featured": false,
-      "assets": [
-        {
-          "type": "image",
-          "src": "assets/cases/zomerschool-vrt/01.jpg",
-          "alt": ""
-        },
-        {
-          "type": "video",
-          "src": "assets/cases/zomerschool-vrt/main.mp4"
-        }
-      ]
-    },
-    {
-      "id": 8,
-      "slug": "dikpijps",
-      "title": "Dikpijps",
-      "client": "Dikpijps",
-      "category": "Motion branding",
-      "year": "2023",
-      "tags": [
-        "motion branding",
-        "brand identity"
-      ],
-      "summary": "Een visuele taal met maximale persoonlijkheid.",
-      "description": "Dikpijps is een merk met een eigen universum. Studio Yoko vertaalde die wereld naar bewegend beeld: een volledige motion identity met eigen kleur, typografie en energie.\n\nNeon, snel en ongekend direct — de animaties passen perfect bij het brutale karakter van het merk.",
-      "thumbnail": "assets/cases/dikpijps/thumb.jpg",
-      "video_preview": "assets/cases/dikpijps/preview.mp4",
-      "accent_color": "#D4FF00",
-      "size": "large",
-      "featured": false,
-      "assets": [
-        {
-          "type": "image",
-          "src": "assets/cases/dikpijps/01.jpg",
-          "alt": ""
-        },
-        {
-          "type": "video",
-          "src": "assets/cases/dikpijps/main.mp4"
-        }
-      ]
-    },
-    {
-      "id": 17,
-      "slug": "knrm",
-      "title": "KNRM",
-      "client": "KNRM",
-      "category": "Motion branding",
-      "year": "2023",
-      "tags": [
-        "motion branding",
-        "non-profit",
-        "maritime"
-      ],
-      "summary": "Kracht en precisie in bewegend beeld.",
-      "description": "De KNRM redt levens op zee. Studio Yoko maakte de motion branding die de kracht en betrouwbaarheid van de organisatie uitstraalt.\n\nNavy, sterk en direct — een identiteit die vertrouwen wekt.",
-      "thumbnail": "assets/cases/knrm/thumb.jpg",
-      "video_preview": "assets/cases/knrm/preview.mp4",
-      "accent_color": "#003F8A",
-      "size": "medium",
-      "featured": false,
-      "assets": [
-        {
-          "type": "image",
-          "src": "assets/cases/knrm/01.jpg",
-          "alt": ""
-        },
-        {
-          "type": "video",
-          "src": "assets/cases/knrm/main.mp4"
-        }
-      ]
+      "featured": true,
+      "assets": []
     }
   ]
 };

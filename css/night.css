@@ -44,20 +44,15 @@ html[data-theme="night"], html[data-theme="night"] body { --page-tint-opacity: 0
 /* Nachtmodus: het logo is geel, bij hover lichtgrijs */
 html[data-theme="night"] .nav .nav__logo-ani svg path { fill: #dcb83e !important; }
 html[data-theme="night"] .nav .nav__logo:hover .nav__logo-ani svg path { fill: #b6b7bb !important; }
-/* Nachtmodus: de rij bij Wat we doen kleurt geel bij hover */
-@media (hover: hover) {
-    html[data-theme="night"] .exp-row:hover :is(.exp-row__title, .exp-row__arrow) { color: #dcb83e; }
-}
 html[data-theme="night"] .exp-row__title { transition: transform .35s cubic-bezier(.2, .8, .2, 1), color .25s ease, opacity .25s ease; }
-/* Nachtmodus: de hero-kop op Home in huisstijlgeel */
-html[data-theme="night"] .home-work-intro__title { color: #dcb83e; }
 
 /* ===== Nachtmodus: hover in huisstijlgeel ===== */
 @media (hover: hover) {
     /* Menu bovenaan */
+    /* Tekst blijft grijs: bij hover alleen iets lichter (geel is in de huisstijl een vlak of het logo, geen tekstkleur) */
     html[data-theme="night"] .nav__links a:hover,
-    html[data-theme="night"] .nav__theme:hover { color: #dcb83e; }
-    html[data-theme="night"] .nav__toggle:hover span { background: #dcb83e; }
+    html[data-theme="night"] .nav__theme:hover { color: #edeae4; }
+    html[data-theme="night"] .nav__toggle:hover span { background: #edeae4; }
     /* Knoppen: geel vlak met antraciet tekst */
     html[data-theme="night"] :is(
         .home-work-intro__cta, .home-selection__all, .home-expertise__link, .collab-more__link,
@@ -70,9 +65,9 @@ html[data-theme="night"] .home-work-intro__title { color: #dcb83e; }
     html[data-theme="night"] .reel__trigger:hover .reel__trigger-label { background: #dcb83e !important; color: #28282a !important; }
     /* Grote "volgende stap"-kaart */
     html[data-theme="night"] .svc-next__link:hover { background: #dcb83e; color: #28282a; border-color: #dcb83e; }
-    html[data-theme="night"] .svc-next__link:hover::after { background: #28282a; color: #dcb83e; }
-    /* Tekstlinks met pijl (contact, mail) */
-    html[data-theme="night"] :is(.cta-link, .case-next__link, .footer__email):hover { color: #dcb83e !important; }
+    html[data-theme="night"] .svc-next__link:hover::after { background: #28282a; color: #edeae4; }
+    /* Tekstlinks met pijl (contact, mail): iets lichter */
+    html[data-theme="night"] :is(.cta-link, .case-next__link, .footer__email):hover { color: #edeae4 !important; }
 }
 
 /* Kaarten bij Wat we doen op Samenwerken: donker vlak in plaats van wit */

@@ -31,69 +31,61 @@
             video.addEventListener('playing', () => video.classList.add('is-playing'));
         });
         initLazyAutoplayVideos();
-        // Wat we doen: beweeg je over een regel, dan laat de muis een spoor van werk achter.
-        // Elk stuk valt net anders neer, blijft even liggen en verdwijnt weer; zo zie je er veel na elkaar.
+        // Wat we doen: ga je over een regel, dan waaiert het werk uit op vaste plekken.
+        // Elk kaartje ligt altijd op dezelfde plek, zodat je er naartoe kunt en erop kunt klikken.
+        const TILTS = [-6, 4, -3, 7, -5, 3, -7, 5, -2, 6, -4, 2];
+        const LIFTS = [-10, 12, -4, 8, -14, 6, -6, 14, -2, 10, -8, 4];
         document.querySelectorAll('.exp-row').forEach(row => {
             const items = JSON.parse(row.dataset.previews || '[]');
-            const trail = row.querySelector('.exp-trail');
-            if (!items.length || !trail || !window.matchMedia('(hover: hover)').matches) return;
-            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            const STEP = 110;      // afstand die de muis moet afleggen voor een volgend stuk
-            const LIFE = 1100;     // hoe lang een stuk blijft liggen
-            let next = 0, lastX = null, lastY = null, lastAngle = 0, loaded = false, latest = null;
-
-            const drop = (x, y) => {
-                const [src, , type] = items[next];
-                next = (next + 1) % items.length;
-                const card = document.createElement('span');
-                card.className = 'exp-trail__item';
-                const media = document.createElement(type === 'video' ? 'video' : 'img');
-                if (type === 'video') { media.muted = true; media.loop = true; media.playsInline = true; media.autoplay = true; }
-                media.src = src;
-                card.append(media);
-                let angle;
-                do { angle = Math.random() * 18 - 9; } while (Math.abs(angle - lastAngle) < 4);
-                lastAngle = angle;
-                // Nooit over de uitlegtekst rechts: daar aangekomen stapelt het werk zich links ervan op.
+            const fan = row.querySelector('.exp-trail');
+            if (!items.length || !fan || !window.matchMedia('(hover: hover)').matches) return;
+            let cards = null, closing = 0;
+            const build = () => {
+                cards = items.map(([src, label, type, href], i) => {
+                    const card = document.createElement('a');
+                    card.className = 'exp-trail__item';
+                    card.href = href;
+                    card.tabIndex = -1;
+                    card.style.setProperty('--tilt', `${TILTS[i % TILTS.length]}deg`);
+                    card.style.zIndex = String(i + 1);
+                    const media = document.createElement(type === 'video' ? 'video' : 'img');
+                    if (type === 'video') { media.muted = true; media.loop = true; media.playsInline = true; media.preload = 'auto'; }
+                    else media.alt = '';
+                    media.src = src;
+                    const name = document.createElement('span');
+                    name.className = 'exp-trail__label';
+                    name.textContent = label;
+                    card.append(media, name);
+                    fan.append(card);
+                    return card;
+                });
+            };
+            const place = () => {
                 const text = row.querySelector('.exp-row__text');
-                const cardWidth = Math.min(270, Math.max(170, window.innerWidth * 0.17));
-                const limit = text ? text.offsetLeft - cardWidth * 0.56 - 18 : Infinity;
-                if (x > limit) x = limit - Math.random() * 46;
-                card.style.left = `${x}px`;
-                card.style.top = `${y}px`;
-                card.style.setProperty('--tilt', `${angle.toFixed(1)}deg`);
-                trail.append(card);
-                if (type === 'video') media.play().catch(() => card.remove());
-                // Het nieuwste stuk blijft liggen zolang je stilstaat; pas als er een volgend stuk
-                // bij komt, begint het vorige te vervagen.
-                if (latest) leave(latest, LIFE);
-                latest = card;
+                const title = row.querySelector('.exp-row__title');
+                const w = cards[0].offsetWidth;
+                const from = title.offsetLeft + w * 0.5;
+                const to = Math.max(from, (text ? text.offsetLeft : row.offsetWidth) - w * 0.5 - 24);
+                const mid = row.offsetHeight / 2;
+                cards.forEach((card, i) => {
+                    const x = cards.length > 1 ? from + (to - from) * i / (cards.length - 1) : from;
+                    card.style.left = `${x}px`;
+                    card.style.top = `${mid + LIFTS[i % LIFTS.length]}px`;
+                    card.style.setProperty('--d', `${i * 40}ms`);
+                });
             };
-            const leave = (card, delay) => {
-                if (card.dataset.leaving) return;
-                card.dataset.leaving = '1';
-                setTimeout(() => card.classList.add('is-leaving'), delay);
-                setTimeout(() => card.remove(), delay + 1150);
-            };
-            row.addEventListener('pointerleave', () => {
-                // Alles wat er nog ligt gaat na elkaar weg, het oudste eerst.
-                [...trail.children].forEach((card, index) => leave(card, 120 + index * 70));
-                latest = null;
-            });
             row.addEventListener('pointerenter', () => {
-                lastX = lastY = null;
-                if (loaded) return;
-                loaded = true;   // beelden pas ophalen als iemand echt over de regel gaat
-                items.forEach(([src, , type]) => { if (type !== 'video') new Image().src = src; });
+                clearTimeout(closing);
+                if (!cards) build();
+                place();
+                cards.forEach(card => { const v = card.querySelector('video'); if (v) v.play().catch(() => {}); });
+                requestAnimationFrame(() => row.classList.add('is-fanned'));
             });
-            row.addEventListener('pointermove', event => {
-                if (reduced) return;
-                const box = row.getBoundingClientRect();
-                const x = event.clientX - box.left, y = event.clientY - box.top;
-                if (lastX !== null && Math.hypot(x - lastX, y - lastY) < STEP) return;
-                lastX = x; lastY = y;
-                drop(x, y);
+            row.addEventListener('pointerleave', () => {
+                row.classList.remove('is-fanned');
+                closing = setTimeout(() => cards && cards.forEach(card => card.querySelector('video')?.pause()), 1200);
             });
+            window.addEventListener('resize', () => { if (cards) place(); }, { passive: true });
         });
         initScrollFade();
         initTileMagnet();

@@ -372,5 +372,10 @@
 
     document.body.classList.add('is-canvas');
     build();
+    const opened = new URLSearchParams(window.location.search).get('open');
+    if (opened) {
+        const index = items.findIndex(item => String(item.src || '').split('/').pop().split('?')[0] === opened);
+        if (index >= 0) openTile({ dataset: { item: String(index) } });
+    }
     window.addEventListener('resize', build, { passive: true });
 })();

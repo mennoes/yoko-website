@@ -27,7 +27,8 @@
     // De tegels zijn lege houders; welke tegel welk project toont, hangt af van de indeling (zie build).
     // Welke projecten nu meedoen: alles, of alleen één pijler (zie setFilter).
     let pool = items.map((_, index) => index);
-    const target = Math.max(24, needed());
+    // Genoeg houders om elk project minstens één keer in het patroon te zetten.
+    const target = Math.max(24, needed(), items.length + 12);
     canvas.innerHTML = new Array(target).fill(
         '<figure class="pg-tile" tabindex="0" data-item="-1"><span class="pg-tile__media"></span><figcaption><strong></strong><span></span></figcaption></figure>'
     ).join('');
@@ -66,15 +67,15 @@
         // Elke kolom loopt de projecten op volgorde af en begint een flink stuk verder dan de kolom ernaast.
         // Zo staat hetzelfde project nooit vlak naast of onder zichzelf, op elk zoomniveau.
         const count = pool.length;
+        // Elk project komt één keer voor voordat het patroon zich herhaalt: zoveel rijen als daarvoor nodig.
         const rows = Math.max(3, Math.min(Math.floor(tiles.length / cols),
-            Math.ceil(height / (colWidth * 0.56 + CAPTION + GAP)) + 3));
-        const shift = Math.max(1, Math.round(count * 0.38));
+            Math.max(Math.ceil(count / cols), Math.ceil(height / (colWidth * 0.56 + CAPTION + GAP)) + 3)));
         layout = new Array(tiles.length).fill(null);
         for (let col = 0; col < cols; col++) {
             for (let row = 0; row < rows; row++) {
                 const index = col * rows + row;
                 const tile = tiles[index];
-                fill(tile, pool[(col * shift + row) % count]);
+                fill(tile, pool[(col * rows + row) % count]);
                 const mediaHeight = Math.round(colWidth * Number(tile.dataset.ratio));
                 const h = mediaHeight + CAPTION;
                 layout[index] = { col, top: colHeights[col], h };

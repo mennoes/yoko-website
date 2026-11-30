@@ -27,8 +27,8 @@
 .is-canvas .pg__back { position: absolute; z-index: 3; right: var(--pad-x); bottom: clamp(20px, 3vw, 40px); margin: 0; }
 .is-canvas .pg__back, .is-canvas .pg__back * { cursor: pointer; }
 
-/* De navigatie krijgt hier een eigen vlak, anders valt hij weg tegen het beeld eronder. */
-.page--speeltuin.is-canvas .nav { background: var(--cream); }
+/* Navigatie doorzichtig boven het canvas */
+.page--speeltuin.is-canvas .nav { background: transparent; }
 
 /* Groot bekijken */
 .pg-dialog { width: min(92vw, 1200px); max-width: none; max-height: 92svh; margin: auto; padding: 0; border: 0; background: var(--cream); color: var(--dark); overflow: visible; }
@@ -170,3 +170,6 @@
     .is-canvas .pg__filters { top: calc(72px + 10px); left: 0; right: 0; transform: none; max-width: none; padding: 0 16px; }
     .is-canvas .pg__intro { height: 68px; }
 }
+
+/* Het canvas loopt door tot bovenaan, onder de doorzichtige navigatie */
+.is-canvas .pg { top: 0; }

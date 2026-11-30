@@ -12,13 +12,10 @@ async function initCasePage() {
         return;
     }
 
-    let cases;
-    try {
-        const res = await fetch('data/cases.json');
-        const data = await res.json();
-        cases = data.cases;
-    } catch (e) {
-        console.error('cases.json niet gevonden');
+    // De casegegevens staan in data/cases.js (window.YOKO_CASES).
+    const cases = window.YOKO_CASES?.cases;
+    if (!Array.isArray(cases)) {
+        console.error('Casegegevens niet gevonden');
         return;
     }
 

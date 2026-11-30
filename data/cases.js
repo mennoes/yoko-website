@@ -263,6 +263,44 @@ window.YOKO_CASES = {
       ]
     },
     {
+          "id": 24,
+          "slug": "zero-density",
+          "title": "Zero Density",
+          "client": "Zero Density",
+          "category": "Brandmovie en campagne",
+          "year": "2024",
+          "tags": [
+                "brandmovie",
+                "campagne",
+                "broadcast"
+          ],
+          "summary": "Brandmovie en campagnes voor real-time virtuele studio's.",
+          "description": "Zero Density maakt real-time virtuele studio's voor grote broadcasters. Studio Yoko maakte de brandmovie, de LINO-campagne en de film voor IBC 2024.\n\nTo Imagine Next.",
+          "thumbnail": "assets/cases/zero-density/thumb.jpg",
+          "video_preview": "assets/cases/zero-density/preview.mp4",
+          "accent_color": "#FF4F1F",
+          "size": "medium",
+          "featured": true,
+          "assets": [
+                {
+                      "type": "video",
+                      "src": "assets/speeltuin/zero-density-full.mp4"
+                },
+                {
+                      "type": "video",
+                      "src": "assets/speeltuin/zero-density-lino-full.mp4"
+                },
+                {
+                      "type": "video",
+                      "src": "assets/speeltuin/zero-density-ibc24.mp4"
+                },
+                {
+                      "type": "video",
+                      "src": "assets/speeltuin/zero-density-social.mp4"
+                }
+          ]
+    },
+    {
       "id": 1,
       "slug": "kinderen-voor-kinderen",
       "title": "Kinderen voor Kinderen",

@@ -248,3 +248,7 @@
 .exp-trail__item.is-on { pointer-events: auto; opacity: 1; transform: translate(-50%, -50%) rotate(var(--tilt, 0deg)) scale(1); transition: opacity .9s ease-in-out, transform .6s cubic-bezier(.2, .9, .2, 1); }
 .exp-trail__item.is-active { z-index: 40 !important; transform: translate(-50%, -54%) rotate(calc(var(--tilt, 0deg) * .4)) scale(1.04); transition: opacity .35s ease, transform .5s cubic-bezier(.2, .9, .2, 1); }
 .exp-trail__label { display: none; }
+/* Blijf je op één kaartje, dan zoomt het langzaam in */
+.exp-trail__item.is-on { scale: 1; transition: opacity .9s ease-in-out, transform .6s cubic-bezier(.2, .9, .2, 1), scale .5s ease; }
+.exp-trail__item.is-active { scale: 1.35; transition: opacity .35s ease, transform .5s cubic-bezier(.2, .9, .2, 1), scale 5s cubic-bezier(.25, .6, .3, 1) .7s; }
+@media (prefers-reduced-motion: reduce) { .exp-trail__item.is-active { scale: 1; } }

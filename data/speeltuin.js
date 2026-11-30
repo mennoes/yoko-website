@@ -69,4 +69,6 @@ window.YOKO_SPEELTUIN = [
     {"src": "assets/speeltuin/het-lab.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/het-lab.webp", "project": "Het Lab", "text": "Vormgeving", "full": "assets/speeltuin/het-lab-full.mp4", "cat": "identiteit"},
     {"src": "assets/speeltuin/faces-of-science.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/faces-of-science.webp", "project": "Faces of Science", "text": "Leader en vormgeving", "full": "assets/speeltuin/faces-of-science-full.mp4", "cat": "identiteit"},
     {"src": "assets/speeltuin/liayn.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/liayn.webp", "project": "Laugh Is All You Need", "text": "Leader", "full": "assets/speeltuin/liayn-full.mp4", "cat": "identiteit"},
+    {"src": "assets/speeltuin/the-connection.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/the-connection.webp", "project": "The Connection", "text": "Leader en studiodecor", "full": "assets/speeltuin/the-connection-full.mp4", "cat": "identiteit"},
+    {"src": "assets/speeltuin/leeuwenhoek-trailer.mp4", "type": "video", "w": 600, "h": 600, "poster": "assets/speeltuin/leeuwenhoek-trailer.webp", "project": "Antoni van Leeuwenhoek", "text": "Trailer", "full": "assets/speeltuin/leeuwenhoek-trailer-full.mp4", "cat": "animatie"}
 ];

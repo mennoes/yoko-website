@@ -52,10 +52,8 @@
                     if (type === 'video') { media.muted = true; media.loop = true; media.playsInline = true; media.preload = 'auto'; }
                     else media.alt = '';
                     media.src = src;
-                    const name = document.createElement('span');
-                    name.className = 'exp-trail__label';
-                    name.textContent = label;
-                    card.append(media, name);
+                    card.setAttribute('aria-label', label);
+                    card.append(media);
                     fan.append(card);
                     return card;
                 });
@@ -69,21 +67,48 @@
                 const mid = row.offsetHeight / 2;
                 cards.forEach((card, i) => {
                     const x = cards.length > 1 ? from + (to - from) * i / (cards.length - 1) : from;
+                    card._x = x;
                     card.style.left = `${x}px`;
                     card.style.top = `${mid + LIFTS[i % LIFTS.length]}px`;
                     card.style.setProperty('--d', `${i * 40}ms`);
                 });
             };
+            // Er ligt steeds één kaartje: het dichtst bij de muis. Beweeg je opzij, dan komt het volgende
+            // op zijn eigen vaste plek; de vorige blijven even liggen en vervagen dan.
+            let active = null;
+            const timers = new Map();
+            const show = card => {
+                clearTimeout(timers.get(card));
+                if (active === card) return;
+                if (active) {
+                    const prev = active;
+                    prev.classList.remove('is-active');
+                    timers.set(prev, setTimeout(() => prev.classList.remove('is-on'), 900));
+                }
+                active = card;
+                card.classList.add('is-on', 'is-active');
+                card.querySelector('video')?.play().catch(() => {});
+            };
+            const nearest = x => cards.reduce((best, card) => Math.abs(card._x - x) < Math.abs(best._x - x) ? card : best);
             row.addEventListener('pointerenter', () => {
                 clearTimeout(closing);
                 if (!cards) build();
                 place();
-                cards.forEach(card => { const v = card.querySelector('video'); if (v) v.play().catch(() => {}); });
-                requestAnimationFrame(() => row.classList.add('is-fanned'));
+            });
+            row.addEventListener('pointermove', event => {
+                if (!cards) return;
+                const x = event.clientX - row.getBoundingClientRect().left;
+                show(nearest(x));
             });
             row.addEventListener('pointerleave', () => {
-                row.classList.remove('is-fanned');
-                closing = setTimeout(() => cards && cards.forEach(card => card.querySelector('video')?.pause()), 1200);
+                if (!cards) return;
+                cards.filter(card => card.classList.contains('is-on')).forEach((card, i) => {
+                    clearTimeout(timers.get(card));
+                    card.classList.remove('is-active');
+                    timers.set(card, setTimeout(() => card.classList.remove('is-on'), 80 + i * 90));
+                });
+                active = null;
+                closing = setTimeout(() => cards.forEach(card => card.querySelector('video')?.pause()), 1600);
             });
             window.addEventListener('resize', () => { if (cards) place(); }, { passive: true });
         });

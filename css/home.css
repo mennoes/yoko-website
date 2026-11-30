@@ -242,3 +242,9 @@
 .exp-trail__item:hover .exp-trail__label { opacity: 1; }
 .exp-trail__item.is-leaving { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .exp-trail__item { transition: opacity .2s ease; } }
+
+/* Eén kaartje tegelijk: het actieve ligt bovenop, de vorige vervagen */
+.exp-row.is-fanned .exp-trail__item { pointer-events: none; opacity: 0; }
+.exp-trail__item.is-on { pointer-events: auto; opacity: 1; transform: translate(-50%, -50%) rotate(var(--tilt, 0deg)) scale(1); transition: opacity .9s ease-in-out, transform .6s cubic-bezier(.2, .9, .2, 1); }
+.exp-trail__item.is-active { z-index: 40 !important; transform: translate(-50%, -54%) rotate(calc(var(--tilt, 0deg) * .4)) scale(1.04); transition: opacity .35s ease, transform .5s cubic-bezier(.2, .9, .2, 1); }
+.exp-trail__label { display: none; }

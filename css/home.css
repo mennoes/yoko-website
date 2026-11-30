@@ -252,3 +252,4 @@
 .exp-trail__item.is-on { scale: 1; transition: opacity .9s ease-in-out, transform .6s cubic-bezier(.2, .9, .2, 1), scale .5s ease; }
 .exp-trail__item.is-active { scale: 1.35; transition: opacity .35s ease, transform .5s cubic-bezier(.2, .9, .2, 1), scale 5s cubic-bezier(.25, .6, .3, 1) .7s; }
 @media (prefers-reduced-motion: reduce) { .exp-trail__item.is-active { scale: 1; } }
+.home-crew__lead { max-width: 38ch; margin: 10px 0 0; font-size: clamp(18px, 1.5vw, 24px); line-height: 1.35; letter-spacing: -.015em; }

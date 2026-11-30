@@ -247,7 +247,7 @@ window.YOKO_CASES = {
         "motion",
         "social"
       ],
-      "summary": "Een reisidentiteit die beweegt.",
+      "summary": "Motion voor een reismerk.",
       "description": "Polarsteps is de populairste reisapp van Nederland. Studio Yoko ontwikkelde het complete design system: een visuele taal die consistent werkt in alle uitingen — van social banners tot de brandpage en een cinematische brand ident film.",
       "thumbnail": "assets/cases/polarsteps/thumb.jpg",
       "video_preview": null,

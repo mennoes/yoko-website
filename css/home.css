@@ -226,3 +226,4 @@
 .hero-rot__w.is-in { translate: 0 0; opacity: 1; }
 .hero-rot__w.is-out { translate: 0 -100%; opacity: 0; }
 .hero-rot-end { white-space: nowrap; }
+.hero-clients { display: block; margin-top: 1.1em; }

@@ -44,3 +44,10 @@ html[data-theme="night"], html[data-theme="night"] body { --page-tint-opacity: 0
 /* Nachtmodus: het logo is geel, bij hover lichtgrijs */
 html[data-theme="night"] .nav .nav__logo-ani svg path { fill: #dcb83e !important; }
 html[data-theme="night"] .nav .nav__logo:hover .nav__logo-ani svg path { fill: #b6b7bb !important; }
+/* Nachtmodus: de rij bij Wat we doen kleurt geel bij hover */
+@media (hover: hover) {
+    html[data-theme="night"] .exp-row:hover :is(.exp-row__title, .exp-row__arrow) { color: #dcb83e; }
+}
+html[data-theme="night"] .exp-row__title { transition: transform .35s cubic-bezier(.2, .8, .2, 1), color .25s ease, opacity .25s ease; }
+/* Nachtmodus: de hero-kop op Home in huisstijlgeel */
+html[data-theme="night"] .home-work-intro__title { color: #dcb83e; }

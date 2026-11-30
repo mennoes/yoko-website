@@ -87,3 +87,5 @@ body.page--sas main .sas-process { margin-bottom: 0; }
 .sas-frames { display: flow-root; padding-top: clamp(48px, 6vw, 96px); background: var(--sas-lilac); color: var(--sas-ink); }
 body.page--sas .sas-frames > .sas-gallery:last-child { margin-bottom: clamp(8px, 1vw, 16px); }
 body.page--sas .sas-result { border-top: 0; }
+/* Film op hetzelfde lila als het resultaat, met een dun lijntje ertussen */
+.sas-result + .sas-film { background: linear-gradient(color-mix(in srgb, var(--sas-ink, #202020) 18%, transparent), color-mix(in srgb, var(--sas-ink, #202020) 18%, transparent)) top center / calc(100% - 2 * var(--pad-x)) 1px no-repeat, var(--sas-lilac); }

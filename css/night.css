@@ -17,7 +17,7 @@ html[data-theme="night"] {
 
 /* Lichte, gekleurde vlakken: binnen deze blokken gelden de dagkleuren, zodat tekst donker blijft. */
 html[data-theme="night"] :is(
-    .home-crew, .page-handoff, .filter-btn--active, .studio__do, .sas-result, .sas-frames,
+    .home-crew, .page-handoff, .filter-btn--active, .studio__do, .sas-result, .sas-film, .sas-frames,
     .page--sas #case-hero, .uvn-deliverable-card, .af-work-intro, .af-season, .af-inline-quote,
     .zin-style-scroll, .zin-result, .rewind-result, .case-info, .collab__section--process,
     .contact-form__btn

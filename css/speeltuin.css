@@ -189,10 +189,13 @@
 .is-canvas .pg-tile.is-expanded { z-index: 30; scale: 1; }
 .is-canvas .pg-tile.is-expanded figcaption { opacity: 0; }
 .is-canvas .pg-tile.is-expanded .pg-tile__media { box-shadow: 0 30px 80px rgba(0, 0, 0, .28); }
-.is-canvas .pg__canvas.has-expanded .pg-tile:not(.is-expanded):not(.is-out):not(.is-in-start):not(.pg-ghost) { opacity: .5; }
+.is-canvas .pg__canvas.has-expanded .pg-tile:not(.is-expanded):not(.is-out):not(.is-in-start):not(.pg-ghost) { opacity: calc(var(--fade, 1) * .6); }
 .pg-expanded-label { position: fixed; z-index: 40; left: 50%; bottom: calc(var(--pg-foot, 76px) + 14px); translate: -50% 8px; margin: 0; padding: 9px 14px; background: var(--cream); color: var(--dark); font-size: 16px; line-height: 1.2; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .3s ease, translate .4s cubic-bezier(.2, .9, .2, 1); }
 .pg-expanded-label strong { margin-right: .5em; }
 .pg-expanded-label span { opacity: .7; }
 .pg-expanded-label.is-on { opacity: 1; translate: -50% 0; }
 .is-canvas .pg__filters { transition: opacity .3s ease; }
 body.pg-is-expanded .pg__filters { opacity: 0; pointer-events: none; }
+
+/* Bol: naar de randen toe vervaagt het werk */
+.is-canvas .pg-tile:not(.is-out):not(.is-in-start):not(.pg-ghost):not(.is-expanded) { opacity: var(--fade, 1); }

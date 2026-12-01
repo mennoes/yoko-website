@@ -105,10 +105,13 @@
             tile._left = left; tile._top = top; tile._h = entry.h; tile._d = Math.hypot(sx, sy);
             let scale = 1;
             if (!reduceMotion) {
-                const r = Math.min(1.6, tile._d / half);
-                const squeeze = 1 - 0.12 * r * r;
+                // Voorbij de rand van de bol blijft alles even klein en schuift het niet verder in, anders vouwt het om.
+                const r = Math.min(1.05, tile._d / half);
+                const squeeze = 1 - 0.18 * r * r;
                 sx *= squeeze; sy *= squeeze;
-                scale = Math.max(0.45, 1 - 0.42 * r * r);
+                scale = 1 - 0.6 * r * r;
+                // Naar de randen toe vervaagt het werk.
+                tile.style.setProperty('--fade', Math.max(0.15, 1 - 0.85 * r * r).toFixed(2));
             }
             placed.push({ tile, entry, sx, sy, scale });
         });
@@ -159,7 +162,7 @@
     // Sta je stil, dan groeit het werk in het midden langzaam naar schermvullend en duwt de rest weg.
     // Beweeg je weer, dan krimpt het terug.
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const START_AFTER = 160, GROW_SLOW = 4200, GROW_CLICK = 1100;
+    const START_AFTER = 160, GROW_SLOW = 1700, GROW_CLICK = 900;
     let focusTimer = 0, autoOpen = true, expanded = null, expandFrame = 0;
     const clearFocus = () => { clearTimeout(focusTimer); };
     const centreTile = () => {
@@ -224,7 +227,7 @@
         const W = stage.clientWidth, H = stage.clientHeight;
         const mediaH = tile.querySelector('.pg-tile__media').offsetHeight;
         const cx = (tile._left + colWidth / 2) * zoom - W / 2, cy = (tile._top + mediaH / 2) * zoom - H / 2;
-        const target = Math.min(0.9 * W / (colWidth * zoom), 0.8 * H / (mediaH * zoom));
+        const target = Math.min(0.6 * W / (colWidth * zoom), 0.58 * H / (mediaH * zoom));
         const x0 = x, y0 = y, dx = -cx / zoom, dy = -cy / zoom;
         expanded = { tile, k: 0, target, mediaH };
         tile.classList.add('is-expanded');

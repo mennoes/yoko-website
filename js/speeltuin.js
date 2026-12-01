@@ -176,7 +176,9 @@
             // Video's laden en spelen alleen zolang ze in beeld zijn. Ver uitgezoomd speelt alleen de tegel onder de muis.
             const video = tile.querySelector('video');
             if (!video) return;
-            if (visible && ((zoom >= PLAY_FROM && playing.has(tile)) || tile === hovered || tile === expanded?.tile)) {
+            // Staat er een werk open, dan staat de rest stil: alle aandacht naar die ene video.
+            const active = expanded ? tile === expanded.tile && !player : (zoom >= PLAY_FROM && playing.has(tile)) || tile === hovered;
+            if (visible && active) {
                 if (!video.getAttribute('src')) video.src = video.dataset.src;
                 if (video.paused) video.play().catch(() => {});
             } else if (!video.paused) {
@@ -186,6 +188,7 @@
         if (zoomOut) zoomOut.disabled = zoom <= ZOOM_MIN + 0.001;
         if (zoomIn) zoomIn.disabled = zoom >= ZOOM_MAX - 0.001;
         scheduleFocus();
+        syncPlayer();
     };
 
     // Sta je stil, dan groeit het werk in het midden langzaam naar schermvullend en duwt de rest weg.
@@ -237,9 +240,16 @@
     };
     // Speelt een werk groot, dan ligt er een gewone speler overheen: scherp beeld, bediening en een kruisje.
     let player = null;
+    // De speler ligt precies over het geopende werk, ook als dat nog even beweegt.
+    function syncPlayer() {
+        if (!player || !expanded) return;
+        const r = expanded.tile.querySelector('.pg-tile__media').getBoundingClientRect();
+        player.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+    }
     const closePlayer = () => {
         if (!player) return;
         const el = player; player = null;
+        document.querySelector('.is-under-player')?.classList.remove('is-under-player');
         el.classList.remove('is-on');
         el.querySelector('video')?.pause();
         setTimeout(() => el.remove(), 250);
@@ -254,6 +264,7 @@
         el.className = 'pg-player';
         el.style.cssText = `left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`;
         el.innerHTML = `<video controls autoplay playsinline></video>
+            <p class="pg-player__label"><strong>${escape(item.project || '')}</strong> <span>${escape(item.text || '')}</span></p>
             <button class="pg-player__close" type="button" aria-label="Sluiten">×</button>
             ${slides.length > 1 ? `<div class="pg-player__nav"><button type="button" data-step="-1" aria-label="Vorige">←</button><span></span><button type="button" data-step="1" aria-label="Volgende">→</button></div>` : ''}`;
         const video = el.querySelector('video');
@@ -271,6 +282,8 @@
         el.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => show(index + Number(button.dataset.step))));
         document.body.append(el);
         player = el;
+        label.classList.remove('is-on');
+        tile.classList.add('is-under-player');
         show(0, startAt);
         requestAnimationFrame(() => el.classList.add('is-on'));
         tile.querySelector('video')?.pause();

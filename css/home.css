@@ -216,10 +216,9 @@
 .home-work-intro__body--continuous { text-wrap: pretty; }
 
 /* Opdrachtgevers: het logo volgt de muis een stukje en veert terug. */
-/* Hover: rustig en met gewicht. De rest zakt weg, het logo onder je muis komt iets naar voren. */
+/* Hover: rustig en met gewicht. Het logo onder je muis komt iets naar voren; de rest blijft staan (ze zijn niet klikbaar). */
 .home-clients__mark > * { transition: scale .9s cubic-bezier(.2, .7, .2, 1); }
 @media (hover: hover) {
-    .home-clients__grid:hover .home-clients__mark:not(:hover) { opacity: .3; }
     .home-clients__mark:hover > * { scale: 1.06; }
 }
 

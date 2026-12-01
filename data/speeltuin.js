@@ -72,5 +72,6 @@ window.YOKO_SPEELTUIN = [
     {"src": "assets/speeltuin/liayn.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/liayn.webp", "project": "Laugh Is All You Need", "text": "Leader", "full": "assets/speeltuin/liayn-full.mp4", "cat": "identiteit"},
     {"src": "assets/speeltuin/the-connection.mp4", "type": "video", "w": 720, "h": 406, "poster": "assets/speeltuin/the-connection.webp", "project": "The Connection", "text": "Leader en studiodecor", "full": "assets/speeltuin/the-connection-full.mp4", "cat": "identiteit"},
     {"src": "assets/speeltuin/leeuwenhoek-trailer.mp4", "type": "video", "w": 600, "h": 600, "poster": "assets/speeltuin/leeuwenhoek-trailer.webp", "project": "Antoni van Leeuwenhoek", "text": "Trailer", "full": "assets/speeltuin/leeuwenhoek-trailer-full.mp4", "cat": "animatie"},
-    {"src": "assets/speeltuin/vws-corona.mp4", "type": "video", "w": 480, "h": 600, "poster": "assets/speeltuin/vws-corona.webp", "project": "VWS", "text": "Social coronavaccinatie", "full": "assets/speeltuin/vws-corona-full.mp4", "cat": "animatie"}
+    {"src": "assets/speeltuin/vws-corona.mp4", "type": "video", "w": 480, "h": 600, "poster": "assets/speeltuin/vws-corona.webp", "project": "VWS", "text": "Social coronavaccinatie", "full": "assets/speeltuin/vws-corona-full.mp4", "cat": "animatie"},
+    {"src": "assets/speeltuin/zoom-test.mp4", "type": "video", "w": 480, "h": 480, "poster": "assets/speeltuin/zoom-test.webp", "project": "Studio Yoko", "text": "Zoom-test", "full": "assets/speeltuin/zoom-test-full.mp4", "cat": "animatie"}
 ];

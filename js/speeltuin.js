@@ -107,12 +107,15 @@
             if (!reduceMotion) {
                 // Bol: in het midden groot, aan de randen half zo groot. De posities rekken in het midden
                 // net zo veel op als de tegels groeien, zodat niets overlapt. Voorbij de rand blijft alles gelijk.
-                const r = Math.min(1.05, tile._d / half);
-                const spread = 1.2 - 0.2 * r * r;
-                sx *= spread; sy *= spread;
-                scale = 1.2 - 0.6 * r * r;
+                // Als op een bol: posities volgen een sinus, tegels krimpen met de cosinus. Zo groeien ze nooit
+                // harder dan de ruimte ertussen en overlapt er niets. Voorbij de rand loopt het vlak door.
+                const L = half / 1.25, k = 1.4, edge = 1.3;
+                const a = Math.min(tile._d / L, edge);
+                const mapped = tile._d > 1 ? (k * L * Math.sin(a) + Math.max(0, tile._d - edge * L) * k * Math.cos(edge)) / tile._d : k;
+                sx *= mapped; sy *= mapped;
+                scale = k * Math.cos(a);
                 // Naar de randen toe vervaagt het werk.
-                tile.style.setProperty('--fade', Math.max(0.2, 1 - 0.75 * r * r).toFixed(2));
+                tile.style.setProperty('--fade', Math.min(1, Math.max(0.15, Math.cos(a) * 1.25)).toFixed(2));
             }
             placed.push({ tile, entry, sx, sy, scale });
         });

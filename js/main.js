@@ -730,7 +730,7 @@ function initTileMagnet() {
 }
 
 // ===== CASE-CURSOR: roteert richting het midden van de case =====
-const CASE_CURSOR_SEL = '.ch__item, .work-item';
+const CASE_CURSOR_SEL = '.ch__item, .work-item, .is-canvas .pg-tile';
 function initCaseCursor() {
     if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
 

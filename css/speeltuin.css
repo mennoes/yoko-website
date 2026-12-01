@@ -202,3 +202,6 @@ body.pg-is-expanded .pg__filters { opacity: 0; pointer-events: none; }
 
 /* Het werk in het midden van de bol draagt zijn naam en rol */
 .is-canvas .pg-tile.is-centre figcaption { opacity: 1; }
+
+/* Het Yoko-handje op het werk in de Speeltuin */
+.is-canvas .pg-tile, .is-canvas .pg-tile * { cursor: none; }

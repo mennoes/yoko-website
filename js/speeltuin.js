@@ -50,7 +50,7 @@
     const zoomIn = document.getElementById('playgroundZoomIn');
     let cols = 6, colWidth = 0, patternWidth = 0;
     let layout = [], colHeights = [];
-    let x = 0, y = 0, vx = 0, vy = 0, frame = 0, zoom = 0.8;   // start iets uitgezoomd: dan zie je de bol
+    let x = 0, y = 0, vx = 0, vy = 0, frame = 0, zoom = 0.7;   // start iets uitgezoomd: dan zie je de bol
     let dragging = false, moved = 0, lastX = 0, lastY = 0, lastTime = 0;
     const pointers = new Map();
     let pinchDistance = 0, hovered = null;
@@ -98,14 +98,15 @@
         // Bol: binnen R0 is alles even groot, daarbuiten krimpt het naar de rand tot FLOOR.
         // De positie is de optelsom van de schaal (p' = s), dus de ruimte tussen tegels krimpt precies even hard mee:
         // er overlapt nooit iets.
-        const R0 = half * 0.24, SPAN = half - R0, FLOOR = 0.34, DROP = 1 - FLOOR, E = 1.5;
-        const T_MAX = 1;   // bij t = 1 is de rand bereikt en blijft de schaal FLOOR
+        // CENTRE: hoeveel groter het midden is. Naar de rand zakt de schaal naar FLOOR.
+        const CENTRE = 1.6, R0 = half * 0.1, SPAN = half * 0.62, FLOOR = 0.32, DROP = CENTRE - FLOOR, E = 1.3;
         const sphere = d => {
-            if (d <= R0) return { p: d, s: 1, t: 0 };
-            const t = (d - R0) / SPAN;
-            if (t <= T_MAX) return { p: R0 + (d - R0) - DROP * SPAN * Math.pow(t, E + 1) / (E + 1), s: 1 - DROP * Math.pow(t, E), t };
-            const pMax = R0 + T_MAX * SPAN - DROP * SPAN * Math.pow(T_MAX, E + 1) / (E + 1);
-            return { p: pMax + (d - R0 - T_MAX * SPAN) * FLOOR, s: FLOOR, t };
+            if (d <= R0) return { p: d * CENTRE, s: CENTRE, t: 0 };
+            const t = Math.min(1, (d - R0) / SPAN), u = d - R0;
+            const inner = R0 * CENTRE;
+            if (u <= SPAN) return { p: inner + CENTRE * u - DROP * SPAN * Math.pow(t, E + 1) / (E + 1), s: CENTRE - DROP * Math.pow(t, E), t };
+            const pMax = inner + CENTRE * SPAN - DROP * SPAN / (E + 1);
+            return { p: pMax + (u - SPAN) * FLOOR, s: FLOOR, t: 1 + (u - SPAN) / SPAN };
         };
         layout.forEach((entry, index) => {
             const tile = tiles[index];
@@ -118,12 +119,17 @@
             let scale = 1;
             if (!reduceMotion) {
                 // Als door een fisheye: het midden blijft groot, naar de rand krimpt alles.
-                // Een tegel krijgt de schaal van zijn buitenste rand, zo blijft hij altijd binnen zijn plek en overlapt er niets.
                 const f = sphere(tile._d);
-                const mapped = tile._d > 1 ? f.p / tile._d : 1;
-                const reach = tile._d > 1 ? (Math.abs(sx) * colWidth / 2 + Math.abs(sy) * entry.h / 2) * zoom / tile._d : 0;
-                sx *= mapped; sy *= mapped;
-                scale = sphere(tile._d + reach).s;
+                // Waar komen de randen van de tegel terecht? Daaruit volgen zijn nieuwe midden en maat,
+                // zodat hij zijn plek precies vult: geen gaten en geen overlap.
+                const map = (px, py) => { const d = Math.hypot(px, py); const m = d > 1 ? sphere(d).p / d : CENTRE; return [px * m, py * m]; };
+                const hw = colWidth * zoom / 2, hh = entry.h * zoom / 2;
+                // Per rand het binnenste punt van midden en hoeken: zo valt de tegel altijd binnen zijn vervormde plek.
+                const xs = [sx - hw, sx, sx + hw], ys = [sy - hh, sy, sy + hh];
+                const l = Math.max(...ys.map(py => map(xs[0], py)[0])), r = Math.min(...ys.map(py => map(xs[2], py)[0]));
+                const tp = Math.max(...xs.map(px => map(px, ys[0])[1])), bt = Math.min(...xs.map(px => map(px, ys[2])[1]));
+                scale = Math.min((r - l) / (2 * hw), (bt - tp) / (2 * hh));
+                sx = (l + r) / 2; sy = (tp + bt) / 2;
                 tile._t = Math.min(f.t, 1.2);
                 // Naar de randen toe vervaagt het werk. Alleen bijwerken als het echt verandert.
                 const fade = Math.round(Math.min(1, Math.max(0.15, 0.15 + (f.s - FLOOR) / DROP * 1.1)) * 20) / 20;

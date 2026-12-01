@@ -90,44 +90,61 @@
     };
 
     const render = () => {
-        const width = stage.clientWidth / zoom, height = stage.clientHeight / zoom;
+        const W = stage.clientWidth, H = stage.clientHeight, half = Math.hypot(W / 2, H / 2);
         canvas.style.transform = `scale(${zoom})`;
+        // Eerst bepalen waar alles staat: een bol, waarin het midden groot is en de randen kleiner worden.
+        // De randen schuiven minder naar binnen dan de tegels krimpen, zodat niets overlapt.
+        const placed = [];
         layout.forEach((entry, index) => {
-            if (!entry) { tiles[index].style.visibility = 'hidden'; tiles[index].querySelector('video')?.pause(); return; }
+            const tile = tiles[index];
+            if (!entry) { tile.style.visibility = 'hidden'; tile.querySelector('video')?.pause(); return; }
             const stagger = entry.col % 2 ? colHeights[entry.col] * 0.37 : 0;   // kolommen verspringen
             const left = mod(entry.col * (colWidth + GAP) + x + colWidth, patternWidth) - colWidth;
             const top = mod(entry.top + stagger + y + entry.h, colHeights[entry.col]) - entry.h;
-            const visible = left < width && top < height;
-            const tile = tiles[index];
-            // Bol: wat in het midden staat is groter; naar de randen toe schuift alles in en wordt het kleiner.
-            const W = stage.clientWidth, H = stage.clientHeight;
             let sx = (left + colWidth / 2) * zoom - W / 2, sy = (top + entry.h / 2) * zoom - H / 2;
-            tile._d = Math.hypot(sx, sy);
+            tile._left = left; tile._top = top; tile._h = entry.h; tile._d = Math.hypot(sx, sy);
             let scale = 1;
             if (!reduceMotion) {
-                const r = Math.min(1.5, tile._d / Math.hypot(W / 2, H / 2));
-                const squeeze = 1 - 0.16 * r * r;
+                const r = Math.min(1.6, tile._d / half);
+                const squeeze = 1 - 0.12 * r * r;
                 sx *= squeeze; sy *= squeeze;
-                scale = Math.max(0.5, 1.1 - 0.45 * r * r);
+                scale = Math.max(0.45, 1 - 0.42 * r * r);
             }
-            // Een groot geopend werk staat in het midden en duwt de rest naar buiten.
-            if (expanded) {
-                if (tile === expanded.tile) {
-                    scale += (expanded.target - scale) * expanded.k;
-                } else {
-                    const d = Math.hypot(sx, sy) || 1, m = Math.min(W, H);
-                    const push = expanded.k * m * 0.62 * Math.exp(-d / (m * 0.8));
-                    sx += sx / d * push; sy += sy / d * push;
-                }
+            placed.push({ tile, entry, sx, sy, scale });
+        });
+        // Groeit er een werk, dan schuift alles eromheen even ver naar buiten: precies genoeg om vrij te blijven.
+        if (expanded) {
+            const ex = placed.find(item => item.tile === expanded.tile);
+            if (ex) {
+                ex.scale += (expanded.target - ex.scale) * expanded.k;
+                const exHalfW = colWidth * zoom * ex.scale / 2, exHalfH = expanded.mediaH * zoom * ex.scale / 2;
+                let shift = 0;
+                placed.forEach(item => {
+                    if (item === ex) return;
+                    const dx = item.sx - ex.sx, dy = item.sy - ex.sy, d = Math.hypot(dx, dy) || 1;
+                    const halfW = colWidth * zoom * item.scale / 2, halfH = item.entry.h * zoom * item.scale / 2;
+                    const fx = Math.abs(dx) > .5 ? (exHalfW + halfW + GAP) / Math.abs(dx) : Infinity;
+                    const fy = Math.abs(dy) > .5 ? (exHalfH + halfH + GAP) / Math.abs(dy) : Infinity;
+                    const f = Math.min(fx, fy);
+                    if (f > 1) shift = Math.max(shift, d * (f - 1));
+                });
+                placed.forEach(item => {
+                    if (item === ex) return;
+                    const dx = item.sx - ex.sx, dy = item.sy - ex.sy, d = Math.hypot(dx, dy) || 1;
+                    item.sx += dx / d * shift; item.sy += dy / d * shift;
+                });
             }
+        }
+        placed.forEach(({ tile, entry, sx, sy, scale }) => {
             const shownLeft = (sx + W / 2) / zoom - colWidth / 2, shownTop = (sy + H / 2) / zoom - entry.h / 2;
             tile.style.transform = `translate3d(${shownLeft.toFixed(1)}px, ${shownTop.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-            tile._left = left; tile._top = top; tile._h = entry.h;
+            const w = colWidth * zoom * scale, h = entry.h * zoom * scale;
+            const visible = W / 2 + sx + w / 2 > 0 && W / 2 + sx - w / 2 < W && H / 2 + sy + h / 2 > 0 && H / 2 + sy - h / 2 < H;
             tile.style.visibility = visible ? 'visible' : 'hidden';
             // Video's laden en spelen alleen zolang ze in beeld zijn. Ver uitgezoomd speelt alleen de tegel onder de muis.
             const video = tile.querySelector('video');
             if (!video) return;
-            if (visible && (zoom >= PLAY_FROM || tile === hovered)) {
+            if (visible && (zoom >= PLAY_FROM || tile === hovered || tile === expanded?.tile)) {
                 if (!video.getAttribute('src')) video.src = video.dataset.src;
                 if (video.paused) video.play().catch(() => {});
             } else if (!video.paused) {
@@ -139,61 +156,51 @@
         scheduleFocus();
     };
 
-    // Focus: sta je even stil, dan komt de middelste tegel naar voren en wijkt de rest.
-    // Blijf je staan, dan loopt er een balkje vol en opent hij vanzelf groot.
+    // Sta je stil, dan groeit het werk in het midden langzaam naar schermvullend en duwt de rest weg.
+    // Beweeg je weer, dan krimpt het terug.
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const FOCUS_AFTER = 500, DWELL_START = 700, DWELL_OPEN = 2200;
-    let focusTimer = 0, dwellTimer = 0, focused = null, autoOpen = true, expanded = null, expandFrame = 0;
-    const clearFocus = () => {
-        clearTimeout(focusTimer); clearTimeout(dwellTimer);
-        if (focused) focused.classList.remove('is-focus', 'is-dwell');
-        focused = null;
-        canvas.classList.remove('has-focus');
-    };
-    const focusCenter = () => {
-        if (dragging || dialog?.open || expanded) return;
+    const START_AFTER = 160, GROW_SLOW = 4200, GROW_CLICK = 1100;
+    let focusTimer = 0, autoOpen = true, expanded = null, expandFrame = 0;
+    const clearFocus = () => { clearTimeout(focusTimer); };
+    const centreTile = () => {
         let best = null;
         tiles.forEach(tile => {
             if (tile.style.visibility === 'hidden' || tile.classList.contains('pg-ghost') || Number(tile.dataset.item) < 0) return;
             if (!best || tile._d < best._d) best = tile;
         });
-        if (!best) return;
-        focused = best;
-        focused.classList.add('is-focus');
-        canvas.classList.add('has-focus');
-        if (!autoOpen || reduceMotion) return;
-        dwellTimer = setTimeout(() => {
-            if (!focused) return;
-            focused.classList.add('is-dwell');
-            dwellTimer = setTimeout(() => { if (focused && !dialog?.open) expandTile(focused); }, DWELL_OPEN);
-        }, DWELL_START);
+        return best;
     };
     function scheduleFocus() {
         if (expanded) return;
         clearFocus();
-        focusTimer = setTimeout(focusCenter, FOCUS_AFTER);
+        if (!autoOpen || reduceMotion) return;
+        focusTimer = setTimeout(() => {
+            if (dragging || dialog?.open || expanded || frame) return;
+            expandTile(centreTile(), GROW_SLOW);
+        }, START_AFTER);
     }
 
-    // Groot openen gebeurt op het canvas zelf: het werk schuift naar het midden, groeit en duwt de rest weg.
     const label = document.createElement('p');
     label.className = 'pg-expanded-label';
     label.innerHTML = '<strong></strong><span></span>';
     stage.parentElement.append(label);
     const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const animate = (ms, step, done) => {
+    const easeOut = t => 1 - Math.pow(1 - t, 3);
+    const easeSlow = t => (1 - Math.cos(Math.PI * t)) / 2;   // rustig op gang, rustig tot stilstand
+    const animate = (ms, curve, step, done) => {
         cancelAnimationFrame(expandFrame);
         const start = performance.now();
         const tick = now => {
-            const t = Math.min(1, (now - start) / ms);
-            step(reduceMotion ? 1 : ease(t));
-            if (t < 1 && !reduceMotion) expandFrame = requestAnimationFrame(tick); else if (done) done();
+            const t = reduceMotion ? 1 : Math.min(1, (now - start) / ms);
+            step(curve(t));
+            if (t < 1) expandFrame = requestAnimationFrame(tick); else if (done) done();
         };
         expandFrame = requestAnimationFrame(tick);
     };
     const restoreVideo = tile => {
         const video = tile?.querySelector('video');
         if (!video || !tile._smallSrc) return;
-        video.src = tile._smallSrc; video.muted = true; video.controls = false; video.play().catch(() => {});
+        video.src = tile._smallSrc; video.muted = true; video.play().catch(() => {});
         tile._smallSrc = null;
     };
     const collapse = (now = false) => {
@@ -202,38 +209,47 @@
         restoreVideo(ex.tile);
         label.classList.remove('is-on');
         document.body.classList.remove('pg-is-expanded');
-        const finish = () => { ex.tile.classList.remove('is-expanded'); canvas.classList.remove('has-expanded'); if (expanded === ex) expanded = null; render(); };
+        canvas.classList.remove('has-expanded');
+        const finish = () => { ex.tile.classList.remove('is-expanded'); if (expanded === ex) expanded = null; render(); };
         if (now) { cancelAnimationFrame(expandFrame); expanded = null; finish(); return; }
         const k0 = ex.k;
-        animate(450, e => { ex.k = k0 * (1 - e); render(); }, finish);
+        animate(380, easeOut, e => { ex.k = k0 * (1 - e); render(); }, finish);
     };
-    const expandTile = tile => {
+    const expandTile = (tile, ms = GROW_CLICK) => {
         if (!tile || Number(tile.dataset.item) < 0 || expanded?.tile === tile) return;
         collapse(true);
         clearFocus();
         stopGlide();
         const item = items[Number(tile.dataset.item)];
         const W = stage.clientWidth, H = stage.clientHeight;
-        const media = tile.querySelector('.pg-tile__media');
-        const cx = (tile._left + colWidth / 2) * zoom - W / 2, cy = (tile._top + media.offsetHeight / 2) * zoom - H / 2;
-        const target = Math.min(0.74 * W / (colWidth * zoom), 0.7 * H / (media.offsetHeight * zoom));
+        const mediaH = tile.querySelector('.pg-tile__media').offsetHeight;
+        const cx = (tile._left + colWidth / 2) * zoom - W / 2, cy = (tile._top + mediaH / 2) * zoom - H / 2;
+        const target = Math.min(0.9 * W / (colWidth * zoom), 0.8 * H / (mediaH * zoom));
         const x0 = x, y0 = y, dx = -cx / zoom, dy = -cy / zoom;
-        expanded = { tile, k: 0, target };
+        expanded = { tile, k: 0, target, mediaH };
         tile.classList.add('is-expanded');
         canvas.classList.add('has-expanded');
         document.body.classList.add('pg-is-expanded');
         label.querySelector('strong').textContent = item.project || '';
         label.querySelector('span').textContent = item.text || '';
-        label.classList.add('is-on');
-        // De volledige versie speelt, met geluid als de browser dat toestaat.
+        // De volledige versie speelt meteen; het geluid gaat aan zodra het werk het scherm vult.
         const video = tile.querySelector('video');
         const full = item.full || item.slides?.[0]?.src;
         if (video && full) {
             tile._smallSrc = video.getAttribute('src') || video.dataset.src;
-            video.src = full; video.loop = true; video.muted = false;
-            video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
+            video.src = full; video.loop = true; video.muted = true;
+            video.play().catch(() => {});
         }
-        animate(850, e => { x = x0 + dx * e; y = y0 + dy * e; expanded.k = e; render(); });
+        const ex = expanded;
+        animate(ms, ms > 2000 ? easeSlow : ease, e => {
+            if (expanded !== ex) return;
+            x = x0 + dx * e; y = y0 + dy * e; ex.k = e; render();
+            if (e > .8) label.classList.add('is-on');
+        }, () => {
+            if (expanded !== ex || !video || !full) return;
+            video.muted = false;
+            video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
+        });
     };
 
     // Zoomen rond een punt op het scherm: wat daar staat, blijft daar staan.
@@ -265,7 +281,8 @@
         x += vx; y += vy;
         vx *= 0.94; vy *= 0.94;
         render();
-        frame = Math.abs(vx) > 0.05 || Math.abs(vy) > 0.05 ? requestAnimationFrame(glide) : 0;
+        // Bijna stil telt als stil: dan kan het werk in het midden meteen gaan groeien.
+        frame = Math.hypot(vx, vy) > 0.35 ? requestAnimationFrame(glide) : 0;
     };
     const stopGlide = () => { if (frame) cancelAnimationFrame(frame); frame = 0; };
 
@@ -362,7 +379,7 @@
             vx = vy = 0;
             const hit = document.elementFromPoint(event.clientX, event.clientY)?.closest('.pg-tile');
             if (hit && hit === expanded?.tile) { const v = hit.querySelector('video'); if (v) { v.muted = !v.muted; v.play().catch(() => {}); } return; }
-            if (hit) expandTile(hit); else collapse();
+            if (hit) expandTile(hit); else { autoOpen = false; collapse(); }
             return;
         }
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) frame = requestAnimationFrame(glide);
@@ -384,7 +401,7 @@
     }, { passive: false });
     window.addEventListener('keydown', event => {
         if (dialog?.open) return;
-        if (event.key === 'Escape' && expanded) { collapse(); return; }
+        if (event.key === 'Escape' && expanded) { autoOpen = false; collapse(); return; }
         if (event.key === 'Enter' && document.activeElement?.classList.contains('pg-tile')) { expandTile(document.activeElement); return; }
         if (event.key === '-' || event.key === '_') { zoomTo(clampZoom(zoom - 0.2)); return; }
         if (event.key === '+' || event.key === '=') { zoomTo(clampZoom(zoom + 0.2)); return; }

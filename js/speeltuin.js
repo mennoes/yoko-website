@@ -99,8 +99,13 @@
             const top = mod(entry.top + stagger + y + entry.h, colHeights[entry.col]) - entry.h;
             const visible = left < width && top < height;
             const tile = tiles[index];
-            tile.style.transform = `translate3d(${left}px, ${top}px, 0)`;
-            tile._left = left; tile._top = top;
+            // Bol effect: wat in het midden staat is iets groter, naar de randen toe kleiner.
+            const cx = (left + colWidth / 2) * zoom - stage.clientWidth / 2;
+            const cy = (top + entry.h / 2) * zoom - stage.clientHeight / 2;
+            const reach = Math.min(1, Math.hypot(cx / (stage.clientWidth * 0.62), cy / (stage.clientHeight * 0.78)));
+            const bulge = reduceMotion ? 1 : 1.05 - 0.2 * reach * reach;
+            tile.style.transform = `translate3d(${left}px, ${top}px, 0) scale(${bulge.toFixed(3)})`;
+            tile._left = left; tile._top = top; tile._d = Math.hypot(cx, cy);
             tile.style.visibility = visible ? 'visible' : 'hidden';
             // Video's laden en spelen alleen zolang ze in beeld zijn. Ver uitgezoomd speelt alleen de tegel onder de muis.
             const video = tile.querySelector('video');
@@ -114,7 +119,42 @@
         });
         if (zoomOut) zoomOut.disabled = zoom <= ZOOM_MIN + 0.001;
         if (zoomIn) zoomIn.disabled = zoom >= ZOOM_MAX - 0.001;
+        scheduleFocus();
     };
+
+    // Focus: sta je even stil, dan komt de middelste tegel naar voren en wijkt de rest.
+    // Blijf je staan, dan loopt er een balkje vol en opent hij vanzelf groot.
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const FOCUS_AFTER = 500, DWELL_START = 700, DWELL_OPEN = 2200;
+    let focusTimer = 0, dwellTimer = 0, focused = null, autoOpen = true;
+    const clearFocus = () => {
+        clearTimeout(focusTimer); clearTimeout(dwellTimer);
+        if (focused) focused.classList.remove('is-focus', 'is-dwell');
+        focused = null;
+        canvas.classList.remove('has-focus');
+    };
+    const focusCenter = () => {
+        if (dragging || dialog?.open) return;
+        let best = null;
+        tiles.forEach(tile => {
+            if (tile.style.visibility === 'hidden' || tile.classList.contains('pg-ghost') || Number(tile.dataset.item) < 0) return;
+            if (!best || tile._d < best._d) best = tile;
+        });
+        if (!best) return;
+        focused = best;
+        focused.classList.add('is-focus');
+        canvas.classList.add('has-focus');
+        if (!autoOpen || reduceMotion) return;
+        dwellTimer = setTimeout(() => {
+            if (!focused) return;
+            focused.classList.add('is-dwell');
+            dwellTimer = setTimeout(() => { if (focused && !dialog?.open) openTile(focused); }, DWELL_OPEN);
+        }, DWELL_START);
+    };
+    function scheduleFocus() {
+        clearFocus();
+        focusTimer = setTimeout(focusCenter, FOCUS_AFTER);
+    }
 
     // Zoomen rond een punt op het scherm: wat daar staat, blijft daar staan.
     const setZoom = (next, anchorX = stage.clientWidth / 2, anchorY = stage.clientHeight / 2) => {
@@ -177,6 +217,8 @@
         dialog.querySelector('.pg-dialog__caption strong').textContent = current.project;
         dialog.showModal();
         showSlide(0);
+        const playing = holder.querySelector('video');
+        if (playing) playing.play().catch(() => { playing.muted = true; playing.play().catch(() => {}); });
     };
     nav?.addEventListener('click', event => {
         const dot = event.target.closest('[data-slide]');
@@ -202,7 +244,7 @@
             dragging = false; moved = 99;
             return;
         }
-        dragging = true; moved = 0; vx = vy = 0;
+        dragging = true; moved = 0; vx = vy = 0; autoOpen = true; clearFocus();
         lastX = event.clientX; lastY = event.clientY; lastTime = performance.now();
         stage.classList.add('is-dragging');
     });
@@ -245,6 +287,7 @@
     stage.addEventListener('pointerup', release);
     stage.addEventListener('pointercancel', release);
     stage.addEventListener('wheel', event => {
+        autoOpen = true;
         event.preventDefault();
         stopGlide();
         if (event.ctrlKey || event.metaKey) {
@@ -270,7 +313,7 @@
     zoomIn?.addEventListener('click', () => zoomTo(clampZoom(zoom + 0.3)));
     dialog?.querySelector('.pg-dialog__close').addEventListener('click', () => dialog.close());
     dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-    dialog?.addEventListener('close', () => { dialog.querySelector('.pg-dialog__media').innerHTML = ''; });
+    dialog?.addEventListener('close', () => { dialog.querySelector('.pg-dialog__media').innerHTML = ''; autoOpen = false; clearFocus(); scheduleFocus(); });
 
     // Filter op pijler, in één beweging. Projecten die blijven, houden hun eigen beeld: het middelste blijft
     // precies staan, de andere schuiven naar hun nieuwe plek. Wat wegvalt lost op, wat erbij komt verschijnt.

@@ -173,3 +173,14 @@
 
 /* Het canvas loopt door tot bovenaan, onder de doorzichtige navigatie */
 .is-canvas .pg { top: 0; }
+
+/* ===== Focus in de Speeltuin ===== */
+.is-canvas .pg-tile { transform-origin: 50% 50%; }
+.is-canvas .pg-tile figcaption { opacity: 0; transition: opacity .35s ease; }
+.is-canvas .pg-tile.is-focus { z-index: 5; scale: 1.12; }
+.is-canvas .pg-tile.is-focus figcaption { opacity: 1; }
+.is-canvas .pg__canvas.has-focus .pg-tile:not(.is-focus):not(.is-out):not(.is-in-start):not(.pg-ghost) { opacity: .6; }
+.is-canvas .pg-tile__media { position: relative; }
+.is-canvas .pg-tile.is-dwell .pg-tile__media::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: #dcb83e; animation: pg-dwell 2.2s linear forwards; }
+@keyframes pg-dwell { to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .is-canvas .pg-tile.is-focus { scale: 1; } }

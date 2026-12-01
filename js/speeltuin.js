@@ -277,6 +277,32 @@
             ${many ? `<button class="pg-player__peek" type="button" aria-label="Volgende"></button>
             <div class="pg-player__nav"><button type="button" data-step="-1" aria-label="Vorige">←</button><span></span><button type="button" data-step="1" aria-label="Volgende">→</button></div>` : ''}`;
         const stageEl = el.querySelector('.pg-player__stage');
+        // Telefoon: geen zware systeembediening over het beeld, maar een klein geluidsknopje en een dun balkje.
+        const touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+        let bar = null, sound = null;
+        if (touch) {
+            el.classList.add('is-touch');
+            stageEl.insertAdjacentHTML('afterend', '<span class="pg-player__bar"><i></i></span><button class="pg-player__sound" type="button" aria-label="Geluid aan"></button>');
+            bar = el.querySelector('.pg-player__bar i');
+            sound = el.querySelector('.pg-player__sound');
+            const syncSound = () => {
+                const v = stageEl.querySelector('video');
+                const muted = !v || v.muted;
+                sound.classList.toggle('is-muted', muted);
+                sound.setAttribute('aria-label', muted ? 'Geluid aan' : 'Geluid uit');
+            };
+            sound.addEventListener('click', () => {
+                const v = stageEl.querySelector('video'); if (!v) return;
+                v.muted = !v.muted; if (!v.muted) v.play().catch(() => {});
+                syncSound();
+            });
+            stageEl.addEventListener('click', () => {
+                const v = stageEl.querySelector('video'); if (!v) return;
+                if (v.paused) v.play().catch(() => {}); else v.pause();
+                el.classList.toggle('is-paused', v.paused);
+            });
+            el._syncSound = syncSound;
+        }
         // Achter de speler staat de poster (en daaronder de mini-versie), zodat hij nooit leeg is tijdens het laden.
         stageEl.style.backgroundImage = [item.poster && `url("${item.poster}")`, item.lqip && `url("${item.lqip}")`].filter(Boolean).join(', ');
         const peek = el.querySelector('.pg-player__peek');
@@ -291,7 +317,12 @@
                 if (many) slideTimer = setTimeout(() => show(index + 1), 5000);
             } else {
                 const video = document.createElement('video');
-                video.controls = true; video.playsInline = true; video.loop = !many;
+                video.controls = !touch; video.playsInline = true; video.loop = !many;
+                if (touch) {
+                    video.addEventListener('timeupdate', () => { if (bar && video.duration) bar.style.width = `${(video.currentTime / video.duration) * 100}%`; });
+                    video.addEventListener('volumechange', () => el._syncSound?.());
+                    video.addEventListener('play', () => { el.classList.remove('is-paused'); el._syncSound?.(); });
+                }
                 video.src = src;
                 if (time) video.addEventListener('loadedmetadata', () => { video.currentTime = time; }, { once: true });
                 video.addEventListener('ended', () => { if (many) show(index + 1); });

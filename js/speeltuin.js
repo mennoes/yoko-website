@@ -99,13 +99,30 @@
             const top = mod(entry.top + stagger + y + entry.h, colHeights[entry.col]) - entry.h;
             const visible = left < width && top < height;
             const tile = tiles[index];
-            // Bol effect: wat in het midden staat is iets groter, naar de randen toe kleiner.
-            const cx = (left + colWidth / 2) * zoom - stage.clientWidth / 2;
-            const cy = (top + entry.h / 2) * zoom - stage.clientHeight / 2;
-            const reach = Math.min(1, Math.hypot(cx / (stage.clientWidth * 0.62), cy / (stage.clientHeight * 0.78)));
-            const bulge = reduceMotion ? 1 : 1.05 - 0.2 * reach * reach;
-            tile.style.transform = `translate3d(${left}px, ${top}px, 0) scale(${bulge.toFixed(3)})`;
-            tile._left = left; tile._top = top; tile._d = Math.hypot(cx, cy);
+            // Bol: wat in het midden staat is groter; naar de randen toe schuift alles in en wordt het kleiner.
+            const W = stage.clientWidth, H = stage.clientHeight;
+            let sx = (left + colWidth / 2) * zoom - W / 2, sy = (top + entry.h / 2) * zoom - H / 2;
+            tile._d = Math.hypot(sx, sy);
+            let scale = 1;
+            if (!reduceMotion) {
+                const r = Math.min(1.5, tile._d / Math.hypot(W / 2, H / 2));
+                const squeeze = 1 - 0.16 * r * r;
+                sx *= squeeze; sy *= squeeze;
+                scale = Math.max(0.5, 1.1 - 0.45 * r * r);
+            }
+            // Een groot geopend werk staat in het midden en duwt de rest naar buiten.
+            if (expanded) {
+                if (tile === expanded.tile) {
+                    scale += (expanded.target - scale) * expanded.k;
+                } else {
+                    const d = Math.hypot(sx, sy) || 1, m = Math.min(W, H);
+                    const push = expanded.k * m * 0.62 * Math.exp(-d / (m * 0.8));
+                    sx += sx / d * push; sy += sy / d * push;
+                }
+            }
+            const shownLeft = (sx + W / 2) / zoom - colWidth / 2, shownTop = (sy + H / 2) / zoom - entry.h / 2;
+            tile.style.transform = `translate3d(${shownLeft.toFixed(1)}px, ${shownTop.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+            tile._left = left; tile._top = top; tile._h = entry.h;
             tile.style.visibility = visible ? 'visible' : 'hidden';
             // Video's laden en spelen alleen zolang ze in beeld zijn. Ver uitgezoomd speelt alleen de tegel onder de muis.
             const video = tile.querySelector('video');
@@ -126,7 +143,7 @@
     // Blijf je staan, dan loopt er een balkje vol en opent hij vanzelf groot.
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const FOCUS_AFTER = 500, DWELL_START = 700, DWELL_OPEN = 2200;
-    let focusTimer = 0, dwellTimer = 0, focused = null, autoOpen = true;
+    let focusTimer = 0, dwellTimer = 0, focused = null, autoOpen = true, expanded = null, expandFrame = 0;
     const clearFocus = () => {
         clearTimeout(focusTimer); clearTimeout(dwellTimer);
         if (focused) focused.classList.remove('is-focus', 'is-dwell');
@@ -134,7 +151,7 @@
         canvas.classList.remove('has-focus');
     };
     const focusCenter = () => {
-        if (dragging || dialog?.open) return;
+        if (dragging || dialog?.open || expanded) return;
         let best = null;
         tiles.forEach(tile => {
             if (tile.style.visibility === 'hidden' || tile.classList.contains('pg-ghost') || Number(tile.dataset.item) < 0) return;
@@ -148,13 +165,76 @@
         dwellTimer = setTimeout(() => {
             if (!focused) return;
             focused.classList.add('is-dwell');
-            dwellTimer = setTimeout(() => { if (focused && !dialog?.open) openTile(focused); }, DWELL_OPEN);
+            dwellTimer = setTimeout(() => { if (focused && !dialog?.open) expandTile(focused); }, DWELL_OPEN);
         }, DWELL_START);
     };
     function scheduleFocus() {
+        if (expanded) return;
         clearFocus();
         focusTimer = setTimeout(focusCenter, FOCUS_AFTER);
     }
+
+    // Groot openen gebeurt op het canvas zelf: het werk schuift naar het midden, groeit en duwt de rest weg.
+    const label = document.createElement('p');
+    label.className = 'pg-expanded-label';
+    label.innerHTML = '<strong></strong><span></span>';
+    stage.parentElement.append(label);
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const animate = (ms, step, done) => {
+        cancelAnimationFrame(expandFrame);
+        const start = performance.now();
+        const tick = now => {
+            const t = Math.min(1, (now - start) / ms);
+            step(reduceMotion ? 1 : ease(t));
+            if (t < 1 && !reduceMotion) expandFrame = requestAnimationFrame(tick); else if (done) done();
+        };
+        expandFrame = requestAnimationFrame(tick);
+    };
+    const restoreVideo = tile => {
+        const video = tile?.querySelector('video');
+        if (!video || !tile._smallSrc) return;
+        video.src = tile._smallSrc; video.muted = true; video.controls = false; video.play().catch(() => {});
+        tile._smallSrc = null;
+    };
+    const collapse = (now = false) => {
+        if (!expanded) return;
+        const ex = expanded;
+        restoreVideo(ex.tile);
+        label.classList.remove('is-on');
+        document.body.classList.remove('pg-is-expanded');
+        const finish = () => { ex.tile.classList.remove('is-expanded'); canvas.classList.remove('has-expanded'); if (expanded === ex) expanded = null; render(); };
+        if (now) { cancelAnimationFrame(expandFrame); expanded = null; finish(); return; }
+        const k0 = ex.k;
+        animate(450, e => { ex.k = k0 * (1 - e); render(); }, finish);
+    };
+    const expandTile = tile => {
+        if (!tile || Number(tile.dataset.item) < 0 || expanded?.tile === tile) return;
+        collapse(true);
+        clearFocus();
+        stopGlide();
+        const item = items[Number(tile.dataset.item)];
+        const W = stage.clientWidth, H = stage.clientHeight;
+        const media = tile.querySelector('.pg-tile__media');
+        const cx = (tile._left + colWidth / 2) * zoom - W / 2, cy = (tile._top + media.offsetHeight / 2) * zoom - H / 2;
+        const target = Math.min(0.74 * W / (colWidth * zoom), 0.7 * H / (media.offsetHeight * zoom));
+        const x0 = x, y0 = y, dx = -cx / zoom, dy = -cy / zoom;
+        expanded = { tile, k: 0, target };
+        tile.classList.add('is-expanded');
+        canvas.classList.add('has-expanded');
+        document.body.classList.add('pg-is-expanded');
+        label.querySelector('strong').textContent = item.project || '';
+        label.querySelector('span').textContent = item.text || '';
+        label.classList.add('is-on');
+        // De volledige versie speelt, met geluid als de browser dat toestaat.
+        const video = tile.querySelector('video');
+        const full = item.full || item.slides?.[0]?.src;
+        if (video && full) {
+            tile._smallSrc = video.getAttribute('src') || video.dataset.src;
+            video.src = full; video.loop = true; video.muted = false;
+            video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
+        }
+        animate(850, e => { x = x0 + dx * e; y = y0 + dy * e; expanded.k = e; render(); });
+    };
 
     // Zoomen rond een punt op het scherm: wat daar staat, blijft daar staan.
     const setZoom = (next, anchorX = stage.clientWidth / 2, anchorY = stage.clientHeight / 2) => {
@@ -263,6 +343,7 @@
             if (tile !== hovered) { hovered = tile; if (zoom < PLAY_FROM) render(); }
             return;
         }
+        if (expanded && moved > 6) collapse();
         const dx = (event.clientX - lastX) / zoom, dy = (event.clientY - lastY) / zoom;
         const now = performance.now(), dt = Math.max(1, now - lastTime);
         x += dx; y += dy; moved += Math.abs(event.clientX - lastX) + Math.abs(event.clientY - lastY);
@@ -279,7 +360,9 @@
         // Loslaten zonder te slepen telt als klik: het werk onder de muis opent groot.
         if (moved <= 6 && event.type === 'pointerup') {
             vx = vy = 0;
-            openTile(document.elementFromPoint(event.clientX, event.clientY)?.closest('.pg-tile'));
+            const hit = document.elementFromPoint(event.clientX, event.clientY)?.closest('.pg-tile');
+            if (hit && hit === expanded?.tile) { const v = hit.querySelector('video'); if (v) { v.muted = !v.muted; v.play().catch(() => {}); } return; }
+            if (hit) expandTile(hit); else collapse();
             return;
         }
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) frame = requestAnimationFrame(glide);
@@ -288,6 +371,7 @@
     stage.addEventListener('pointercancel', release);
     stage.addEventListener('wheel', event => {
         autoOpen = true;
+        collapse();
         event.preventDefault();
         stopGlide();
         if (event.ctrlKey || event.metaKey) {
@@ -300,7 +384,8 @@
     }, { passive: false });
     window.addEventListener('keydown', event => {
         if (dialog?.open) return;
-        if (event.key === 'Enter' && document.activeElement?.classList.contains('pg-tile')) { openTile(document.activeElement); return; }
+        if (event.key === 'Escape' && expanded) { collapse(); return; }
+        if (event.key === 'Enter' && document.activeElement?.classList.contains('pg-tile')) { expandTile(document.activeElement); return; }
         if (event.key === '-' || event.key === '_') { zoomTo(clampZoom(zoom - 0.2)); return; }
         if (event.key === '+' || event.key === '=') { zoomTo(clampZoom(zoom + 0.2)); return; }
         const step = { ArrowLeft: [120, 0], ArrowRight: [-120, 0], ArrowUp: [0, 120], ArrowDown: [0, -120] }[event.key];

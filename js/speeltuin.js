@@ -12,10 +12,11 @@
     const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
     const ZOOM_MIN = 0.4, ZOOM_MAX = 1;
     const PLAY_FROM = 0.7;      // verder uitgezoomd staan er te veel tegels in beeld om allemaal te laten spelen
-    const GAP = 20, CAPTION = 58;
+    const GAP = 20, CAPTION = 44;
+    const CELL = 0.75;          // alle tegels even groot (4:3), zodat het midden rustig oogt
     const baseCol = () => {
         const width = window.innerWidth;
-        return Math.max(width < 700 ? 190 : 280, Math.ceil(width / ((width < 700 ? 4 : 6) - 2.2)));
+        return Math.max(width < 700 ? 170 : 260, Math.ceil(width / ((width < 700 ? 4 : 6) - 1.8)));
     };
     // Genoeg tegels om ook helemaal uitgezoomd het hele vlak te vullen; de reeks herhaalt zich daarvoor.
     const needed = () => {
@@ -50,7 +51,7 @@
     const zoomIn = document.getElementById('playgroundZoomIn');
     let cols = 6, colWidth = 0, patternWidth = 0;
     let layout = [], colHeights = [];
-    let x = 0, y = 0, vx = 0, vy = 0, frame = 0, zoom = 1;
+    let x = 0, y = 0, vx = 0, vy = 0, frame = 0, zoom = 0.7;   // start iets uitgezoomd: dan zie je de bol
     let dragging = false, moved = 0, lastX = 0, lastY = 0, lastTime = 0;
     const pointers = new Map();
     let pinchDistance = 0, hovered = null;
@@ -76,8 +77,8 @@
             for (let row = 0; row < rows; row++) {
                 const index = col * rows + row;
                 const tile = tiles[index];
-                fill(tile, pool[(col * rows + row) % count]);
-                const mediaHeight = Math.round(colWidth * Number(tile.dataset.ratio));
+                fill(tile, pool[(row * cols + col) % count]);   // rij voor rij: een herhaling staat ver weg
+                const mediaHeight = Math.round(colWidth * CELL);
                 const h = mediaHeight + CAPTION;
                 layout[index] = { col, top: colHeights[col], h };
                 colHeights[col] += h + GAP;
@@ -95,11 +96,22 @@
         // Eerst bepalen waar alles staat: een bol, waarin het midden groot is en de randen kleiner worden.
         // De randen schuiven minder naar binnen dan de tegels krimpen, zodat niets overlapt.
         const placed = [];
-        const L = half / 1.4, k = 1.6, edge = 1.4;   // straal van de bol, vergroting in het midden, rand
+        // Bol: binnen R0 is alles even groot, daarbuiten krimpt het naar de rand tot FLOOR.
+        // De positie is de optelsom van de schaal (p' = s), dus de ruimte tussen tegels krimpt precies even hard mee:
+        // er overlapt nooit iets.
+        const R0 = half * 0.3, SPAN = half - R0, FLOOR = 0.42, DROP = 1 - FLOOR;
+        const T_MAX = 1;   // bij t = 1 is de rand bereikt en blijft de schaal FLOOR
+        const sphere = d => {
+            if (d <= R0) return { p: d, s: 1, t: 0 };
+            const t = (d - R0) / SPAN;
+            if (t <= T_MAX) return { p: R0 + (d - R0) - DROP * SPAN * Math.pow(t, 2.5) / 2.5, s: 1 - DROP * Math.pow(t, 1.5), t };
+            const pMax = R0 + T_MAX * SPAN - DROP * SPAN * Math.pow(T_MAX, 2.5) / 2.5;
+            return { p: pMax + (d - R0 - T_MAX * SPAN) * FLOOR, s: FLOOR, t };
+        };
         layout.forEach((entry, index) => {
             const tile = tiles[index];
             if (!entry) { tile.style.visibility = 'hidden'; tile.querySelector('video')?.pause(); return; }
-            const stagger = entry.col % 2 ? colHeights[entry.col] * 0.37 : 0;   // kolommen verspringen
+            const stagger = 0;   // een strak raster, zoals een globe
             const left = mod(entry.col * (colWidth + GAP) + x + colWidth, patternWidth) - colWidth;
             const top = mod(entry.top + stagger + y + entry.h, colHeights[entry.col]) - entry.h;
             let sx = (left + colWidth / 2) * zoom - W / 2, sy = (top + entry.h / 2) * zoom - H / 2;
@@ -108,16 +120,16 @@
             if (!reduceMotion) {
                 // Als door een fisheye: posities volgen een sinus, tegels krimpen met de cosinus. Zo groeien ze nooit
                 // harder dan de ruimte ertussen en overlapt er niets. Voorbij de rand loopt het vlak door.
-                const a = Math.min(tile._d / L, edge);
-                const mapped = tile._d > 1 ? (k * L * Math.sin(a) + Math.max(0, tile._d - edge * L) * k * Math.cos(edge)) / tile._d : k;
+                const f = sphere(tile._d);
+                const mapped = tile._d > 1 ? f.p / tile._d : 1;
                 sx *= mapped; sy *= mapped;
-                scale = k * Math.cos(a);
-                // Naar de randen toe vervaagt het werk.
-                // Alleen bijwerken als het echt verandert: dat scheelt veel rekenwerk tijdens het slepen.
-                const fade = Math.round(Math.min(1, Math.max(0.15, Math.cos(a) * 1.25)) * 20) / 20;
+                scale = f.s;
+                tile._t = Math.min(f.t, 1.2);
+                // Naar de randen toe vervaagt het werk. Alleen bijwerken als het echt verandert.
+                const fade = Math.round(Math.min(1, Math.max(0.15, 0.15 + (f.s - FLOOR) / DROP * 1.1)) * 20) / 20;
                 if (tile._fade !== fade) { tile._fade = fade; tile.style.setProperty('--fade', fade); }
             }
-            const dir = tile._d > 1 ? 1 / tile._d : 0, bend = reduceMotion ? 0 : Math.min(tile._d / L, edge) * 0.55;
+            const dir = tile._d > 1 ? 1 / tile._d : 0, bend = reduceMotion ? 0 : (tile._t || 0) * 0.34;
             placed.push({ tile, entry, sx, sy, scale, rx: -sy * dir * bend, ry: sx * dir * bend });
         });
         // Groeit er een werk, dan schuift alles eromheen even ver naar buiten: precies genoeg om vrij te blijven.
@@ -147,8 +159,9 @@
         const PLAY_MAX = 5;
         const playing = new Set(placed.filter(item => item.tile.style.visibility !== 'hidden').sort((p, q) => p.tile._d - q.tile._d).slice(0, PLAY_MAX).map(item => item.tile));
         placed.forEach(({ tile, entry, sx, sy, scale, rx = 0, ry = 0 }) => {
-            const shownLeft = (sx + W / 2) / zoom - colWidth / 2, shownTop = (sy + H / 2) / zoom - entry.h / 2;
-            const bendCss = (rx || ry) && tile !== expanded?.tile ? ` perspective(${Math.round(900 / zoom)}px) rotateX(${rx.toFixed(3)}rad) rotateY(${ry.toFixed(3)}rad)` : '';
+            const tileH = tile === expanded?.tile ? expanded.mediaH + CAPTION : entry.h;
+            const shownLeft = (sx + W / 2) / zoom - colWidth / 2, shownTop = (sy + H / 2) / zoom - tileH / 2;
+            const bendCss = (rx || ry) && tile !== expanded?.tile ? ` perspective(${Math.round(colWidth * 4)}px) rotateX(${rx.toFixed(3)}rad) rotateY(${ry.toFixed(3)}rad)` : '';
             tile.style.transform = `translate3d(${shownLeft.toFixed(1)}px, ${shownTop.toFixed(1)}px, 0)${bendCss} scale(${scale.toFixed(3)})`;
             const w = colWidth * zoom * scale, h = entry.h * zoom * scale;
             const visible = W / 2 + sx + w / 2 > 0 && W / 2 + sx - w / 2 < W && H / 2 + sy + h / 2 > 0 && H / 2 + sy - h / 2 < H;
@@ -222,7 +235,7 @@
         label.classList.remove('is-on');
         document.body.classList.remove('pg-is-expanded');
         canvas.classList.remove('has-expanded');
-        const finish = () => { ex.tile.classList.remove('is-expanded'); if (expanded === ex) expanded = null; render(); };
+        const finish = () => { ex.tile.querySelector('.pg-tile__media').style.height = `${Math.round(colWidth * CELL)}px`; ex.tile.classList.remove('is-expanded'); if (expanded === ex) expanded = null; render(); };
         if (now) { cancelAnimationFrame(expandFrame); expanded = null; finish(); return; }
         const k0 = ex.k;
         animate(380, easeOut, e => { ex.k = k0 * (1 - e); render(); }, finish);
@@ -234,8 +247,11 @@
         stopGlide();
         const item = items[Number(tile.dataset.item)];
         const W = stage.clientWidth, H = stage.clientHeight;
-        const mediaH = tile.querySelector('.pg-tile__media').offsetHeight;
-        const cx = (tile._left + colWidth / 2) * zoom - W / 2, cy = (tile._top + mediaH / 2) * zoom - H / 2;
+        // Groot getoond krijgt het werk zijn eigen verhouding terug.
+        const media = tile.querySelector('.pg-tile__media');
+        const mediaH = Math.round(colWidth * Number(tile.dataset.ratio));
+        media.style.height = `${mediaH}px`;
+        const cx = (tile._left + colWidth / 2) * zoom - W / 2, cy = (tile._top + tile._h / 2) * zoom - H / 2;
         const target = Math.min(0.6 * W / (colWidth * zoom), 0.58 * H / (mediaH * zoom));
         const x0 = x, y0 = y, dx = -cx / zoom, dy = -cy / zoom;
         expanded = { tile, k: 0, target, mediaH };

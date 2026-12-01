@@ -115,7 +115,9 @@
                 sx *= mapped; sy *= mapped;
                 scale = k * Math.cos(a);
                 // Naar de randen toe vervaagt het werk.
-                tile.style.setProperty('--fade', Math.min(1, Math.max(0.15, Math.cos(a) * 1.25)).toFixed(2));
+                // Alleen bijwerken als het echt verandert: dat scheelt veel rekenwerk tijdens het slepen.
+                const fade = Math.round(Math.min(1, Math.max(0.15, Math.cos(a) * 1.25)) * 20) / 20;
+                if (tile._fade !== fade) { tile._fade = fade; tile.style.setProperty('--fade', fade); }
             }
             placed.push({ tile, entry, sx, sy, scale });
         });
@@ -142,6 +144,9 @@
                 });
             }
         }
+        // Alleen de werken die het dichtst bij het midden staan, spelen af; de rest wacht. Zo blijft slepen soepel.
+        const PLAY_MAX = 5;
+        const playing = new Set(placed.filter(item => item.tile.style.visibility !== 'hidden').sort((p, q) => p.tile._d - q.tile._d).slice(0, PLAY_MAX).map(item => item.tile));
         placed.forEach(({ tile, entry, sx, sy, scale }) => {
             const shownLeft = (sx + W / 2) / zoom - colWidth / 2, shownTop = (sy + H / 2) / zoom - entry.h / 2;
             tile.style.transform = `translate3d(${shownLeft.toFixed(1)}px, ${shownTop.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
@@ -151,7 +156,7 @@
             // Video's laden en spelen alleen zolang ze in beeld zijn. Ver uitgezoomd speelt alleen de tegel onder de muis.
             const video = tile.querySelector('video');
             if (!video) return;
-            if (visible && (zoom >= PLAY_FROM || tile === hovered || tile === expanded?.tile)) {
+            if (visible && ((zoom >= PLAY_FROM && playing.has(tile)) || tile === hovered || tile === expanded?.tile)) {
                 if (!video.getAttribute('src')) video.src = video.dataset.src;
                 if (video.paused) video.play().catch(() => {});
             } else if (!video.paused) {

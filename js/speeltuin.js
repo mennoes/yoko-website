@@ -338,7 +338,9 @@
         const mediaH = Math.round(colWidth * Number(tile.dataset.ratio));
         media.style.height = `${mediaH}px`;
         const cx = (tile._left + colWidth / 2) * zoom - W / 2, cy = (tile._top + tile._h / 2) * zoom - H / 2;
-        const target = Math.min(0.6 * W / (colWidth * zoom), 0.58 * H / (mediaH * zoom));
+        // Op een telefoon mag het werk bijna de hele breedte vullen.
+        const narrow = W < 700;
+        const target = Math.min((narrow ? 0.94 : 0.6) * W / (colWidth * zoom), (narrow ? 0.7 : 0.58) * H / (mediaH * zoom));
         const x0 = x, y0 = y, dx = -cx / zoom, dy = -cy / zoom;
         expanded = { tile, k: 0, target, mediaH };
         tile.classList.add('is-expanded');

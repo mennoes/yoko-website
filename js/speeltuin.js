@@ -39,7 +39,7 @@
         tile.dataset.ratio = (item.h || 9) / (item.w || 16);
         const mediaBox = tile.querySelector('.pg-tile__media');
         // Altijd iets te zien: eerst een wazige mini-versie, dan de poster, dan de video.
-        mediaBox.style.backgroundImage = item.lqip ? `url("${item.lqip}")` : '';
+        mediaBox.style.backgroundImage = [item.poster && `url("${item.poster}")`, item.lqip && `url("${item.lqip}")`].filter(Boolean).join(', ');
         mediaBox.innerHTML = item.type === 'video'
             ? `<video muted loop playsinline preload="none"${item.poster ? ` poster="${escape(item.poster)}"` : ''} data-src="${escape(item.src)}"></video>`
             : `<img src="${escape(item.src)}" alt="" draggable="false">`;
@@ -69,26 +69,48 @@
         cols = Math.max(stage.clientWidth < 700 ? 4 : 6, Math.ceil(width / (colWidth + GAP)) + 2);
         patternWidth = cols * (colWidth + GAP);
         colHeights = new Array(cols).fill(0);
-        // Elke kolom loopt de projecten op volgorde af en begint een flink stuk verder dan de kolom ernaast.
-        // Zo staat hetzelfde project nooit vlak naast of onder zichzelf, op elk zoomniveau.
-        const count = pool.length;
-        // Elk project komt één keer voor voordat het patroon zich herhaalt: zoveel rijen als daarvoor nodig.
-        const rows = Math.max(3, Math.min(Math.floor(tiles.length / cols),
-            Math.max(Math.ceil(count / cols), Math.ceil(height / (colWidth * 0.56 + CAPTION + GAP)) + 3)));
         layout = new Array(tiles.length).fill(null);
-        for (let col = 0; col < cols; col++) {
-            for (let row = 0; row < rows; row++) {
-                const index = col * rows + row;
+        // Verdeling: elke kolom wordt gevuld tot hij hoog genoeg is. Een werk dat nog niet in het raster staat gaat voor;
+        // daarna krijgt elke plek het werk waarvan het andere exemplaar het verst weg staat, gemeten met de echte
+        // posities, in schermbreedtes en -hoogtes, en met het rondom doorlopen van het raster meegerekend.
+        const needH = height + colWidth * 1.4;
+        const colStep = colWidth + GAP;
+        const viewW = stage.clientWidth / 0.85, viewH = stage.clientHeight / 0.85;
+        const apart = (a, b) => {
+            let dx = Math.abs(a[0] - b[0]); dx = Math.min(dx, patternWidth - dx);
+            let dy = Math.abs(a[1] - b[1]); dy = Math.min(dy, needH - dy);
+            return Math.max(dx / viewW, dy / viewH);
+        };
+        let seed = 7;
+        const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+        const order = [...Array(cols).keys()];
+        for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+        const spots = new Map(pool.map(item => [item, []]));
+        let index = 0;
+        order.forEach(col => {
+            const stagger = col % 2 ? needH * 0.37 : 0;
+            while (colHeights[col] < needH && index < tiles.length) {
+                const top = colHeights[col];
+                let pick = null, fewest = Infinity, best = -1;
+                pool.forEach(item => {
+                    const list = spots.get(item);
+                    const h = colWidth * ((items[item].h || 9) / (items[item].w || 16)) + CAPTION;
+                    const here = [col * colStep, top + stagger + h / 2];
+                    const d = list.length ? Math.min(...list.map(spot => apart(spot, here))) : Infinity;
+                    if (list.length < fewest || (list.length === fewest && d > best)) { fewest = list.length; best = d; pick = item; }
+                });
                 const tile = tiles[index];
-                fill(tile, pool[(row * cols + col) % count]);   // rij voor rij: een herhaling staat ver weg
+                fill(tile, pick);
                 const mediaHeight = Math.round(colWidth * Number(tile.dataset.ratio));
                 const h = mediaHeight + CAPTION;
-                layout[index] = { col, top: colHeights[col], h };
+                spots.get(pick).push([col * colStep, top + stagger + h / 2]);
+                layout[index] = { col, top, h };
                 colHeights[col] += h + GAP;
                 tile.style.width = `${colWidth}px`;
                 tile.querySelector('.pg-tile__media').style.height = `${mediaHeight}px`;
+                index++;
             }
-        }
+        });
         colHeights = colHeights.map(total => Math.max(total, height + colWidth * 1.4));
         render();
     };

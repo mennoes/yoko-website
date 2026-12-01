@@ -110,26 +110,6 @@
     });
 })();
 
-// Opdrachtgevers: het logo waar je overheen gaat, beweegt een stukje met de muis mee en veert terug als je weggaat.
-(() => {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    document.querySelectorAll('.home-clients__mark').forEach(mark => {
-        mark.addEventListener('pointermove', event => {
-            const box = mark.getBoundingClientRect();
-            const dx = event.clientX - (box.left + box.width / 2), dy = event.clientY - (box.top + box.height / 2);
-            mark.style.setProperty('--mx', (dx * 0.28).toFixed(1) + 'px');
-            mark.style.setProperty('--my', (dy * 0.38).toFixed(1) + 'px');
-            mark.classList.add('is-follow');
-        });
-        mark.addEventListener('pointerleave', () => {
-            mark.classList.remove('is-follow');
-            mark.style.setProperty('--mx', '0px');
-            mark.style.setProperty('--my', '0px');
-        });
-    });
-})();
-
 /* Hero: van ... tot ... wisselt als een carrousel */
 (function () {
     const rots = document.querySelectorAll('.hero-rot');

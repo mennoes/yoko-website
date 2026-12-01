@@ -107,8 +107,8 @@
 /* Opdrachtgevers: vier per rij, elk logo gecentreerd in zijn kolom. Elk logo krijgt een eigen
    breedte (--w) zodat ze optisch even zwaar zijn. */
 .home-clients .worked-for__title, .home-clients__grid { max-width: none; margin-inline: 0; }
-.home-clients__grid { --logo-scale: 1.15; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 56px) clamp(16px, 2vw, 32px); }
-.home-clients__mark { justify-content: center; height: 84px; transition: opacity .25s ease; }
+.home-clients__grid { --logo-scale: 1.45; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(36px, 4.4vw, 76px) clamp(16px, 2vw, 32px); }
+.home-clients__mark { justify-content: center; height: 112px; transition: opacity .6s cubic-bezier(.3, .7, .2, 1); }
 .home-clients__mark:nth-child(n) { grid-column: auto; }
 .home-clients__mark svg { width: calc(var(--w) * var(--logo-scale)); max-width: 100%; height: auto; aspect-ratio: var(--r); transform-origin: center; }
 .home-clients__mark--nieuwsuur span { width: calc(168px * var(--logo-scale)); max-width: 100%; height: auto; aspect-ratio: 183.679 / 47.027; mask-position: center; -webkit-mask-position: center; }
@@ -216,8 +216,12 @@
 .home-work-intro__body--continuous { text-wrap: pretty; }
 
 /* Opdrachtgevers: het logo volgt de muis een stukje en veert terug. */
-.home-clients__mark > * { translate: var(--mx, 0px) var(--my, 0px); transition: translate .7s cubic-bezier(.2, 1.3, .3, 1); }
-.home-clients__mark.is-follow > * { transition: translate .18s ease-out; }
+/* Hover: rustig en met gewicht. De rest zakt weg, het logo onder je muis komt iets naar voren. */
+.home-clients__mark > * { transition: scale .9s cubic-bezier(.2, .7, .2, 1); }
+@media (hover: hover) {
+    .home-clients__grid:hover .home-clients__mark:not(:hover) { opacity: .3; }
+    .home-clients__mark:hover > * { scale: 1.06; }
+}
 
 /* Hero: wisselende woorden in "van ... tot ..." */
 .hero-rot { display: inline-block; position: relative; vertical-align: bottom; overflow: hidden; white-space: nowrap; transition: width .6s cubic-bezier(.3, .1, .1, 1); }
@@ -294,3 +298,6 @@
 
 /* De opduikende projectkaartjes zijn alleen om te kijken, niet om op te klikken */
 .exp-trail__item { pointer-events: none !important; cursor: inherit; }
+
+/* Meer lucht tussen de kop en de eerste rij logo's */
+.home-clients .worked-for__title { margin-bottom: clamp(48px, 5.5vw, 96px); }

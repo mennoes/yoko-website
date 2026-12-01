@@ -199,3 +199,6 @@ body.pg-is-expanded .pg__filters { opacity: 0; pointer-events: none; }
 
 /* Bol: naar de randen toe vervaagt het werk */
 .is-canvas .pg-tile:not(.is-out):not(.is-in-start):not(.pg-ghost):not(.is-expanded) { opacity: var(--fade, 1); }
+
+/* Het werk in het midden van de bol draagt zijn naam en rol */
+.is-canvas .pg-tile.is-centre figcaption { opacity: 1; }

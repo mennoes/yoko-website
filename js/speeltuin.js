@@ -105,13 +105,14 @@
             tile._left = left; tile._top = top; tile._h = entry.h; tile._d = Math.hypot(sx, sy);
             let scale = 1;
             if (!reduceMotion) {
-                // Voorbij de rand van de bol blijft alles even klein en schuift het niet verder in, anders vouwt het om.
+                // Bol: in het midden groot, aan de randen half zo groot. De posities rekken in het midden
+                // net zo veel op als de tegels groeien, zodat niets overlapt. Voorbij de rand blijft alles gelijk.
                 const r = Math.min(1.05, tile._d / half);
-                const squeeze = 1 - 0.18 * r * r;
-                sx *= squeeze; sy *= squeeze;
-                scale = 1 - 0.6 * r * r;
+                const spread = 1.2 - 0.2 * r * r;
+                sx *= spread; sy *= spread;
+                scale = 1.2 - 0.6 * r * r;
                 // Naar de randen toe vervaagt het werk.
-                tile.style.setProperty('--fade', Math.max(0.15, 1 - 0.85 * r * r).toFixed(2));
+                tile.style.setProperty('--fade', Math.max(0.2, 1 - 0.75 * r * r).toFixed(2));
             }
             placed.push({ tile, entry, sx, sy, scale });
         });
@@ -173,14 +174,14 @@
         });
         return best;
     };
+    // Geen aparte zoom: het werk dat in het midden staat, krijgt alleen zijn naam en rol erbij.
+    let centred = null;
     function scheduleFocus() {
-        if (expanded) return;
-        clearFocus();
-        if (!autoOpen || reduceMotion) return;
-        focusTimer = setTimeout(() => {
-            if (dragging || dialog?.open || expanded || frame) return;
-            expandTile(centreTile(), GROW_SLOW);
-        }, START_AFTER);
+        const best = expanded ? null : centreTile();
+        if (best === centred) return;
+        centred?.classList.remove('is-centre');
+        centred = best;
+        centred?.classList.add('is-centre');
     }
 
     const label = document.createElement('p');

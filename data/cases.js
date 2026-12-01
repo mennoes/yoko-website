@@ -228,7 +228,7 @@ window.YOKO_CASES = {
       "assets": [
         {
           "type": "image",
-          "src": "assets/cases/heyu/03-thumb-hond.png",
+          "src": "assets/cases/heyu/03-thumb-hond.webp",
           "alt": "HEY U thumbnail — Hond met hernia"
         },
         {

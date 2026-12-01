@@ -42,12 +42,12 @@
         .page--uvn .case-narrative__intro-copy { max-width:620px; margin:0; gap:.9em; font-size:clamp(17px,1.2vw,21px); line-height:1.5; }
         .uvn-intro__copy { min-width:0; }
         .uvn-intro__media { width:100%; margin:0; overflow:hidden; background:var(--dark); }
-        .uvn-intro__media img,
+        .uvn-intro__media img, .uvn-intro__media video,
         .uvn-intro__media video { width:100%; aspect-ratio:16/10; display:block; object-fit:cover; }
         .uvn-intro__video-trigger { position:relative; width:100%; display:block; padding:0; border:0; background:var(--dark); cursor:zoom-in; }
         .uvn-intro__video-trigger video { pointer-events:none; }
         .uvn-challenge-grid { width:calc(100% - (2 * var(--pad-x))); margin:clamp(8px,1vw,18px) auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,1vw,18px); }
-        .uvn-challenge-grid img { width:100%; aspect-ratio:16/9; display:block; object-fit:cover; background:var(--dark); }
+        .uvn-challenge-grid :is(img, video) { width:100%; aspect-ratio:16/9; display:block; object-fit:cover; background:var(--dark); }
         .page--uvn .case-narrative__section { padding-block:clamp(58px,6vw,92px); }
         .page--uvn .case-narrative__inner { display:grid; grid-template-columns:minmax(180px,240px) minmax(0,760px); justify-content:space-between; gap:clamp(48px,8vw,140px); width:100%; max-width:1240px; margin:0 auto!important; align-items:start; }
         .page--uvn .case-narrative__label { max-width:12ch; padding-top:.08em; font-size:clamp(28px,2.8vw,44px); line-height:1.05; }
@@ -112,7 +112,7 @@
 
     </style>
     <link rel="stylesheet" href="css/rhythm.css?v=3">
-    <link rel="stylesheet" href="css/night.css?v=11">
+    <link rel="stylesheet" href="css/night.css?v=12">
     <link rel="stylesheet" href="css/next-cases.css?v=7">
 </head>
 <body class="page--case page--uvn page--heyu">
@@ -130,7 +130,7 @@
 
     <!-- HERO -->
     <section class="uvn-hero" id="case-hero">
-        <img class="uvn-hero__img" src="assets/cases/heyu/heyu-format-01.webp" alt="HEY U!-logo in beweging">
+        <video class="uvn-hero__img" autoplay muted loop playsinline poster="assets/cases/heyu/heyu-format-01-poster.webp" aria-label="HEY U!-logo in beweging"><source src="assets/cases/heyu/heyu-format-01.mp4" type="video/mp4"></video>
     </section>
 
     <main>
@@ -138,7 +138,7 @@
             <div class="case-narrative__intro-inner js-fade">
                 <div class="uvn-intro__copy"><h1 class="case-narrative__title">Van kijkersvraag tot eigen format</h1><div class="case-narrative__intro-copy"><p><strong>HEY U! is het YouTube-format waarin professoren vragen van het internet beantwoorden. Wij bedachten het format, de naam en de complete visuele identiteit.</strong></p><p>Van concept en naamgeving tot kleurenpalet, logomark, thumbnailsysteem en production design: één systeem voor Universiteit van Nederland.</p></div></div>
                 <figure class="uvn-intro__media">
-                    <img src="assets/cases/heyu/heyu-format-02.webp" alt="Wetenschapper in de herkenbare blauwe HEY U!-set">
+                    <video preload="none" data-lazy-autoplay muted loop playsinline poster="assets/cases/heyu/heyu-format-02-poster.webp" aria-label="Wetenschapper in de herkenbare blauwe HEY U!-set"><source data-src="assets/cases/heyu/heyu-format-02.mp4" type="video/mp4"></video>
                 </figure>
             </div>
         </section>
@@ -153,8 +153,8 @@
         </section>
 
         <div class="uvn-media uvn-media--duo js-fade">
-            <img src="assets/cases/heyu/heyu-behind-the-scenes-01.png" alt="Opnames van HEY U! achter de schermen" loading="lazy">
-            <img src="assets/cases/heyu/heyu-behind-the-scenes-02.png" alt="De kleurrijke HEY U!-set met stoel en decorblokken" loading="lazy">
+            <img src="assets/cases/heyu/heyu-behind-the-scenes-01.webp" alt="Opnames van HEY U! achter de schermen" loading="lazy">
+            <img src="assets/cases/heyu/heyu-behind-the-scenes-02.webp" alt="De kleurrijke HEY U!-set met stoel en decorblokken" loading="lazy">
         </div>
 
         <section class="case-narrative__section">
@@ -168,9 +168,9 @@
 
         <div class="uvn-challenge-grid js-fade">
             <img src="assets/cases/heyu/10-logo-green.png" alt="Het HEY U!-logo" loading="lazy">
-            <img src="assets/cases/heyu/13-pattern-studio.png" alt="Het U-patroon in de studio" loading="lazy">
+            <img src="assets/cases/heyu/13-pattern-studio.webp" alt="Het U-patroon in de studio" loading="lazy">
             <img src="assets/cases/heyu/16-format-in-action.png" alt="Het HEY U!-format in beeld" loading="lazy">
-            <img src="assets/cases/heyu/14-concept-people.png" alt="Conceptbeeld voor een vraag over relaties" loading="lazy">
+            <img src="assets/cases/heyu/14-concept-people.webp" alt="Conceptbeeld voor een vraag over relaties" loading="lazy">
         </div>
 
         <section class="case-narrative__section">
@@ -183,9 +183,9 @@
         </section>
 
         <div class="uvn-challenge-grid js-fade">
-            <img src="assets/cases/heyu/03-thumb-hond.png" alt="Thumbnail: Hond met hernia?" loading="lazy">
-            <img src="assets/cases/heyu/04-thumb-cannabis.png" alt="Thumbnail: Zo werkt cannabis" loading="lazy">
-            <img src="assets/cases/heyu/05-thumb-angst.png" alt="Thumbnail: Angst uitschakelen?" loading="lazy">
+            <img src="assets/cases/heyu/03-thumb-hond.webp" alt="Thumbnail: Hond met hernia?" loading="lazy">
+            <img src="assets/cases/heyu/04-thumb-cannabis.webp" alt="Thumbnail: Zo werkt cannabis" loading="lazy">
+            <img src="assets/cases/heyu/05-thumb-angst.webp" alt="Thumbnail: Angst uitschakelen?" loading="lazy">
             <img src="assets/cases/heyu/06-thumb-anorexia.png" alt="Thumbnail: Hoe ontstaat anorexia?" loading="lazy">
         </div>
 
@@ -229,7 +229,7 @@
 
     <script src="data/cases.js?v=16"></script>
     <script src="js/lottie.min.js?v=1"></script>
-    <script src="js/main.js?v=66"></script>
+    <script src="js/main.js?v=67"></script>
     <script src="js/next-cases.js?v=5"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {

@@ -26,7 +26,7 @@ function initHeroHeadline() {
 // ===== HERO VIDEO =====
 // Zet je eigen video's in assets/videos/ en pas de lijst aan
 const heroVideos = [
-    'assets/videos/showreel.mp4',
+    'assets/videos/showreel-hero.mp4',   // lichte versie zonder geluid; de showreel zelf laadt pas als je hem opent
 ];
 
 function initHeroVideo() {
@@ -62,6 +62,7 @@ function initLazyAutoplayVideos() {
 
     const loadVideo = video => {
         if (video.dataset.loaded === 'true') return;
+        if (video.dataset.src) { video.src = video.dataset.src; video.removeAttribute('data-src'); }
         video.querySelectorAll('source[data-src]').forEach(source => {
             source.src = source.dataset.src;
             source.removeAttribute('data-src');
@@ -88,7 +89,7 @@ function initLazyAutoplayVideos() {
                 video.pause();
             }
         });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.01 });
+    }, { rootMargin: '400px 0px', threshold: 0 });   // net voor hij in beeld komt al laden
 
     videos.forEach(video => observer.observe(video));
 }

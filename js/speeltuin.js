@@ -248,37 +248,62 @@
     }
     const closePlayer = () => {
         if (!player) return;
+        clearTimeout(slideTimer);
         const el = player; player = null;
         document.querySelector('.is-under-player')?.classList.remove('is-under-player');
         el.classList.remove('is-on');
         el.querySelector('video')?.pause();
         setTimeout(() => el.remove(), 250);
     };
+    const isImage = src => /\.(jpe?g|png|webp|gif|avif)(\?|$)/i.test(String(src || ''));
+    let slideTimer = 0;
     const openPlayer = (tile, item, startAt = 0) => {
         closePlayer();
         const media = tile.querySelector('.pg-tile__media');
         const rect = media.getBoundingClientRect();
         const slides = item.slides?.length ? item.slides : [{ src: item.full || item.src, label: '' }];
+        const many = slides.length > 1;
         let index = 0;
         const el = document.createElement('div');
         el.className = 'pg-player';
         el.style.cssText = `left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`;
-        el.innerHTML = `<video controls autoplay playsinline></video>
+        // Bij een carrousel zie je rechts naast de speler al een stukje van de volgende.
+        el.innerHTML = `<div class="pg-player__stage"></div>
             <p class="pg-player__label"><strong>${escape(item.project || '')}</strong> <span>${escape(item.text || '')}</span></p>
             <button class="pg-player__close" type="button" aria-label="Sluiten">×</button>
-            ${slides.length > 1 ? `<div class="pg-player__nav"><button type="button" data-step="-1" aria-label="Vorige">←</button><span></span><button type="button" data-step="1" aria-label="Volgende">→</button></div>` : ''}`;
-        const video = el.querySelector('video');
+            ${many ? `<button class="pg-player__peek" type="button" aria-label="Volgende"></button>
+            <div class="pg-player__nav"><button type="button" data-step="-1" aria-label="Vorige">←</button><span></span><button type="button" data-step="1" aria-label="Volgende">→</button></div>` : ''}`;
+        const stageEl = el.querySelector('.pg-player__stage');
+        const peek = el.querySelector('.pg-player__peek');
         const show = (next, time = 0) => {
+            clearTimeout(slideTimer);
             index = (next + slides.length) % slides.length;
-            video.src = slides[index].src;
-            video.loop = slides.length === 1;
-            if (time) video.addEventListener('loadedmetadata', () => { video.currentTime = time; }, { once: true });
-            video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
+            const src = slides[index].src;
+            if (isImage(src)) {
+                const img = document.createElement('img');
+                img.src = src; img.alt = slides[index].label || item.project || '';
+                stageEl.replaceChildren(img);
+                if (many) slideTimer = setTimeout(() => show(index + 1), 5000);
+            } else {
+                const video = document.createElement('video');
+                video.controls = true; video.playsInline = true; video.loop = !many;
+                video.src = src;
+                if (time) video.addEventListener('loadedmetadata', () => { video.currentTime = time; }, { once: true });
+                video.addEventListener('ended', () => { if (many) show(index + 1); });
+                stageEl.replaceChildren(video);
+                video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
+            }
             const counter = el.querySelector('.pg-player__nav span');
             if (counter) counter.textContent = `${slides[index].label ? slides[index].label + '  ' : ''}${index + 1}/${slides.length}`;
+            if (peek) {
+                const upcoming = slides[(index + 1) % slides.length].src;
+                peek.innerHTML = isImage(upcoming)
+                    ? `<img src="${escape(upcoming)}" alt="">`
+                    : `<video muted playsinline preload="metadata" src="${escape(upcoming)}#t=0.5"></video>`;
+            }
         };
-        video.addEventListener('ended', () => { if (slides.length > 1) show(index + 1); });
         el.querySelector('.pg-player__close').addEventListener('click', () => { autoOpen = false; collapse(); });
+        peek?.addEventListener('click', () => show(index + 1));
         el.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => show(index + Number(button.dataset.step))));
         document.body.append(el);
         player = el;
@@ -324,7 +349,7 @@
         // De volledige versie speelt meteen; het geluid gaat aan zodra het werk het scherm vult.
         const video = tile.querySelector('video');
         const full = item.full || item.slides?.[0]?.src;
-        if (video && full) {
+        if (video && full && !isImage(full)) {
             tile._smallSrc = video.getAttribute('src') || video.dataset.src;
             video.src = full; video.loop = true; video.muted = true;
             video.play().catch(() => {});
@@ -418,8 +443,12 @@
     });
 
     const isControl = target => target.closest('.pg__back, .pg__zoom, .pg__filters');
+    // Nooit tekst selecteren of beeld meeslepen: alleen het vlak beweegt.
+    stage.addEventListener('dragstart', event => event.preventDefault());
+    stage.addEventListener('selectstart', event => event.preventDefault());
     stage.addEventListener('pointerdown', event => {
         if (event.button || isControl(event.target)) return;
+        if (event.pointerType === 'mouse') event.preventDefault();
         stopGlide();
         pointers.set(event.pointerId, [event.clientX, event.clientY]);
         stage.setPointerCapture(event.pointerId);
@@ -609,8 +638,14 @@
     build();
     const opened = new URLSearchParams(window.location.search).get('open');
     if (opened) {
-        const index = items.findIndex(item => String(item.src || '').split('/').pop().split('?')[0] === opened);
-        if (index >= 0) openTile({ dataset: { item: String(index) } });
+        const path = item => String(item.src || '').split('?')[0];
+        let index = items.findIndex(item => path(item) === opened || path(item).endsWith('/' + opened));
+        if (index < 0) index = items.findIndex(item => path(item).split('/').pop() === opened);
+        // Een link naar één werk opent dat werk groot op het canvas, net als een klik.
+        if (index >= 0) {
+            const tile = tiles.filter(t => Number(t.dataset.item) === index).sort((p, q) => p._d - q._d)[0];
+            if (tile) setTimeout(() => expandTile(tile), 350);
+        }
     }
     window.addEventListener('resize', () => { collapse(true); build(); }, { passive: true });
 })();

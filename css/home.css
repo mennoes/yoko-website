@@ -286,10 +286,8 @@
 /* Omdenken groter */
 .home-clients__mark--omdenken img { width: calc(92px * var(--logo-scale)); }
 
-/* Wat we doen: de rij waar je overheen gaat krijgt een geel vlak, met donkere tekst */
+/* Wat we doen: in de rij waar je overheen gaat wordt de tekst geel, zonder vlak */
 @media (hover: hover) {
-    .exp-row { isolation: isolate; }
-    .exp-row::before { content: ""; position: absolute; z-index: -1; inset: -1.5px calc(-1 * clamp(14px, 1.6vw, 28px)) 0; background: #dcb83e; opacity: 0; transition: opacity .3s ease; }
-    .exp-row:hover::before { opacity: 1; }
-    .exp-row:hover :is(.exp-row__title, .exp-row__text, .exp-row__n, .exp-row__arrow, .exp-row__num) { color: #202020; opacity: 1; }
+    .exp-row :is(.exp-row__title, .exp-row__n, .exp-row__arrow, .exp-row__num, .exp-row__text) { transition: color .25s ease, opacity .25s ease, transform .35s cubic-bezier(.2, .8, .2, 1); }
+    .exp-row:hover :is(.exp-row__title, .exp-row__n, .exp-row__arrow, .exp-row__num, .exp-row__text) { color: #dcb83e; opacity: 1; }
 }

@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="css/style.css?v=200">
     <link rel="stylesheet" href="css/sas.css?v=13">
     <link rel="stylesheet" href="css/rhythm.css?v=3">
-    <link rel="stylesheet" href="css/night.css?v=11">
+    <link rel="stylesheet" href="css/night.css?v=12">
     <link rel="stylesheet" href="css/next-cases.css?v=7">
 </head>
 <body class="page--case page--sas">
@@ -56,8 +56,8 @@
                     </div>
                 </div>
                 <div class="sas-intro__player">
-                    <video class="sas-intro__preview" autoplay muted loop playsinline preload="metadata" poster="assets/cases/sas/frame-004.webp" aria-label="Versnelde preview van de volledige SAS-ICU-film">
-                        <source src="assets/cases/sas/film-preview.mp4" type="video/mp4">
+                    <video preload="none" data-lazy-autoplay class="sas-intro__preview" muted loop playsinline poster="assets/cases/sas/frame-004.webp" aria-label="Versnelde preview van de volledige SAS-ICU-film">
+                        <source data-src="assets/cases/sas/film-preview.mp4" type="video/mp4">
                     </video>
                     <video class="sas-intro__film" controls playsinline preload="none" hidden aria-label="Volledige SAS-ICU-film met geluid">
                         <source src="assets/cases/sas/sas-icu-final.mp4" type="video/mp4">
@@ -186,7 +186,7 @@
         <p>©<span data-current-year>2026</span> Studio Yoko BV</p>
     </footer>
     <script src="js/lottie.min.js?v=1"></script>
-    <script src="js/main.js?v=66"></script>
+    <script src="js/main.js?v=67"></script>
     <script src="js/next-cases.js?v=5"></script>
     <script src="js/sas.js?v=9"></script>
 </body>

@@ -61,7 +61,7 @@
     </style>
     <link rel="stylesheet" href="css/collab.css?v=8">
     <link rel="stylesheet" href="css/rhythm.css?v=3">
-    <link rel="stylesheet" href="css/night.css?v=11">
+    <link rel="stylesheet" href="css/night.css?v=12">
     <link rel="stylesheet" href="css/service.css?v=12">
 </head>
 <body class="page--studio">
@@ -91,7 +91,7 @@
                 <button class="collab-reel" type="button" data-showreel-trigger aria-label="Bekijk de showreel groot en met geluid" aria-haspopup="dialog">
                     <span class="collab-reel__media">
                         <video class="collab-reel__preview" autoplay muted loop playsinline preload="metadata" poster="assets/videos/showreel-poster.jpg" aria-hidden="true">
-                            <source src="assets/videos/showreel.mp4" type="video/mp4">
+                            <source src="assets/videos/showreel-hero.mp4" type="video/mp4">
                         </video>
                         <span class="collab-reel__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 2 22 12 5 22Z" fill="currentColor"/></svg></span>
                     </span>
@@ -107,8 +107,8 @@
                 <div class="studio__does">
                     <a class="studio__do" id="identiteit" href="identiteit.html">
                         <div class="studio__do-visual">
-                            <video autoplay muted loop playsinline>
-                                <source src="assets/videos/showreel.mp4" type="video/mp4">
+                            <video preload="none" data-lazy-autoplay muted loop playsinline>
+                                <source data-src="assets/videos/showreel-hero.mp4" type="video/mp4">
                             </video>
                         </div>
                         <div class="studio__do-text">
@@ -119,8 +119,8 @@
                     </a>
                     <a class="studio__do" id="verhaal" href="animatie.html">
                         <div class="studio__do-visual">
-                            <video autoplay muted loop playsinline poster="assets/cases/greenpeace/thumb.webp">
-                                <source src="assets/cases/greenpeace/Tippingpoint_header_lq.mp4" type="video/mp4">
+                            <video preload="none" data-lazy-autoplay muted loop playsinline poster="assets/cases/greenpeace/thumb.webp">
+                                <source data-src="assets/cases/greenpeace/Tippingpoint_header_lq.mp4" type="video/mp4">
                             </video>
                         </div>
                         <div class="studio__do-text">
@@ -216,7 +216,7 @@
 
     <script src="js/lottie.min.js?v=1"></script>
     <script src="js/pillar-dock.js?v=1"></script>
-    <script src="js/main.js?v=66"></script>
+    <script src="js/main.js?v=67"></script>
     <script src="js/showreel.js?v=1"></script>
 </body>
 </html>

@@ -67,7 +67,7 @@
         .uvn-overview-progress span { position:absolute; inset:0; background:var(--dark); transform:scaleX(0); transform-origin:left center; transition:transform .12s linear; }
         .uvn-overview-challenge { width:100%; display:block; margin-top:clamp(54px,6vw,92px); padding:clamp(58px,6vw,92px) var(--pad-x) 0; border-top:1px solid color-mix(in srgb, var(--dark) 12%, transparent); background:var(--cream); }
         .uvn-challenge-grid { width:calc(100% - (2 * var(--pad-x))); margin:clamp(8px,1vw,18px) auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,1vw,18px); }
-        .uvn-challenge-grid img { width:100%; aspect-ratio:16/9; display:block; object-fit:cover; background:var(--dark); }
+        .uvn-challenge-grid :is(img, video) { width:100%; aspect-ratio:16/9; display:block; object-fit:cover; background:var(--dark); }
         .page--uvn .case-narrative__section { padding-block:clamp(58px,6vw,92px); }
         .page--uvn .case-narrative__inner { display:grid; grid-template-columns:minmax(180px,240px) minmax(0,760px); justify-content:space-between; gap:clamp(48px,8vw,140px); width:100%; max-width:1240px; margin:0 auto!important; align-items:start; }
         .page--uvn .case-narrative__label { max-width:12ch; padding-top:.08em; font-size:clamp(28px,2.8vw,44px); line-height:1.05; }
@@ -289,7 +289,7 @@
         }
     </style>
     <link rel="stylesheet" href="css/rhythm.css?v=3">
-    <link rel="stylesheet" href="css/night.css?v=11">
+    <link rel="stylesheet" href="css/night.css?v=12">
     <link rel="stylesheet" href="css/next-cases.css?v=7">
 </head>
 <body class="page--case page--uvn">
@@ -318,7 +318,7 @@
                 <div class="uvn-intro__copy"><h1 class="case-narrative__title">Wetenschap voor iedereen</h1><div class="case-narrative__intro-copy"><p><strong>Al meer dan tien jaar zijn we de vaste visuele partner van Universiteit van Nederland en Vlaanderen.</strong></p><p>Branding, animatie, formats, live events en eigen tools. Samen met het hele team bouwen we aan alles wat Universiteit van Nederland herkenbaar maakt.</p></div></div>
                 <figure class="uvn-intro__media">
                     <button class="uvn-intro__video-trigger" type="button" data-showcase-type="video" data-showcase-src="assets/cases/universiteit-van-nederland/uvnl-softlaunch-web.mp4" aria-label="Bekijk de Universiteit van Nederland-trailer groter en met geluid">
-                        <video autoplay muted loop playsinline preload="metadata" poster="assets/cases/heyu/13-pattern-studio.png"><source src="assets/cases/universiteit-van-nederland/uvnl-softlaunch-web.mp4" type="video/mp4"></video>
+                        <video preload="none" data-lazy-autoplay muted loop playsinline poster="assets/cases/heyu/13-pattern-studio.webp"><source data-src="assets/cases/universiteit-van-nederland/uvnl-softlaunch-web.mp4" type="video/mp4"></video>
                         <span class="uvn-overview__video-label">Bekijk video</span>
                     </button>
                 </figure>
@@ -357,7 +357,7 @@
 
         <div class="uvn-challenge-grid js-fade">
             <img src="assets/cases/universiteit-van-nederland/gallery/uvnl-grid-haarzakjes.png" alt="Animatie van een haarzakje" loading="lazy">
-            <img src="assets/cases/heyu/heyu-format-01.webp" alt="HEY U-format in beweging" loading="lazy">
+            <video muted loop playsinline preload="none" data-lazy-autoplay poster="assets/cases/heyu/heyu-format-01-poster.webp" aria-label="HEY U-format in beweging"><source data-src="assets/cases/heyu/heyu-format-01.mp4" type="video/mp4"></video>
             <img src="assets/cases/universiteit-van-nederland/gallery/uvnl-grid-crater.jpg" alt="Grafische uitleg over de Bacolor Crater" loading="lazy">
             <img src="assets/cases/universiteit-van-nederland/gallery/uvnl-grid-huis-geld.jpg" alt="Grafische uitleg over woningkosten" loading="lazy">
         </div>
@@ -551,7 +551,7 @@
 
     <script src="data/cases.js?v=16"></script>
     <script src="js/lottie.min.js?v=1"></script>
-    <script src="js/main.js?v=66"></script>
+    <script src="js/main.js?v=67"></script>
     <script src="js/next-cases.js?v=5"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {

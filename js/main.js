@@ -139,7 +139,7 @@ function renderWorkGrid(cases, gridEl, preFiltered = false) {
             data-slug="${c.slug}"
             style="transition-delay: ${delay}s"
         >
-            <div class="work-item__media" style="background:${c.accent_color || '#2a2a2a'}">
+            <div class="work-item__media" style="background:${c.accent_color || '#2a2a2a'}${c.thumbnail_lqip ? `;--lqip:url(${c.thumbnail_lqip})` : ''}">
                 ${c.thumbnail
                     ? `<img class="work-item__img" src="${c.thumbnail}" alt="${c.title}" loading="lazy"
                           onerror="this.parentElement.style.background='${c.accent_color || '#2a2a2a'}';">`
@@ -166,6 +166,8 @@ function renderWorkGrid(cases, gridEl, preFiltered = false) {
         if (!video) return;
 
         item.classList.add('video-ready');
+        // Pas tonen als de video echt speelt, anders zie je even een grijs vlak.
+        video.addEventListener('playing', () => item.classList.add('is-playing'), { once: true });
 
         if (item.classList.contains('video-autoplay')) {
             const startTime = parseFloat(video.dataset.startTime) || 0;

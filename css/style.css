@@ -936,7 +936,9 @@ h2,
     pointer-events: none;
 }
 .work-item.video-ready:hover .work-item__video { opacity: 1; }
-.work-item.video-autoplay .work-item__video { opacity: 1 !important; }
+.work-item.video-autoplay.is-playing .work-item__video { opacity: 1 !important; }
+/* Wazige mini-versie van de cover: staat direct in beeld, ook op traag internet */
+.work-item__media::before { content: ""; position: absolute; inset: -24px; background: var(--lqip, none) center / cover no-repeat; filter: blur(16px); transform: scale(1.05); pointer-events: none; }
 /* Video-autoplay items tonen nu ook de thumbnail als fallback */
 
 /* Kleur-overlay op hover */

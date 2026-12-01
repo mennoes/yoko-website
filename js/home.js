@@ -46,7 +46,7 @@
                     card.style.setProperty('--tilt', `${TILTS[i % TILTS.length]}deg`);
                     card.style.zIndex = String(i + 1);
                     const media = document.createElement(type === 'video' ? 'video' : 'img');
-                    if (type === 'video') { media.muted = true; media.loop = true; media.playsInline = true; media.preload = 'auto'; }
+                    if (type === 'video') { media.muted = true; media.loop = true; media.playsInline = true; media.preload = 'auto'; media.poster = src.replace(/\?.*$/, '').replace(/\.(mp4|webm)$/, '.webp'); }
                     else media.alt = '';
                     media.src = src;
                     card.setAttribute('aria-label', label);

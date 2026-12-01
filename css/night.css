@@ -73,3 +73,6 @@ html[data-theme="night"] .exp-row__title { transition: transform .35s cubic-bezi
 /* Kaarten bij Wat we doen op Samenwerken: donker vlak in plaats van wit */
 html[data-theme="night"] .studio__do { background: #323234 !important; color: var(--dark); box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
 @media (hover: hover) { html[data-theme="night"] .studio__do:hover .studio__do-cta { background: #dcb83e; color: #28282a; } }
+
+/* Nachtmodus: ook het gele rijvlak houdt donkere tekst */
+@media (hover: hover) { html[data-theme="night"] .exp-row:hover :is(.exp-row__title, .exp-row__text, .exp-row__n, .exp-row__arrow) { color: #28282a; } }

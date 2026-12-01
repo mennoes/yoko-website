@@ -12,7 +12,7 @@
     const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
     const ZOOM_MIN = 0.4, ZOOM_MAX = 1;
     const PLAY_FROM = 0.7;      // verder uitgezoomd staan er te veel tegels in beeld om allemaal te laten spelen
-    const GAP = 20, CAPTION = 44;
+    const GAP = 20, CAPTION = 62;
     const baseCol = () => {
         const width = window.innerWidth;
         return Math.max(width < 700 ? 170 : 260, Math.ceil(width / ((width < 700 ? 4 : 6) - 1.8)));
@@ -30,7 +30,7 @@
     // Genoeg houders om elk project minstens één keer in het patroon te zetten.
     const target = Math.max(24, needed(), items.length + 12);
     canvas.innerHTML = new Array(target).fill(
-        '<figure class="pg-tile" tabindex="0" data-item="-1"><span class="pg-tile__media"></span><figcaption><strong></strong><span></span></figcaption></figure>'
+        '<figure class="pg-tile" tabindex="0" data-item="-1"><span class="pg-tile__media"></span><figcaption><strong></strong><span></span><em class="pg-tile__desc"></em></figcaption></figure>'
     ).join('');
     const fill = (tile, position) => {
         if (Number(tile.dataset.item) === position) return;
@@ -45,6 +45,7 @@
             : `<img src="${escape(item.src)}" alt="" draggable="false">`;
         tile.querySelector('figcaption strong').textContent = item.project;
         tile.querySelector('figcaption span').textContent = item.text;
+        tile.querySelector('figcaption em').textContent = item.desc || '';
     };
     const tiles = [...canvas.querySelectorAll('.pg-tile')];
 
@@ -272,7 +273,7 @@
         el.style.cssText = `left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`;
         // Bij een carrousel zie je rechts naast de speler al een stukje van de volgende.
         el.innerHTML = `<div class="pg-player__stage"></div>
-            <p class="pg-player__label"><strong>${escape(item.project || '')}</strong> <span>${escape(item.text || '')}</span></p>
+            <p class="pg-player__label"><strong>${escape(item.project || '')}</strong> <span>${escape(item.text || '')}</span>${item.desc ? `<em>${escape(item.desc)}</em>` : ''}</p>
             <button class="pg-player__close" type="button" aria-label="Sluiten">×</button>
             ${many ? `<button class="pg-player__peek" type="button" aria-label="Volgende"></button>
             <div class="pg-player__nav"><button type="button" data-step="-1" aria-label="Vorige">←</button><span></span><button type="button" data-step="1" aria-label="Volgende">→</button></div>` : ''}`;
@@ -282,7 +283,13 @@
         let bar = null, sound = null;
         if (touch) {
             el.classList.add('is-touch');
-            stageEl.insertAdjacentHTML('afterend', '<span class="pg-player__bar"><i></i></span><button class="pg-player__sound" type="button" aria-label="Geluid aan"></button>');
+            stageEl.insertAdjacentHTML('afterend', '<span class="pg-player__bar"><i></i></span><button class="pg-player__sound" type="button" aria-label="Geluid aan"></button><button class="pg-player__full" type="button" aria-label="Volledig scherm"></button>');
+            el.querySelector('.pg-player__full').addEventListener('click', () => {
+                const v = stageEl.querySelector('video'); if (!v) return;
+                // iPhone kent alleen volledig scherm op de video zelf; andere telefoons kunnen het hele element.
+                if (v.webkitEnterFullscreen) { v.webkitEnterFullscreen(); return; }
+                (v.requestFullscreen || v.webkitRequestFullscreen)?.call(v);
+            });
             bar = el.querySelector('.pg-player__bar i');
             sound = el.querySelector('.pg-player__sound');
             const syncSound = () => {

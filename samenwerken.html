@@ -35,11 +35,12 @@
         .collab-more { display:block; }
         .collab-more__image { margin-top:30px; }
         .collab-more__image img { aspect-ratio:4/3; }
-        .collab-reel { display:block; position:relative; width:100%; aspect-ratio:16/9; padding:0; border:0; background:var(--accent); overflow:hidden; cursor:pointer; }
+        .collab-reel { display:block; width:100%; padding:0; border:0; background:transparent; cursor:pointer; }
+        .collab-reel__media { display:block; position:relative; aspect-ratio:16/9; background:var(--accent); overflow:hidden; }
         .collab-reel__preview { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; }
         .collab-reel__play { position:absolute; top:50%; left:50%; display:grid; place-items:center; width:66px; height:66px; border-radius:50%; background:var(--cream); color:var(--dark); transform:translate(-50%,-50%); transition:transform .2s ease; }
         .collab-reel__play svg { width:22px; height:22px; margin-left:4px; }
-        .collab-reel__label { position:absolute; bottom:14px; right:14px; padding:9px 12px; background:var(--cream); color:var(--dark); font:400 14px/1 var(--font); }
+        .collab-reel__label { display:block; padding-top:8px; color:var(--dark); text-align:left; font:500 14px/1.35 var(--font); text-decoration:underline; text-underline-offset:3px; }
         .collab-reel:hover .collab-reel__play { transform:translate(-50%,-50%) scale(1.08); }
         .collab-reel:focus-visible { outline:3px solid var(--dark); outline-offset:5px; }
         .showreel-dialog { width:min(94vw,1500px); max-width:none; max-height:92svh; margin:auto; padding:0; border:0; background:#111; overflow:visible; }
@@ -88,10 +89,12 @@
             </div>
             <figure class="collab__hero-image">
                 <button class="collab-reel" type="button" data-showreel-trigger aria-label="Bekijk de showreel groot en met geluid" aria-haspopup="dialog">
-                    <video class="collab-reel__preview" autoplay muted loop playsinline preload="metadata" poster="assets/videos/showreel-poster.jpg" aria-hidden="true">
-                        <source src="assets/videos/showreel.mp4" type="video/mp4">
-                    </video>
-                    <span class="collab-reel__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 2 22 12 5 22Z" fill="currentColor"/></svg></span>
+                    <span class="collab-reel__media">
+                        <video class="collab-reel__preview" autoplay muted loop playsinline preload="metadata" poster="assets/videos/showreel-poster.jpg" aria-hidden="true">
+                            <source src="assets/videos/showreel.mp4" type="video/mp4">
+                        </video>
+                        <span class="collab-reel__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 2 22 12 5 22Z" fill="currentColor"/></svg></span>
+                    </span>
                     <span class="collab-reel__label">Bekijk showreel</span>
                 </button>
             </figure>

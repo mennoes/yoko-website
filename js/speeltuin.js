@@ -50,7 +50,7 @@
     const zoomIn = document.getElementById('playgroundZoomIn');
     let cols = 6, colWidth = 0, patternWidth = 0;
     let layout = [], colHeights = [];
-    let x = 0, y = 0, vx = 0, vy = 0, frame = 0, zoom = 0.7;   // start iets uitgezoomd: dan zie je de bol
+    let x = 0, y = 0, vx = 0, vy = 0, frame = 0, zoom = 0.85;   // start iets uitgezoomd: dan zie je de bol
     let dragging = false, moved = 0, lastX = 0, lastY = 0, lastTime = 0;
     const pointers = new Map();
     let pinchDistance = 0, hovered = null;
@@ -92,6 +92,7 @@
     const render = () => {
         const W = stage.clientWidth, H = stage.clientHeight, half = Math.hypot(W / 2, H / 2);
         canvas.style.transform = `scale(${zoom})`;
+        canvas.classList.toggle('is-far', zoom < 0.6);   // ver uitgezoomd: geen bijschriften
         // Eerst bepalen waar alles staat: een bol, waarin het midden groot is en de randen kleiner worden.
         // De randen schuiven minder naar binnen dan de tegels krimpen, zodat niets overlapt.
         const placed = [];
@@ -99,7 +100,7 @@
         // De positie is de optelsom van de schaal (p' = s), dus de ruimte tussen tegels krimpt precies even hard mee:
         // er overlapt nooit iets.
         // CENTRE: hoeveel groter het midden is. Naar de rand zakt de schaal naar FLOOR.
-        const CENTRE = 1.6, R0 = half * 0.1, SPAN = half * 0.62, FLOOR = 0.32, DROP = CENTRE - FLOOR, E = 1.3;
+        const CENTRE = 1.25, R0 = half * 0.14, SPAN = half * 0.9, FLOOR = 0.5, DROP = CENTRE - FLOOR, E = 1.4;
         const sphere = d => {
             if (d <= R0) return { p: d * CENTRE, s: CENTRE, t: 0 };
             const t = Math.min(1, (d - R0) / SPAN), u = d - R0;
@@ -135,7 +136,7 @@
                 const fade = Math.round(Math.min(1, Math.max(0.15, 0.15 + (f.s - FLOOR) / DROP * 1.1)) * 20) / 20;
                 if (tile._fade !== fade) { tile._fade = fade; tile.style.setProperty('--fade', fade); }
             }
-            const dir = tile._d > 1 ? 1 / tile._d : 0, bend = reduceMotion ? 0 : (tile._t || 0) * 0.42;
+            const dir = tile._d > 1 ? 1 / tile._d : 0, bend = reduceMotion ? 0 : (tile._t || 0) * 0.22;
             placed.push({ tile, entry, sx, sy, scale, rx: -sy * dir * bend, ry: sx * dir * bend });
         });
         // Groeit er een werk, dan schuift alles eromheen even ver naar buiten: precies genoeg om vrij te blijven.
@@ -234,8 +235,49 @@
         video.src = tile._smallSrc; video.muted = true; video.play().catch(() => {});
         tile._smallSrc = null;
     };
+    // Speelt een werk groot, dan ligt er een gewone speler overheen: scherp beeld, bediening en een kruisje.
+    let player = null;
+    const closePlayer = () => {
+        if (!player) return;
+        const el = player; player = null;
+        el.classList.remove('is-on');
+        el.querySelector('video')?.pause();
+        setTimeout(() => el.remove(), 250);
+    };
+    const openPlayer = (tile, item, startAt = 0) => {
+        closePlayer();
+        const media = tile.querySelector('.pg-tile__media');
+        const rect = media.getBoundingClientRect();
+        const slides = item.slides?.length ? item.slides : [{ src: item.full || item.src, label: '' }];
+        let index = 0;
+        const el = document.createElement('div');
+        el.className = 'pg-player';
+        el.style.cssText = `left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`;
+        el.innerHTML = `<video controls autoplay playsinline></video>
+            <button class="pg-player__close" type="button" aria-label="Sluiten">×</button>
+            ${slides.length > 1 ? `<div class="pg-player__nav"><button type="button" data-step="-1" aria-label="Vorige">←</button><span></span><button type="button" data-step="1" aria-label="Volgende">→</button></div>` : ''}`;
+        const video = el.querySelector('video');
+        const show = (next, time = 0) => {
+            index = (next + slides.length) % slides.length;
+            video.src = slides[index].src;
+            video.loop = slides.length === 1;
+            if (time) video.addEventListener('loadedmetadata', () => { video.currentTime = time; }, { once: true });
+            video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
+            const counter = el.querySelector('.pg-player__nav span');
+            if (counter) counter.textContent = `${slides[index].label ? slides[index].label + '  ' : ''}${index + 1}/${slides.length}`;
+        };
+        video.addEventListener('ended', () => { if (slides.length > 1) show(index + 1); });
+        el.querySelector('.pg-player__close').addEventListener('click', () => { autoOpen = false; collapse(); });
+        el.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => show(index + Number(button.dataset.step))));
+        document.body.append(el);
+        player = el;
+        show(0, startAt);
+        requestAnimationFrame(() => el.classList.add('is-on'));
+        tile.querySelector('video')?.pause();
+    };
     const collapse = (now = false) => {
         if (!expanded) return;
+        closePlayer();
         const ex = expanded;
         restoreVideo(ex.tile);
         label.classList.remove('is-on');
@@ -280,9 +322,8 @@
             x = x0 + dx * e; y = y0 + dy * e; ex.k = e; render();
             if (e > .8) label.classList.add('is-on');
         }, () => {
-            if (expanded !== ex || !video || !full) return;
-            video.muted = false;
-            video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
+            if (expanded !== ex) return;
+            if (video) openPlayer(tile, item, video.currentTime || 0);
         });
     };
 
@@ -558,5 +599,5 @@
         const index = items.findIndex(item => String(item.src || '').split('/').pop().split('?')[0] === opened);
         if (index >= 0) openTile({ dataset: { item: String(index) } });
     }
-    window.addEventListener('resize', build, { passive: true });
+    window.addEventListener('resize', () => { collapse(true); build(); }, { passive: true });
 })();

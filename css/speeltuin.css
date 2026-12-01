@@ -206,3 +206,16 @@ body.pg-is-expanded .pg__filters { opacity: 0; pointer-events: none; }
 
 /* Het Yoko-handje op het werk in de Speeltuin */
 .is-canvas .pg-tile, .is-canvas .pg-tile * { cursor: none; }
+
+/* Ver uitgezoomd: geen bijschriften */
+.is-canvas .pg__canvas.is-far .pg-tile figcaption { opacity: 0 !important; }
+/* Speler over een groot geopend werk */
+.pg-player { position: fixed; z-index: 45; background: #111; box-shadow: 0 30px 80px rgba(0, 0, 0, .28); opacity: 0; transition: opacity .25s ease; }
+.pg-player.is-on { opacity: 1; }
+.pg-player video { display: block; width: 100%; height: 100%; object-fit: contain; background: #111; }
+.pg-player__close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0 0 3px; border: 0; border-radius: 50%; background: var(--cream); color: var(--dark); font-size: 28px; line-height: 1; cursor: pointer; transition: background .2s ease; }
+.pg-player__close:hover { background: #dcb83e; color: #28282a; }
+.pg-player__nav { position: absolute; bottom: calc(100% + 10px); left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: var(--cream); color: var(--dark); font-size: 14px; white-space: pre; }
+.pg-player__nav span { padding: 0 8px; }
+.pg-player__nav button { width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 18px; cursor: pointer; }
+.pg-player__nav button:hover { background: #dcb83e; color: #28282a; }

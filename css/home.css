@@ -308,3 +308,8 @@
 .page--home .home-clients__mark--nieuwsuur span,
 .page--home .home-clients__mark:is(.home-clients__mark--zwart, .home-clients__mark--human) span { background: #111; }
 .page--home .home-clients__mark--text { color: #111; }
+
+/* Mobiel: geen lijn direct onder de kop "Wat we doen" */
+@media (max-width: 860px) {
+    .exp-list > .exp-row:first-child { border-top: 0; padding-top: 4px; }
+}

@@ -12,7 +12,7 @@
     const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
     const ZOOM_MIN = 0.4, ZOOM_MAX = 1;
     const PLAY_FROM = 0.7;      // verder uitgezoomd staan er te veel tegels in beeld om allemaal te laten spelen
-    const GAP = 20, CAPTION = 62;
+    const GAP = 20, CAPTION = 42;
     const baseCol = () => {
         const width = window.innerWidth;
         return Math.max(width < 700 ? 170 : 260, Math.ceil(width / ((width < 700 ? 4 : 6) - 1.8)));

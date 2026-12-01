@@ -257,4 +257,5 @@ body.pg-is-expanded .pg__filters { opacity: 0; pointer-events: none; }
 .pg-player__full::before { content: ""; position: absolute; inset: 0; background: #fff; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/%3E%3C/svg%3E") center / 18px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/%3E%3C/svg%3E") center / 18px no-repeat; }
 /* Bijschrift onder een tegel: elke regel op één lijn, zodat het nooit over de tegel eronder loopt */
 .pg-tile figcaption strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 700px) { .is-canvas .pg-tile__desc { display: none; } }
+/* De omschrijving staat in de speler; onder de tegels blijft het bij naam en soort werk, zodat de witruimte klein blijft */
+.is-canvas .pg-tile__desc { display: none; }

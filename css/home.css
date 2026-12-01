@@ -300,3 +300,11 @@
 
 /* Meer lucht tussen de kop en de eerste rij logo's */
 .home-clients .worked-for__title { margin-bottom: clamp(48px, 5.5vw, 96px); }
+
+/* We werken voor: geel vlak met zwarte logo's, ook in de nachtmodus */
+.page--home .home-clients, html[data-theme="night"] .page--home .home-clients { background: #dcb83e; }
+.page--home .home-clients .worked-for__title { color: #111; }
+.page--home .home-clients__mark svg { filter: brightness(0); }
+.page--home .home-clients__mark--nieuwsuur span,
+.page--home .home-clients__mark:is(.home-clients__mark--zwart, .home-clients__mark--human) span { background: #111; }
+.page--home .home-clients__mark--text { color: #111; }

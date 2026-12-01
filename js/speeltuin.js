@@ -95,6 +95,7 @@
         // Eerst bepalen waar alles staat: een bol, waarin het midden groot is en de randen kleiner worden.
         // De randen schuiven minder naar binnen dan de tegels krimpen, zodat niets overlapt.
         const placed = [];
+        const L = half / 1.4, k = 1.6, edge = 1.4;   // straal van de bol, vergroting in het midden, rand
         layout.forEach((entry, index) => {
             const tile = tiles[index];
             if (!entry) { tile.style.visibility = 'hidden'; tile.querySelector('video')?.pause(); return; }
@@ -105,11 +106,8 @@
             tile._left = left; tile._top = top; tile._h = entry.h; tile._d = Math.hypot(sx, sy);
             let scale = 1;
             if (!reduceMotion) {
-                // Bol: in het midden groot, aan de randen half zo groot. De posities rekken in het midden
-                // net zo veel op als de tegels groeien, zodat niets overlapt. Voorbij de rand blijft alles gelijk.
-                // Als op een bol: posities volgen een sinus, tegels krimpen met de cosinus. Zo groeien ze nooit
+                // Als door een fisheye: posities volgen een sinus, tegels krimpen met de cosinus. Zo groeien ze nooit
                 // harder dan de ruimte ertussen en overlapt er niets. Voorbij de rand loopt het vlak door.
-                const L = half / 1.25, k = 1.4, edge = 1.3;
                 const a = Math.min(tile._d / L, edge);
                 const mapped = tile._d > 1 ? (k * L * Math.sin(a) + Math.max(0, tile._d - edge * L) * k * Math.cos(edge)) / tile._d : k;
                 sx *= mapped; sy *= mapped;
@@ -119,7 +117,8 @@
                 const fade = Math.round(Math.min(1, Math.max(0.15, Math.cos(a) * 1.25)) * 20) / 20;
                 if (tile._fade !== fade) { tile._fade = fade; tile.style.setProperty('--fade', fade); }
             }
-            placed.push({ tile, entry, sx, sy, scale });
+            const dir = tile._d > 1 ? 1 / tile._d : 0, bend = reduceMotion ? 0 : Math.min(tile._d / L, edge) * 0.55;
+            placed.push({ tile, entry, sx, sy, scale, rx: -sy * dir * bend, ry: sx * dir * bend });
         });
         // Groeit er een werk, dan schuift alles eromheen even ver naar buiten: precies genoeg om vrij te blijven.
         if (expanded) {
@@ -147,9 +146,10 @@
         // Alleen de werken die het dichtst bij het midden staan, spelen af; de rest wacht. Zo blijft slepen soepel.
         const PLAY_MAX = 5;
         const playing = new Set(placed.filter(item => item.tile.style.visibility !== 'hidden').sort((p, q) => p.tile._d - q.tile._d).slice(0, PLAY_MAX).map(item => item.tile));
-        placed.forEach(({ tile, entry, sx, sy, scale }) => {
+        placed.forEach(({ tile, entry, sx, sy, scale, rx = 0, ry = 0 }) => {
             const shownLeft = (sx + W / 2) / zoom - colWidth / 2, shownTop = (sy + H / 2) / zoom - entry.h / 2;
-            tile.style.transform = `translate3d(${shownLeft.toFixed(1)}px, ${shownTop.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+            const bendCss = (rx || ry) && tile !== expanded?.tile ? ` perspective(${Math.round(900 / zoom)}px) rotateX(${rx.toFixed(3)}rad) rotateY(${ry.toFixed(3)}rad)` : '';
+            tile.style.transform = `translate3d(${shownLeft.toFixed(1)}px, ${shownTop.toFixed(1)}px, 0)${bendCss} scale(${scale.toFixed(3)})`;
             const w = colWidth * zoom * scale, h = entry.h * zoom * scale;
             const visible = W / 2 + sx + w / 2 > 0 && W / 2 + sx - w / 2 < W && H / 2 + sy + h / 2 > 0 && H / 2 + sy - h / 2 < H;
             tile.style.visibility = visible ? 'visible' : 'hidden';

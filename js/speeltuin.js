@@ -37,7 +37,10 @@
         const item = items[position];
         tile.dataset.item = position;
         tile.dataset.ratio = (item.h || 9) / (item.w || 16);
-        tile.querySelector('.pg-tile__media').innerHTML = item.type === 'video'
+        const mediaBox = tile.querySelector('.pg-tile__media');
+        // Altijd iets te zien: eerst een wazige mini-versie, dan de poster, dan de video.
+        mediaBox.style.backgroundImage = item.lqip ? `url("${item.lqip}")` : '';
+        mediaBox.innerHTML = item.type === 'video'
             ? `<video muted loop playsinline preload="none"${item.poster ? ` poster="${escape(item.poster)}"` : ''} data-src="${escape(item.src)}"></video>`
             : `<img src="${escape(item.src)}" alt="" draggable="false">`;
         tile.querySelector('figcaption strong').textContent = item.project;
@@ -274,6 +277,8 @@
             ${many ? `<button class="pg-player__peek" type="button" aria-label="Volgende"></button>
             <div class="pg-player__nav"><button type="button" data-step="-1" aria-label="Vorige">←</button><span></span><button type="button" data-step="1" aria-label="Volgende">→</button></div>` : ''}`;
         const stageEl = el.querySelector('.pg-player__stage');
+        // Achter de speler staat de poster (en daaronder de mini-versie), zodat hij nooit leeg is tijdens het laden.
+        stageEl.style.backgroundImage = [item.poster && `url("${item.poster}")`, item.lqip && `url("${item.lqip}")`].filter(Boolean).join(', ');
         const peek = el.querySelector('.pg-player__peek');
         const show = (next, time = 0) => {
             clearTimeout(slideTimer);

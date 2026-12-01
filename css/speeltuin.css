@@ -236,3 +236,8 @@ body.pg-is-expanded .pg__filters { opacity: 0; pointer-events: none; }
     .pg-player__nav { bottom: auto; top: calc(100% + 58px); left: 0; translate: none; }
     .pg-player__label { font-size: 20px; }
 }
+/* Nooit een leeg kader: de mini-versie staat als achtergrond, de video komt eroverheen */
+.pg-tile__media { background-size: cover; background-position: center; }
+.pg-tile__media video { background: transparent; }
+.pg-player__stage { background: #111 center / contain no-repeat; }
+.pg-player__stage :is(img, video) { background: transparent; }

@@ -116,9 +116,9 @@
 @keyframes handoff-drift { to { transform: translateY(-50%); } }
 .page-handoff--playground.is-armed .handoff-tiles__col { animation-duration: 20s; }
 /* Openen: het werk komt naar je toe en vult het beeld, de tekst wijkt. */
-.page-handoff--playground.is-entering .handoff-tiles { transform: rotate(0deg) scale(2.6); transition-duration: .55s; }
+.page-handoff--playground.is-entering .handoff-tiles { transform: rotate(0deg) scale(2.6); transition-duration: 1.2s; }
 .page-handoff--playground.is-entering > :not(.handoff-tiles) { opacity: 0; transform: translateX(-40px); }
-.page-handoff--playground::after { content: ""; position: fixed; inset: 0; z-index: 2000; background: var(--cream); opacity: 0; pointer-events: none; transition: opacity .3s ease .28s; }
+.page-handoff--playground::after { content: ""; position: fixed; inset: 0; z-index: 2000; background: var(--cream); opacity: 0; pointer-events: none; transition: opacity .35s ease 1.05s; }
 .page-handoff--playground.is-entering::after { opacity: 1; }
 @media (max-width: 760px) {
     /* Smal scherm: tekst boven, het werk drijft eronder voorbij. */

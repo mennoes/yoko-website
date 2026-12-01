@@ -266,9 +266,9 @@
 @keyframes handoff-slide { to { transform: translateX(-50%); } }
 .page-handoff--work.is-armed .handoff-rows__row { animation-duration: 28s; }
 .page-handoff--work.is-armed .handoff-rows__row:nth-child(2) { animation-duration: 34s; }
-.page-handoff--work.is-entering .handoff-rows { transform: translateY(-18%) scale(2.1); transition-duration: .62s; }
+.page-handoff--work.is-entering .handoff-rows { transform: translateY(-18%) scale(2.1); transition-duration: 1.2s; }
 .page-handoff--work.is-entering > :not(.handoff-rows) { opacity: 0; transform: translateY(-40px); }
-.page-handoff--work::after { content: ""; position: fixed; inset: 0; z-index: 2000; background: var(--cream); opacity: 0; pointer-events: none; transition: opacity .3s ease .34s; }
+.page-handoff--work::after { content: ""; position: fixed; inset: 0; z-index: 2000; background: var(--cream); opacity: 0; pointer-events: none; transition: opacity .35s ease 1.05s; }
 .page-handoff--work.is-entering::after { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
     .handoff-rows__row { animation: none; }
@@ -291,3 +291,6 @@
     .exp-row :is(.exp-row__title, .exp-row__n, .exp-row__arrow, .exp-row__num, .exp-row__text) { transition: color .25s ease, opacity .25s ease, transform .35s cubic-bezier(.2, .8, .2, 1); }
     .exp-row:hover :is(.exp-row__title, .exp-row__n, .exp-row__arrow, .exp-row__num, .exp-row__text) { color: #dcb83e; opacity: 1; }
 }
+
+/* De opduikende projectkaartjes zijn alleen om te kijken, niet om op te klikken */
+.exp-trail__item { pointer-events: none !important; cursor: inherit; }

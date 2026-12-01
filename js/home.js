@@ -20,10 +20,7 @@
         const projects = await loadCases();
         const leadSlugs = HOME_CASE_ORDER.slice(0, 4);
         const lead = leadSlugs.map(slug => projects.find(item => item.slug === slug)).filter(Boolean);
-        const moreSlugs = HOME_CASE_ORDER.slice(4);
-        const remaining = moreSlugs.map(slug => projects.find(item => item.slug === slug)).filter(Boolean);
         document.querySelector('#home-selected-grid').innerHTML = lead.map(card).join('');
-        document.querySelector('#home-more-grid').innerHTML = remaining.map(card).join('');
         document.querySelectorAll('.home-case video').forEach(video => {
             video.addEventListener('playing', () => video.classList.add('is-playing'));
         });
@@ -39,10 +36,9 @@
             let cards = null, closing = 0;
             const build = () => {
                 cards = items.map(([src, label, type, href], i) => {
-                    const card = document.createElement('a');
+                    // Alleen om te kijken: de kaartjes zijn geen links.
+                    const card = document.createElement('span');
                     card.className = 'exp-trail__item';
-                    card.href = href;
-                    card.tabIndex = -1;
                     card.style.setProperty('--tilt', `${TILTS[i % TILTS.length]}deg`);
                     card.style.zIndex = String(i + 1);
                     const media = document.createElement(type === 'video' ? 'video' : 'img');

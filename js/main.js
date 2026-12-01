@@ -992,13 +992,32 @@ function initScrollHandoff() {
         const destination = nextUrl();
         if (!destination || navigating) return;
         navigating = true;
-        handoff.classList.add('is-entering');
-        // De doorgang naar de Speeltuin speelt eerst zijn overgang af.
-        const animated = (handoff.classList.contains('page-handoff--playground') || handoff.classList.contains('page-handoff--work'))
-            && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (animated) { try { sessionStorage.setItem('yoko-arrive', '1'); } catch (e) {} }
-        setTimeout(() => { window.location.href = destination; }, animated ? 680 : 0);
+        const animated = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (animated) {
+            try { sessionStorage.setItem('yoko-arrive', '1'); } catch (e) {}
+            // Het vlak groeit rustig uit tot schermvullend, zodat je ziet dat je naar de volgende pagina gaat.
+            const r = handoff.getBoundingClientRect();
+            const spacer = document.createElement('div');
+            spacer.className = 'handoff-spacer';
+            spacer.style.height = `${r.height}px`;
+            handoff.before(spacer);
+            Object.assign(handoff.style, { position: 'fixed', top: `${r.top}px`, left: `${r.left}px`, width: `${r.width}px`, height: `${r.height}px`, margin: '0', zIndex: '1500' });
+            handoff.getBoundingClientRect();
+            handoff.classList.add('is-expanding', 'is-entering');
+            Object.assign(handoff.style, { top: '0px', left: '0px', width: '100vw', height: '100vh' });
+        } else {
+            handoff.classList.add('is-entering');
+        }
+        setTimeout(() => { window.location.href = destination; }, animated ? 1400 : 0);
     };
+
+    window.addEventListener('pageshow', () => {
+        navigating = false;
+        handoff.classList.remove('is-entering', 'is-expanding');
+        handoff.removeAttribute('style');
+        document.querySelectorAll('.handoff-spacer').forEach(spacer => spacer.remove());
+        wheelDistance = 0;
+    });
 
     if (handoff.classList.contains('page-handoff--work')) {
         // Voorproef van Werk: de cases schuiven in twee rijen voorbij; doorscrollen brengt ze dichterbij.
@@ -1067,17 +1086,32 @@ function initScrollHandoff() {
     }, { passive: true });
 
     // Deze luisteraar mag scrollen tegenhouden en remt daardoor de pagina af; hij staat alleen aan onderaan.
+    // Bewust doorscrollen: pas na een flink stuk gaat de volgende pagina open. Een balk laat zien hoe ver je bent,
+    // en stop je met scrollen, dan zakt hij weer terug.
+    const WHEEL_NEEDED = 720;
+    let decayTimer = 0;
+    const setProgress = value => handoff.style.setProperty('--handoff-progress', Math.max(0, Math.min(1, value)).toFixed(3));
+    const decay = () => {
+        clearTimeout(decayTimer);
+        decayTimer = setTimeout(function fall() {
+            if (navigating) return;
+            wheelDistance *= 0.85;
+            if (wheelDistance < 4) wheelDistance = 0;
+            setProgress(wheelDistance / WHEEL_NEEDED);
+            if (wheelDistance) decayTimer = setTimeout(fall, 30);
+        }, 450);
+    };
     const onHandoffWheel = event => {
         if (!atHandoffStop() || event.deltaY <= 0) return;
         event.preventDefault();
+        if (navigating) return;
         if (!bottomSince) bottomSince = Date.now();
-        if (Date.now() - bottomSince < 350) return;
+        if (Date.now() - bottomSince < 500) return;
 
-        wheelDistance += event.deltaY;
-        handoff.style.setProperty('--handoff-progress', Math.min(1, wheelDistance / 180).toFixed(2));
-        if (wheelDistance >= 180) {
-            enterNextPage();
-        }
+        wheelDistance += Math.min(event.deltaY, 80);
+        setProgress(wheelDistance / WHEEL_NEEDED);
+        decay();
+        if (wheelDistance >= WHEEL_NEEDED) enterNextPage();
     };
     let handoffWheelOn = false;
     const syncHandoffWheel = () => {
@@ -1088,6 +1122,7 @@ function initScrollHandoff() {
     window.addEventListener('scroll', syncHandoffWheel, { passive: true });
     syncHandoffWheel();
 
+    window.addEventListener('touchend', () => { if (!navigating) { wheelDistance = 0; setProgress(0); } }, { passive: true });
     window.addEventListener('touchstart', event => {
         touchStartY = atHandoffStop() ? event.touches[0]?.clientY ?? null : null;
     }, { passive: true });
@@ -1095,7 +1130,9 @@ function initScrollHandoff() {
     window.addEventListener('touchmove', event => {
         if (touchStartY === null || !atHandoffStop()) return;
         const currentY = event.touches[0]?.clientY ?? touchStartY;
-        if (touchStartY - currentY >= 54) enterNextPage();
+        const pulled = touchStartY - currentY;
+        setProgress(pulled / 220);
+        if (pulled >= 220) enterNextPage();
     }, { passive: true });
 }
 

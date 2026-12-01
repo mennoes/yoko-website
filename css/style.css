@@ -3914,3 +3914,9 @@ html.is-arriving main { animation: page-arrive-up .9s cubic-bezier(.2, .8, .2, 1
 .footer__lead { color: var(--cream); opacity: .8; }
 /* Onderstreepte links met het woord-effect: één doorlopende lijn in plaats van losse streepjes */
 :is(p, li, span) a:has(.word-pop), a.svc-note__link:has(.word-pop) { text-decoration: none; background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat; padding-bottom: .08em; }
+
+/* Doorgang naar de volgende pagina: een balk laat zien hoe ver je doorscrolt,
+   en bij openen groeit het vlak rustig uit tot schermvullend. */
+.page-handoff::before { content: ""; position: absolute; z-index: 3; left: 0; bottom: 0; height: 6px; width: calc(var(--handoff-progress, 0) * 100%); background: var(--dark); transition: width .12s linear; pointer-events: none; }
+.page-handoff.is-expanding { overflow: hidden; transition: top 1s cubic-bezier(.65, 0, .35, 1), left 1s cubic-bezier(.65, 0, .35, 1), width 1s cubic-bezier(.65, 0, .35, 1), height 1s cubic-bezier(.65, 0, .35, 1); }
+.page-handoff.is-expanding::before { opacity: 0; }

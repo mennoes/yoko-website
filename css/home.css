@@ -107,8 +107,8 @@
 /* Opdrachtgevers: vier per rij, elk logo gecentreerd in zijn kolom. Elk logo krijgt een eigen
    breedte (--w) zodat ze optisch even zwaar zijn. */
 .home-clients .worked-for__title, .home-clients__grid { max-width: none; margin-inline: 0; }
-.home-clients__grid { --logo-scale: 1.45; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(36px, 4.4vw, 76px) clamp(16px, 2vw, 32px); }
-.home-clients__mark { justify-content: center; height: 112px; transition: opacity .6s cubic-bezier(.3, .7, .2, 1); }
+.home-clients__grid { --logo-scale: 1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 44px) clamp(16px, 2vw, 32px); }
+.home-clients__mark { justify-content: center; height: 92px; transition: opacity .6s cubic-bezier(.3, .7, .2, 1); }
 .home-clients__mark:nth-child(n) { grid-column: auto; }
 .home-clients__mark svg { width: calc(var(--w) * var(--logo-scale)); max-width: 100%; height: auto; aspect-ratio: var(--r); transform-origin: center; }
 .home-clients__mark--nieuwsuur span { width: calc(168px * var(--logo-scale)); max-width: 100%; height: auto; aspect-ratio: 183.679 / 47.027; mask-position: center; -webkit-mask-position: center; }
@@ -319,3 +319,5 @@ html[data-theme="night"] .page--home .home-clients__mark:is(.home-clients__mark-
     .exp-list > .exp-row:first-child { border-top: 0; padding-top: 4px; }
 }
 html[data-theme="night"] .page--home .home-clients__mark--omdenken img { filter: invert(.92); }
+/* Logo's in verhouding: kleiner op middelgrote schermen */
+@media (max-width: 1200px) and (min-width: 761px) { .home-clients__grid { --logo-scale: .82; } }

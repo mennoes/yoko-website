@@ -24,6 +24,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Altijd de nieuwste stand van main: een vertraagde run van een oudere push zet zo nooit oude inhoud terug.
+          ref: main
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

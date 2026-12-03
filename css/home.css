@@ -301,23 +301,21 @@
 /* Meer lucht tussen de kop en de eerste rij logo's */
 .home-clients .worked-for__title { margin-bottom: clamp(48px, 5.5vw, 96px); }
 
-/* We werken voor: wit vlak met zwarte logo's. In de nachtmodus een donker vlak met lichte logo's, zodat het wit niet knalt. */
-.page--home .home-clients { background: #fff; }
+/* We werken voor: huisstijlgeel op gebroken wit, of op antraciet in nachtmodus. */
+.page--home .home-clients { background: var(--cream); }
 html[data-theme="night"] .page--home .home-clients { background: #323234; }
 html[data-theme="night"] .page--home .home-clients .worked-for__title { color: #edeae4; }
-html[data-theme="night"] .page--home .home-clients__mark :is(svg, img) { filter: brightness(0) invert(.92); }
-html[data-theme="night"] .page--home .home-clients__mark--nieuwsuur span,
-html[data-theme="night"] .page--home .home-clients__mark:is(.home-clients__mark--zwart, .home-clients__mark--human) span { background: #edeae4; }
 .page--home .home-clients .worked-for__title { color: #111; }
-.page--home .home-clients__mark svg { filter: brightness(0); }
+.home-clients__filter { position: absolute; pointer-events: none; }
+.home-clients__filter feFlood { flood-color: var(--highlight); }
+.page--home .home-clients__mark svg { filter: url(#client-logo-yellow); }
 .page--home .home-clients__mark--nieuwsuur span,
-.page--home .home-clients__mark:is(.home-clients__mark--zwart, .home-clients__mark--human) span { background: #111; }
-.page--home .home-clients__mark--text { color: #111; }
+.page--home .home-clients__mark:is(.home-clients__mark--zwart, .home-clients__mark--human) span { background: var(--highlight); }
+.page--home .home-clients__mark--text { color: var(--highlight); }
 
 /* Mobiel: geen lijn direct onder de kop "Wat we doen" */
 @media (max-width: 860px) {
     .exp-list > .exp-row:first-child { border-top: 0; padding-top: 4px; }
 }
-html[data-theme="night"] .page--home .home-clients__mark--omdenken img { filter: invert(.92); }
 /* Logo's in verhouding: kleiner op middelgrote schermen */
 @media (max-width: 1200px) and (min-width: 761px) { .home-clients__grid { --logo-scale: .82; } }

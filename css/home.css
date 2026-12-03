@@ -301,11 +301,9 @@
 /* Meer lucht tussen de kop en de eerste rij logo's */
 .home-clients .worked-for__title { margin-bottom: clamp(48px, 5.5vw, 96px); }
 
-/* We werken voor: huisstijlgeel op gebroken wit, of op antraciet in nachtmodus. */
-.page--home .home-clients { background: var(--cream); }
-html[data-theme="night"] .page--home .home-clients { background: #323234; }
-html[data-theme="night"] .page--home .home-clients .worked-for__title { color: #edeae4; }
-.page--home .home-clients .worked-for__title { color: #111; }
+/* We werken voor: huisstijlgeel en gebroken wit op antraciet in beide thema's. */
+.page--home .home-clients { background: #323234; }
+.page--home .home-clients .worked-for__title { color: #edeae4; }
 .home-clients__filter { position: absolute; pointer-events: none; }
 .home-clients__filter feFlood { flood-color: var(--highlight); }
 .page--home .home-clients__mark svg { filter: url(#client-logo-yellow); }

@@ -37,7 +37,6 @@ html[data-theme="night"] :is(.footer, .sas-process, .cs--dark, .tool-entry--dark
 /* Logo en menu: licht op de donkere pagina. */
 html[data-theme="night"] .nav .nav__logo-ani { filter: none !important; }
 html[data-theme="night"] .nav .nav__logo img { filter: brightness(0) invert(78%) sepia(45%) saturate(814%) hue-rotate(5deg) brightness(90%) contrast(88%) !important; }
-html[data-theme="night"] .home-clients { background: var(--cream); }
 /* De blauwe paginatint van de dag vervalt: 's nachts is de pagina donker, blauw blijft voor losse vlakken. */
 html[data-theme="night"], html[data-theme="night"] body { --page-tint-opacity: 0 !important; }
 

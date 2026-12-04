@@ -135,7 +135,39 @@
     }
 }
 
+.nav__preview { display: none; }
+@media (min-width: 721px) {
+    /* Het beeld en de links delen het scherm; de sluitknop blijft rechtsboven. */
+    .nav:not(.is-open):not(.is-collapsed) .nav__links { margin-right: 56px; }
+    .nav:not(.is-open) .nav__toggle { opacity: 1; pointer-events: auto; transform: translateY(-50%); }
+    .nav.is-open .nav__links {
+        --split: 49%;
+        align-items: flex-start !important;
+        padding: 48px 3vw 48px calc(var(--split) + 5vw) !important;
+        gap: clamp(12px, 3vh, 30px) !important;
+    }
+    .nav.is-open .nav__links a {
+        font-size: clamp(32px, 4.7vw, min(8.5vh, 84px)) !important;
+        letter-spacing: -.05em;
+    }
+    .nav.is-open .nav__links a.is-previewed { text-decoration: underline !important; text-decoration-thickness: .045em !important; text-underline-offset: .14em; }
+    .nav.is-open .nav__preview { display: block; position: absolute; inset: 0 auto 0 0; width: var(--split); overflow: hidden; background: #28282a; pointer-events: none; }
+    .nav__scene { position: absolute; inset: 0; background-position: center; background-size: cover; opacity: 0; transition: opacity .25s ease; }
+    .nav__scene.is-current { opacity: 1; }
+    .nav__scene--werk { background-image: url('../assets/cases/speeltuin/thumb.jpg'); }
+    .nav__scene--samen { background-image: url('../assets/team-02-new.webp'); }
+    .nav__scene--samen::after { content: ''; position: absolute; right: 7%; bottom: 7%; width: 43%; aspect-ratio: 1.55; background: #fff url('../assets/cases/zin/process-uitvraag.webp') center / cover; border: 5px solid white; transform: rotate(4deg); box-shadow: 0 5px 16px #0003; }
+    .nav__scene--over {
+        background-color: #c89bd5;
+        background-image: url('../assets/team/menno-cutout.webp'), url('../assets/team/anne-fleur-cutout.webp'), url('../assets/team/odette-cutout.webp'), url('../assets/team/vincent-cutout.webp');
+        background-repeat: no-repeat;
+        background-size: min(46%, 34svh) auto;
+        background-position: 8% 17%, 92% 10%, 12% 87%, 94% 80%;
+    }
+    .nav__scene--contact { background-image: url('../assets/studio-interior-2026.webp'); }
+}
 @media (prefers-reduced-motion: reduce) {
+    .nav__scene { transition: none; }
     .nav__logo,
     .nav__links a {
         opacity: 1;

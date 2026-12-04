@@ -674,19 +674,63 @@ function initHeroReveal() {
     update();
 }
 
-// ===== MOBIEL MENU =====
+// ===== MENU =====
 function initNavMenu() {
     const nav = document.getElementById('nav');
     const toggle = document.getElementById('navToggle');
     if (!nav || !toggle) return;
-    function close() { nav.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
+    const links = nav.querySelector('.nav__links');
+    const items = [...links.querySelectorAll('a')];
+    const desktop = matchMedia('(min-width: 721px)');
+    const scenes = new Map([['work.html','werk'], ['samenwerken.html','samen'], ['about.html','over'], ['#contact','contact']]);
+    let panel;
+    function show(link) {
+        if (!desktop.matches || !nav.classList.contains('is-open')) return;
+        if (!panel) {
+            panel = document.createElement('div');
+            panel.className = 'nav__preview';
+            panel.setAttribute('aria-hidden', 'true');
+            for (const scene of scenes.values()) {
+                const layer = document.createElement('div');
+                layer.className = 'nav__scene nav__scene--' + scene;
+                layer.dataset.scene = scene;
+                panel.append(layer);
+            }
+            links.append(panel);
+        }
+        const scene = scenes.get(link?.getAttribute('href')) || 'werk';
+        for (const layer of panel.children) layer.classList.toggle('is-current', layer.dataset.scene === scene);
+        items.forEach(item => item.classList.toggle('is-previewed', scenes.get(item.getAttribute('href')) === scene));
+    }
+    function close() {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    }
     toggle.addEventListener('click', () => {
         const open = nav.classList.toggle('is-open');
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         document.body.style.overflow = open ? 'hidden' : '';
+        if (open && desktop.matches) {
+            const first = items.find(a => a.classList.contains('nav__link--active')) || items[0];
+            first?.focus({preventScroll:true});
+            show(first);
+        }
     });
-    nav.querySelectorAll('.nav__links a').forEach(a => a.addEventListener('click', close));
-    window.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    items.forEach(a => {
+        a.addEventListener('pointerenter', () => show(a));
+        a.addEventListener('focus', () => show(a));
+        a.addEventListener('click', close);
+    });
+    desktop.addEventListener('change', () => { if (nav.classList.contains('is-open')) show(items[0]); });
+    window.addEventListener('keydown', e => {
+        if (!nav.classList.contains('is-open')) return;
+        if (e.key === 'Escape') { close(); toggle.focus(); }
+        if (desktop.matches && e.key === 'Tab') {
+            if (e.shiftKey && document.activeElement === items[0]) { e.preventDefault(); toggle.focus(); }
+            else if (!e.shiftKey && document.activeElement === toggle) { e.preventDefault(); items[0]?.focus(); }
+        }
+    });
 }
 
 function initSmoothScroll() {

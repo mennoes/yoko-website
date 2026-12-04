@@ -301,15 +301,16 @@
 /* Meer lucht tussen de kop en de eerste rij logo's */
 .home-clients .worked-for__title { margin-bottom: clamp(48px, 5.5vw, 96px); }
 
-/* We werken voor: huisstijlgeel en gebroken wit op antraciet in beide thema's. */
-.page--home .home-clients { background: #323234; }
-.page--home .home-clients .worked-for__title { color: #edeae4; }
+/* Eén doorlopend vlak tot aan contact, met één inktkleur voor de kop en logo's. */
+.page--home .home-clients, .page--home .footer { background-color: #28282a; }
+.page--home .home-clients { --client-ink: #edeae4; }
+.page--home .home-clients .worked-for__title { color: var(--client-ink); }
 .home-clients__filter { position: absolute; pointer-events: none; }
-.home-clients__filter feFlood { flood-color: var(--highlight); }
-.page--home .home-clients__mark svg { filter: url(#client-logo-yellow); }
+.home-clients__filter feFlood { flood-color: var(--client-ink); }
+.page--home .home-clients__mark :is(svg, img) { filter: url(#client-logo-ink); }
 .page--home .home-clients__mark--nieuwsuur span,
-.page--home .home-clients__mark:is(.home-clients__mark--zwart, .home-clients__mark--human) span { background: var(--highlight); }
-.page--home .home-clients__mark--text { color: var(--highlight); }
+.page--home .home-clients__mark:is(.home-clients__mark--zwart, .home-clients__mark--human) span { background: var(--client-ink); }
+.page--home .home-clients__mark--text { color: var(--client-ink); }
 
 /* Mobiel: geen lijn direct onder de kop "Wat we doen" */
 @media (max-width: 860px) {

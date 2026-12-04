@@ -301,10 +301,10 @@
 /* Meer lucht tussen de kop en de eerste rij logo's */
 .home-clients .worked-for__title { margin-bottom: clamp(48px, 5.5vw, 96px); }
 
-/* Eén doorlopend vlak tot aan contact, met één inktkleur voor de kop en logo's. */
+/* Eén doorlopend vlak tot aan contact, met paarse koppen en gebroken witte logo's. */
 .page--home .home-clients, .page--home .footer { background-color: #28282a; }
 .page--home .home-clients { --client-ink: #edeae4; }
-.page--home .home-clients .worked-for__title { color: var(--client-ink); }
+.page--home .home-clients .worked-for__title { color: #c89bd5; }
 .home-clients__filter { position: absolute; pointer-events: none; }
 .home-clients__filter feFlood { flood-color: var(--client-ink); }
 .page--home .home-clients__mark :is(svg, img) { filter: url(#client-logo-ink); }

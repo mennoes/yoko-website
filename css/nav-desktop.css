@@ -166,6 +166,26 @@
     }
     .nav__scene--contact { background-image: url('../assets/studio-interior-2026.webp'); }
 }
+/* Twee identieke beeldvlakken sluiten na één paneelhoogte naadloos op elkaar aan. */
+@media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
+    .nav__scene--werk { overflow: hidden; }
+    .nav__scene--werk::before,
+    .nav__scene--werk::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: inherit;
+        animation: nav-werk-scroll 32s linear infinite paused;
+    }
+    .nav__scene--werk::after { top: 100%; bottom: -100%; }
+    .nav.is-open .nav__scene--werk.is-current::before,
+    .nav.is-open .nav__scene--werk.is-current::after { animation-play-state: running; }
+    @keyframes nav-werk-scroll {
+        from { transform: translateY(0); }
+        to { transform: translateY(-100%); }
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .nav__scene { transition: none; }
     .nav__logo,

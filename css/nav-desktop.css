@@ -140,10 +140,20 @@
     /* Het beeld en de links delen het scherm; de sluitknop blijft rechtsboven. */
     .nav:not(.is-open):not(.is-collapsed) .nav__links { margin-right: 56px; }
     .nav:not(.is-open) .nav__toggle { opacity: 1; pointer-events: auto; transform: translateY(-50%); }
+    .nav.is-open { --split: 49vw; --menu-left: calc(var(--split) + 5vw); }
+    #nav.is-open .nav__logo {
+        position: relative;
+        left: calc(var(--menu-left) - var(--pad-x));
+        z-index: 1002;
+        opacity: 1 !important;
+        animation: none;
+        transform: none;
+        pointer-events: auto;
+    }
+    #nav.is-open .nav__logo:not(:hover) .nav__logo-ani { filter: brightness(0); }
     .nav.is-open .nav__links {
-        --split: 49%;
         align-items: flex-start !important;
-        padding: 48px 3vw 48px calc(var(--split) + 5vw) !important;
+        padding: 48px 3vw 48px var(--menu-left) !important;
         gap: clamp(12px, 3vh, 30px) !important;
     }
     .nav.is-open .nav__links a {

@@ -681,6 +681,7 @@ function initNavMenu() {
     if (!nav || !toggle) return;
     const links = nav.querySelector('.nav__links');
     const items = [...links.querySelectorAll('a')];
+    const firstControl = nav.querySelector('.nav__logo') || items[0];
     const desktop = matchMedia('(min-width: 721px)');
     const scenes = new Map([['work.html','werk'], ['samenwerken.html','samen'], ['about.html','over'], ['#contact','contact']]);
     let panel;
@@ -727,8 +728,8 @@ function initNavMenu() {
         if (!nav.classList.contains('is-open')) return;
         if (e.key === 'Escape') { close(); toggle.focus(); }
         if (desktop.matches && e.key === 'Tab') {
-            if (e.shiftKey && document.activeElement === items[0]) { e.preventDefault(); toggle.focus(); }
-            else if (!e.shiftKey && document.activeElement === toggle) { e.preventDefault(); items[0]?.focus(); }
+            if (e.shiftKey && document.activeElement === firstControl) { e.preventDefault(); toggle.focus(); }
+            else if (!e.shiftKey && document.activeElement === toggle) { e.preventDefault(); firstControl?.focus(); }
         }
     });
 }

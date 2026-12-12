@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <script>try{if(localStorage.getItem('yoko-theme')==='night')document.documentElement.setAttribute('data-theme','night')}catch(e){}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex"><title>Prototype header · Studio Yoko — Motion design studio Utrecht</title>
+    <meta name="description" content="Studio Yoko is een motion design studio uit Utrecht. We maken ingewikkelde verhalen begrijpelijk, merken herkenbaar en producties slimmer.">
+    <link rel="canonical" href="https://mennoes.github.io/yoko-website/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Studio Yoko">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:title" content="Studio Yoko — Motion design studio Utrecht">
+    <meta property="og:description" content="Studio Yoko is een motion design studio uit Utrecht. We maken ingewikkelde verhalen begrijpelijk, merken herkenbaar en producties slimmer.">
+    <meta property="og:url" content="https://mennoes.github.io/yoko-website/">
+    <meta property="og:image" content="https://mennoes.github.io/yoko-website/assets/og/studio-yoko.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="preload" href="assets/fonts/Aeonik-Regular.otf" as="font" type="font/otf" crossorigin>
+    <link rel="preload" href="assets/fonts/Aeonik-Bold.otf" as="font" type="font/otf" crossorigin>
+    <link rel="stylesheet" href="css/style.css?v=201">
+    <link rel="stylesheet" href="css/nav-desktop.css?v=8">
+    <link rel="stylesheet" href="css/home.css?v=60">
+    <link rel="stylesheet" href="css/team.css?v=7">
+    <style>
+        .home-work-intro__body--continuous { max-width: none; }
+        .home-work-intro__desktop-line { display: block; }
+        .home-top {
+            background:
+                linear-gradient(rgba(176, 198, 235, var(--page-tint-opacity)), rgba(176, 198, 235, var(--page-tint-opacity))),
+                var(--cream);
+        }
+        @media (min-width: 721px) {
+            .home-top {
+                display: grid;
+                grid-template-columns: minmax(0, .9fr) minmax(440px, 1.1fr);
+                grid-template-areas: "copy reel";
+                align-items: center;
+                gap: clamp(40px, 6vw, 110px);
+                padding: clamp(100px, 9vw, 138px) var(--pad-x) clamp(34px, 4vw, 64px);
+            }
+            .home-top .reel {
+                grid-area: reel;
+                position: relative;
+                top: auto;
+                padding: 0;
+                background: transparent;
+                box-shadow: none;
+                clip-path: none;
+            }
+            .home-top .reel__video { width: 100%; max-height: none; }
+            .home-work-intro {
+                grid-area: copy;
+                grid-template-columns: minmax(0, 1fr);
+                align-items: start;
+                gap: 0;
+                padding: 0;
+                background: transparent;
+            }
+            .home-work-intro__title { font-size: clamp(38px, 4.1vw, 68px); }
+            .home-work-intro__body { font-size: clamp(17px, 1.45vw, 24px); line-height: 1.36; }
+            .home-work-intro__desktop-line { display: inline; }
+            .home-work-intro__cta { margin-top: 24px; }
+        }
+        .reel__trigger { position:relative; display:block; width:100%; padding:0; border:0; background:transparent; color:inherit; cursor:zoom-in; overflow:hidden; }
+        .reel__trigger .reel__video { pointer-events:none; }
+        .reel__trigger-label { display:block; padding-top:8px; color:var(--dark); text-align:left; font:500 14px/1.35 var(--font); text-decoration:underline; text-underline-offset:3px; }
+        .reel__trigger:focus-visible { outline:3px solid var(--dark); outline-offset:4px; }
+        .home-reel-dialog { width:min(94vw,1500px); max-width:none; max-height:92vh; margin:auto; padding:0; border:0; background:#111; overflow:visible; }
+        .home-reel-dialog::backdrop { background:rgba(20,20,20,.9); }
+        .home-reel-dialog__video { display:block; width:100%; max-height:88vh; background:#111; }
+        .home-reel-dialog__close { position:absolute; z-index:2; top:12px; right:12px; width:46px; height:46px; border:0; border-radius:50%; background:var(--cream); color:var(--dark); font:400 28px/1 var(--font); cursor:pointer; }
+        @media (max-width: 720px) {
+            .home-top { display: flex; flex-direction: column; }
+            .home-top .reel { order: 1; position: relative; top: auto; }
+            .home-top .home-work-intro { order: 2; }
+            .home-work-intro__desktop-line { display: inline; }
+            .home-reel-dialog { width:calc(100vw - 20px); }
+        }
+    </style>
+    <link rel="stylesheet" href="css/rhythm.css?v=3">
+    <link rel="stylesheet" href="css/night.css?v=12">
+
+<style>
+/* Prototype: header met basis links en werk rechts. De gele knop is een lens, hover laat de samenhang zien, klik speelt af. */
+.yh { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: clamp(400px, 48vw, 470px); margin-top: clamp(84px, 7vw, 104px); overflow: hidden; }
+.yh__half { position: relative; overflow: hidden; }
+.yh__half--l { background: var(--cream); color: var(--dark); }
+.yh__half--r { background: #202020; color: #edeae4; }
+.yh__copy { position: absolute; top: 50%; translate: 0 -50%; width: min(260px, 34%); z-index: 4; }
+.yh__half--l .yh__copy { left: var(--pad-x); }
+.yh__half--r .yh__copy { right: var(--pad-x); text-align: right; }
+.yh__title { margin: 0; font-size: clamp(28px, 2.6vw, 40px); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
+.yh__text { margin: 16px 0 0; font-size: 15px; line-height: 1.45; opacity: .72; }
+.yh__lanes { position: absolute; top: 0; bottom: 0; display: flex; gap: 10px; z-index: 1; }
+.yh__half--l .yh__lanes { right: 44px; }
+.yh__half--r .yh__lanes { left: 44px; }
+.yh__half::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.yh__half--l::after { background: linear-gradient(90deg, var(--cream) 0 38%, rgba(237,234,228,0) 52%), linear-gradient(var(--cream), rgba(237,234,228,0) 14%, rgba(237,234,228,0) 86%, var(--cream)); }
+.yh__half--r::after { background: linear-gradient(270deg, #202020 0 38%, rgba(32,32,32,0) 52%), linear-gradient(#202020, rgba(32,32,32,0) 14%, rgba(32,32,32,0) 86%, #202020); }
+.yh__lane { display: flex; flex-direction: column; gap: 10px; width: clamp(110px, 10.5vw, 150px); will-change: transform; }
+.yh-tile { position: relative; display: block; flex: none; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 0; overflow: hidden; background: #8a8780 center / cover no-repeat; cursor: pointer; z-index: 3; filter: grayscale(.55); opacity: .6; transition: filter .35s ease, opacity .35s ease, scale .35s ease, outline-color .25s ease; outline: 3px solid transparent; outline-offset: 2px; }
+.yh-tile video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.yh-tile.is-lens, .yh-tile:hover { filter: none; opacity: 1; scale: 1.06; }
+.yh.is-linking .yh-tile { opacity: .35; }
+.yh.is-linking .yh-tile.is-linked, .yh.is-linking .yh-tile:hover { opacity: 1; filter: none; outline-color: #dcb83e; }
+.yh__half--r .yh-tile.is-linked { outline-color: #dcb83e; }
+.yh__link { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; overflow: visible; }
+.yh__link path { fill: none; stroke: #dcb83e; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 6 7; opacity: 0; transition: opacity .25s ease; }
+.yh.is-linking .yh__link path { opacity: 1; }
+.yh__knob { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; translate: -50% -50%; border-radius: 50%; background: #dcb83e; display: grid; place-items: center; z-index: 5; box-shadow: 0 10px 30px rgba(0,0,0,.28); pointer-events: none; }
+.yh__knob svg { width: 28px; height: 28px; fill: none; stroke: #202020; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.yh-player { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; background: rgba(20,20,20,.9); }
+.yh-player[hidden] { display: none; }
+.yh-player__box { width: min(92vw, 1100px); }
+.yh-player video { display: block; width: 100%; max-height: 78svh; background: #111; }
+.yh-player__cap { margin: 14px 0 0; color: #edeae4; font-size: clamp(18px, 1.5vw, 22px); }
+.yh-player__cap span { opacity: .65; margin-left: .4em; }
+.yh-player__close { position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #edeae4; color: #202020; font-size: 30px; line-height: 1; cursor: pointer; }
+.yh-player__close:hover { background: #dcb83e; }
+@media (max-width: 760px) {
+    .yh { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: 560px; }
+    .yh__copy { top: 22px; translate: none; width: auto; left: var(--pad-x) !important; right: var(--pad-x) !important; text-align: left !important; }
+    .yh__lanes { top: auto !important; bottom: 18px; left: 0 !important; right: 0 !important; flex-direction: column; gap: 8px; }
+    .yh__lane { flex-direction: row; width: auto; height: 74px; }
+    .yh-tile { width: auto; height: 100%; }
+    .yh__half::after { background: linear-gradient(90deg, var(--yhbg) 0, transparent 12%, transparent 88%, var(--yhbg)) !important; }
+    .yh__half--l { --yhbg: var(--cream); } .yh__half--r { --yhbg: #202020; }
+    .yh__knob { width: 48px; height: 48px; rotate: 90deg; }
+}
+</style>
+</head>
+<body class="page--home">
+
+    <!-- ===== NAVIGATIE ===== -->
+    <nav class="nav" id="nav">
+        <a href="index.html" class="nav__logo"><div class="nav__logo-ani" id="navLogoAni" role="img" aria-label="Studio Yoko"></div></a>
+        <div class="nav__links">
+            <a href="work.html">werk</a>
+            <a href="samenwerken.html">samenwerken</a>
+            <a href="about.html">over</a>
+            <a href="#contact">contact</a>
+        </div>
+        <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+
+    <section class="yh" id="yh" aria-label="Wat we maken">
+        <div class="yh__half yh__half--l">
+            <div class="yh__copy">
+                <h1 class="yh__title">Je merk in beweging.</h1>
+                <p class="yh__text">Idents, leaders en huisstijlen. Voor Radio 10, Argos, KNRM en Kinderen voor Kinderen.</p>
+            </div>
+            <div class="yh__lanes" data-side="l"></div>
+        </div>
+        <div class="yh__half yh__half--r">
+            <div class="yh__lanes" data-side="r"></div>
+            <div class="yh__copy">
+                <h2 class="yh__title">Elke week nieuw werk.</h2>
+                <p class="yh__text">Daarna maken we er uitleg, socials en graphics mee. Samen met de redactie.</p>
+            </div>
+        </div>
+        <svg class="yh__link" aria-hidden="true"><path d=""/></svg>
+        <div class="yh__knob" aria-hidden="true"><svg viewBox="0 0 46 46"><path d="M8 23 H36 M26 12 L37 23 L26 34"/></svg></div>
+    </section>
+    <div class="yh-player" id="yhPlayer" hidden>
+        <div class="yh-player__box"><video controls playsinline></video><p class="yh-player__cap"></p></div>
+        <button class="yh-player__close" type="button" aria-label="Sluiten">×</button>
+    </div>
+    <dialog class="home-reel-dialog" id="homeReelDialog" aria-label="Studio Yoko showreel">
+        <button class="home-reel-dialog__close" type="button" aria-label="Sluit showreel">×</button>
+        <video class="home-reel-dialog__video" controls playsinline preload="none" poster="assets/videos/showreel-poster.jpg">
+            <source src="assets/videos/showreel.mp4" type="video/mp4">
+        </video>
+    </dialog>
+
+    <div class="page-flow">
+
+    <!-- ===== WERK: SELECTIE LOS VAN EXPERTISE ===== -->
+    <section class="home-selection" id="home-work" aria-label="Uitgelicht werk">
+        <div class="home-case-grid" id="home-selected-grid"></div>
+        <a class="home-selection__all" href="work.html">Bekijk al het werk <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="home-expertise" aria-labelledby="home-expertise-title">
+        <h2 class="home-section-label" id="home-expertise-title">Wat we doen</h2>
+        <div class="exp-list">
+            <div class="exp-row" data-previews="[[&quot;assets/cases/zin/Logo zin_1.webm&quot;, &quot;Zin&quot;, &quot;video&quot;, &quot;zin-in-morgen.html&quot;], [&quot;assets/home/wat-identiteit.webp&quot;, &quot;Universiteit van Nederland&quot;, &quot;image&quot;, &quot;universiteit-van-nederland.html&quot;], [&quot;assets/speeltuin/radio10.mp4&quot;, &quot;Radio 10&quot;, &quot;video&quot;, &quot;speeltuin.html?open=radio10.mp4&quot;], [&quot;assets/speeltuin/knrm-intro.mp4&quot;, &quot;KNRM&quot;, &quot;video&quot;, &quot;speeltuin.html?open=knrm-intro.mp4&quot;], [&quot;assets/speeltuin/insify.mp4&quot;, &quot;Insify&quot;, &quot;video&quot;, &quot;speeltuin.html?open=insify.mp4&quot;]]">
+                <a class="exp-row__link" href="identiteit.html" aria-label="Motion identiteit"></a>
+                <span class="exp-row__n"><span class="exp-row__num">01</span> Begin</span>
+                <h3 class="exp-row__title">Motion identiteit</h3>
+                <p class="exp-row__text">We ontwerpen identiteiten vanuit beweging. Van een logo-animatie tot een complete huisstijl waarmee je team dagelijks kan&nbsp;werken.</p>
+                <span class="exp-row__arrow" aria-hidden="true">→</span>
+                <span class="exp-trail"></span>
+            </div>
+            <div class="exp-row" data-previews="[[&quot;assets/speeltuin/gp-tippingpoint.mp4&quot;, &quot;Greenpeace&quot;, &quot;video&quot;, &quot;speeltuin.html?open=gp-tippingpoint.mp4&quot;], [&quot;assets/cases/sas/animation-01.mp4&quot;, &quot;SAS-ICU&quot;, &quot;video&quot;, &quot;sas.html&quot;], [&quot;assets/cases/afhaalchinees/s02-selfie.mp4&quot;, &quot;De Afhaalchinees&quot;, &quot;video&quot;, &quot;afhaalchinees.html&quot;], [&quot;assets/speeltuin/polarsteps-brandmovie.mp4&quot;, &quot;Polarsteps&quot;, &quot;video&quot;, &quot;polarsteps.html&quot;], [&quot;assets/speeltuin/witte-man.mp4&quot;, &quot;De Witte Man&quot;, &quot;video&quot;, &quot;speeltuin.html?open=witte-man.mp4&quot;]]">
+                <a class="exp-row__link" href="animatie.html" aria-label="Animatie &amp; vormgeving"></a>
+                <span class="exp-row__n"><span class="exp-row__num">02</span> Productie</span>
+                <h3 class="exp-row__title">Animatie &amp; vormgeving</h3>
+                <p class="exp-row__text">Van complexe wetenschap tot scherpe journalistiek. We verdiepen ons in de inhoud en vertalen die naar animaties, illustraties en graphics die je verhaal sterker&nbsp;maken.</p>
+                <span class="exp-row__arrow" aria-hidden="true">→</span>
+                <span class="exp-trail"></span>
+            </div>
+            <div class="exp-row" data-previews="[[&quot;assets/home/trail/tool-titelbalk.mp4&quot;, &quot;UvNL Titelbalk-tool&quot;, &quot;video&quot;, &quot;uvnl-titelbalk-tool.html&quot;], [&quot;assets/home/trail/tool-planner.mp4&quot;, &quot;Yoko Planner&quot;, &quot;video&quot;, &quot;speeltuin.html?open=tool-planner.mp4&quot;]]">
+                <a class="exp-row__link" href="tools.html" aria-label="Tools"></a>
+                <span class="exp-row__n"><span class="exp-row__num">03</span> Op schaal</span>
+                <h3 class="exp-row__title">Tools</h3>
+                <p class="exp-row__text">We bouwen software en slimme tools waarmee je team zelf graphics, animaties en andere visuele content maakt. In je eigen huisstijl, zonder steeds opnieuw te&nbsp;beginnen.</p>
+                <span class="exp-row__arrow" aria-hidden="true">→</span>
+                <span class="exp-trail"></span>
+            </div>
+        </div>
+        <div class="home-expertise__footer">
+            <a class="home-expertise__link" href="samenwerken.html">Samenwerken? <span aria-hidden="true">↗</span></a>
+        </div>
+    </section>
+
+    <section class="home-crew" aria-labelledby="home-crew-title">
+        <div class="home-crew__header">
+            <h2 class="home-crew__title" id="home-crew-title">Over ons</h2>
+            <a class="home-crew__about" href="about.html">Maak kennis met Yoko ↗</a>
+        </div>
+        <div class="home-crew__grid" id="home-crew-grid" data-yoko-team></div>
+    </section>
+
+
+    <!-- ===== OPDRACHTGEVERS ===== -->
+    <section class="worked-for worked-for--logos home-clients js-fade" aria-labelledby="home-clients-title">
+        <h2 class="worked-for__title" id="home-clients-title">We werken voor</h2>
+        <div class="home-clients__grid">
+            <div class="home-clients__mark" role="img" aria-label="Universiteit van Nederland"><svg viewBox="27 27 286 65" style="--w:168px;--r:4.400" aria-hidden="true"><defs><clipPath id="client-crop-0"><rect x="27" y="27" width="286" height="65"/></clipPath></defs><image clip-path="url(#client-crop-0)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
+            <div class="home-clients__mark" role="img" aria-label="Greenpeace"><svg viewBox="562 30 410 66" style="--w:168px;--r:6.212" aria-hidden="true"><defs><clipPath id="client-crop-1"><rect x="562" y="30" width="410" height="66"/></clipPath></defs><image clip-path="url(#client-crop-1)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
+            <div class="home-clients__mark home-clients__mark--nieuwsuur" role="img" aria-label="Nieuwsuur"><span aria-hidden="true"></span></div>
+            <div class="home-clients__mark" role="img" aria-label="NPO"><svg viewBox="1147 0 304 116" style="--w:152px;--r:2.621" aria-hidden="true"><defs><clipPath id="client-crop-2"><rect x="1147" y="0" width="304" height="116"/></clipPath></defs><image clip-path="url(#client-crop-2)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
+            <div class="home-clients__mark" role="img" aria-label="RTL 4"><svg viewBox="101 221 120 124" style="--w:56px;--r:0.968" aria-hidden="true"><defs><clipPath id="client-crop-3"><rect x="101" y="221" width="120" height="124"/></clipPath></defs><image clip-path="url(#client-crop-3)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
+            <div class="home-clients__mark home-clients__mark--omdenken" role="img" aria-label="Omdenken"><img src="assets/omdenken-logo-zwart.svg" alt="" width="120" height="120" loading="lazy" aria-hidden="true"></div>
+            <div class="home-clients__mark" role="img" aria-label="NWO"><svg viewBox="1297 187 105 167" style="--w:54px;--r:0.629" aria-hidden="true"><defs><clipPath id="client-crop-5"><rect x="1297" y="187" width="105" height="167"/></clipPath></defs><image clip-path="url(#client-crop-5)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
+            <div class="home-clients__mark home-clients__mark--zwart" role="img" aria-label="Omroep ZWART"><span aria-hidden="true"></span></div>
+            <div class="home-clients__mark home-clients__mark--human" role="img" aria-label="HUMAN"><span aria-hidden="true"></span></div>
+            <div class="home-clients__mark" role="img" aria-label="UMC Utrecht"><svg viewBox="1159 420 329 121" style="--w:158px;--r:2.719" aria-hidden="true"><defs><clipPath id="client-crop-8"><rect x="1159" y="420" width="329" height="121"/></clipPath></defs><image clip-path="url(#client-crop-8)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
+            <div class="home-clients__mark" role="img" aria-label="VPRO"><svg viewBox="46 678 252 77" style="--w:168px;--r:3.273" aria-hidden="true"><defs><clipPath id="client-crop-9"><rect x="46" y="678" width="252" height="77"/></clipPath></defs><image clip-path="url(#client-crop-9)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
+            <div class="home-clients__mark" role="img" aria-label="NTR"><svg viewBox="930 674 210 69" style="--w:168px;--r:3.043" aria-hidden="true"><defs><clipPath id="client-crop-10"><rect x="930" y="674" width="210" height="69"/></clipPath></defs><image clip-path="url(#client-crop-10)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER: MEET THE TEAM + LET'S TALK ===== -->
+    <footer class="footer" id="contact">
+        <svg class="footer__ok" aria-hidden="true" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="300" cy="300" r="300" fill="#2C272C"/>
+            <path d="M281.479 101.464C289.079 101.464 295.908 105.402 300.534 112.716C312.429 131.282 320.69 151.423 325.426 173.139C325.757 174.601 326.087 175.952 327.409 177.527C329.391 169.763 331.264 162.112 333.356 154.348C334.127 151.31 334.898 148.047 336.33 145.234C339.855 138.37 346.684 134.545 353.733 134.545C356.156 134.545 358.579 134.995 360.892 135.895C370.805 139.833 375.871 149.96 373.118 160.874C366.84 185.853 360.451 210.832 354.063 235.924L442.067 415.842C448.786 431.144 437.992 448.36 421.581 448.585L335.119 449.26C335.009 449.26 335.009 449.26 334.898 449.26C334.458 449.26 334.127 449.26 333.797 449.26C325.536 448.81 318.267 443.409 314.852 435.645L298.551 398.739L298.992 397.276C291.833 404.59 283.242 410.328 273.219 414.266C258.019 420.23 243.37 423.268 229.162 423.268C204.269 423.268 181.029 413.704 159.992 393.338C152.282 385.799 145.784 376.235 140.937 366.446C132.456 349.231 126.289 331.003 127.39 311.199C127.61 306.698 128.161 301.973 129.703 297.697C132.456 290.046 139.506 285.432 147.105 285.432C148.097 285.432 149.088 285.545 150.189 285.657C159.331 287.12 165.83 294.096 166.491 303.548L166.711 302.985C166.931 308.499 167.702 314.237 169.024 320.088C174.751 345.967 189.4 364.983 202.727 364.983C203.829 364.983 204.82 364.871 205.811 364.646C219.91 361.383 226.298 336.066 220.02 308.161C214.292 282.282 199.643 263.266 186.316 263.266C185.215 263.266 184.223 263.379 183.232 263.604C177.945 264.841 170.566 270.805 167.702 277.331C165.389 278.344 162.856 279.019 160.212 279.019C159.111 279.019 157.899 278.906 156.688 278.681C142.479 275.531 139.726 257.753 148.868 246.051C164.178 226.585 184.334 217.359 208.675 217.246C208.785 217.246 208.785 217.246 208.895 217.246C220.681 217.246 231.695 220.622 243.48 225.797C238.854 212.858 233.237 201.718 225.527 192.042C219.469 184.503 212.861 177.864 206.472 171.001C200.194 164.362 197.991 154.573 201.185 146.472C204.71 137.695 212.53 132.069 221.672 132.069C221.672 132.069 221.672 132.069 221.782 132.069C227.84 132.069 233.017 134.32 237.532 138.483C256.807 156.261 271.677 177.189 281.81 201.606C282.471 203.181 283.131 204.644 284.563 206.107C284.563 204.756 284.453 203.406 284.453 202.056C282.911 178.54 275.642 157.049 263.085 137.245C254.164 123.293 261.213 105.29 276.743 101.914C278.395 101.577 279.937 101.464 281.479 101.464Z" fill="#DCB83E"/>
+        </svg>
+        <div class="footer__cols">
+            <section class="footer__team js-fade" id="studio">
+                <p class="footer__label">Studio</p>
+                <h2 class="footer__title">Samenwerken?</h2>
+                <p class="footer__lead">Eén project of een vaste partner voor jaren. Zo pakken we het aan.</p>
+                <div class="footer__photos">
+                    <img loading="lazy" decoding="async" src="assets/about-01.jpg" alt="Studio Yoko team" class="footer__photo">
+                    <img loading="lazy" decoding="async" src="assets/about-02.jpg" alt="Studio Yoko team" class="footer__photo">
+                </div>
+                <a href="samenwerken.html" class="cta-link footer__cta"><span class="cta-arrow">→</span> Samenwerken</a>
+            </section>
+            <section class="footer__contact footer__contact--direct">
+                <p class="footer__label">Contact</p>
+                <h2 class="footer__title">Neem contact op.</h2>
+                <p class="footer__lead">Vertel wat je wilt maken.</p>
+                <div class="footer__info">
+                    <a href="mailto:hello@studioyoko.nl" class="cta-link footer__email">
+                        <span class="cta-arrow">→</span> hello@studioyoko.nl
+                    </a>
+                    <address class="footer__address">
+                        Hooghiemstraplein 158<br>
+                        3514 AZ Utrecht
+                    </address>
+                </div>
+                <img loading="lazy" decoding="async" src="assets/about-03.jpg" alt="De studio van Studio Yoko in Utrecht" class="footer__contact-photo">
+            </section>
+        </div>
+        <p class="footer__legal">©<span data-current-year>2026</span> Studio Yoko BV&nbsp;&nbsp;·&nbsp;&nbsp;Privacy&nbsp;&nbsp;·&nbsp;&nbsp;Juridisch</p>
+    </footer>
+
+    <a class="page-handoff page-handoff--work" href="work.html" data-scroll-next="work.html" aria-label="Ga verder naar werk">
+        <span class="handoff-rows" aria-hidden="true"></span>
+        <span class="page-handoff__eyebrow">Volgende pagina</span>
+        <span class="page-handoff__title">Bekijk ons werk</span>
+        <span class="page-handoff__arrow" aria-hidden="true">↓</span>
+    </a>
+
+    </div><!-- /.page-flow -->
+
+    <script src="data/speeltuin.js?v=37"></script>
+    <script>
+(() => {
+    const root = document.getElementById('yh');
+    if (!root) return;
+    const data = window.YOKO_SPEELTUIN || [];
+    const find = key => data.find(item => item.src.split('?')[0].endsWith(key));
+    const afhaal = name => ({ src: `assets/cases/afhaalchinees/${name}.mp4`, poster: `assets/cases/afhaalchinees/${name}-poster.webp`, project: 'De Afhaalchinees', text: 'Animatie' });
+    const pick = list => list.map(([key, client]) => { const item = typeof key === 'string' ? find(key) : key; return item ? { item, client: client || '' } : null; }).filter(Boolean);
+    const left = pick([['radio10.mp4'], ['argos.mp4', 'argos'], ['vixy.mp4'], ['burger-reserve-logo.mp4', 'burger'], ['the-connection.mp4'], ['taboes.mp4'], ['knrm-200.mp4'], ['kvk-leader.mp4'], ['liayn.mp4'], ['wintergames.mp4'], ['jules-unlimited.mp4'], ['dokter-in-de-zaal.mp4'], ['andersom.mp4'], ['polarsteps-brandmovie.mp4', 'polarsteps'], ['afhaal-socials.mp4', 'afhaal'], ['wzdw.mp4', 'wzdw']]);
+    const right = pick([['argos-post/loop.mp4', 'argos'], ['wetensnap.mp4'], ['gp-rabo.mp4'], ['wzdw-palestina.mp4', 'wzdw'], ['rewind-remigratie/loop.mp4'], ['polarsteps-social.mp4', 'polarsteps'], ['werkplaats.mp4'], ['gp-diepzee.mp4'], ['burger-reserve-film.mp4', 'burger'], ['argos-gokfraude/loop.mp4', 'argos'], ['witte-man.mp4'], ['het-lab.mp4'], ['gp-tippingpoint.mp4'], [afhaal('s02-weeshuis'), 'afhaal'], ['tool-titelbalk.mp4'], [afhaal('s01-highlight-03'), 'afhaal']]);
+    const esc = v => String(v || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const tileHtml = ({ item, client }, i, side) => `<button class="yh-tile" type="button" data-side="${side}" data-i="${i}" data-client="${client}" aria-label="${esc(item.project)}: ${esc(item.text)}" style="background-image:url('${esc(item.lqip || item.poster)}')"><video muted loop playsinline preload="none" poster="${esc(item.poster)}" data-src="${esc(item.src)}"></video></button>`;
+    const lists = { l: left, r: right };
+    const lanes = [];
+    root.querySelectorAll('.yh__lanes').forEach(box => {
+        const side = box.dataset.side, list = lists[side];
+        // Twee banen per kant; elke baan dubbel, zodat hij naadloos rond kan lopen.
+        [0, 1].forEach(n => {
+            const own = list.map((entry, i) => [entry, i]).filter((_, k) => k % 2 === n);
+            const lane = document.createElement('div');
+            lane.className = 'yh__lane';
+            lane.innerHTML = [...own, ...own].map(([entry, i]) => tileHtml(entry, i, side)).join('');
+            box.append(lane);
+            lanes.push({ el: lane, side, inner: side === 'l' ? n === 1 : n === 0, offset: n * 60, dir: side === 'l' ? -1 : 1 });
+        });
+    });
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const narrow = () => window.innerWidth <= 760;
+    let knobY = null, knobTarget = null, hovering = null, last = performance.now();
+    const knob = root.querySelector('.yh__knob');
+    const path = root.querySelector('.yh__link path');
+    root.addEventListener('pointermove', e => { if (narrow()) return; const r = root.getBoundingClientRect(); knobTarget = Math.min(r.height - 40, Math.max(40, e.clientY - r.top)); });
+    root.addEventListener('pointerleave', () => { knobTarget = null; });
+    const play = (tile, on) => {
+        const v = tile.querySelector('video');
+        if (on) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(() => {}); }
+        else if (!v.paused) v.pause();
+    };
+    let lensTiles = [];
+    const tick = now => {
+        const dt = Math.min(64, now - last); last = now;
+        const r = root.getBoundingClientRect();
+        const mid = narrow() ? null : r.height / 2;
+        if (!narrow()) {
+            const goal = knobTarget ?? mid;
+            knobY = knobY == null ? goal : knobY + (goal - knobY) * 0.12;
+            knob.style.top = `${knobY}px`;
+        } else { knob.style.top = '50%'; }
+        // Banen drijven langzaam; stil zolang je met de muis op een tegel staat.
+        lanes.forEach(lane => {
+            if (lane.pull) { const step = lane.pull * 0.12; lane.offset -= step; lane.pull -= step; if (Math.abs(lane.pull) < .5) lane.pull = 0; }
+            else if (!reduce && !hovering) lane.offset += lane.dir * dt * 0.016;
+            const span = (narrow() ? lane.el.scrollWidth : lane.el.scrollHeight) / 2;
+            const o = ((lane.offset % span) + span) % span - span;
+            lane.el.style.transform = narrow() ? `translateX(${o}px)` : `translateY(${o}px)`;
+        });
+        // De lens: de tegel die het dichtst bij de gele knop staat, speelt af in kleur.
+        const next = [];
+        lanes.filter(l => l.inner).forEach(lane => {
+            let best = null, bestD = Infinity;
+            lane.el.querySelectorAll('.yh-tile').forEach(t => {
+                const b = t.getBoundingClientRect();
+                const d = narrow() ? Math.abs(b.left + b.width / 2 - (r.left + r.width / 2)) : Math.abs(b.top + b.height / 2 - (r.top + knobY));
+                if (d < bestD) { bestD = d; best = t; }
+            });
+            if (best) next.push(best);
+        });
+        if (next.join() !== lensTiles.join() || next.some((t, k) => t !== lensTiles[k])) {
+            lensTiles.forEach(t => { if (!next.includes(t)) { t.classList.remove('is-lens'); if (t !== hovering) play(t, false); } });
+            next.forEach(t => { t.classList.add('is-lens'); play(t, true); });
+            lensTiles = next;
+        }
+        if (hovering) drawLink();
+        requestAnimationFrame(tick);
+    };
+    // Hover: waar we zowel de basis als het werk maakten, licht de andere kant op, met een lijn ertussen.
+    const drawLink = () => {
+        const client = hovering.dataset.client;
+        if (!client) { path.setAttribute('d', ''); return; }
+        const r = root.getBoundingClientRect(), a = hovering.getBoundingClientRect();
+        const other = [...root.querySelectorAll(`.yh-tile[data-client="${client}"]`)].filter(t => t.dataset.side !== hovering.dataset.side);
+        let best = null, bestD = Infinity;
+        other.forEach(t => { const b = t.getBoundingClientRect(); if (b.bottom < r.top || b.top > r.bottom) return; const d = Math.abs(b.top - a.top); if (d < bestD) { bestD = d; best = b; } });
+        if (!best) { path.setAttribute('d', ''); return; }
+        const x1 = (hovering.dataset.side === 'l' ? a.right : a.left) - r.left, y1 = a.top + a.height / 2 - r.top;
+        const x2 = (hovering.dataset.side === 'l' ? best.left : best.right) - r.left, y2 = best.top + best.height / 2 - r.top;
+        const mx = (x1 + x2) / 2;
+        path.setAttribute('d', `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+    };
+    root.addEventListener('pointerover', e => {
+        const t = e.target.closest('.yh-tile'); if (!t || t === hovering) return;
+        if (hovering) play(hovering, hovering.classList.contains('is-lens'));
+        hovering = t; play(t, true);
+        root.querySelectorAll('.yh-tile.is-linked').forEach(x => x.classList.remove('is-linked'));
+        const c = t.dataset.client;
+        if (c) {
+            root.classList.add('is-linking'); root.querySelectorAll(`.yh-tile[data-client="${c}"]`).forEach(x => x.classList.add('is-linked'));
+            // Schuif de andere kant zo dat het bijbehorende werk recht tegenover deze tegel komt.
+            const a = t.getBoundingClientRect(), ay = a.top + a.height / 2;
+            let best = null;
+            lanes.filter(l => l.side !== t.dataset.side).forEach(lane => {
+                lane.el.querySelectorAll(`.yh-tile[data-client="${c}"]`).forEach(x => {
+                    const b = x.getBoundingClientRect(), d = b.top + b.height / 2 - ay;
+                    const cost = Math.abs(d) + (lane.inner ? 0 : 40);
+                    if (!best || cost < best.cost) best = { lane, d, cost };
+                });
+            });
+            if (best && !narrow()) best.lane.pull = best.d;
+        }
+        else root.classList.remove('is-linking');
+    });
+    root.addEventListener('pointerout', e => {
+        const t = e.target.closest('.yh-tile'); if (!t || (e.relatedTarget && t.contains(e.relatedTarget))) return;
+        if (!t.classList.contains('is-lens')) play(t, false);
+        hovering = null; root.classList.remove('is-linking'); path.setAttribute('d', '');
+        root.querySelectorAll('.yh-tile.is-linked').forEach(x => x.classList.remove('is-linked'));
+    });
+    // Klik: groot afspelen met geluid.
+    const player = document.getElementById('yhPlayer'), pv = player.querySelector('video'), cap = player.querySelector('.yh-player__cap');
+    const close = () => { pv.pause(); pv.removeAttribute('src'); pv.load(); player.hidden = true; };
+    root.addEventListener('click', e => {
+        const t = e.target.closest('.yh-tile'); if (!t) return;
+        const { item } = lists[t.dataset.side][Number(t.dataset.i)];
+        pv.poster = item.poster || ''; pv.src = item.full || (item.slides && item.slides[0] && item.slides[0].src) || item.src;
+        cap.innerHTML = `<strong>${esc(item.project)}</strong><span>${esc(item.text)}</span>`;
+        player.hidden = false; pv.play().catch(() => {});
+    });
+    player.querySelector('.yh-player__close').addEventListener('click', close);
+    player.addEventListener('click', e => { if (e.target === player) close(); });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape' && !player.hidden) close(); });
+    requestAnimationFrame(tick);
+})();
+    </script>
+    <script src="data/cases.js?v=16"></script>
+    <script>window.YOKO_CONFIG = { mode: 'homepage', maxItems: 12 };</script>
+    <script src="js/lottie.min.js?v=1"></script>
+    <script src="js/main.js?v=68"></script>
+    <script src="js/team-puppets.js?v=6"></script>
+    <script src="js/home.js?v=29"></script>
+    <script>
+        (() => {
+            const trigger = document.querySelector('#homeReelTrigger');
+            const dialog = document.querySelector('#homeReelDialog');
+            const video = dialog?.querySelector('video');
+            const close = dialog?.querySelector('.home-reel-dialog__close');
+            const openReel = () => {
+                if (!dialog || !video) return;
+                dialog.showModal();
+                video.muted = false;
+                video.currentTime = 0;
+                video.play().catch(() => {});
+            };
+            const closeReel = () => dialog?.close();
+            trigger?.addEventListener('click', openReel);
+            close?.addEventListener('click', closeReel);
+            dialog?.addEventListener('click', event => { if (event.target === dialog) closeReel(); });
+            dialog?.addEventListener('close', () => { video?.pause(); });
+        })();
+    </script>
+</body>
+</html>

@@ -88,7 +88,7 @@
 <style>
 /* Prototype: links de merken, rechts het werk. Alles blijft bewegen; klik op een merk en zijn werk komt bij elkaar. */
 .yh-intro { margin: clamp(96px, 8vw, 124px) 0 0; padding: 0 var(--pad-x) clamp(22px, 2vw, 30px); }
-.yh-intro__title { margin: 0; max-width: 24ch; font-size: clamp(32px, 3.4vw, 54px); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; }
+.yh-intro__title { display: inline-block; position: relative; z-index: 20; margin: 0; max-width: 24ch; font-size: clamp(32px, 3.4vw, 54px); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; }
 .yh { --top: 112px; position: relative; display: grid; grid-template-columns: 1fr 2fr; height: clamp(480px, 40vw, 570px); overflow: hidden; }
 .yh__half { position: relative; overflow: hidden; }
 .yh__half--l { background: var(--cream); color: var(--dark); }
@@ -162,19 +162,30 @@
 
 /* Intro als een korte film */
 .yh-intro__title .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .06em; margin-bottom: -.06em; }
-.yh-intro__title .w > span { display: inline-block; translate: 0 110%; transition: translate .9s cubic-bezier(.2,.8,.2,1) var(--d); }
+.yh-intro__title .w > span { display: inline-block; translate: 0 110%; transition: translate 1.1s cubic-bezier(.2,.8,.2,1) var(--d); }
 .yh-intro.is-on .w > span { translate: 0 0; }
 .yh .yh__copy { transition: opacity .6s ease, translate .6s cubic-bezier(.2,.8,.2,1); }
 .yh.is-intro:not(.show-l) .yh__half--l .yh__copy, .yh.is-intro:not(.show-r) .yh__half--r .yh__copy { opacity: 0; translate: 0 14px; }
 .yh.is-intro:not(.show-l) .yh__half--l .yh__lanes .yh-tile, .yh.is-intro:not(.show-r) .yh__half--r .yh__lanes .yh-tile { visibility: hidden; }
-.yh.show-l .yh__half--l .yh__lanes .yh-tile, .yh.show-r .yh__half--r .yh__lanes .yh-tile { animation: yhIn .8s cubic-bezier(.2,.8,.2,1) var(--d, 0s) backwards; }
+.yh.show-l .yh__half--l .yh__lanes .yh-tile, .yh.show-r .yh__half--r .yh__lanes .yh-tile { animation: yhIn 1.1s cubic-bezier(.2,.8,.2,1) var(--d, 0s) backwards; }
 @keyframes yhIn { from { opacity: 0; translate: 0 48px; scale: .8; } }
-.yh__half--r { transition: clip-path 1s cubic-bezier(.7,0,.2,1); clip-path: inset(0 0 0 0); }
-.yh.is-intro:not(.show-r) .yh__half--r { clip-path: inset(0 100% 0 0); }
+.yh { transition: grid-template-columns 1.5s cubic-bezier(.65,0,.25,1); }
+.yh.is-intro:not(.show-small) { grid-template-columns: 1fr 0fr; }
+.yh__half--l .yh__lanes { transform-origin: 50% 0; transition: scale 1.5s cubic-bezier(.65,0,.25,1), top 1.5s cubic-bezier(.65,0,.25,1); }
+.yh.is-intro:not(.show-small) .yh__half--l .yh__lanes { scale: 1.65; top: 200px; }
+.yh__half--l .yh__title { transition: font-size 1.5s cubic-bezier(.65,0,.25,1); }
+.yh.is-intro:not(.show-small) .yh__half--l .yh__title { font-size: clamp(48px, 6.4vw, 104px); }
+.yh__half--l .yh__text { transition: font-size 1.5s cubic-bezier(.65,0,.25,1), opacity .6s ease; }
+.yh.is-intro:not(.show-small) .yh__half--l .yh__text { font-size: clamp(17px, 1.4vw, 22px); }
 .yh__knob { transition: opacity .4s ease, translate .7s cubic-bezier(.2,.8,.2,1), scale .5s cubic-bezier(.3,1.5,.5,1); }
 .yh.is-intro:not(.show-arrow) .yh__knob { opacity: 0; scale: .4; translate: calc(-50% - 90px) -50%; }
 .yh.is-intro:not(.show-arrow) .yh__knob svg { opacity: 0; }
 @media (max-width: 760px) {
+    .yh.is-intro:not(.show-small) { grid-template-columns: 1fr; }
+    .yh.is-intro:not(.show-small) .yh__half--l .yh__lanes { scale: 1; top: auto; }
+    .yh.is-intro:not(.show-small) .yh__half--l .yh__title { font-size: clamp(22px, 1.8vw, 28px); }
+    .yh.is-intro:not(.show-small) .yh__half--l .yh__text { font-size: 15px; }
+    .yh__half--r { transition: clip-path 1s cubic-bezier(.65,0,.25,1); }
     .yh.is-intro:not(.show-r) .yh__half--r { clip-path: inset(0 0 100% 0); }
     .yh.is-intro:not(.show-arrow) .yh__knob { translate: -50% calc(-50% - 60px); }
     .yh { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: 600px; }
@@ -216,7 +227,7 @@
     <section class="yh is-intro" id="yh" aria-label="Wat we maken">
         <div class="yh__half yh__half--l">
             <div class="yh__copy">
-                <h2 class="yh__title">Motion identiteit</h2>
+                <h2 class="yh__title">Identiteiten</h2>
                 <p class="yh__text">Idents, leaders en huisstijlen.</p>
             </div>
             <div class="yh__lanes" data-side="l"></div>
@@ -709,23 +720,37 @@
     const intro = document.querySelector('.yh-intro');
     const title = intro.querySelector('.yh-intro__title');
     title.innerHTML = title.textContent.trim().split(' ').map((w, i) => `<span class="w"><span style="--d:${i * 0.09}s">${esc(w)}</span></span>`).join(' ');
-    lanes.forEach(l => l.tiles.forEach((t, k) => t.style.setProperty('--d', `${Math.min(1.2, (k * laneCount[l.side] + l.n) * 0.09)}s`)));
+    lanes.forEach(l => l.tiles.forEach((t, k) => t.style.setProperty('--d', `${Math.min(1.5, (k * laneCount[l.side] + l.n) * 0.13)}s`)));
     const steps = [];
     const at = (ms, fn) => steps.push(setTimeout(fn, ms));
+    const ease = 'cubic-bezier(.65,0,.25,1)';
     const finish = () => {
         steps.forEach(clearTimeout);
         intro.classList.add('is-on');
-        root.classList.add('show-l', 'show-arrow', 'show-r');
+        title.style.transition = 'none'; title.style.transform = '';
+        root.classList.add('show-l', 'show-small', 'show-arrow', 'show-r');
         live.l = live.r = true;
         root.classList.remove('is-intro');
     };
-    if (reduce) finish();
+    if (reduce || window.scrollY > 40) finish();
     else {
-        at(350, () => intro.classList.add('is-on'));
-        at(1200, () => root.classList.add('show-l'));
-        at(2600, () => { live.l = true; root.classList.add('show-arrow'); });
-        at(3100, () => root.classList.add('show-r'));
-        at(4700, () => { live.r = true; root.classList.remove('is-intro'); });
+        // 1. De titel staat groot in het midden van het scherm.
+        const tr = title.getBoundingClientRect();
+        const k = Math.min(2.3, window.innerWidth * 0.86 / tr.width);
+        const dx = window.innerWidth / 2 - (tr.left + tr.width / 2), dy = window.innerHeight * 0.46 - (tr.top + tr.height / 2);
+        title.style.transformOrigin = '50% 50%';
+        title.style.transform = `translate(${dx}px, ${dy}px) scale(${k})`;
+        at(300, () => intro.classList.add('is-on'));
+        // 2. Dan schuift hij rustig naar zijn plek.
+        at(2000, () => { title.style.transition = `transform 1.4s ${ease}`; title.style.transform = ''; });
+        // 3. Identiteiten, groot, met grote tegels.
+        at(2900, () => root.classList.add('show-l'));
+        at(4000, () => { live.l = true; });
+        // 4. Alles schuift op zijn plek; de pijl en de productie komen erbij.
+        at(5600, () => root.classList.add('show-small'));
+        at(6700, () => root.classList.add('show-arrow'));
+        at(7100, () => root.classList.add('show-r'));
+        at(8900, () => { live.r = true; root.classList.remove('is-intro'); });
         root.addEventListener('pointerdown', () => { if (root.classList.contains('is-intro')) finish(); }, { once: true });
     }
     requestAnimationFrame(tick);

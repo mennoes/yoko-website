@@ -180,18 +180,21 @@
 .yh.is-intro:not(.show-small) { grid-template-columns: 1fr 0fr; }
 .yh__half--l .yh__lanes { transform-origin: 50% 0; transition: scale 1.5s cubic-bezier(.65,0,.25,1), top 1.5s cubic-bezier(.65,0,.25,1); }
 .yh.is-intro:not(.show-small) .yh__half--l .yh__lanes { scale: 1.65; top: 200px; }
-.yh__half--l .yh__title { transition: font-size 1.5s cubic-bezier(.65,0,.25,1); }
-.yh.is-intro:not(.show-small) .yh__half--l .yh__title { font-size: clamp(48px, 6.4vw, 104px); }
-.yh__half--l .yh__text { transition: font-size 1.5s cubic-bezier(.65,0,.25,1), opacity .6s ease; }
-.yh.is-intro:not(.show-small) .yh__half--l .yh__text { font-size: clamp(17px, 1.4vw, 22px); }
+/* Van ident -> naar productie: groot over de pijl heen, daarna krimpt het weg naar de kopjes */
+.yh__say { position: absolute; left: 0; top: -6px; white-space: nowrap; font-size: clamp(40px, 4.4vw, 72px); font-weight: 700; line-height: 1; letter-spacing: -.035em; transform-origin: 0 0; transition: font-size 1.5s cubic-bezier(.65,0,.25,1), opacity .5s ease, scale .8s cubic-bezier(.65,0,.25,1), translate 1s cubic-bezier(.2,.8,.2,1); }
+.yh:not(.is-intro) .yh__say { display: none; }
+.yh.is-intro:not(.show-small) .yh__half--l .yh__say { font-size: clamp(48px, 6.4vw, 104px); }
+.yh.is-intro:not(.show-r) .yh__half--r .yh__say { opacity: 0; translate: -60px 0; }
+.yh.show-heads .yh__say { opacity: 0; scale: .4; }
+.yh .yh__title, .yh .yh__text { transition: opacity .6s ease .25s; }
+.yh.is-intro:not(.show-heads) .yh__title, .yh.is-intro:not(.show-heads) .yh__text { opacity: 0; transition: none; }
 .yh__knob { transition: opacity .4s ease, translate .7s cubic-bezier(.2,.8,.2,1), scale .5s cubic-bezier(.3,1.5,.5,1); }
 .yh.is-intro:not(.show-arrow) .yh__knob { opacity: 0; scale: .4; translate: calc(-50% - 90px) -50%; }
 .yh.is-intro:not(.show-arrow) .yh__knob svg { opacity: 0; }
 @media (max-width: 760px) {
     .yh.is-intro:not(.show-small) { grid-template-columns: 1fr; }
     .yh.is-intro:not(.show-small) .yh__half--l .yh__lanes { scale: 1; top: auto; }
-    .yh.is-intro:not(.show-small) .yh__half--l .yh__title { font-size: clamp(22px, 1.8vw, 28px); }
-    .yh.is-intro:not(.show-small) .yh__half--l .yh__text { font-size: 15px; }
+    .yh__say, .yh.is-intro:not(.show-small) .yh__half--l .yh__say { font-size: 36px; top: 0; }
     .yh__half--r { transition: clip-path 1s cubic-bezier(.65,0,.25,1); }
     .yh.is-intro:not(.show-r) .yh__half--r { clip-path: inset(0 0 100% 0); }
     .yh.is-intro:not(.show-arrow) .yh__knob { translate: -50% calc(-50% - 60px); }
@@ -233,6 +236,7 @@
     <section class="yh is-intro" id="yh" aria-label="Wat we maken">
         <div class="yh__half yh__half--l">
             <div class="yh__copy">
+                <span class="yh__say" aria-hidden="true">Van ident</span>
                 <h2 class="yh__title">Identiteiten</h2>
                 <p class="yh__text">Idents, leaders en huisstijlen.</p>
             </div>
@@ -242,6 +246,7 @@
             <div class="yh__lanes" data-side="r"></div>
             <div class="yh__proj" aria-live="polite"></div>
             <div class="yh__copy">
+                <span class="yh__say" aria-hidden="true">naar productie.</span>
                 <h2 class="yh__title">Productie</h2>
                 <p class="yh__text">Uitleg, socials en graphics. Elke week.</p>
             </div>
@@ -759,7 +764,7 @@
         steps.forEach(clearTimeout);
         intro.classList.add('is-on');
         title.style.transition = 'none'; title.style.transform = '';
-        root.classList.add('show-l', 'show-small', 'show-arrow', 'show-r');
+        root.classList.add('show-l', 'show-small', 'show-arrow', 'show-r', 'show-heads');
         live.l = live.r = true;
         root.classList.remove('is-intro');
     };
@@ -781,7 +786,9 @@
         at(5600, () => root.classList.add('show-small'));
         at(6700, () => root.classList.add('show-arrow'));
         at(7100, () => root.classList.add('show-r'));
-        at(8900, () => { live.r = true; root.classList.remove('is-intro'); });
+        at(9300, () => root.classList.add('show-heads'));
+        at(8900, () => { live.r = true; });
+        at(10200, () => root.classList.remove('is-intro'));
         root.addEventListener('pointerdown', () => { if (root.classList.contains('is-intro')) finish(); }, { once: true });
     }
     requestAnimationFrame(tick);

@@ -101,7 +101,7 @@
 .yh__half::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .yh__half--l::after { background: linear-gradient(var(--cream) 0 calc(var(--top) - 6px), rgba(237,234,228,0) calc(var(--top) + 50px), rgba(237,234,228,0) 88%, var(--cream)); }
 .yh__half--r::after { background: linear-gradient(#202020 0 calc(var(--top) - 6px), rgba(32,32,32,0) calc(var(--top) + 50px), rgba(32,32,32,0) 88%, #202020); }
-.yh__lanes { --lw: clamp(130px, 13vw, 196px); }
+.yh__lanes { --lw: clamp(150px, 14.5vw, 215px); }
 .yh__half--r .yh__lanes { --lw: clamp(170px, 18.5vw, 280px); }
 .yh__lane { position: relative; display: flex; flex-direction: column; gap: 16px; width: var(--lw); will-change: transform; }
 .yh__lane--a .yh-tile { transform-origin: 0 50%; }
@@ -121,17 +121,23 @@
 .yh-tile__cap b { font-weight: 600; }
 .yh-tile[data-side="r"] .yh-tile__cap, .yh-tile[data-side="f"] .yh-tile__cap { color: #edeae4; }
 .yh__lanes .yh-tile__cap { font-size: 9.5px; }
-.yh__focus .yh-tile__cap { font-size: 11px; }
 .yh-tile.is-sel .yh-tile__cap, .yh-tile.is-anchor .yh-tile__cap { opacity: 1; translate: 0 0; }
 .yh-tile.is-partner { --o: 1 !important; --g: 0 !important; z-index: 3; }
 /* Filter: het gekozen merk en zijn werk lichten op, de rest wijkt maar blijft bewegen */
 .yh.is-filtered .yh__lanes .yh-tile { --o: .2 !important; --g: .85 !important; }
 .yh.is-filtered .yh__lanes .yh-tile.is-partner, .yh.is-filtered .yh__lanes .yh-tile.is-sel, .yh.is-filtered .yh__lanes .yh-tile.is-anchor { --o: 1 !important; --g: 0 !important; z-index: 3; }
-.yh__focus { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
-.yh__focus .yh-tile { position: absolute; }
-.yh__focus .yh-tile.is-sel { cursor: none; }
-.yh__focus .yh-tile__cap { font-size: 11px; }
-.yh__focus .yh-tile { --o: 1; --g: 0; pointer-events: auto; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+/* Project: de productiebanen maken plaats voor al het werk van dat project, als collage op dezelfde plek */
+.yh__half--r .yh__lanes { transition: opacity .45s ease, translate .7s cubic-bezier(.65,0,.25,1), filter .45s ease; }
+.yh.is-proj .yh__half--r .yh__lanes { opacity: 0; translate: -50% 60px; pointer-events: none; }
+.yh__proj { position: absolute; left: 72px; right: clamp(24px, 3vw, 48px); top: var(--top); bottom: 28px; z-index: 5; pointer-events: none; }
+.yh__proj .yh-tile { position: absolute; aspect-ratio: auto; width: auto; --o: 1; --g: 0; pointer-events: auto; background-color: #2c2c2c; animation: yhPIn .9s cubic-bezier(.2,.8,.2,1) var(--d, 0s) backwards; }
+.yh__proj .yh-tile__cap { display: none; }
+.yh__proj .yh-tile.is-sel { scale: 1.06; z-index: 3; outline-color: #dcb83e; }
+.yh__proj .yh-tile.is-partner { scale: 1; }
+.yh__proj.is-out .yh-tile { animation: none; opacity: 0; translate: 0 -24px; transition: opacity .3s ease, translate .4s ease; }
+@keyframes yhPIn { from { opacity: 0; translate: 0 70px; scale: .86; } }
+.yh__half--r .yh__copy { transition: opacity .25s ease; }
+.yh__half--r .yh__copy.is-swap { opacity: 0; }
 .yh__lanes { touch-action: pan-y; cursor: none; user-select: none; -webkit-user-select: none; }
 .yh__lanes .yh-tile { cursor: none; }
 .yh__cursor { position: absolute; left: 0; top: 0; z-index: 9; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: #dcb83e; display: grid; place-items: center; pointer-events: none; opacity: 0; scale: .4; transition: opacity .2s ease, scale .25s ease; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
@@ -195,13 +201,12 @@
     .yh-tile { width: auto; height: 100%; }
     .yh__half::after { background: linear-gradient(90deg, var(--yhbg) 0, transparent 10%, transparent 90%, var(--yhbg)) !important; }
     .yh__half--l { --yhbg: var(--cream); } .yh__half--r { --yhbg: #202020; }
-    .yh__focus { inset: auto; left: var(--pad-x); right: var(--pad-x); top: 118px; display: grid; gap: 10px; }
-    .yh__focus .yh-tile { position: relative; left: auto !important; top: auto !important; width: auto !important; }
+    .yh__proj { left: var(--pad-x); right: var(--pad-x); top: 86px; bottom: 14px; }
+    .yh.is-proj .yh__half--r .yh__lanes { translate: 0 40px; }
     .yh__lanes .yh-tile.is-sel, .yh__lanes .yh-tile.is-anchor { scale: 1.12; margin: 0 14px; }
     .yh__lanes .yh-tile.is-partner { scale: 1.06; margin: 0 6px; }
     .yh__lanes .yh-tile__cap { font-size: 11px; }
     .yh__half--l .yh__lanes .yh-tile, .yh__half--r .yh__lanes .yh-tile { transform-origin: 50% 50%; }
-    .yh__focus { grid-template-columns: repeat(3, 1fr) !important; } .yh__focus .yh-tile:nth-of-type(n+4) { display: none; }
     .yh__knob { left: 50%; top: 50%; width: 46px; height: 46px; rotate: 90deg; }
     .yh__lanes { translate: none; }
     .yh-intro { margin-top: 96px; }
@@ -234,7 +239,7 @@
         </div>
         <div class="yh__half yh__half--r">
             <div class="yh__lanes" data-side="r"></div>
-            <div class="yh__focus" aria-live="polite"></div>
+            <div class="yh__proj" aria-live="polite"></div>
             <div class="yh__copy">
                 <h2 class="yh__title">Productie</h2>
                 <p class="yh__text">Uitleg, socials en graphics. Elke week.</p>
@@ -393,22 +398,21 @@
         { client: 'zin', item: own(A + 'zin/Logo zin.mp4', A + 'zin/Logo zin_1.webp', 'Zin in Morgen', 'Identiteit') },
         { client: 'polarsteps', item: sp('polarsteps-brandmovie.mp4') },
         { client: 'afhaal', item: afh('s02-logo', 'Logo-animatie') },
-        { client: 'wzdw', item: sp('wzdw.mp4') },
         { client: 'burger', item: sp('burger-reserve-logo.mp4') },
         { client: 'human', item: sp('planeet-musk.mp4') },
-        ...['radio10.mp4', 'vixy.mp4', 'the-connection.mp4', 'taboes.mp4', 'knrm-200.mp4', 'kvk-leader.mp4', 'faces-of-science.mp4', 'liayn.mp4', 'wintergames.mp4', 'jules-unlimited.mp4', 'dokter-in-de-zaal.mp4', 'andersom.mp4', 'bloedheet-en-tranen.mp4'].map(k => ({ client: '', item: sp(k) }))
+        ...['radio10.mp4', 'vixy.mp4', 'the-connection.mp4', 'taboes.mp4', 'knrm-200.mp4', 'kvk-leader.mp4', 'liayn.mp4', 'wintergames.mp4', 'jules-unlimited.mp4', 'dokter-in-de-zaal.mp4', 'andersom.mp4'].map(k => ({ client: '', item: sp(k) }))
     ].filter(e => e.item);
     // Rechts: het productiewerk. Elk project één keer; achter elk project zit al het werk dat we ervoor maakten.
     const R = (client, project, text, cover, all) => ({ client, item: { ...cover, project, text }, all: all.filter(Boolean) });
     const right = [
-        R('uvnl', 'Universiteit van Nederland', 'Colleges, formats en tools', sp('werkplaats.mp4'), [sp('werkplaats.mp4'), uvn('uvnl-insight-dino.mp4', 'posters/uvnl-insight-dino.jpg'), sp('het-lab.mp4'), uvn('uvnl-muggen.mp4', 'uvnl-muggen-poster.webp'), uvn('uvnl-grid-crater.jpg', 0, 'image'), sp('tool-titelbalk.mp4'), uvn('uvnl-insight-college.mp4', 'posters/uvnl-insight-college.jpg'), uvn('uvnl-compilatie-marieke.mp4', 'posters/uvnl-compilatie-marieke.jpg'), uvn('uvnl-gallery-01.jpg', 0, 'image'), uvn('uvnl-insight-format-p1.mp4', 'posters/uvnl-insight-format-p1.jpg')]),
+        R('uvnl', 'Universiteit van Nederland', 'Colleges, formats en tools', sp('werkplaats.mp4'), [sp('werkplaats.mp4'), uvn('uvnl-insight-dino.mp4', 'posters/uvnl-insight-dino.jpg'), uvn('uvnl-muggen.mp4', 'uvnl-muggen-poster.webp'), uvn('uvnl-gallery-06.jpg', 0, 'image'), uvn('uvnl-insight-format-p1.mp4', 'posters/uvnl-insight-format-p1.jpg'), uvn('uvnl-grid-crater.jpg', 0, 'image'), uvn('uvnl-quest-cover.jpg', 0, 'image'), uvn('uvnl-insight-compilatie-2025.mp4', 'posters/uvnl-insight-compilatie-2025.jpg'), uvn('uvnl-gallery-02.jpg', 0, 'image'), sp('het-lab.mp4'), uvn('uvnl-grid-huis-geld.jpg', 0, 'image'), uvn('uvnl-insight-live-speaker.jpg', 0, 'image')]),
         R('argos', 'Argos', 'Uitleg en socials', sp('argos-gokfraude/loop.mp4'), [sp('argos-gokfraude/loop.mp4'), sp('argos-post/loop.mp4')]),
-        R('zin', 'Zin in Morgen', 'Illustraties en reels', zin('6 maakten - illustraties/01 Balans.webm', '6 maakten - illustraties/01 Balans-poster.webp'), [zin('6 maakten - illustraties/13 Hoopvol.webm', '6 maakten - illustraties/13 Hoopvol-poster.webp'), own(A + 'zin/reels/bijna-dood-ervaring.jpg', 0, 'Zin in Morgen', 'Reel', 'image'), zin('6 maakten - illustraties/11 Superblij.webm', '6 maakten - illustraties/11 Superblij-poster.webp'), own(A + 'zin/reels/eigen-grenzen-bewaken.jpg', 0, 'Zin in Morgen', 'Reel', 'image'), zin('6 maakten - illustraties/05 Dagdromen.webm', '6 maakten - illustraties/05 Dagdromen-poster.webp'), own(A + 'zin/09-social-posts.webp', 0, 'Zin in Morgen', 'Socials', 'image'), zin('6 maakten - illustraties/12 Nieuwsgierig.webm', '6 maakten - illustraties/12 Nieuwsgierig-poster.webp'), zin('5 maakten -  huisstijl/1.jpg', 0, 'image'), zin('6 maakten - illustraties/06 Gesprek.webm', '6 maakten - illustraties/06 Gesprek-poster.webp'), zin('5 maakten -  huisstijl/3.jpg', 0, 'image')]),
+        R('zin', 'Zin in Morgen', 'Illustraties en reels', zin('6 maakten - illustraties/08 Overprikkeld.webm', '6 maakten - illustraties/08 Overprikkeld-poster.webp'), [zin('6 maakten - illustraties/08 Overprikkeld.webm', '6 maakten - illustraties/08 Overprikkeld-poster.webp'), zin('5 maakten -  huisstijl/7.jpg', 0, 'image'), own(A + 'zin/reels/seksadvies-van-oma.jpg', 0, 'Zin in Morgen', 'Reel', 'image'), zin('6 maakten - illustraties/09 Telefoon.webm', '6 maakten - illustraties/09 Telefoon-poster.webp'), own(A + 'zin/08-setting-decor.webp', 0, 'Zin in Morgen', 'Setting en decor', 'image'), zin('5 maakten -  huisstijl/5.jpg', 0, 'image'), own(A + 'zin/reels/eigen-grenzen-bewaken.jpg', 0, 'Zin in Morgen', 'Reel', 'image'), own(A + 'zin/process-richtingen.webp', 0, 'Zin in Morgen', 'Richtingen', 'image'), own(A + 'zin/frame-77-scroll-v2.webm', A + 'zin/frame-77-scroll-v2-poster.webp', 'Zin in Morgen', 'Proces'), zin('5 maakten -  huisstijl/6.jpg', 0, 'image')]),
         R('', 'Greenpeace', 'Explainers', sp('gp-tippingpoint.mp4'), [sp('gp-tippingpoint.mp4'), sp('gp-diepzee.mp4'), sp('gp-rabo.mp4')]),
         R('polarsteps', 'Polarsteps', 'Socials en campagnes', sp('polarsteps-social.mp4'), [sp('polarsteps-social.mp4'), pol('compass'), pol('spheres'), pol('smooth'), pol('rocky'), pol('scratch-map'), pol('mercator'), pol('travel-together'), pol('device'), pol('obelisk')]),
         R('afhaal', 'De Afhaalchinees', 'Animatie voor de serie', own(F + 's02-weeshuis.mp4', F + 's02-weeshuis-poster.webp'), [afh('s02-weeshuis'), afh('s02-selfie'), afh('s02-herkenning'), afh('s02-vliegen'), afh('s01-highlight-03'), sp('afhaal-socials.mp4'), afh('s01-highlight-02'), own(F + 's01-03.webp', 0, 'De Afhaalchinees', 'Uit de serie', 'image'), afh('s01-episode2-grid'), own(F + 's01-06.webp', 0, 'De Afhaalchinees', 'Uit de serie', 'image')]),
         R('', 'Zero Density', 'Brandmovie en campagne', sp('zero-density-brandmovie.mp4'), [sp('zero-density-brandmovie.mp4'), sp('zero-density-lino.mp4'), sp('zero-density-ibc.mp4'), sp('zero-density-post.mp4')]),
-        R('wzdw', 'Wat zegt de Wetenschap?', 'Serie met NU.nl', sp('wzdw-palestina.mp4'), [sp('wzdw-palestina.mp4')]),
+        R('', 'Wat zegt de Wetenschap?', 'Serie met NU.nl', sp('wzdw-palestina.mp4'), [sp('wzdw-palestina.mp4')]),
         R('human', 'HUMAN', 'Rewind', sp('rewind-remigratie/loop.mp4'), [sp('rewind-remigratie/loop.mp4'), sp('rewind-montage.mp4')]),
         R('', 'Omroep ZWART', 'De Witte Man', sp('witte-man.mp4'), [sp('witte-man.mp4')]),
         R('burger', 'De Burger Reserve', 'Film', sp('burger-reserve-film.mp4'), [sp('burger-reserve-film.mp4')]),
@@ -426,10 +430,10 @@
     const tileHtml = ({ item, client }, i, side) => {
         const bg = esc(enc(item.lqip || item.poster));
         const media = item.type === 'image' ? `<img src="${esc(enc(item.src))}" alt="" loading="lazy" draggable="false">` : `<video muted loop playsinline preload="none" poster="${esc(enc(item.poster))}" data-src="${esc(enc(item.src))}"></video>`;
-        const hw = side !== 'f' && linked.has(client) ? ' has-work' : '';
+        const hw = side !== 'p' && linked.has(client) ? ' has-work' : '';
         return `<button class="yh-tile${hw}" type="button" data-side="${side}" data-i="${i}" data-client="${client || ''}" aria-label="${esc(item.project)}: ${esc(item.text)}" style="background-image:url('${bg}')">${media}<span class="yh-tile__cap"><b>${esc(item.project)}</b> ${esc(item.text)}</span></button>`;
     };
-    const lists = { l: left, r: right, f: [] };
+    const lists = { l: left, r: right, p: [] };
     const lanes = [];
     // Alles beweegt rustig dezelfde kant op; de gekoppelde merken staan bovenaan, links en rechts in dezelfde volgorde.
     const speeds = { l: [0.016, 0.013], r: [0.014, 0.0115, 0.0128] };
@@ -449,8 +453,10 @@
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const narrow = () => window.innerWidth <= 760;
     const svg = root.querySelector('.yh__link');
-    const focus = root.querySelector('.yh__focus');
-    let hovering = null, sel = null, anchor = null, partner = null, panelOwner = null, last = performance.now(), playing = new Set(), mx = 0, my = 0, calm = 0;
+    const projBox = root.querySelector('.yh__proj');
+    const rCopy = root.querySelector('.yh__half--r .yh__copy'), rTitle = rCopy.querySelector('.yh__title'), rText = rCopy.querySelector('.yh__text');
+    const rDefault = [rTitle.textContent, rText.textContent];
+    let hovering = null, sel = null, anchor = null, partner = null, proj = null, last = performance.now(), playing = new Set(), mx = 0, my = 0, calm = 0;
     // Grip: scrollen of slepen over de banen duwt ze vooruit of terug, met naloop.
     const vel = { l: 0, r: 0 };
     const live = { l: false, r: false };
@@ -489,7 +495,7 @@
         const r = root.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;
         const t = e.target.closest('.yh-tile');
         const isPlay = !!t && (t === sel || t === anchor);
-        const on = e.pointerType === 'mouse' && (isPlay || (!!e.target.closest('.yh__lanes') && !e.target.closest('.yh__focus')));
+        const on = e.pointerType === 'mouse' && (isPlay || (!!e.target.closest('.yh__lanes') && !e.target.closest('.yh__proj')));
         cursor.classList.toggle('is-on', on);
         cursor.classList.toggle('is-play', isPlay);
         cursor.style.transform = `translate(${e.clientX - r.left}px, ${e.clientY - r.top}px)`;
@@ -514,7 +520,8 @@
     const drawLinks = () => {
         if (!anchor || narrow()) { if (svg.innerHTML) svg.innerHTML = ''; return; }
         const r = root.getBoundingClientRect(), paths = [];
-        const brand = anchor.dataset.side === 'l' ? anchor : partner, work = anchor.dataset.side === 'r' ? anchor : partner;
+        const brand = [anchor, partner].find(t => t && t.dataset.side === 'l');
+        const work = sel && sel.dataset.side === 'p' ? sel : [anchor, partner].find(t => t && t.dataset.side !== 'l');
         if (brand && work) paths.push(`<path class="is-main" d="${curve(brand.getBoundingClientRect(), work.getBoundingClientRect(), r)}"/>`);
         svg.innerHTML = paths.join('');
     };
@@ -524,12 +531,12 @@
         const visible = r.bottom > 0 && r.top < window.innerHeight;
         const nar = narrow();
         // Met iets gekozen loopt alles trager door, zodat je kunt kijken.
-        calm += ((sel ? 0.3 : 1) - calm) * Math.min(1, dt / 300);
+        calm += ((proj ? 0.12 : sel ? 0.3 : 1) - calm) * Math.min(1, dt / 300);
         ['l', 'r'].forEach(s => { if (!drag || drag.side !== s) vel[s] *= Math.pow(0.93, dt / 16); });
         // Het gekoppelde werk schuift naar de hoogte van het gekozen merk (of andersom).
-        if (partner && anchor) {
+        if (partner && anchor && partner.closest('.yh__lanes')) {
             const np = nearest(partner.dataset.side, partner.dataset.client, anchor);
-            if (np && np !== partner) { partner.classList.remove('is-partner'); np.classList.add('is-partner'); if (panelOwner === partner) panelOwner = np; partner = np; }
+            if (np && np !== partner) { partner.classList.remove('is-partner'); np.classList.add('is-partner'); partner = np; }
         }
         const pl = partner && laneOf(partner);
         if (pl && anchor) {
@@ -573,7 +580,7 @@
             if (best && bestD < Rr * .5 && !sel) want.add(best);
         });
         [hovering, sel, anchor, partner].forEach(t => t && want.add(t));
-        focus.querySelectorAll('.yh-tile').forEach(t => want.add(t));
+        if (proj) projBox.querySelectorAll('.yh-tile').forEach(t => want.add(t));
         playing.forEach(t => { if (!want.has(t)) play(t, false); });
         want.forEach(t => { if (!playing.has(t)) play(t, true); });
         playing = want;
@@ -581,83 +588,87 @@
             const a = anchor.getBoundingClientRect();
             if (nar ? (a.right < r.left || a.left > r.right) : (a.bottom < r.top + 70 || a.top > r.bottom - 10)) clear();
         }
-        if (panelOwner && !nar) placeCluster(false, dt);
         drawLinks();
         requestAnimationFrame(tick);
     };
-    // Al het werk van een project verschijnt rondom het werk rechts, in verschillende maten, net als in de speeltuin.
-    let slotsNow = [], panelToken = 0;
-    const slotsFor = (P, W, H, n) => {
-        const g = 12, tw = P.w * 0.78, out = [];
-        // Kolommen rechts van het werk, dan erboven en eronder, dan links. Elke kolom een eigen maat en een kleine verspringing.
-        const plan = [[P.x + P.w + g, 1, 0], [null, .82, 1], ['self', .9, 0], [P.x - g, .9, -1], [null, .8, -1]];
-        let xr = P.x + P.w + g, xl = P.x - g, k = 0;
-        for (const [, size, dir] of plan) {
-            if (out.length >= n) break;
-            const w = tw * size, h = w * 10 / 16;
-            if (dir === 0 && plan.indexOf(plan.find(q => q[1] === size && q[2] === 0)) === 2 && size === .9) {
-                // Boven en onder het werk zelf.
-                const x = Math.max(8, Math.min(W - w - 8, P.x + (P.w - w) / 2));
-                for (let y = P.y - g - h; y >= 8 && out.length < n; y -= h + g) out.push({ x, y, w });
-                for (let y = P.y + P.h + g; y + h <= H - 8 && out.length < n; y += h + g) out.push({ x, y, w });
-                continue;
-            }
-            let x;
-            if (dir >= 0) { x = xr; if (x + w > W - 8) continue; xr = x + w + g; }
-            else { x = xl - w; if (x < 8) continue; xl = x - g; }
-            const cap = Math.max(1, Math.floor((H - 16 + g) / (h + g)));
-            const c = Math.min(cap, 4, n - out.length);
-            const block = c * h + (c - 1) * g;
-            const y0 = Math.max(8, Math.min(H - 8 - block, P.y + P.h / 2 - block / 2 + (k++ % 2 ? h * .3 : -h * .15)));
-            for (let i = 0; i < c; i++) out.push({ x, y: y0 + i * (h + g), w });
+    // Al het werk van een project neemt de plek van de productiebanen in: een collage in de eigen verhoudingen van elk beeld.
+    const ratios = new Map();
+    const ratioOf = item => {
+        if (item.w && item.h) return Promise.resolve(item.w / item.h);
+        const src = item.type === 'image' ? item.src : item.poster;
+        if (ratios.has(src)) return Promise.resolve(ratios.get(src));
+        return new Promise(res => {
+            const im = new Image(), done = v => { ratios.set(src, v); res(v); };
+            im.onload = () => done(im.naturalWidth / im.naturalHeight || 1.6);
+            im.onerror = () => done(1.6);
+            setTimeout(() => res(ratios.get(src) || 1.6), 900);
+            im.src = enc(src);
+        });
+    };
+    // Rijen die precies de breedte vullen; het aantal rijen dat het meeste beeld laat zien wint.
+    const collage = (ars, W, H, g) => {
+        let best = null;
+        for (let k = 1; k <= Math.min(4, ars.length); k++) {
+            const total = ars.reduce((a, b) => a + b, 0), rows = [];
+            let row = [], acc = 0;
+            ars.forEach((a, i) => {
+                row.push(i); acc += a;
+                const left = ars.length - i - 1, need = k - rows.length - 1;
+                if (rows.length < k - 1 && (acc >= total / k * .92 || left === need) && left >= need) { rows.push(row); row = []; acc = 0; }
+            });
+            if (row.length) rows.push(row);
+            const hs = rows.map(r => (W - g * (r.length - 1)) / r.reduce((a, i) => a + ars[i], 0));
+            const sumH = hs.reduce((a, b) => a + b, 0), f = Math.min(1, (H - g * (rows.length - 1)) / sumH);
+            const area = hs.reduce((a, h, n) => a + rows[n].reduce((b, i) => b + ars[i] * h * h, 0), 0) * f * f;
+            if (!best || area > best.area) best = { rows, hs: hs.map(h => h * f), area };
         }
+        const out = [], blockH = best.hs.reduce((a, b) => a + b, 0) + g * (best.rows.length - 1);
+        let y = Math.max(0, (H - blockH) / 2);
+        best.rows.forEach((r, n) => {
+            const h = best.hs[n], w = r.reduce((a, i) => a + ars[i] * h, 0) + g * (r.length - 1);
+            let x = (W - w) / 2;
+            r.forEach(i => { out[i] = { x, y, w: ars[i] * h, h }; x += ars[i] * h + g; });
+            y += h + g;
+        });
         return out;
     };
-    const placeCluster = (snap, dt = 16) => {
-        const half = root.querySelector('.yh__half--r').getBoundingClientRect(), o = panelOwner.getBoundingClientRect();
-        const tiles = [...focus.querySelectorAll('.yh-tile')];
-        const P = { x: o.left - half.left, y: o.top - half.top, w: o.width, h: o.height, cy: o.top - half.top + o.height / 2 };
-        const T = parseFloat(getComputedStyle(root).getPropertyValue('--top')) || 0;
-        const target = slotsFor({ ...P, y: P.y - T, cy: P.cy - T }, half.width, half.height - T, tiles.length).map(c => ({ ...c, y: c.y + T }));
-        tiles.forEach((t, i) => { t.hidden = i >= target.length; });
-        while (target.length < tiles.length) target.push(target[target.length - 1] || { x: 8, y: 8, w: 100 });
-        slotsNow = snap || slotsNow.length !== target.length ? target : slotsNow.map((c, i) => {
-            const t = target[i], k = Math.min(1, dt / 180);
-            return { x: c.x + (t.x - c.x) * k, y: c.y + (t.y - c.y) * k, w: c.w + (t.w - c.w) * k };
-        });
-        tiles.forEach((t, i) => { const c = slotsNow[i]; t.style.left = `${c.x}px`; t.style.top = `${c.y}px`; t.style.width = `${c.w}px`; });
+    let projToken = 0;
+    const swapCopy = (t, x) => {
+        rCopy.classList.add('is-swap');
+        setTimeout(() => { rTitle.textContent = t; rText.textContent = x; rCopy.classList.remove('is-swap'); }, 250);
     };
-    const openPanel = (owner, entry) => {
-        const items = entry.all.filter(i => i.src !== entry.item.src).slice(0, narrow() ? 3 : 10);
-        if (!items.length) return;
-        lists.f = items.map(item => ({ item, client: entry.client }));
-        focus.innerHTML = lists.f.map((e, i) => tileHtml(e, i, 'f')).join('');
-        panelOwner = owner; slotsNow = []; panelToken++;
-        if (!narrow()) placeCluster(true);
-        const from = owner.getBoundingClientRect();
-        focus.querySelectorAll('.yh-tile').forEach(t => {
-            const end = t.getBoundingClientRect();
-            t.style.transition = 'none';
-            t.style.transform = `translate(${from.left - end.left}px, ${from.top - end.top}px) scale(${from.width / end.width})`;
-            t.style.opacity = '0';
+    const openProj = async (entry, onReady) => {
+        const token = ++projToken;
+        const items = entry.all.slice(0, narrow() ? 6 : 12);
+        proj = entry;
+        root.classList.add('is-proj');
+        swapCopy(entry.item.project, entry.item.text);
+        const ars = (await Promise.all(items.map(ratioOf))).map(a => Math.max(.5, Math.min(2.2, a)));
+        if (token !== projToken) return;
+        lists.p = items.map(item => ({ item: { ...item, project: entry.item.project }, client: entry.client }));
+        projBox.classList.remove('is-out');
+        projBox.innerHTML = lists.p.map((e, i) => tileHtml(e, i, 'p')).join('');
+        const b = projBox.getBoundingClientRect(), slots = collage(ars, b.width, b.height, narrow() ? 8 : 12);
+        projBox.querySelectorAll('.yh-tile').forEach((t, i) => {
+            const c = slots[i];
+            Object.assign(t.style, { left: `${c.x}px`, top: `${c.y}px`, width: `${c.w}px`, height: `${c.h}px` });
+            t.style.setProperty('--d', `${0.15 + i * 0.06}s`);
         });
-        focus.classList.add('is-on');
-        requestAnimationFrame(() => requestAnimationFrame(() => focus.querySelectorAll('.yh-tile').forEach((t, i) => {
-            t.style.transition = `transform .7s cubic-bezier(.2,.8,.2,1) ${i * 0.04}s, opacity .35s ease ${i * 0.04}s, scale .3s ease`;
-            t.style.transform = ''; t.style.opacity = '';
-        })));
+        onReady && onReady(projBox.querySelector('.yh-tile'));
     };
-    const closePanel = () => {
-        if (!panelOwner) return;
-        panelOwner = null; focus.classList.remove('is-on');
-        const token = ++panelToken;
-        setTimeout(() => { if (!panelOwner && token === panelToken) focus.innerHTML = ''; }, 300);
+    const closeProj = () => {
+        if (!proj) return;
+        proj = null; const token = ++projToken;
+        projBox.classList.add('is-out');
+        root.classList.remove('is-proj');
+        swapCopy(...rDefault);
+        setTimeout(() => { if (token === projToken) { projBox.innerHTML = ''; projBox.classList.remove('is-out'); } }, 420);
     };
     function clear() {
         [sel, anchor, partner].forEach(t => t && t.classList.remove('is-sel', 'is-partner', 'is-anchor'));
         sel = null; anchor = null; partner = null;
         root.querySelectorAll('.has-sel').forEach(b => b.classList.remove('has-sel'));
-        closePanel();
+        closeProj();
         root.classList.remove('is-filtered');
         root.querySelectorAll('.is-rel').forEach(t => t.classList.remove('is-rel'));
         svg.innerHTML = '';
@@ -673,24 +684,37 @@
         return best;
     };
     const select = tile => {
-        if (focus.contains(tile)) {
+        if (projBox.contains(tile)) {
             if (sel) sel.classList.remove('is-sel');
-            if (anchor) anchor.classList.add('is-anchor');
-            sel = tile; tile.classList.add('is-sel');
+            if (anchor && anchor !== tile) anchor.classList.add('is-anchor');
+            sel = tile; tile.classList.add('is-sel'); tile.classList.remove('is-anchor');
             return;
         }
         clear();
+        const side = tile.dataset.side, client = tile.dataset.client;
+        const entry = side === 'r' ? right[Number(tile.dataset.i)] : right.find(r => client && r.client === client);
+        root.classList.add('is-filtered');
+        // Een project met meer werk: de productie wisselt naar al het werk van dat project.
+        if (entry && entry.all.length > 1) {
+            if (side === 'l') {
+                sel = anchor = tile; tile.classList.add('is-sel');
+                tile.closest('.yh__lanes').classList.add('has-sel');
+                openProj(entry, first => { if (sel === tile && first) { partner = first; first.classList.add('is-partner'); } });
+            } else {
+                openProj(entry, first => {
+                    if (!first) return;
+                    sel = anchor = first; first.classList.add('is-sel');
+                    if (linked.has(client)) { partner = nearest('l', client, first); if (partner) partner.classList.add('is-partner'); }
+                });
+            }
+            return;
+        }
         sel = anchor = tile; tile.classList.add('is-sel');
         tile.closest('.yh__lanes').classList.add('has-sel');
-        root.classList.add('is-filtered');
-        const side = tile.dataset.side, client = tile.dataset.client;
         if (client && linked.has(client)) {
             partner = nearest(side === 'l' ? 'r' : 'l', client, tile);
             if (partner) partner.classList.add('is-partner');
         }
-        // Werk rechts gekozen: al het andere werk van dat project waaiert ernaast uit.
-        const workTile = side === 'r' ? tile : partner;
-        if (workTile) openPanel(workTile, right[Number(workTile.dataset.i)]);
     };
     // Klikken op werk speelt het groot af.
     const player = document.getElementById('yhPlayer'), pv = player.querySelector('video'), pi = player.querySelector('img'), cap = player.querySelector('.yh-player__cap');

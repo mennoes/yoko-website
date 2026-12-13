@@ -104,29 +104,32 @@
 .yh__half--r::after { background: linear-gradient(270deg, #202020 0 40%, rgba(32,32,32,0) 50%), linear-gradient(#202020, rgba(32,32,32,0) 11%, rgba(32,32,32,0) 89%, #202020); }
 .yh__lane { position: relative; display: flex; flex-direction: column; gap: 16px; width: clamp(140px, 12.6vw, 200px); will-change: transform; }
 .yh-tile { --s: 1; --o: .6; --g: .5; position: relative; display: block; flex: none; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 0; background: #8a8780 center / cover no-repeat; cursor: pointer; scale: var(--s); opacity: var(--o); filter: grayscale(var(--g)); transition: opacity .3s ease, filter .3s ease, outline-color .25s ease, box-shadow .3s ease, scale .3s ease; outline: 3px solid transparent; outline-offset: 3px; }
-.yh-tile video, .yh-tile img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.yh-tile video, .yh-tile img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .yh-tile:hover { --o: 1 !important; --g: 0 !important; scale: calc(var(--s) * 1.06); z-index: 2; box-shadow: 0 18px 40px rgba(0,0,0,.28); }
 .yh-tile.has-work::before { content: ""; position: absolute; z-index: 1; left: 8px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: #dcb83e; box-shadow: 0 0 0 2px rgba(32,32,32,.25); }
 /* Gekozen werk: iets groter, met een knopje om het groot af te spelen */
 .yh-tile.is-sel { --o: 1 !important; --g: 0 !important; scale: calc(var(--s) * 1.22); z-index: 3; outline-color: #dcb83e; box-shadow: 0 22px 50px rgba(0,0,0,.35); }
-.yh-tile.is-sel::after { content: ""; position: absolute; right: 8px; bottom: 8px; width: 30px; height: 30px; border-radius: 50%; background: #dcb83e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23202020' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") center / 15px no-repeat; }
+.yh-tile.is-sel::after { content: ""; position: absolute; right: 8px; bottom: 8px; width: 30px; height: 30px; border-radius: 50%; background: #dcb83e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23202020' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M9 6l9 6-9 6z' fill='%23202020'/%3E%3C/svg%3E") 55% 50% / 14px no-repeat; }
+.yh-tile__cap { position: absolute; left: 0; top: calc(100% + 6px); z-index: 4; padding: 4px 8px; white-space: nowrap; font-size: 12px; line-height: 1.3; text-align: left; background: var(--cream); color: #202020; opacity: 0; translate: 0 -4px; transition: opacity .25s ease, translate .25s ease; pointer-events: none; }
+.yh-tile__cap b { font-weight: 600; }
+.yh-tile[data-side="r"] .yh-tile__cap, .yh-tile[data-side="f"] .yh-tile__cap { background: #202020; color: #edeae4; }
+.yh-tile.is-sel .yh-tile__cap, .yh-tile.is-partner .yh-tile__cap, .yh-tile.is-anchor .yh-tile__cap { opacity: 1; translate: 0 0; }
+.yh-tile.is-partner { --o: 1 !important; --g: 0 !important; outline: 2px dashed #dcb83e; z-index: 3; }
 /* Filter: het gekozen merk en zijn werk lichten op, de rest wijkt maar blijft bewegen */
 .yh.is-filtered .yh__lanes .yh-tile { --o: .2 !important; --g: .85 !important; }
-.yh.is-filtered .yh__lanes .yh-tile.is-picked, .yh.is-filtered .yh__lanes .yh-tile.is-sel { --o: 1 !important; --g: 0 !important; outline-color: #dcb83e; z-index: 2; }
+.yh-tile.is-anchor { scale: calc(var(--s) * 1.12); z-index: 3; }
+.yh.is-filtered .yh__lanes .yh-tile.is-partner, .yh.is-filtered .yh__lanes .yh-tile.is-sel, .yh.is-filtered .yh__lanes .yh-tile.is-anchor { --o: 1 !important; --g: 0 !important; outline-color: #dcb83e; z-index: 2; }
 .yh.is-filtered .yh__half--r .yh__copy { opacity: .25; }
-.yh__focus { position: absolute; left: 30px; width: min(600px, 84%); z-index: 5; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; pointer-events: none; }
-.yh__focus.is-few { grid-template-columns: repeat(2, 1fr); width: min(440px, 62%); }
+.yh__focus { position: absolute; left: 30px; width: 300px; z-index: 6; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 10px; pointer-events: none; }
+.yh__focus .yh-tile__cap { font-size: 11px; }
 .yh__focus .yh-tile { --o: 1; --g: 0; pointer-events: auto; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
 .yh__focus .yh-tile.is-sel { scale: 1.12; }
 .yh__focus .yh-tile:only-of-type { grid-column: 1 / -1; }
 .yh__lanes { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .yh__lanes img, .yh__lanes video { -webkit-user-drag: none; }
-.yh__focus-cap { grid-column: 1 / -1; margin: 0 0 2px; font-size: 14px; color: #edeae4; opacity: 0; transition: opacity .3s ease .1s; }
-.yh__focus.is-on .yh__focus-cap { opacity: 1; }
-.yh__focus-cap b { color: #dcb83e; }
-.yh__link { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; overflow: visible; }
-.yh__link path { fill: none; stroke: #dcb83e; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 6 7; opacity: 0; transition: opacity .3s ease; }
-.yh.is-filtered .yh__link path { opacity: 1; }
+.yh__link { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; overflow: visible; }
+.yh__link path { fill: none; stroke: #dcb83e; stroke-width: 1.5; stroke-linecap: round; opacity: .7; }
+.yh__link path.is-main { stroke-width: 2.5; stroke-dasharray: 6 7; opacity: 1; }
 .yh__knob { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; translate: -50% -50%; border-radius: 50%; background: #dcb83e; display: grid; place-items: center; z-index: 7; box-shadow: 0 10px 30px rgba(0,0,0,.28); pointer-events: none; transition: opacity .3s ease; }
 .yh.is-filtered .yh__knob { opacity: 0; }
 .yh__knob svg { width: 26px; height: 26px; fill: none; stroke: #202020; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
@@ -322,51 +325,61 @@
     if (!root) return;
     const data = window.YOKO_SPEELTUIN || [];
     const find = key => data.find(item => item.src.split('?')[0].endsWith(key));
-    const own = (src, poster, project, text, type = 'video') => ({ src, poster, project, text, type });
+    const own = (src, poster, project, text, type = 'video') => ({ src, poster: poster || src, project, text, type });
+    const sp = key => find(key);
     const A = 'assets/cases/';
-    const pick = list => list.map(([key, client]) => { const item = typeof key === 'string' ? find(key) : key; return item ? { item, client: client || '' } : null; }).filter(Boolean);
-    // Links: een tijdlijn. Eerst de merken waar we ook het productiewerk voor maken, daarna de andere idents.
-    const left = pick([
-        [own(A + 'universiteit-van-nederland/uvnl-softlaunch-web.mp4', A + 'universiteit-van-nederland/thumb-1400.webp', 'Universiteit van Nederland', 'Huisstijl'), 'uvnl'],
-        ['argos.mp4', 'argos'],
-        [own(A + 'zin/Logo zin.mp4', A + 'zin/Logo zin_1.webp', 'Zin in Morgen', 'Identiteit'), 'zin'],
-        ['polarsteps-brandmovie.mp4', 'polarsteps'],
-        ['afhaal-socials.mp4', 'afhaal'],
-        ['wzdw.mp4', 'wzdw'],
-        ['burger-reserve-logo.mp4', 'burger'],
-        ['radio10.mp4'], ['vixy.mp4'], ['the-connection.mp4'], ['taboes.mp4'], ['knrm-200.mp4'], ['kvk-leader.mp4'], ['liayn.mp4'], ['wintergames.mp4'], ['jules-unlimited.mp4'], ['dokter-in-de-zaal.mp4'], ['andersom.mp4']
-    ]);
-    const afh = n => own(`${A}afhaalchinees/${n}.mp4`, `${A}afhaalchinees/${n}-poster.webp`, 'De Afhaalchinees', 'Animatie');
-    const right = pick([
-        ['werkplaats.mp4', 'uvnl'], ['argos-post/loop.mp4', 'argos'], ['gp-rabo.mp4'], [own(A + 'zin/reels/bijna-dood-ervaring.jpg', A + 'zin/reels/bijna-dood-ervaring.jpg', 'Zin in Morgen', 'Reel', 'image'), 'zin'],
-        ['wzdw-palestina.mp4', 'wzdw'], ['rewind-remigratie/loop.mp4'], ['polarsteps-social.mp4', 'polarsteps'], [afh('s02-weeshuis'), 'afhaal'],
-        ['het-lab.mp4', 'uvnl'], ['gp-diepzee.mp4'], ['burger-reserve-film.mp4', 'burger'], ['argos-gokfraude/loop.mp4', 'argos'],
-        ['witte-man.mp4'], [own(A + 'zin/reels/eigen-grenzen-bewaken.jpg', A + 'zin/reels/eigen-grenzen-bewaken.jpg', 'Zin in Morgen', 'Reel', 'image'), 'zin'], ['tool-titelbalk.mp4', 'uvnl'], ['wetensnap.mp4'],
-        ['gp-tippingpoint.mp4'], [afh('s01-highlight-03'), 'afhaal'], [own(A + 'zin/09-social-posts.webp', A + 'zin/09-social-posts.webp', 'Zin in Morgen', 'Socials', 'image'), 'zin']
-    ]);
-    const work = new Set(right.map(r => r.client).filter(Boolean));
+    const U = A + 'universiteit-van-nederland/', Z = A + 'zin/Zin in Morgen (16)/', P = A + 'polarsteps/work/', F = A + 'afhaalchinees/';
+    const uvn = (s, p, t = 'video') => own(U + 'gallery/' + s, p && U + 'gallery/' + p, 'Universiteit van Nederland', 'Uit de case', t);
+    const zin = (s, p, t = 'video') => own(Z + s, p && Z + p, 'Zin in Morgen', 'Uit de case', t);
+    const pol = n => own(P + n + '.mp4', P + n + '.webp', 'Polarsteps', 'Uit de case');
+    const afh = (n, text = 'Uit de serie') => own(F + n + '.mp4', F + n + '-poster.webp', 'De Afhaalchinees', text);
+    // Links: de merken. Elk merk één keer.
+    const left = [
+        { client: 'uvnl', item: own(U + 'uvnl-softlaunch-web.mp4', U + 'thumb-1400.webp', 'Universiteit van Nederland', 'Huisstijl') },
+        { client: 'argos', item: sp('argos.mp4') },
+        { client: 'zin', item: own(A + 'zin/Logo zin.mp4', A + 'zin/Logo zin_1.webp', 'Zin in Morgen', 'Identiteit') },
+        { client: 'polarsteps', item: sp('polarsteps-brandmovie.mp4') },
+        { client: 'afhaal', item: afh('s02-logo', 'Logo-animatie') },
+        { client: 'wzdw', item: sp('wzdw.mp4') },
+        { client: 'burger', item: sp('burger-reserve-logo.mp4') },
+        { client: 'human', item: sp('planeet-musk.mp4') },
+        ...['radio10.mp4', 'vixy.mp4', 'the-connection.mp4', 'taboes.mp4', 'knrm-200.mp4', 'kvk-leader.mp4', 'faces-of-science.mp4', 'liayn.mp4', 'wintergames.mp4', 'jules-unlimited.mp4', 'dokter-in-de-zaal.mp4', 'andersom.mp4', 'bloedheet-en-tranen.mp4'].map(k => ({ client: '', item: sp(k) }))
+    ].filter(e => e.item);
+    // Rechts: het productiewerk. Elk project één keer; achter elk project zit al het werk dat we ervoor maakten.
+    const R = (client, project, text, cover, all) => ({ client, item: { ...cover, project, text }, all: all.filter(Boolean) });
+    const right = [
+        R('uvnl', 'Universiteit van Nederland', 'Colleges, formats en tools', sp('werkplaats.mp4'), [sp('werkplaats.mp4'), sp('het-lab.mp4'), uvn('uvnl-insight-dino.mp4', 'posters/uvnl-insight-dino.jpg'), uvn('uvnl-muggen.mp4', 'uvnl-muggen-poster.webp'), sp('tool-titelbalk.mp4'), uvn('uvnl-insight-college.mp4', 'posters/uvnl-insight-college.jpg')]),
+        R('argos', 'Argos', 'Uitleg en socials', sp('argos-gokfraude/loop.mp4'), [sp('argos-gokfraude/loop.mp4'), sp('argos-post/loop.mp4')]),
+        R('zin', 'Zin in Morgen', 'Illustraties en reels', zin('6 maakten - illustraties/01 Balans.webm', '6 maakten - illustraties/01 Balans-poster.webp'), [zin('6 maakten - illustraties/13 Hoopvol.webm', '6 maakten - illustraties/13 Hoopvol-poster.webp'), own(A + 'zin/reels/bijna-dood-ervaring.jpg', 0, 'Zin in Morgen', 'Reel', 'image'), zin('6 maakten - illustraties/11 Superblij.webm', '6 maakten - illustraties/11 Superblij-poster.webp'), own(A + 'zin/reels/eigen-grenzen-bewaken.jpg', 0, 'Zin in Morgen', 'Reel', 'image'), zin('6 maakten - illustraties/05 Dagdromen.webm', '6 maakten - illustraties/05 Dagdromen-poster.webp'), own(A + 'zin/09-social-posts.webp', 0, 'Zin in Morgen', 'Socials', 'image')]),
+        R('', 'Greenpeace', 'Explainers', sp('gp-tippingpoint.mp4'), [sp('gp-tippingpoint.mp4'), sp('gp-diepzee.mp4'), sp('gp-rabo.mp4')]),
+        R('polarsteps', 'Polarsteps', 'Socials en campagnes', sp('polarsteps-social.mp4'), [sp('polarsteps-social.mp4'), pol('compass'), pol('spheres'), pol('smooth'), pol('rocky'), pol('scratch-map')]),
+        R('afhaal', 'De Afhaalchinees', 'Animatie voor de serie', own(F + 's02-weeshuis.mp4', F + 's02-weeshuis-poster.webp'), [afh('s02-weeshuis'), afh('s02-selfie'), afh('s02-herkenning'), afh('s02-vliegen'), afh('s01-highlight-03'), sp('afhaal-socials.mp4')]),
+        R('', 'Zero Density', 'Brandmovie en campagne', sp('zero-density-brandmovie.mp4'), [sp('zero-density-brandmovie.mp4'), sp('zero-density-lino.mp4'), sp('zero-density-ibc.mp4'), sp('zero-density-post.mp4')]),
+        R('wzdw', 'Wat zegt de Wetenschap?', 'Serie met NU.nl', sp('wzdw-palestina.mp4'), [sp('wzdw-palestina.mp4')]),
+        R('human', 'HUMAN', 'Rewind', sp('rewind-remigratie/loop.mp4'), [sp('rewind-remigratie/loop.mp4'), sp('rewind-montage.mp4')]),
+        R('', 'Omroep ZWART', 'De Witte Man', sp('witte-man.mp4'), [sp('witte-man.mp4')]),
+        R('burger', 'De Burger Reserve', 'Film', sp('burger-reserve-film.mp4'), [sp('burger-reserve-film.mp4')]),
+        R('', 'Wetensnap', 'Explainerreeks', sp('wetensnap.mp4'), [sp('wetensnap.mp4')]),
+        R('', 'SAS-ICU', 'Animaties', sp('sas-los-02.mp4'), [sp('sas-los-02.mp4')]),
+        R('', 'Unicef', 'Op ons netvlies', sp('unicef-netvlies.mp4'), [sp('unicef-netvlies.mp4')]),
+        R('', 'What the Fact', 'KRO-NCRV', sp('wtf.mp4'), [sp('wtf.mp4')]),
+        R('', 'Reference Man', 'Vormgeving', sp('reference-man.mp4'), [sp('reference-man.mp4')]),
+        R('', 'Universiteit van Vlaanderen', 'Trailer', sp('uvvl-trailer.mp4'), [sp('uvvl-trailer.mp4')]),
+        R('', 'Antoni van Leeuwenhoek', 'Trailer', sp('leeuwenhoek-trailer.mp4'), [sp('leeuwenhoek-trailer.mp4')])
+    ].filter(e => e.item.src);
     const esc = v => String(v || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const enc = v => encodeURI(v || '');
+    const linked = new Set(left.map(e => e.client).filter(c => c && right.some(r => r.client === c)));
     const tileHtml = ({ item, client }, i, side) => {
         const bg = esc(enc(item.lqip || item.poster));
-        const media = item.type === 'image' ? `<img src="${esc(enc(item.src))}" alt="" loading="lazy">` : `<video muted loop playsinline preload="none" poster="${esc(enc(item.poster))}" data-src="${esc(enc(item.src))}"></video>`;
-        const hw = side === 'l' && work.has(client) ? ' has-work' : '';
-        return `<button class="yh-tile${hw}" type="button" data-side="${side}" data-i="${i}" data-client="${client}" aria-label="${esc(item.project)}: ${esc(item.text)}" style="background-image:url('${bg}')">${media}</button>`;
+        const media = item.type === 'image' ? `<img src="${esc(enc(item.src))}" alt="" loading="lazy" draggable="false">` : `<video muted loop playsinline preload="none" poster="${esc(enc(item.poster))}" data-src="${esc(enc(item.src))}"></video>`;
+        const hw = side !== 'f' && linked.has(client) ? ' has-work' : '';
+        return `<button class="yh-tile${hw}" type="button" data-side="${side}" data-i="${i}" data-client="${client || ''}" aria-label="${esc(item.project)}: ${esc(item.text)}" style="background-image:url('${bg}')">${media}<span class="yh-tile__cap"><b>${esc(item.project)}</b> ${esc(item.text)}</span></button>`;
     };
-    // Voorbeelden uit de case van elk merk. Merken zonder casepagina tonen hun werk uit de speeltuin.
-    const U = A + 'universiteit-van-nederland/gallery/', Z = A + 'zin/Zin in Morgen (16)/', P = A + 'polarsteps/work/', F = A + 'afhaalchinees/';
-    const ex = (project, href) => (src, poster, type = 'video') => ({ src, poster: poster || src, type, project, text: 'Uit de case', href });
-    const uv = ex('Universiteit van Nederland', 'universiteit-van-nederland.html'), zi = ex('Zin in Morgen', 'zin-in-morgen.html'), po = ex('Polarsteps', 'polarsteps.html'), af = ex('De Afhaalchinees', 'afhaalchinees.html');
-    const examples = {
-        uvnl: [uv(U + 'uvnl-insight-dino.mp4', U + 'posters/uvnl-insight-dino.jpg'), uv(U + 'uvnl-muggen.mp4', U + 'uvnl-muggen-poster.webp'), uv(U + 'uvnl-grid-crater.jpg', 0, 'image'), uv(U + 'uvnl-insight-college.mp4', U + 'posters/uvnl-insight-college.jpg'), uv(U + 'uvnl-gallery-01.jpg', 0, 'image'), uv(U + 'uvnl-insight-compilatie-2025.mp4', U + 'posters/uvnl-insight-compilatie-2025.jpg')],
-        zin: [zi(Z + '6 maakten - illustraties/01 Balans.webm', Z + '6 maakten - illustraties/01 Balans-poster.webp'), zi(Z + '5 maakten -  huisstijl/1.jpg', 0, 'image'), zi(Z + '6 maakten - illustraties/11 Superblij.webm', Z + '6 maakten - illustraties/11 Superblij-poster.webp'), zi(Z + '6 maakten - illustraties/05 Dagdromen.webm', Z + '6 maakten - illustraties/05 Dagdromen-poster.webp'), zi(Z + '5 maakten -  huisstijl/3.jpg', 0, 'image'), zi(Z + '6 maakten - illustraties/13 Hoopvol.webm', Z + '6 maakten - illustraties/13 Hoopvol-poster.webp')],
-        polarsteps: ['compass', 'spheres', 'smooth', 'rocky', 'scratch-map', 'mercator'].map(n => po(P + n + '.mp4', P + n + '.webp')),
-        afhaal: [...['s02-selfie', 's02-herkenning', 's02-vliegen', 's02-logo', 's01-highlight-02'].map(n => af(F + n + '.mp4', F + n + '-poster.webp')), af(F + 's01-03.webp', 0, 'image')]
-    };
-    const examplesFor = c => examples[c] || data.filter(i => right.some(r => r.client === c && r.item.project === i.project) && !left.some(l => l.item === i));
     const lists = { l: left, r: right, f: [] };
     const lanes = [];
-    const speeds = { l: [0.017, 0.012], r: [0.013, 0.018] };
+    // Alles beweegt rustig dezelfde kant op; de gekoppelde merken staan bovenaan, links en rechts in dezelfde volgorde.
+    const speeds = { l: [0.016, 0.013], r: [0.015, 0.012] };
     root.querySelectorAll('.yh__lanes').forEach(box => {
         const side = box.dataset.side, list = lists[side];
         [0, 1].forEach(n => {
@@ -375,14 +388,14 @@
             lane.className = 'yh__lane';
             lane.innerHTML = [...g, ...g].map(([e, i]) => tileHtml(e, i, side)).join('');
             box.append(lane);
-            lanes.push({ el: lane, side, n, offset: side === 'l' ? (n ? -60 : 0) : n * 90, dir: side === 'l' ? -1 : 1, speed: speeds[side][n], start: side === 'l', px: 0, tiles: [...lane.querySelectorAll('.yh-tile')] });
+            lanes.push({ el: lane, side, n, offset: n ? -70 : 0, speed: speeds[side][n], start: true, px: 0, pull: 0, tiles: [...lane.querySelectorAll('.yh-tile')] });
         });
     });
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const narrow = () => window.innerWidth <= 760;
-    const path = root.querySelector('.yh__link path');
+    const svg = root.querySelector('.yh__link');
     const focus = root.querySelector('.yh__focus');
-    let hovering = null, picked = null, sel = null, last = performance.now(), playing = new Set(), focusTop = null, mx = 0, my = 0;
+    let hovering = null, sel = null, anchor = null, partner = null, panelOwner = null, last = performance.now(), playing = new Set(), mx = 0, my = 0, calm = 0;
     // Grip: scrollen of slepen over de banen duwt ze vooruit of terug, met naloop.
     const vel = { l: 0, r: 0 };
     root.querySelectorAll('.yh__lanes').forEach(box => {
@@ -397,12 +410,12 @@
     let drag = null, dragged = false;
     root.addEventListener('pointerdown', e => {
         const box = e.target.closest('.yh__lanes'); if (!box) return;
-        drag = { side: box.dataset.side, x: e.clientX, y: e.clientY, last: e.clientY, lastX: e.clientX, t: performance.now(), moved: 0 };
+        drag = { side: box.dataset.side, last: e.clientY, lastX: e.clientX, t: performance.now(), moved: 0 };
         dragged = false;
     });
     window.addEventListener('pointermove', e => {
         if (!drag) return;
-        const nar = narrow(), d = nar ? e.clientX - drag.lastX : e.clientY - drag.last;
+        const d = narrow() ? e.clientX - drag.lastX : e.clientY - drag.last;
         drag.moved += Math.abs(d);
         if (drag.moved > 6) {
             dragged = true;
@@ -416,120 +429,167 @@
     window.addEventListener('pointerup', () => { drag = null; });
     root.addEventListener('pointermove', e => { const r = root.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; });
     root.addEventListener('pointerleave', () => { mx = 0; my = 0; hovering = null; });
-    root.addEventListener('pointerover', e => { hovering = e.target.closest('.yh__lanes .yh-tile'); });
+    root.addEventListener('pointerover', e => { hovering = e.target.closest('.yh-tile'); });
     const play = (tile, on) => {
         const v = tile.querySelector('video'); if (!v) return;
         if (on) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(() => {}); }
         else if (!v.paused) v.pause();
     };
-    const drawLink = () => {
-        if (!picked || narrow()) return;
-        const r = root.getBoundingClientRect(), a = picked.getBoundingClientRect(), f = focus.getBoundingClientRect();
-        const x1 = a.right - r.left, y1 = a.top + a.height / 2 - r.top, x2 = f.left - r.left, y2 = f.top + f.height / 2 - r.top, cx = (x1 + x2) / 2;
-        path.setAttribute('d', `M${x1},${y1} C${cx},${y1} ${cx},${y2} ${x2},${y2}`);
+    const laneOf = t => lanes.find(l => l.el === t.parentElement);
+    const center = b => [b.left + b.width / 2, b.top + b.height / 2];
+    // Lijntjes: van merk naar werk, en van werk naar alles wat erbij hoort.
+    const curve = (a, b, r, horiz = true) => {
+        const x1 = (a.left < b.left ? a.right : a.left) - r.left, y1 = a.top + a.height / 2 - r.top;
+        const x2 = (a.left < b.left ? b.left : b.right) - r.left, y2 = b.top + b.height / 2 - r.top, cx = (x1 + x2) / 2;
+        return horiz ? `M${x1},${y1} C${cx},${y1} ${cx},${y2} ${x2},${y2}` : '';
     };
-    const select = tile => {
-        if (sel && sel !== tile) sel.classList.remove('is-sel');
-        sel = tile; if (tile) tile.classList.add('is-sel');
+    const drawLinks = () => {
+        if (!anchor || narrow()) { if (svg.innerHTML) svg.innerHTML = ''; return; }
+        const r = root.getBoundingClientRect(), paths = [];
+        const brand = anchor.dataset.side === 'l' ? anchor : partner, work = anchor.dataset.side === 'r' ? anchor : partner;
+        if (brand && work) paths.push(`<path class="is-main" d="${curve(brand.getBoundingClientRect(), work.getBoundingClientRect(), r)}"/>`);
+        if (panelOwner) {
+            const o = panelOwner.getBoundingClientRect();
+            focus.querySelectorAll('.yh-tile').forEach(t => paths.push(`<path d="${curve(o, t.getBoundingClientRect(), r)}"/>`));
+        }
+        svg.innerHTML = paths.join('');
     };
     const tick = now => {
         const dt = Math.min(64, now - last); last = now;
         const r = root.getBoundingClientRect();
         const visible = r.bottom > 0 && r.top < window.innerHeight;
         const nar = narrow();
+        // Met iets gekozen loopt alles trager door, zodat je kunt kijken.
+        calm += ((sel ? 0.3 : 1) - calm) * Math.min(1, dt / 300);
         ['l', 'r'].forEach(s => { if (!drag || drag.side !== s) vel[s] *= Math.pow(0.93, dt / 16); });
+        // Het gekoppelde werk schuift naar de hoogte van het gekozen merk (of andersom).
+        if (partner && anchor) {
+            const np = nearest(partner.dataset.side, partner.dataset.client, anchor);
+            if (np && np !== partner) { partner.classList.remove('is-partner'); np.classList.add('is-partner'); if (panelOwner === partner) panelOwner = np; partner = np; }
+        }
+        const pl = partner && laneOf(partner);
+        if (pl && anchor) {
+            pl.start = false;
+            const a = anchor.getBoundingClientRect(), b = partner.getBoundingClientRect();
+            const diff = nar ? (a.left - b.left) : (center(a)[1] - center(b)[1]);
+            pl.offset += diff * Math.min(1, dt / 220);
+        }
         const want = new Set();
         lanes.forEach(lane => {
-            if (!reduce && !(drag && dragged && drag.side === lane.side)) lane.offset += lane.dir * dt * lane.speed + vel[lane.side] * dt;
+            if (!reduce && !(drag && dragged && drag.side === lane.side)) lane.offset += -dt * lane.speed * calm + vel[lane.side] * dt;
             const span = (nar ? lane.el.scrollWidth : lane.el.scrollHeight) / 2;
             if (lane.start && lane.offset > 0) lane.offset = 0;
-            const o = lane.start && lane.offset > -span ? lane.offset : ((lane.offset % span) + span) % span - span;
             if (lane.start && lane.offset <= -span) lane.start = false;
-            const depth = lane.n === 0 ? 14 : 7;
+            const o = lane.start ? lane.offset : ((lane.offset % span) + span) % span - span;
+            if (!lane.start) lane.offset = o;
+            const depth = lane.n === 0 ? 12 : 6;
             lane.px += ((nar ? 0 : mx * depth * (lane.side === 'l' ? 1 : -1)) - lane.px) * Math.min(1, dt / 120);
             lane.el.style.transform = nar ? `translateX(${o}px)` : `translate(${lane.px}px, ${o + my * depth}px)`;
             if (!visible) return;
-            // Lens zoals in de speeltuin: hoe dichter bij het midden, hoe groter en scherper.
             const lr = lane.el.getBoundingClientRect();
             const cMid = nar ? r.left + r.width / 2 : r.top + r.height / 2;
-            const R = nar ? r.width * .55 : r.height * .55;
+            const Rr = nar ? r.width * .55 : r.height * .55;
             let best = null, bestD = Infinity;
             lane.tiles.forEach(t => {
                 const c = nar ? lr.left + t.offsetLeft + t.offsetWidth / 2 : lr.top + t.offsetTop + t.offsetHeight / 2;
                 const d = Math.abs(c - cMid);
-                if (d > R * 1.3) { if (t.style.getPropertyValue('--s')) { t.style.removeProperty('--s'); t.style.removeProperty('--o'); t.style.removeProperty('--g'); } return; }
-                const k = Math.max(0, 1 - d / R), e = k * k * (3 - 2 * k);
+                if (d > Rr * 1.3) { if (t.style.getPropertyValue('--s')) { t.style.removeProperty('--s'); t.style.removeProperty('--o'); t.style.removeProperty('--g'); } return; }
+                const k = Math.max(0, 1 - d / Rr), e = k * k * (3 - 2 * k);
                 t.style.setProperty('--s', (0.9 + e * 0.2).toFixed(3));
                 t.style.setProperty('--o', (0.4 + e * 0.6).toFixed(3));
                 t.style.setProperty('--g', (0.7 - e * 0.7).toFixed(3));
                 if (d < bestD) { bestD = d; best = t; }
             });
-            if (best && bestD < R * .5 && !picked) want.add(best);
+            if (best && bestD < Rr * .5 && !sel) want.add(best);
         });
-        if (hovering) want.add(hovering);
-        if (picked) want.add(picked);
-        if (sel) want.add(sel);
+        [hovering, sel, anchor, partner].forEach(t => t && want.add(t));
         focus.querySelectorAll('.yh-tile').forEach(t => want.add(t));
         playing.forEach(t => { if (!want.has(t)) play(t, false); });
         want.forEach(t => { if (!playing.has(t)) play(t, true); });
         playing = want;
-        // Een gekozen werk dat uit beeld schuift laat je los.
-        if (sel && !focus.contains(sel)) {
-            const a = sel.getBoundingClientRect();
-            if (nar ? (a.right < r.left || a.left > r.right) : (a.bottom < r.top || a.top > r.bottom)) { if (sel === picked) clearPick(); else select(null); }
+        if (anchor) {
+            const a = anchor.getBoundingClientRect();
+            if (nar ? (a.right < r.left || a.left > r.right) : (a.bottom < r.top + 10 || a.top > r.bottom - 10)) clear();
         }
-        if (picked && !nar) {
-            const a = picked.getBoundingClientRect();
-            if (a.bottom < r.top + 10 || a.top > r.bottom - 10) clearPick();
-            else {
-                const h = focus.offsetHeight || 280;
-                const target = Math.max(16, Math.min(r.height - h - 16, a.top - r.top + a.height / 2 - h / 2));
-                focusTop = focusTop == null ? target : focusTop + (target - focusTop) * Math.min(1, dt / 160);
-                focus.style.top = `${focusTop}px`;
-            }
-        }
-        drawLink();
+        if (panelOwner && !nar) placePanel(false, dt);
+        drawLinks();
         requestAnimationFrame(tick);
     };
-    function clearPick() {
-        if (picked) {
-            picked.classList.remove('is-picked');
-            focus.classList.remove('is-on');
-            root.classList.remove('is-filtered');
-            path.setAttribute('d', '');
-            picked = null; focusTop = null;
-            setTimeout(() => { if (!picked) focus.innerHTML = ''; }, 350);
-        }
-        select(null);
-    }
-    // Klik op een merk: voorbeelden uit de case vliegen vanuit het grid rechts naar het merk toe.
-    const pickBrand = tile => {
-        clearPick();
-        const c = tile.dataset.client;
-        const items = examplesFor(c).slice(0, 6);
-        lists.f = items.map(item => ({ item, client: c }));
-        const brand = left[Number(tile.dataset.i)].item;
-        focus.innerHTML = `<p class="yh__focus-cap"><b>${esc(brand.project)}</b></p>` + lists.f.map((e, i) => tileHtml(e, i, 'f')).join('');
-        focus.classList.toggle('is-few', items.length <= 2);
-        picked = tile; tile.classList.add('is-picked'); select(tile);
-        root.classList.add('is-filtered');
-        const r = root.getBoundingClientRect(), a = tile.getBoundingClientRect();
-        if (!narrow()) { const h = focus.offsetHeight || 280; focusTop = Math.max(16, Math.min(r.height - h - 16, a.top - r.top + a.height / 2 - h / 2)); focus.style.top = `${focusTop}px`; }
-        const sources = [...root.querySelectorAll('.yh__lanes[data-side="r"] .yh-tile')].map(t => t.getBoundingClientRect()).filter(b => b.bottom > r.top && b.top < r.bottom && b.right > r.left && b.left < r.right);
-        focus.querySelectorAll('.yh-tile').forEach((t, i) => {
+    // Het werk van een project waaiert uit naast de gekozen tegel, rechts.
+    let panelPos = null;
+    const placePanel = (snap, dt = 16) => {
+        const r = root.getBoundingClientRect(), half = root.querySelector('.yh__half--r').getBoundingClientRect(), o = panelOwner.getBoundingClientRect();
+        const x0 = Math.max(o.right + 28, half.left + 24) - half.left, x1 = half.width - 24;
+        const n = focus.querySelectorAll('.yh-tile').length, w = x1 - x0;
+        const cols = n <= 2 ? n : (w > 420 ? 3 : 2);
+        focus.style.left = `${x0}px`; focus.style.width = `${Math.min(w, cols * 170 + (cols - 1) * 10)}px`;
+        focus.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+        const h = focus.offsetHeight;
+        const target = Math.max(14, Math.min(r.height - h - 14, o.top - r.top + o.height / 2 - h / 2));
+        panelPos = snap || panelPos == null ? target : panelPos + (target - panelPos) * Math.min(1, dt / 160);
+        focus.style.top = `${panelPos}px`;
+    };
+    const openPanel = (owner, entry) => {
+        const items = entry.all.filter(i => i.src !== entry.item.src).slice(0, 6);
+        if (!items.length) return;
+        lists.f = items.map(item => ({ item, client: entry.client }));
+        focus.innerHTML = lists.f.map((e, i) => tileHtml(e, i, 'f')).join('');
+        panelOwner = owner; panelPos = null;
+        if (!narrow()) placePanel(true);
+        const from = owner.getBoundingClientRect();
+        focus.querySelectorAll('.yh-tile').forEach(t => {
             const end = t.getBoundingClientRect();
-            const src = sources.length ? sources[(i * 3 + 1) % sources.length] : end;
             t.style.transition = 'none';
-            t.style.transform = `translate(${src.left - end.left}px, ${src.top - end.top}px) scale(${src.width / end.width})`;
-            t.style.opacity = '.3';
+            t.style.transform = `translate(${from.left - end.left}px, ${from.top - end.top}px) scale(${from.width / end.width})`;
+            t.style.opacity = '0';
         });
         focus.classList.add('is-on');
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-            focus.querySelectorAll('.yh-tile').forEach((t, i) => {
-                t.style.transition = `transform .7s cubic-bezier(.2,.8,.2,1) ${i * 0.05}s, opacity .4s ease ${i * 0.05}s`;
-                t.style.transform = ''; t.style.opacity = '';
-            });
-        }));
+        requestAnimationFrame(() => requestAnimationFrame(() => focus.querySelectorAll('.yh-tile').forEach((t, i) => {
+            t.style.transition = `transform .6s cubic-bezier(.2,.8,.2,1) ${i * 0.05}s, opacity .3s ease ${i * 0.05}s`;
+            t.style.transform = ''; t.style.opacity = '';
+        })));
+    };
+    const closePanel = () => {
+        if (!panelOwner) return;
+        panelOwner = null; focus.classList.remove('is-on');
+        const old = focus.innerHTML;
+        setTimeout(() => { if (!panelOwner && focus.innerHTML === old) focus.innerHTML = ''; }, 300);
+    };
+    function clear() {
+        [sel, anchor, partner].forEach(t => t && t.classList.remove('is-sel', 'is-partner', 'is-anchor'));
+        sel = null; anchor = null; partner = null;
+        closePanel();
+        root.classList.remove('is-filtered');
+        root.querySelectorAll('.is-rel').forEach(t => t.classList.remove('is-rel'));
+        svg.innerHTML = '';
+    }
+    // Zoek de kopie van het gekoppelde werk die het dichtst bij staat.
+    const nearest = (side, client, ref) => {
+        const c = center(ref.getBoundingClientRect());
+        let best = null, bd = Infinity;
+        root.querySelectorAll(`.yh__lanes[data-side="${side}"] .yh-tile[data-client="${client}"]`).forEach(t => {
+            const d = Math.abs(center(t.getBoundingClientRect())[narrow() ? 0 : 1] - c[narrow() ? 0 : 1]);
+            if (d < bd) { bd = d; best = t; }
+        });
+        return best;
+    };
+    const select = tile => {
+        if (focus.contains(tile)) {
+            if (sel) sel.classList.remove('is-sel');
+            if (anchor) anchor.classList.add('is-anchor');
+            sel = tile; tile.classList.add('is-sel');
+            return;
+        }
+        clear();
+        sel = anchor = tile; tile.classList.add('is-sel');
+        root.classList.add('is-filtered');
+        const side = tile.dataset.side, client = tile.dataset.client;
+        if (client && linked.has(client)) {
+            partner = nearest(side === 'l' ? 'r' : 'l', client, tile);
+            if (partner) partner.classList.add('is-partner');
+        }
+        // Werk rechts gekozen: al het andere werk van dat project waaiert ernaast uit.
+        if (side === 'r') openPanel(tile, right[Number(tile.dataset.i)]);
     };
     // Klikken op werk speelt het groot af.
     const player = document.getElementById('yhPlayer'), pv = player.querySelector('video'), pi = player.querySelector('img'), cap = player.querySelector('.yh-player__cap');
@@ -538,21 +598,23 @@
         const img = item.type === 'image';
         pv.hidden = img; pi.hidden = !img;
         if (img) pi.src = enc(item.src); else { pv.poster = enc(item.poster || ''); pv.src = enc(item.full || (item.slides && item.slides[0] && item.slides[0].src) || item.src); pv.play().catch(() => {}); }
-        cap.innerHTML = `<strong>${esc(item.project)}</strong><span>${esc(item.text)}</span>` + (item.href ? ` <a href="${esc(item.href)}">Bekijk case →</a>` : '');
+        cap.innerHTML = `<strong>${esc(item.project)}</strong><span>${esc(item.text)}</span>`;
         player.hidden = false;
     };
-    // Eerste klik: het werk wordt groter en speelt. Tweede klik op hetzelfde werk: groot afspelen.
-    root.addEventListener('click', e => {
+    // Eerste klik: groter, met de naam eronder. Tweede klik: groot afspelen. Ergens anders klikken: los.
+    document.addEventListener('click', e => {
+        if (!player.hidden) return;
         if (dragged) { dragged = false; return; }
-        const t = e.target.closest('.yh-tile');
-        if (!t) { clearPick(); return; }
-        if (t === sel) { open(lists[t.dataset.side][Number(t.dataset.i)].item); return; }
-        if (t.dataset.side === 'l' && t.classList.contains('has-work')) { pickBrand(t); return; }
+        const t = e.target.closest('#yh .yh-tile');
+        if (!t) { clear(); return; }
+        const list = lists[t.dataset.side], entry = list[Number(t.dataset.i)];
+        if (t === sel) { open(entry.item); return; }
+        if (t === anchor) { sel.classList.remove('is-sel'); anchor.classList.remove('is-anchor'); sel = anchor; anchor.classList.add('is-sel'); return; }
         select(t);
     });
-    player.querySelector('.yh-player__close').addEventListener('click', close);
-    player.addEventListener('click', e => { if (e.target === player) close(); });
-    window.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!player.hidden) close(); else clearPick(); });
+    player.querySelector('.yh-player__close').addEventListener('click', e => { e.stopPropagation(); close(); });
+    player.addEventListener('click', e => { if (e.target === player) { e.stopPropagation(); close(); } });
+    window.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!player.hidden) close(); else clear(); });
     requestAnimationFrame(tick);
 })();
     </script>

@@ -171,10 +171,16 @@
 .yh-intro__title .w > span { display: inline-block; translate: 0 110%; transition: translate 1.1s cubic-bezier(.2,.8,.2,1) var(--d); }
 .yh-intro.is-on .w > span { translate: 0 0; }
 .yh .yh__copy { transition: opacity .6s ease, translate .6s cubic-bezier(.2,.8,.2,1); }
-.yh.is-intro:not(.show-l) .yh__half--l .yh__copy, .yh.is-intro:not(.show-r) .yh__half--r .yh__copy { opacity: 0; translate: 0 14px; }
+.yh.is-intro:not(.show-l):not(.show-say) .yh__half--l .yh__copy, .yh.is-intro:not(.show-r) .yh__half--r .yh__copy { opacity: 0; translate: 0 14px; }
 .yh.is-intro:not(.show-l) .yh__half--l .yh__lanes .yh-tile, .yh.is-intro:not(.show-r) .yh__half--r .yh__lanes .yh-tile { visibility: hidden; }
 .yh.show-l .yh__half--l .yh__lanes .yh-tile, .yh.show-r .yh__half--r .yh__lanes .yh-tile { animation: yhIn 1.1s cubic-bezier(.2,.8,.2,1) var(--d, 0s) backwards; }
 .yh.is-intro .yh__lanes .yh-tile { --o: 1 !important; --g: 0 !important; }
+/* Het begin: drie grote identiteiten naast elkaar, die daarna naar hun plek in de banen vliegen */
+.yh.no-in-l .yh__half--l .yh__lanes .yh-tile { animation: none; }
+.yh__stage { position: absolute; left: var(--pad-x); right: var(--pad-x); top: clamp(130px, 11vw, 160px); z-index: 8; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.6vw, 24px); pointer-events: none; }
+.yh__stage-tile { position: relative; aspect-ratio: 16 / 10; background: #8a8780 center / cover no-repeat; transform-origin: 0 0; animation: yhStage 1.1s cubic-bezier(.2,.8,.2,1) var(--d) backwards; box-shadow: 0 24px 60px rgba(0,0,0,.18); }
+.yh__stage-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@keyframes yhStage { from { opacity: 0; translate: 0 90px; scale: .85; } }
 @keyframes yhIn { from { opacity: 0; translate: 0 48px; scale: .8; } }
 .yh { transition: grid-template-columns 1.5s cubic-bezier(.65,0,.25,1); }
 .yh.is-intro:not(.show-small) { grid-template-columns: 1fr 0fr; }
@@ -764,7 +770,8 @@
         steps.forEach(clearTimeout);
         intro.classList.add('is-on');
         title.style.transition = 'none'; title.style.transform = '';
-        root.classList.add('show-l', 'show-small', 'show-arrow', 'show-r', 'show-heads');
+        root.querySelector('.yh__stage')?.remove();
+        root.classList.add('show-say', 'show-l', 'show-small', 'show-arrow', 'show-r', 'show-heads');
         live.l = live.r = true;
         root.classList.remove('is-intro');
     };
@@ -780,10 +787,52 @@
         // 2. Dan schuift hij rustig naar zijn plek.
         at(2000, () => { title.style.transition = `transform 1.4s ${ease}`; title.style.transform = ''; });
         // 3. Identiteiten, groot, met grote tegels.
-        at(2900, () => root.classList.add('show-l'));
-        at(4000, () => { live.l = true; });
-        // 4. Alles schuift op zijn plek; de pijl en de productie komen erbij.
-        at(5600, () => root.classList.add('show-small'));
+        if (narrow()) {
+            at(2900, () => root.classList.add('show-say', 'show-l'));
+            at(4000, () => { live.l = true; });
+            at(5600, () => root.classList.add('show-small'));
+        } else {
+            // Drie grote identiteiten naast elkaar, in kleur en spelend.
+            const stage = document.createElement('div');
+            stage.className = 'yh__stage';
+            const leftBox = root.querySelector('.yh__lanes[data-side="l"]');
+            // Meet waar de tegels straks staan, en kies de zes die dan helemaal in beeld zijn.
+            const finalRects = tiles => {
+                root.style.transition = 'none'; leftBox.style.transition = 'none';
+                const had = root.classList.contains('show-small');
+                root.classList.add('show-small');
+                const out = tiles.map(t => t.getBoundingClientRect());
+                if (!had) root.classList.remove('show-small');
+                void root.offsetWidth; root.style.transition = ''; leftBox.style.transition = '';
+                return out;
+            };
+            let chosen = [];
+            at(2900, () => {
+                const cand = lanes.filter(l => l.side === 'l').flatMap(l => l.tiles.slice(0, l.tiles.length / 2));
+                const rr = root.getBoundingClientRect(), T = parseFloat(getComputedStyle(root).getPropertyValue('--top')) || 0;
+                const cr = finalRects(cand);
+                chosen = cand.map((t, k) => ({ t, r: cr[k] })).filter(o => o.r.top >= rr.top + T - 4 && o.r.top < rr.bottom - 60)
+                    .sort((a, b) => (a.r.top - b.r.top) || (a.r.left - b.r.left)).slice(0, 6).map(o => o.t);
+                const picks = chosen.map(t => lists.l[Number(t.dataset.i)]);
+                stage.innerHTML = picks.map(({ item }, i) => `<div class="yh__stage-tile" style="--d:${0.35 + i * 0.12}s;background-image:url('${esc(enc(item.lqip || item.poster))}')"><video muted loop playsinline poster="${esc(enc(item.poster))}" src="${esc(enc(item.src))}"></video></div>`).join('');
+                root.append(stage); root.classList.add('show-say');
+                stage.querySelectorAll('video').forEach(v => v.play().catch(() => {}));
+            });
+            // 4. Ze vliegen naar hun plek in de banen; alles schuift op zijn plek.
+            at(5600, () => {
+                const to = finalRects(chosen);
+                [...stage.children].forEach((t, i) => {
+                    const a = t.getBoundingClientRect(), b = to[i];
+                    t.style.animation = 'none';
+                    t.style.transition = `transform 1.5s ${ease} ${i * 0.04}s, box-shadow 1.5s ease`;
+                    t.style.transform = `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${b.width / a.width})`;
+                    t.style.boxShadow = 'none';
+                });
+                root.classList.add('show-small');
+            });
+            at(7300, () => { root.classList.add('no-in-l', 'show-l'); stage.remove(); live.l = true; });
+        }
+        // 5. De pijl en de productie komen erbij.
         at(6700, () => root.classList.add('show-arrow'));
         at(7100, () => root.classList.add('show-r'));
         at(9300, () => root.classList.add('show-heads'));

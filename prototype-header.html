@@ -86,42 +86,39 @@
     <link rel="stylesheet" href="css/night.css?v=13">
 
 <style>
-/* Prototype: links een tijdlijn met merken, rechts het werk. Klik op een merk en het werk ervan komt bij elkaar. */
-.yh { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: clamp(420px, 48vw, 480px); margin-top: clamp(84px, 7vw, 104px); overflow: hidden; }
+/* Prototype: links de merken, rechts het werk. Alles blijft bewegen; klik op een merk en zijn werk komt bij elkaar. */
+.yh { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: clamp(440px, 50vw, 520px); margin-top: clamp(84px, 7vw, 104px); overflow: hidden; }
 .yh__half { position: relative; overflow: hidden; }
 .yh__half--l { background: var(--cream); color: var(--dark); }
 .yh__half--r { background: #202020; color: #edeae4; }
-.yh__copy { position: absolute; top: 50%; translate: 0 -50%; width: min(250px, 32%); z-index: 6; transition: opacity .3s ease; }
+.yh__copy { position: absolute; top: 50%; translate: 0 -50%; width: min(210px, 27%); z-index: 6; transition: opacity .3s ease; }
 .yh__half--l .yh__copy { left: var(--pad-x); }
 .yh__half--r .yh__copy { right: var(--pad-x); text-align: right; }
 .yh__title { margin: 0; font-size: clamp(28px, 2.6vw, 40px); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
 .yh__text { margin: 16px 0 0; font-size: 15px; line-height: 1.45; opacity: .72; }
-.yh__lanes { position: absolute; top: 0; bottom: 0; display: flex; gap: 10px; z-index: 3; }
-.yh__half--l .yh__lanes { right: 48px; }
-.yh__half--r .yh__lanes { left: 48px; }
+.yh__lanes { position: absolute; top: 0; bottom: 0; display: flex; gap: 12px; z-index: 3; }
+.yh__half--l .yh__lanes { right: 30px; }
+.yh__half--r .yh__lanes { left: 30px; }
 .yh__half::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; }
-.yh__half--l::after { background: linear-gradient(90deg, var(--cream) 0 36%, rgba(237,234,228,0) 50%), linear-gradient(var(--cream), rgba(237,234,228,0) 13%, rgba(237,234,228,0) 87%, var(--cream)); }
-.yh__half--r::after { background: linear-gradient(270deg, #202020 0 36%, rgba(32,32,32,0) 50%), linear-gradient(#202020, rgba(32,32,32,0) 13%, rgba(32,32,32,0) 87%, #202020); }
-.yh__lane { position: relative; display: flex; flex-direction: column; gap: 12px; width: clamp(110px, 10.5vw, 150px); will-change: transform; }
-.yh__lane--time { width: clamp(150px, 14vw, 200px); padding-left: 22px; }
-.yh__lane--time::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 1.5px; background: #cfcac0; }
-.yh-tile { position: relative; display: block; flex: none; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 0; background: #8a8780 center / cover no-repeat; cursor: pointer; filter: grayscale(.5); opacity: .62; transition: filter .35s ease, opacity .35s ease, scale .35s ease, outline-color .25s ease; outline: 3px solid transparent; outline-offset: 3px; }
+.yh__half--l::after { background: linear-gradient(90deg, var(--cream) 0 40%, rgba(237,234,228,0) 50%), linear-gradient(var(--cream), rgba(237,234,228,0) 11%, rgba(237,234,228,0) 89%, var(--cream)); }
+.yh__half--r::after { background: linear-gradient(270deg, #202020 0 40%, rgba(32,32,32,0) 50%), linear-gradient(#202020, rgba(32,32,32,0) 11%, rgba(32,32,32,0) 89%, #202020); }
+.yh__lane { position: relative; display: flex; flex-direction: column; gap: 16px; width: clamp(140px, 12.6vw, 200px); will-change: transform; }
+.yh-tile { --s: 1; --o: .6; --g: .5; position: relative; display: block; flex: none; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 0; background: #8a8780 center / cover no-repeat; cursor: pointer; scale: var(--s); opacity: var(--o); filter: grayscale(var(--g)); transition: opacity .3s ease, filter .3s ease, outline-color .25s ease, box-shadow .3s ease; outline: 3px solid transparent; outline-offset: 3px; }
 .yh-tile video, .yh-tile img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.yh__lane--time .yh-tile::before { content: ""; position: absolute; left: -21px; top: 50%; width: 11px; height: 11px; translate: 0 -50%; border-radius: 50%; background: #cfcac0; border: 2px solid var(--cream); }
-.yh__lane--time .yh-tile.has-work::before { background: #dcb83e; }
+.yh-tile:hover { --o: 1 !important; --g: 0 !important; scale: calc(var(--s) * 1.06); z-index: 2; box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+.yh-tile.has-work::before { content: ""; position: absolute; z-index: 1; left: 8px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: #dcb83e; box-shadow: 0 0 0 2px rgba(32,32,32,.25); }
 .yh-tile.has-work::after { content: "Bekijk werk"; position: absolute; left: 6px; bottom: 6px; padding: 3px 7px; background: #dcb83e; color: #202020; font-size: 11px; line-height: 1.2; opacity: 0; translate: 0 4px; transition: opacity .2s ease, translate .2s ease; }
 .yh-tile.has-work:hover::after { opacity: 1; translate: 0 0; }
-.yh-tile.is-lens, .yh-tile:hover { filter: none; opacity: 1; scale: 1.05; }
-/* Filter: het gekozen merk links en zijn werk rechts lichten op, de rest wijkt */
-.yh.is-filtered .yh-tile { opacity: .22; filter: grayscale(.8); scale: 1; }
-.yh.is-filtered .yh-tile.is-picked { opacity: 1; filter: none; outline-color: #dcb83e; scale: 1.05; }
-.yh.is-filtered .yh-tile.is-picked::after { content: "Sluiten ×"; opacity: 1; translate: 0 0; }
+/* Filter: het gekozen merk en zijn werk lichten op, de rest wijkt maar blijft bewegen */
+.yh.is-filtered .yh__lanes .yh-tile { --o: .2 !important; --g: .85 !important; }
+.yh.is-filtered .yh__lanes .yh-tile.is-picked { --o: 1 !important; --g: 0 !important; outline-color: #dcb83e; z-index: 2; }
+.yh.is-filtered .yh-tile.is-picked::after { opacity: 0 !important; }
 .yh.is-filtered .yh__half--r .yh__copy { opacity: .25; }
-.yh__focus { position: absolute; left: 34px; width: min(330px, 54%); z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; pointer-events: none; }
-.yh__focus .yh-tile { opacity: 0; filter: none; scale: .85; pointer-events: auto; box-shadow: 0 16px 40px rgba(0,0,0,.45); outline-color: #dcb83e; }
-.yh__focus.is-on .yh-tile { opacity: 1; scale: 1; }
-.yh__focus .yh-tile:nth-child(1) { transition-delay: 0s; } .yh__focus .yh-tile:nth-child(2) { transition-delay: .06s; } .yh__focus .yh-tile:nth-child(3) { transition-delay: .12s; } .yh__focus .yh-tile:nth-child(4) { transition-delay: .18s; }
-.yh__focus .yh-tile:only-child { grid-column: 1 / -1; }
+.yh__focus { position: absolute; left: 30px; width: min(470px, 64%); z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; pointer-events: none; }
+.yh__focus .yh-tile { --o: 0; --g: 0; --s: .85; pointer-events: auto; box-shadow: 0 16px 40px rgba(0,0,0,.45); transition: opacity .35s ease, scale .45s cubic-bezier(.2,.8,.2,1); }
+.yh__focus.is-on .yh-tile { --o: 1; --s: 1; }
+.yh__focus .yh-tile:nth-of-type(2) { transition-delay: .06s; } .yh__focus .yh-tile:nth-of-type(3) { transition-delay: .12s; } .yh__focus .yh-tile:nth-of-type(4) { transition-delay: .18s; }
+.yh__focus .yh-tile:only-of-type { grid-column: 1 / -1; }
 .yh__focus-cap { grid-column: 1 / -1; margin: 0 0 2px; font-size: 14px; color: #edeae4; opacity: 0; transition: opacity .3s ease .1s; }
 .yh__focus.is-on .yh__focus-cap { opacity: 1; }
 .yh__focus-cap b { color: #dcb83e; }
@@ -140,16 +137,14 @@
 .yh-player__close { position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #edeae4; color: #202020; font-size: 30px; line-height: 1; cursor: pointer; }
 .yh-player__close:hover { background: #dcb83e; }
 @media (max-width: 760px) {
-    .yh { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: 580px; }
+    .yh { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: 660px; }
     .yh__copy { top: 20px; translate: none; width: auto; left: var(--pad-x) !important; right: var(--pad-x) !important; text-align: left !important; }
-    .yh__lanes { top: auto !important; bottom: 16px; left: 0 !important; right: 0 !important; flex-direction: column; gap: 8px; }
-    .yh__lane, .yh__lane--time { flex-direction: row; width: auto; height: 76px; padding-left: 0; }
-    .yh__lane--time { height: 92px; }
-    .yh__lane--time::before, .yh__lane--time .yh-tile::before { display: none; }
+    .yh__lanes { top: auto !important; bottom: 14px; left: 0 !important; right: 0 !important; flex-direction: column; gap: 10px; }
+    .yh__lane { flex-direction: row; width: auto; height: 86px; gap: 10px; }
     .yh-tile { width: auto; height: 100%; }
     .yh__half::after { background: linear-gradient(90deg, var(--yhbg) 0, transparent 10%, transparent 90%, var(--yhbg)) !important; }
     .yh__half--l { --yhbg: var(--cream); } .yh__half--r { --yhbg: #202020; }
-    .yh__focus { left: var(--pad-x); right: var(--pad-x); width: auto; top: 110px !important; }
+    .yh__focus { left: var(--pad-x); right: var(--pad-x); width: auto; top: 118px !important; }
     .yh__focus .yh-tile:nth-of-type(n+3) { display: none; }
     .yh__knob { width: 46px; height: 46px; rotate: 90deg; }
     .yh__link { display: none; }
@@ -357,22 +352,29 @@
     };
     const lists = { l: left, r: right };
     const lanes = [];
+    // Beide kanten twee banen; elke baan een eigen tempo, net als de speeltuin.
+    const speeds = { l: [0.017, 0.012], r: [0.013, 0.018] };
     root.querySelectorAll('.yh__lanes').forEach(box => {
         const side = box.dataset.side, list = lists[side];
-        const groups = side === 'l' ? [list.map((e, i) => [e, i])] : [0, 1].map(n => list.map((e, i) => [e, i]).filter((_, k) => k % 2 === n));
-        groups.forEach((g, n) => {
+        [0, 1].forEach(n => {
+            const g = list.map((e, i) => [e, i]).filter((_, k) => k % 2 === n);
             const lane = document.createElement('div');
-            lane.className = 'yh__lane' + (side === 'l' ? ' yh__lane--time' : '');
+            lane.className = 'yh__lane';
             lane.innerHTML = [...g, ...g].map(([e, i]) => tileHtml(e, i, side)).join('');
             box.append(lane);
-            lanes.push({ el: lane, side, inner: side === 'l' || n === 0, offset: side === 'l' ? -40 : n * 70, dir: side === 'l' ? -1 : 1, start: side === 'l' });
+            lanes.push({ el: lane, side, n, offset: side === 'l' ? (n ? -60 : 0) : n * 90, dir: side === 'l' ? -1 : 1, speed: speeds[side][n], start: side === 'l', px: 0, tiles: [...lane.querySelectorAll('.yh-tile')] });
         });
     });
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const narrow = () => window.innerWidth <= 760;
     const path = root.querySelector('.yh__link path');
     const focus = root.querySelector('.yh__focus');
-    let hovering = null, picked = null, last = performance.now(), lensTiles = [];
+    let hovering = null, picked = null, last = performance.now(), playing = new Set(), focusTop = null;
+    let boost = 0, lastScroll = window.scrollY, mx = 0, my = 0;
+    // Scrollen door de pagina geeft de banen een duw; de muis geeft een beetje diepte.
+    window.addEventListener('scroll', () => { const d = window.scrollY - lastScroll; lastScroll = window.scrollY; boost = Math.max(-4, Math.min(4, boost + d * 0.02)); }, { passive: true });
+    root.addEventListener('pointermove', e => { const r = root.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; });
+    root.addEventListener('pointerleave', () => { mx = 0; my = 0; });
     const play = (tile, on) => {
         const v = tile.querySelector('video'); if (!v) return;
         if (on) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(() => {}); }
@@ -381,51 +383,72 @@
     const drawLink = () => {
         if (!picked || narrow()) return;
         const r = root.getBoundingClientRect(), a = picked.getBoundingClientRect(), f = focus.getBoundingClientRect();
-        const x1 = a.right - r.left, y1 = a.top + a.height / 2 - r.top, x2 = f.left - r.left, y2 = f.top + f.height / 2 - r.top, mx = (x1 + x2) / 2;
-        path.setAttribute('d', `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+        const x1 = a.right - r.left, y1 = a.top + a.height / 2 - r.top, x2 = f.left - r.left, y2 = f.top + f.height / 2 - r.top, cx = (x1 + x2) / 2;
+        path.setAttribute('d', `M${x1},${y1} C${cx},${y1} ${cx},${y2} ${x2},${y2}`);
     };
     const tick = now => {
         const dt = Math.min(64, now - last); last = now;
         const r = root.getBoundingClientRect();
+        const visible = r.bottom > 0 && r.top < window.innerHeight;
+        boost *= Math.pow(0.94, dt / 16);
+        const nar = narrow();
+        const want = new Set();
         lanes.forEach(lane => {
-            if (!reduce && !hovering && !picked) lane.offset += lane.dir * dt * 0.014;
-            const span = (narrow() ? lane.el.scrollWidth : lane.el.scrollHeight) / 2;
+            if (!reduce) lane.offset += lane.dir * dt * lane.speed * (1 + Math.abs(boost)) ;
+            const span = (nar ? lane.el.scrollWidth : lane.el.scrollHeight) / 2;
             const o = lane.start && lane.offset > -span ? Math.min(0, lane.offset) : ((lane.offset % span) + span) % span - span;
             if (lane.start && lane.offset <= -span) lane.start = false;
-            lane.el.style.transform = narrow() ? `translateX(${o}px)` : `translateY(${o + (lane.side === 'l' && !narrow() ? 24 : 0)}px)`;
-        });
-        // De tegels op de hoogte van de pijl spelen af.
-        if (!picked) {
-            const next = [];
-            lanes.filter(l => l.inner).forEach(lane => {
-                let best = null, bestD = Infinity;
-                lane.el.querySelectorAll('.yh-tile').forEach(t => {
-                    const b = t.getBoundingClientRect();
-                    const d = narrow() ? Math.abs(b.left + b.width / 2 - (r.left + r.width / 2)) : Math.abs(b.top + b.height / 2 - (r.top + r.height / 2));
-                    if (d < bestD) { bestD = d; best = t; }
-                });
-                if (best) next.push(best);
+            // Diepte: banen schuiven licht mee met de muis, de buitenste het minst.
+            const depth = lane.n === 0 ? 14 : 7;
+            lane.px += ((nar ? 0 : mx * depth * (lane.side === 'l' ? 1 : -1)) - lane.px) * Math.min(1, dt / 120);
+            lane.el.style.transform = nar ? `translateX(${o}px)` : `translate(${lane.px}px, ${o + my * depth}px)`;
+            if (!visible) return;
+            // Lens zoals in de speeltuin: hoe dichter bij het midden, hoe groter en scherper.
+            const lr = lane.el.getBoundingClientRect();
+            const cMid = nar ? r.left + r.width / 2 : r.top + r.height / 2;
+            const R = nar ? r.width * .55 : r.height * .55;
+            let best = null, bestD = Infinity;
+            lane.tiles.forEach(t => {
+                const c = nar ? lr.left + t.offsetLeft + t.offsetWidth / 2 : lr.top + t.offsetTop + t.offsetHeight / 2;
+                const d = Math.abs(c - cMid);
+                if (d > R * 1.3) { if (t.style.getPropertyValue('--s')) { t.style.removeProperty('--s'); t.style.removeProperty('--o'); t.style.removeProperty('--g'); } return; }
+                const k = Math.max(0, 1 - d / R), e = k * k * (3 - 2 * k);
+                t.style.setProperty('--s', (0.9 + e * 0.2).toFixed(3));
+                t.style.setProperty('--o', (0.4 + e * 0.6).toFixed(3));
+                t.style.setProperty('--g', (0.7 - e * 0.7).toFixed(3));
+                if (d < bestD) { bestD = d; best = t; }
             });
-            if (next.length !== lensTiles.length || next.some((t, k) => t !== lensTiles[k])) {
-                lensTiles.forEach(t => { if (!next.includes(t)) { t.classList.remove('is-lens'); if (t !== hovering) play(t, false); } });
-                next.forEach(t => { t.classList.add('is-lens'); play(t, true); });
-                lensTiles = next;
+            if (best && bestD < R * .5) want.add(best);
+        });
+        if (hovering) want.add(hovering);
+        if (picked) want.add(picked);
+        playing.forEach(t => { if (!want.has(t)) play(t, false); });
+        want.forEach(t => { if (!playing.has(t)) play(t, true); });
+        playing = want;
+        if (picked) {
+            const a = picked.getBoundingClientRect();
+            // Het merk blijft doorschuiven; zijn werk loopt mee. Verlaat het merk de header, dan vervalt het filter.
+            if (!nar && (a.bottom < r.top + 10 || a.top > r.bottom - 10)) clearPick();
+            else if (!nar) {
+                const h = focus.offsetHeight || 260;
+                const target = Math.max(16, Math.min(r.height - h - 16, a.top - r.top + a.height / 2 - h / 2));
+                focusTop = focusTop == null ? target : focusTop + (target - focusTop) * Math.min(1, dt / 160);
+                focus.style.top = `${focusTop}px`;
             }
         }
         drawLink();
         requestAnimationFrame(tick);
     };
     // Filter: klik op een merk links en zijn werk komt rechts bij elkaar, naast het merk.
-    const clearPick = () => {
+    function clearPick() {
         if (!picked) return;
         picked.classList.remove('is-picked');
         focus.classList.remove('is-on');
         root.classList.remove('is-filtered');
         path.setAttribute('d', '');
-        const old = picked; picked = null;
+        picked = null; focusTop = null;
         setTimeout(() => { if (!picked) focus.innerHTML = ''; }, 300);
-        play(old, false);
-    };
+    }
     const pickBrand = tile => {
         if (picked === tile) { clearPick(); return; }
         clearPick();
@@ -433,13 +456,8 @@
         const items = right.map((e, i) => [e, i]).filter(([e]) => e.client === c).slice(0, 4);
         const brand = left[Number(tile.dataset.i)].item;
         focus.innerHTML = `<p class="yh__focus-cap"><b>${esc(brand.project)}</b> · ${items.length === 1 ? 'productiewerk' : items.length + ' producties'}</p>` + items.map(([e, i]) => tileHtml(e, i, 'r')).join('');
-        const r = root.getBoundingClientRect(), a = tile.getBoundingClientRect();
-        const h = focus.offsetHeight || 220;
-        const top = Math.max(18, Math.min(r.height - h - 18, a.top - r.top + a.height / 2 - h / 2));
-        if (!narrow()) focus.style.top = `${top}px`;
-        picked = tile; tile.classList.add('is-picked'); play(tile, true);
+        picked = tile; tile.classList.add('is-picked');
         root.classList.add('is-filtered');
-        lensTiles.forEach(t => { t.classList.remove('is-lens'); if (t !== tile) play(t, false); }); lensTiles = [];
         requestAnimationFrame(() => { focus.classList.add('is-on'); focus.querySelectorAll('.yh-tile').forEach(t => play(t, true)); });
     };
     // Klikken op werk speelt het groot af.
@@ -458,8 +476,8 @@
         if (t.dataset.side === 'l' && t.classList.contains('has-work')) { pickBrand(t); return; }
         open(lists[t.dataset.side][Number(t.dataset.i)].item);
     });
-    root.addEventListener('pointerover', e => { const t = e.target.closest('.yh-tile'); if (!t || t === hovering) return; if (hovering && !hovering.classList.contains('is-lens') && hovering !== picked && !focus.contains(hovering)) play(hovering, false); hovering = t; play(t, true); });
-    root.addEventListener('pointerleave', () => { if (hovering && !hovering.classList.contains('is-lens') && hovering !== picked && !focus.contains(hovering)) play(hovering, false); hovering = null; });
+    root.addEventListener('pointerover', e => { hovering = e.target.closest('.yh__lanes .yh-tile'); });
+    root.addEventListener('pointerleave', () => { hovering = null; });
     player.querySelector('.yh-player__close').addEventListener('click', close);
     player.addEventListener('click', e => { if (e.target === player) close(); });
     window.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!player.hidden) close(); else clearPick(); });

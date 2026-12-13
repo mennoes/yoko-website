@@ -22,9 +22,9 @@
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="preload" href="assets/fonts/Aeonik-Regular.otf" as="font" type="font/otf" crossorigin>
     <link rel="preload" href="assets/fonts/Aeonik-Bold.otf" as="font" type="font/otf" crossorigin>
-    <link rel="stylesheet" href="css/style.css?v=201">
-    <link rel="stylesheet" href="css/nav-desktop.css?v=8">
-    <link rel="stylesheet" href="css/home.css?v=60">
+    <link rel="stylesheet" href="css/style.css?v=204">
+    <link rel="stylesheet" href="css/nav-desktop.css?v=11">
+    <link rel="stylesheet" href="css/home.css?v=64">
     <link rel="stylesheet" href="css/team.css?v=7">
     <style>
         .home-work-intro__body--continuous { max-width: none; }
@@ -83,54 +83,76 @@
         }
     </style>
     <link rel="stylesheet" href="css/rhythm.css?v=3">
-    <link rel="stylesheet" href="css/night.css?v=12">
+    <link rel="stylesheet" href="css/night.css?v=13">
 
 <style>
-/* Prototype: header met basis links en werk rechts. De gele knop is een lens, hover laat de samenhang zien, klik speelt af. */
-.yh { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: clamp(400px, 48vw, 470px); margin-top: clamp(84px, 7vw, 104px); overflow: hidden; }
+/* Prototype: links een tijdlijn met merken, rechts het werk. Klik op een merk en het werk ervan komt bij elkaar. */
+.yh { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: clamp(420px, 48vw, 480px); margin-top: clamp(84px, 7vw, 104px); overflow: hidden; }
 .yh__half { position: relative; overflow: hidden; }
 .yh__half--l { background: var(--cream); color: var(--dark); }
 .yh__half--r { background: #202020; color: #edeae4; }
-.yh__copy { position: absolute; top: 50%; translate: 0 -50%; width: min(260px, 34%); z-index: 4; }
+.yh__copy { position: absolute; top: 50%; translate: 0 -50%; width: min(250px, 32%); z-index: 6; transition: opacity .3s ease; }
 .yh__half--l .yh__copy { left: var(--pad-x); }
 .yh__half--r .yh__copy { right: var(--pad-x); text-align: right; }
 .yh__title { margin: 0; font-size: clamp(28px, 2.6vw, 40px); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
 .yh__text { margin: 16px 0 0; font-size: 15px; line-height: 1.45; opacity: .72; }
-.yh__lanes { position: absolute; top: 0; bottom: 0; display: flex; gap: 10px; z-index: 1; }
-.yh__half--l .yh__lanes { right: 44px; }
-.yh__half--r .yh__lanes { left: 44px; }
-.yh__half::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.yh__half--l::after { background: linear-gradient(90deg, var(--cream) 0 38%, rgba(237,234,228,0) 52%), linear-gradient(var(--cream), rgba(237,234,228,0) 14%, rgba(237,234,228,0) 86%, var(--cream)); }
-.yh__half--r::after { background: linear-gradient(270deg, #202020 0 38%, rgba(32,32,32,0) 52%), linear-gradient(#202020, rgba(32,32,32,0) 14%, rgba(32,32,32,0) 86%, #202020); }
-.yh__lane { display: flex; flex-direction: column; gap: 10px; width: clamp(110px, 10.5vw, 150px); will-change: transform; }
-.yh-tile { position: relative; display: block; flex: none; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 0; overflow: hidden; background: #8a8780 center / cover no-repeat; cursor: pointer; z-index: 3; filter: grayscale(.55); opacity: .6; transition: filter .35s ease, opacity .35s ease, scale .35s ease, outline-color .25s ease; outline: 3px solid transparent; outline-offset: 2px; }
-.yh-tile video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.yh-tile.is-lens, .yh-tile:hover { filter: none; opacity: 1; scale: 1.06; }
-.yh.is-linking .yh-tile { opacity: .35; }
-.yh.is-linking .yh-tile.is-linked, .yh.is-linking .yh-tile:hover { opacity: 1; filter: none; outline-color: #dcb83e; }
-.yh__half--r .yh-tile.is-linked { outline-color: #dcb83e; }
-.yh__link { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; overflow: visible; }
-.yh__link path { fill: none; stroke: #dcb83e; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 6 7; opacity: 0; transition: opacity .25s ease; }
-.yh.is-linking .yh__link path { opacity: 1; }
-.yh__knob { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; translate: -50% -50%; border-radius: 50%; background: #dcb83e; display: grid; place-items: center; z-index: 5; box-shadow: 0 10px 30px rgba(0,0,0,.28); pointer-events: none; }
-.yh__knob svg { width: 28px; height: 28px; fill: none; stroke: #202020; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.yh__lanes { position: absolute; top: 0; bottom: 0; display: flex; gap: 10px; z-index: 3; }
+.yh__half--l .yh__lanes { right: 48px; }
+.yh__half--r .yh__lanes { left: 48px; }
+.yh__half::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.yh__half--l::after { background: linear-gradient(90deg, var(--cream) 0 36%, rgba(237,234,228,0) 50%), linear-gradient(var(--cream), rgba(237,234,228,0) 13%, rgba(237,234,228,0) 87%, var(--cream)); }
+.yh__half--r::after { background: linear-gradient(270deg, #202020 0 36%, rgba(32,32,32,0) 50%), linear-gradient(#202020, rgba(32,32,32,0) 13%, rgba(32,32,32,0) 87%, #202020); }
+.yh__lane { position: relative; display: flex; flex-direction: column; gap: 12px; width: clamp(110px, 10.5vw, 150px); will-change: transform; }
+.yh__lane--time { width: clamp(150px, 14vw, 200px); padding-left: 22px; }
+.yh__lane--time::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 1.5px; background: #cfcac0; }
+.yh-tile { position: relative; display: block; flex: none; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 0; background: #8a8780 center / cover no-repeat; cursor: pointer; filter: grayscale(.5); opacity: .62; transition: filter .35s ease, opacity .35s ease, scale .35s ease, outline-color .25s ease; outline: 3px solid transparent; outline-offset: 3px; }
+.yh-tile video, .yh-tile img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.yh__lane--time .yh-tile::before { content: ""; position: absolute; left: -21px; top: 50%; width: 11px; height: 11px; translate: 0 -50%; border-radius: 50%; background: #cfcac0; border: 2px solid var(--cream); }
+.yh__lane--time .yh-tile.has-work::before { background: #dcb83e; }
+.yh-tile.has-work::after { content: "Bekijk werk"; position: absolute; left: 6px; bottom: 6px; padding: 3px 7px; background: #dcb83e; color: #202020; font-size: 11px; line-height: 1.2; opacity: 0; translate: 0 4px; transition: opacity .2s ease, translate .2s ease; }
+.yh-tile.has-work:hover::after { opacity: 1; translate: 0 0; }
+.yh-tile.is-lens, .yh-tile:hover { filter: none; opacity: 1; scale: 1.05; }
+/* Filter: het gekozen merk links en zijn werk rechts lichten op, de rest wijkt */
+.yh.is-filtered .yh-tile { opacity: .22; filter: grayscale(.8); scale: 1; }
+.yh.is-filtered .yh-tile.is-picked { opacity: 1; filter: none; outline-color: #dcb83e; scale: 1.05; }
+.yh.is-filtered .yh-tile.is-picked::after { content: "Sluiten ×"; opacity: 1; translate: 0 0; }
+.yh.is-filtered .yh__half--r .yh__copy { opacity: .25; }
+.yh__focus { position: absolute; left: 34px; width: min(330px, 54%); z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; pointer-events: none; }
+.yh__focus .yh-tile { opacity: 0; filter: none; scale: .85; pointer-events: auto; box-shadow: 0 16px 40px rgba(0,0,0,.45); outline-color: #dcb83e; }
+.yh__focus.is-on .yh-tile { opacity: 1; scale: 1; }
+.yh__focus .yh-tile:nth-child(1) { transition-delay: 0s; } .yh__focus .yh-tile:nth-child(2) { transition-delay: .06s; } .yh__focus .yh-tile:nth-child(3) { transition-delay: .12s; } .yh__focus .yh-tile:nth-child(4) { transition-delay: .18s; }
+.yh__focus .yh-tile:only-child { grid-column: 1 / -1; }
+.yh__focus-cap { grid-column: 1 / -1; margin: 0 0 2px; font-size: 14px; color: #edeae4; opacity: 0; transition: opacity .3s ease .1s; }
+.yh__focus.is-on .yh__focus-cap { opacity: 1; }
+.yh__focus-cap b { color: #dcb83e; }
+.yh__link { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; overflow: visible; }
+.yh__link path { fill: none; stroke: #dcb83e; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 6 7; opacity: 0; transition: opacity .3s ease; }
+.yh.is-filtered .yh__link path { opacity: 1; }
+.yh__knob { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; translate: -50% -50%; border-radius: 50%; background: #dcb83e; display: grid; place-items: center; z-index: 7; box-shadow: 0 10px 30px rgba(0,0,0,.28); pointer-events: none; transition: opacity .3s ease; }
+.yh.is-filtered .yh__knob { opacity: 0; }
+.yh__knob svg { width: 26px; height: 26px; fill: none; stroke: #202020; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .yh-player { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; background: rgba(20,20,20,.9); }
 .yh-player[hidden] { display: none; }
 .yh-player__box { width: min(92vw, 1100px); }
-.yh-player video { display: block; width: 100%; max-height: 78svh; background: #111; }
+.yh-player video, .yh-player img { display: block; width: 100%; max-height: 78svh; object-fit: contain; background: #111; }
 .yh-player__cap { margin: 14px 0 0; color: #edeae4; font-size: clamp(18px, 1.5vw, 22px); }
 .yh-player__cap span { opacity: .65; margin-left: .4em; }
 .yh-player__close { position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #edeae4; color: #202020; font-size: 30px; line-height: 1; cursor: pointer; }
 .yh-player__close:hover { background: #dcb83e; }
 @media (max-width: 760px) {
-    .yh { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: 560px; }
-    .yh__copy { top: 22px; translate: none; width: auto; left: var(--pad-x) !important; right: var(--pad-x) !important; text-align: left !important; }
-    .yh__lanes { top: auto !important; bottom: 18px; left: 0 !important; right: 0 !important; flex-direction: column; gap: 8px; }
-    .yh__lane { flex-direction: row; width: auto; height: 74px; }
+    .yh { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: 580px; }
+    .yh__copy { top: 20px; translate: none; width: auto; left: var(--pad-x) !important; right: var(--pad-x) !important; text-align: left !important; }
+    .yh__lanes { top: auto !important; bottom: 16px; left: 0 !important; right: 0 !important; flex-direction: column; gap: 8px; }
+    .yh__lane, .yh__lane--time { flex-direction: row; width: auto; height: 76px; padding-left: 0; }
+    .yh__lane--time { height: 92px; }
+    .yh__lane--time::before, .yh__lane--time .yh-tile::before { display: none; }
     .yh-tile { width: auto; height: 100%; }
-    .yh__half::after { background: linear-gradient(90deg, var(--yhbg) 0, transparent 12%, transparent 88%, var(--yhbg)) !important; }
+    .yh__half::after { background: linear-gradient(90deg, var(--yhbg) 0, transparent 10%, transparent 90%, var(--yhbg)) !important; }
     .yh__half--l { --yhbg: var(--cream); } .yh__half--r { --yhbg: #202020; }
-    .yh__knob { width: 48px; height: 48px; rotate: 90deg; }
+    .yh__focus { left: var(--pad-x); right: var(--pad-x); width: auto; top: 110px !important; }
+    .yh__focus .yh-tile:nth-of-type(n+3) { display: none; }
+    .yh__knob { width: 46px; height: 46px; rotate: 90deg; }
+    .yh__link { display: none; }
 }
 </style>
 </head>
@@ -152,12 +174,13 @@
         <div class="yh__half yh__half--l">
             <div class="yh__copy">
                 <h1 class="yh__title">Je merk in beweging.</h1>
-                <p class="yh__text">Idents, leaders en huisstijlen. Voor Radio 10, Argos, KNRM en Kinderen voor Kinderen.</p>
+                <p class="yh__text">Idents, leaders en huisstijlen. Klik op een merk en zie wat we er daarna mee maakten.</p>
             </div>
             <div class="yh__lanes" data-side="l"></div>
         </div>
         <div class="yh__half yh__half--r">
             <div class="yh__lanes" data-side="r"></div>
+            <div class="yh__focus" aria-live="polite"></div>
             <div class="yh__copy">
                 <h2 class="yh__title">Elke week nieuw werk.</h2>
                 <p class="yh__text">Daarna maken we er uitleg, socials en graphics mee. Samen met de redactie.</p>
@@ -167,7 +190,7 @@
         <div class="yh__knob" aria-hidden="true"><svg viewBox="0 0 46 46"><path d="M8 23 H36 M26 12 L37 23 L26 34"/></svg></div>
     </section>
     <div class="yh-player" id="yhPlayer" hidden>
-        <div class="yh-player__box"><video controls playsinline></video><p class="yh-player__cap"></p></div>
+        <div class="yh-player__box"><video controls playsinline></video><img alt=""><p class="yh-player__cap"></p></div>
         <button class="yh-player__close" type="button" aria-label="Sluiten">×</button>
     </div>
     <dialog class="home-reel-dialog" id="homeReelDialog" aria-label="Studio Yoko showreel">
@@ -229,6 +252,9 @@
 
     <!-- ===== OPDRACHTGEVERS ===== -->
     <section class="worked-for worked-for--logos home-clients js-fade" aria-labelledby="home-clients-title">
+        <svg class="home-clients__filter" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs><filter id="client-logo-ink"><feFlood/><feComposite in2="SourceAlpha" operator="in"/></filter></defs>
+        </svg>
         <h2 class="worked-for__title" id="home-clients-title">We werken voor</h2>
         <div class="home-clients__grid">
             <div class="home-clients__mark" role="img" aria-label="Universiteit van Nederland"><svg viewBox="27 27 286 65" style="--w:168px;--r:4.400" aria-hidden="true"><defs><clipPath id="client-crop-0"><rect x="27" y="27" width="286" height="65"/></clipPath></defs><image clip-path="url(#client-crop-0)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
@@ -236,11 +262,11 @@
             <div class="home-clients__mark home-clients__mark--nieuwsuur" role="img" aria-label="Nieuwsuur"><span aria-hidden="true"></span></div>
             <div class="home-clients__mark" role="img" aria-label="NPO"><svg viewBox="1147 0 304 116" style="--w:152px;--r:2.621" aria-hidden="true"><defs><clipPath id="client-crop-2"><rect x="1147" y="0" width="304" height="116"/></clipPath></defs><image clip-path="url(#client-crop-2)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
             <div class="home-clients__mark" role="img" aria-label="RTL 4"><svg viewBox="101 221 120 124" style="--w:56px;--r:0.968" aria-hidden="true"><defs><clipPath id="client-crop-3"><rect x="101" y="221" width="120" height="124"/></clipPath></defs><image clip-path="url(#client-crop-3)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
-            <div class="home-clients__mark home-clients__mark--omdenken" role="img" aria-label="Omdenken"><img src="assets/omdenken-logo-zwart.svg" alt="" width="120" height="120" loading="lazy" aria-hidden="true"></div>
+            <div class="home-clients__mark home-clients__mark--omdenken" role="img" aria-label="Omdenken"><img src="assets/omdenken-logo-mask.svg" alt="" width="120" height="120" loading="lazy" aria-hidden="true"></div>
             <div class="home-clients__mark" role="img" aria-label="NWO"><svg viewBox="1297 187 105 167" style="--w:54px;--r:0.629" aria-hidden="true"><defs><clipPath id="client-crop-5"><rect x="1297" y="187" width="105" height="167"/></clipPath></defs><image clip-path="url(#client-crop-5)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
             <div class="home-clients__mark home-clients__mark--zwart" role="img" aria-label="Omroep ZWART"><span aria-hidden="true"></span></div>
             <div class="home-clients__mark home-clients__mark--human" role="img" aria-label="HUMAN"><span aria-hidden="true"></span></div>
-            <div class="home-clients__mark" role="img" aria-label="UMC Utrecht"><svg viewBox="1159 420 329 121" style="--w:158px;--r:2.719" aria-hidden="true"><defs><clipPath id="client-crop-8"><rect x="1159" y="420" width="329" height="121"/></clipPath></defs><image clip-path="url(#client-crop-8)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
+            <div class="home-clients__mark" role="img" aria-label="Polarsteps"><svg viewBox="0 0 630 120" style="--w:168px;--r:5.25" aria-hidden="true"><image href="assets/client-polarsteps.svg" width="630" height="120"/></svg></div>
             <div class="home-clients__mark" role="img" aria-label="VPRO"><svg viewBox="46 678 252 77" style="--w:168px;--r:3.273" aria-hidden="true"><defs><clipPath id="client-crop-9"><rect x="46" y="678" width="252" height="77"/></clipPath></defs><image clip-path="url(#client-crop-9)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
             <div class="home-clients__mark" role="img" aria-label="NTR"><svg viewBox="930 674 210 69" style="--w:168px;--r:3.043" aria-hidden="true"><defs><clipPath id="client-crop-10"><rect x="930" y="674" width="210" height="69"/></clipPath></defs><image clip-path="url(#client-crop-10)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
         </div>
@@ -298,137 +324,152 @@
     if (!root) return;
     const data = window.YOKO_SPEELTUIN || [];
     const find = key => data.find(item => item.src.split('?')[0].endsWith(key));
-    const afhaal = name => ({ src: `assets/cases/afhaalchinees/${name}.mp4`, poster: `assets/cases/afhaalchinees/${name}-poster.webp`, project: 'De Afhaalchinees', text: 'Animatie' });
+    const own = (src, poster, project, text, type = 'video') => ({ src, poster, project, text, type });
+    const A = 'assets/cases/';
     const pick = list => list.map(([key, client]) => { const item = typeof key === 'string' ? find(key) : key; return item ? { item, client: client || '' } : null; }).filter(Boolean);
-    const left = pick([['radio10.mp4'], ['argos.mp4', 'argos'], ['vixy.mp4'], ['burger-reserve-logo.mp4', 'burger'], ['the-connection.mp4'], ['taboes.mp4'], ['knrm-200.mp4'], ['kvk-leader.mp4'], ['liayn.mp4'], ['wintergames.mp4'], ['jules-unlimited.mp4'], ['dokter-in-de-zaal.mp4'], ['andersom.mp4'], ['polarsteps-brandmovie.mp4', 'polarsteps'], ['afhaal-socials.mp4', 'afhaal'], ['wzdw.mp4', 'wzdw']]);
-    const right = pick([['argos-post/loop.mp4', 'argos'], ['wetensnap.mp4'], ['gp-rabo.mp4'], ['wzdw-palestina.mp4', 'wzdw'], ['rewind-remigratie/loop.mp4'], ['polarsteps-social.mp4', 'polarsteps'], ['werkplaats.mp4'], ['gp-diepzee.mp4'], ['burger-reserve-film.mp4', 'burger'], ['argos-gokfraude/loop.mp4', 'argos'], ['witte-man.mp4'], ['het-lab.mp4'], ['gp-tippingpoint.mp4'], [afhaal('s02-weeshuis'), 'afhaal'], ['tool-titelbalk.mp4'], [afhaal('s01-highlight-03'), 'afhaal']]);
-    const esc = v => String(v || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const tileHtml = ({ item, client }, i, side) => `<button class="yh-tile" type="button" data-side="${side}" data-i="${i}" data-client="${client}" aria-label="${esc(item.project)}: ${esc(item.text)}" style="background-image:url('${esc(item.lqip || item.poster)}')"><video muted loop playsinline preload="none" poster="${esc(item.poster)}" data-src="${esc(item.src)}"></video></button>`;
+    // Links: een tijdlijn. Eerst de merken waar we ook het productiewerk voor maken, daarna de andere idents.
+    const left = pick([
+        [own(A + 'universiteit-van-nederland/uvnl-softlaunch-web.mp4', A + 'universiteit-van-nederland/thumb-1400.webp', 'Universiteit van Nederland', 'Huisstijl'), 'uvnl'],
+        ['argos.mp4', 'argos'],
+        [own(A + 'zin/Logo zin.mp4', A + 'zin/Logo zin_1.webp', 'Zin in Morgen', 'Identiteit'), 'zin'],
+        ['polarsteps-brandmovie.mp4', 'polarsteps'],
+        ['afhaal-socials.mp4', 'afhaal'],
+        ['wzdw.mp4', 'wzdw'],
+        ['burger-reserve-logo.mp4', 'burger'],
+        ['radio10.mp4'], ['vixy.mp4'], ['the-connection.mp4'], ['taboes.mp4'], ['knrm-200.mp4'], ['kvk-leader.mp4'], ['liayn.mp4'], ['wintergames.mp4'], ['jules-unlimited.mp4'], ['dokter-in-de-zaal.mp4'], ['andersom.mp4']
+    ]);
+    const afh = n => own(`${A}afhaalchinees/${n}.mp4`, `${A}afhaalchinees/${n}-poster.webp`, 'De Afhaalchinees', 'Animatie');
+    const right = pick([
+        ['werkplaats.mp4', 'uvnl'], ['argos-post/loop.mp4', 'argos'], ['gp-rabo.mp4'], [own(A + 'zin/reels/bijna-dood-ervaring.jpg', A + 'zin/reels/bijna-dood-ervaring.jpg', 'Zin in Morgen', 'Reel', 'image'), 'zin'],
+        ['wzdw-palestina.mp4', 'wzdw'], ['rewind-remigratie/loop.mp4'], ['polarsteps-social.mp4', 'polarsteps'], [afh('s02-weeshuis'), 'afhaal'],
+        ['het-lab.mp4', 'uvnl'], ['gp-diepzee.mp4'], ['burger-reserve-film.mp4', 'burger'], ['argos-gokfraude/loop.mp4', 'argos'],
+        ['witte-man.mp4'], [own(A + 'zin/reels/eigen-grenzen-bewaken.jpg', A + 'zin/reels/eigen-grenzen-bewaken.jpg', 'Zin in Morgen', 'Reel', 'image'), 'zin'], ['tool-titelbalk.mp4', 'uvnl'], ['wetensnap.mp4'],
+        ['gp-tippingpoint.mp4'], [afh('s01-highlight-03'), 'afhaal'], [own(A + 'zin/09-social-posts.webp', A + 'zin/09-social-posts.webp', 'Zin in Morgen', 'Socials', 'image'), 'zin']
+    ]);
+    const work = new Set(right.map(r => r.client).filter(Boolean));
+    const esc = v => String(v || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const enc = v => encodeURI(v || '');
+    const tileHtml = ({ item, client }, i, side) => {
+        const bg = esc(enc(item.lqip || item.poster));
+        const media = item.type === 'image' ? `<img src="${esc(enc(item.src))}" alt="" loading="lazy">` : `<video muted loop playsinline preload="none" poster="${esc(enc(item.poster))}" data-src="${esc(enc(item.src))}"></video>`;
+        const hw = side === 'l' && work.has(client) ? ' has-work' : '';
+        return `<button class="yh-tile${hw}" type="button" data-side="${side}" data-i="${i}" data-client="${client}" aria-label="${esc(item.project)}: ${esc(item.text)}" style="background-image:url('${bg}')">${media}</button>`;
+    };
     const lists = { l: left, r: right };
     const lanes = [];
     root.querySelectorAll('.yh__lanes').forEach(box => {
         const side = box.dataset.side, list = lists[side];
-        // Twee banen per kant; elke baan dubbel, zodat hij naadloos rond kan lopen.
-        [0, 1].forEach(n => {
-            const own = list.map((entry, i) => [entry, i]).filter((_, k) => k % 2 === n);
+        const groups = side === 'l' ? [list.map((e, i) => [e, i])] : [0, 1].map(n => list.map((e, i) => [e, i]).filter((_, k) => k % 2 === n));
+        groups.forEach((g, n) => {
             const lane = document.createElement('div');
-            lane.className = 'yh__lane';
-            lane.innerHTML = [...own, ...own].map(([entry, i]) => tileHtml(entry, i, side)).join('');
+            lane.className = 'yh__lane' + (side === 'l' ? ' yh__lane--time' : '');
+            lane.innerHTML = [...g, ...g].map(([e, i]) => tileHtml(e, i, side)).join('');
             box.append(lane);
-            lanes.push({ el: lane, side, inner: side === 'l' ? n === 1 : n === 0, offset: n * 60, dir: side === 'l' ? -1 : 1 });
+            lanes.push({ el: lane, side, inner: side === 'l' || n === 0, offset: side === 'l' ? -40 : n * 70, dir: side === 'l' ? -1 : 1, start: side === 'l' });
         });
     });
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const narrow = () => window.innerWidth <= 760;
-    let knobY = null, knobTarget = null, hovering = null, last = performance.now();
-    const knob = root.querySelector('.yh__knob');
     const path = root.querySelector('.yh__link path');
-    root.addEventListener('pointermove', e => { if (narrow()) return; const r = root.getBoundingClientRect(); knobTarget = Math.min(r.height - 40, Math.max(40, e.clientY - r.top)); });
-    root.addEventListener('pointerleave', () => { knobTarget = null; });
+    const focus = root.querySelector('.yh__focus');
+    let hovering = null, picked = null, last = performance.now(), lensTiles = [];
     const play = (tile, on) => {
-        const v = tile.querySelector('video');
+        const v = tile.querySelector('video'); if (!v) return;
         if (on) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(() => {}); }
         else if (!v.paused) v.pause();
     };
-    let lensTiles = [];
+    const drawLink = () => {
+        if (!picked || narrow()) return;
+        const r = root.getBoundingClientRect(), a = picked.getBoundingClientRect(), f = focus.getBoundingClientRect();
+        const x1 = a.right - r.left, y1 = a.top + a.height / 2 - r.top, x2 = f.left - r.left, y2 = f.top + f.height / 2 - r.top, mx = (x1 + x2) / 2;
+        path.setAttribute('d', `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+    };
     const tick = now => {
         const dt = Math.min(64, now - last); last = now;
         const r = root.getBoundingClientRect();
-        const mid = narrow() ? null : r.height / 2;
-        if (!narrow()) {
-            const goal = knobTarget ?? mid;
-            knobY = knobY == null ? goal : knobY + (goal - knobY) * 0.12;
-            knob.style.top = `${knobY}px`;
-        } else { knob.style.top = '50%'; }
-        // Banen drijven langzaam; stil zolang je met de muis op een tegel staat.
         lanes.forEach(lane => {
-            if (lane.pull) { const step = lane.pull * 0.12; lane.offset -= step; lane.pull -= step; if (Math.abs(lane.pull) < .5) lane.pull = 0; }
-            else if (!reduce && !hovering) lane.offset += lane.dir * dt * 0.016;
+            if (!reduce && !hovering && !picked) lane.offset += lane.dir * dt * 0.014;
             const span = (narrow() ? lane.el.scrollWidth : lane.el.scrollHeight) / 2;
-            const o = ((lane.offset % span) + span) % span - span;
-            lane.el.style.transform = narrow() ? `translateX(${o}px)` : `translateY(${o}px)`;
+            const o = lane.start && lane.offset > -span ? Math.min(0, lane.offset) : ((lane.offset % span) + span) % span - span;
+            if (lane.start && lane.offset <= -span) lane.start = false;
+            lane.el.style.transform = narrow() ? `translateX(${o}px)` : `translateY(${o + (lane.side === 'l' && !narrow() ? 24 : 0)}px)`;
         });
-        // De lens: de tegel die het dichtst bij de gele knop staat, speelt af in kleur.
-        const next = [];
-        lanes.filter(l => l.inner).forEach(lane => {
-            let best = null, bestD = Infinity;
-            lane.el.querySelectorAll('.yh-tile').forEach(t => {
-                const b = t.getBoundingClientRect();
-                const d = narrow() ? Math.abs(b.left + b.width / 2 - (r.left + r.width / 2)) : Math.abs(b.top + b.height / 2 - (r.top + knobY));
-                if (d < bestD) { bestD = d; best = t; }
+        // De tegels op de hoogte van de pijl spelen af.
+        if (!picked) {
+            const next = [];
+            lanes.filter(l => l.inner).forEach(lane => {
+                let best = null, bestD = Infinity;
+                lane.el.querySelectorAll('.yh-tile').forEach(t => {
+                    const b = t.getBoundingClientRect();
+                    const d = narrow() ? Math.abs(b.left + b.width / 2 - (r.left + r.width / 2)) : Math.abs(b.top + b.height / 2 - (r.top + r.height / 2));
+                    if (d < bestD) { bestD = d; best = t; }
+                });
+                if (best) next.push(best);
             });
-            if (best) next.push(best);
-        });
-        if (next.join() !== lensTiles.join() || next.some((t, k) => t !== lensTiles[k])) {
-            lensTiles.forEach(t => { if (!next.includes(t)) { t.classList.remove('is-lens'); if (t !== hovering) play(t, false); } });
-            next.forEach(t => { t.classList.add('is-lens'); play(t, true); });
-            lensTiles = next;
+            if (next.length !== lensTiles.length || next.some((t, k) => t !== lensTiles[k])) {
+                lensTiles.forEach(t => { if (!next.includes(t)) { t.classList.remove('is-lens'); if (t !== hovering) play(t, false); } });
+                next.forEach(t => { t.classList.add('is-lens'); play(t, true); });
+                lensTiles = next;
+            }
         }
-        if (hovering) drawLink();
+        drawLink();
         requestAnimationFrame(tick);
     };
-    // Hover: waar we zowel de basis als het werk maakten, licht de andere kant op, met een lijn ertussen.
-    const drawLink = () => {
-        const client = hovering.dataset.client;
-        if (!client) { path.setAttribute('d', ''); return; }
-        const r = root.getBoundingClientRect(), a = hovering.getBoundingClientRect();
-        const other = [...root.querySelectorAll(`.yh-tile[data-client="${client}"]`)].filter(t => t.dataset.side !== hovering.dataset.side);
-        let best = null, bestD = Infinity;
-        other.forEach(t => { const b = t.getBoundingClientRect(); if (b.bottom < r.top || b.top > r.bottom) return; const d = Math.abs(b.top - a.top); if (d < bestD) { bestD = d; best = b; } });
-        if (!best) { path.setAttribute('d', ''); return; }
-        const x1 = (hovering.dataset.side === 'l' ? a.right : a.left) - r.left, y1 = a.top + a.height / 2 - r.top;
-        const x2 = (hovering.dataset.side === 'l' ? best.left : best.right) - r.left, y2 = best.top + best.height / 2 - r.top;
-        const mx = (x1 + x2) / 2;
-        path.setAttribute('d', `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+    // Filter: klik op een merk links en zijn werk komt rechts bij elkaar, naast het merk.
+    const clearPick = () => {
+        if (!picked) return;
+        picked.classList.remove('is-picked');
+        focus.classList.remove('is-on');
+        root.classList.remove('is-filtered');
+        path.setAttribute('d', '');
+        const old = picked; picked = null;
+        setTimeout(() => { if (!picked) focus.innerHTML = ''; }, 300);
+        play(old, false);
     };
-    root.addEventListener('pointerover', e => {
-        const t = e.target.closest('.yh-tile'); if (!t || t === hovering) return;
-        if (hovering) play(hovering, hovering.classList.contains('is-lens'));
-        hovering = t; play(t, true);
-        root.querySelectorAll('.yh-tile.is-linked').forEach(x => x.classList.remove('is-linked'));
-        const c = t.dataset.client;
-        if (c) {
-            root.classList.add('is-linking'); root.querySelectorAll(`.yh-tile[data-client="${c}"]`).forEach(x => x.classList.add('is-linked'));
-            // Schuif de andere kant zo dat het bijbehorende werk recht tegenover deze tegel komt.
-            const a = t.getBoundingClientRect(), ay = a.top + a.height / 2;
-            let best = null;
-            lanes.filter(l => l.side !== t.dataset.side).forEach(lane => {
-                lane.el.querySelectorAll(`.yh-tile[data-client="${c}"]`).forEach(x => {
-                    const b = x.getBoundingClientRect(), d = b.top + b.height / 2 - ay;
-                    const cost = Math.abs(d) + (lane.inner ? 0 : 40);
-                    if (!best || cost < best.cost) best = { lane, d, cost };
-                });
-            });
-            if (best && !narrow()) best.lane.pull = best.d;
-        }
-        else root.classList.remove('is-linking');
-    });
-    root.addEventListener('pointerout', e => {
-        const t = e.target.closest('.yh-tile'); if (!t || (e.relatedTarget && t.contains(e.relatedTarget))) return;
-        if (!t.classList.contains('is-lens')) play(t, false);
-        hovering = null; root.classList.remove('is-linking'); path.setAttribute('d', '');
-        root.querySelectorAll('.yh-tile.is-linked').forEach(x => x.classList.remove('is-linked'));
-    });
-    // Klik: groot afspelen met geluid.
-    const player = document.getElementById('yhPlayer'), pv = player.querySelector('video'), cap = player.querySelector('.yh-player__cap');
+    const pickBrand = tile => {
+        if (picked === tile) { clearPick(); return; }
+        clearPick();
+        const c = tile.dataset.client;
+        const items = right.map((e, i) => [e, i]).filter(([e]) => e.client === c).slice(0, 4);
+        const brand = left[Number(tile.dataset.i)].item;
+        focus.innerHTML = `<p class="yh__focus-cap"><b>${esc(brand.project)}</b> · ${items.length === 1 ? 'productiewerk' : items.length + ' producties'}</p>` + items.map(([e, i]) => tileHtml(e, i, 'r')).join('');
+        const r = root.getBoundingClientRect(), a = tile.getBoundingClientRect();
+        const h = focus.offsetHeight || 220;
+        const top = Math.max(18, Math.min(r.height - h - 18, a.top - r.top + a.height / 2 - h / 2));
+        if (!narrow()) focus.style.top = `${top}px`;
+        picked = tile; tile.classList.add('is-picked'); play(tile, true);
+        root.classList.add('is-filtered');
+        lensTiles.forEach(t => { t.classList.remove('is-lens'); if (t !== tile) play(t, false); }); lensTiles = [];
+        requestAnimationFrame(() => { focus.classList.add('is-on'); focus.querySelectorAll('.yh-tile').forEach(t => play(t, true)); });
+    };
+    // Klikken op werk speelt het groot af.
+    const player = document.getElementById('yhPlayer'), pv = player.querySelector('video'), pi = player.querySelector('img'), cap = player.querySelector('.yh-player__cap');
     const close = () => { pv.pause(); pv.removeAttribute('src'); pv.load(); player.hidden = true; };
-    root.addEventListener('click', e => {
-        const t = e.target.closest('.yh-tile'); if (!t) return;
-        const { item } = lists[t.dataset.side][Number(t.dataset.i)];
-        pv.poster = item.poster || ''; pv.src = item.full || (item.slides && item.slides[0] && item.slides[0].src) || item.src;
+    const open = item => {
+        const img = item.type === 'image';
+        pv.hidden = img; pi.hidden = !img;
+        if (img) pi.src = enc(item.src); else { pv.poster = enc(item.poster || ''); pv.src = enc(item.full || (item.slides && item.slides[0] && item.slides[0].src) || item.src); pv.play().catch(() => {}); }
         cap.innerHTML = `<strong>${esc(item.project)}</strong><span>${esc(item.text)}</span>`;
-        player.hidden = false; pv.play().catch(() => {});
+        player.hidden = false;
+    };
+    root.addEventListener('click', e => {
+        const t = e.target.closest('.yh-tile');
+        if (!t) { clearPick(); return; }
+        if (t.dataset.side === 'l' && t.classList.contains('has-work')) { pickBrand(t); return; }
+        open(lists[t.dataset.side][Number(t.dataset.i)].item);
     });
+    root.addEventListener('pointerover', e => { const t = e.target.closest('.yh-tile'); if (!t || t === hovering) return; if (hovering && !hovering.classList.contains('is-lens') && hovering !== picked && !focus.contains(hovering)) play(hovering, false); hovering = t; play(t, true); });
+    root.addEventListener('pointerleave', () => { if (hovering && !hovering.classList.contains('is-lens') && hovering !== picked && !focus.contains(hovering)) play(hovering, false); hovering = null; });
     player.querySelector('.yh-player__close').addEventListener('click', close);
     player.addEventListener('click', e => { if (e.target === player) close(); });
-    window.addEventListener('keydown', e => { if (e.key === 'Escape' && !player.hidden) close(); });
+    window.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!player.hidden) close(); else clearPick(); });
     requestAnimationFrame(tick);
 })();
     </script>
     <script src="data/cases.js?v=16"></script>
     <script>window.YOKO_CONFIG = { mode: 'homepage', maxItems: 12 };</script>
     <script src="js/lottie.min.js?v=1"></script>
-    <script src="js/main.js?v=68"></script>
+    <script src="js/main.js?v=70"></script>
     <script src="js/team-puppets.js?v=6"></script>
     <script src="js/home.js?v=29"></script>
     <script>

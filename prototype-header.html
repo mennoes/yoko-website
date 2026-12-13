@@ -88,7 +88,7 @@
 <style>
 /* Prototype: links de merken, rechts het werk. Alles blijft bewegen; klik op een merk en zijn werk komt bij elkaar. */
 .yh-intro { margin: clamp(96px, 8vw, 124px) 0 0; padding: 0 var(--pad-x) clamp(22px, 2vw, 30px); }
-.yh-intro__title { margin: 0; max-width: 20ch; font-size: clamp(32px, 3.4vw, 54px); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; }
+.yh-intro__title { margin: 0; max-width: 24ch; font-size: clamp(32px, 3.4vw, 54px); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; }
 .yh { --top: 112px; position: relative; display: grid; grid-template-columns: 1fr 2fr; height: clamp(480px, 40vw, 570px); overflow: hidden; }
 .yh__half { position: relative; overflow: hidden; }
 .yh__half--l { background: var(--cream); color: var(--dark); }
@@ -108,7 +108,7 @@
 .yh__lane--b .yh-tile { transform-origin: 100% 50%; }
 .yh__lane--c .yh-tile { transform-origin: 50% 50%; }
 .yh__lanes.has-sel { z-index: 5; clip-path: inset(0 -100vw -100vw -100vw); }
-.yh-tile { --s: 1; --o: .6; --g: .5; position: relative; display: block; flex: none; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 0; background: #8a8780 center / cover no-repeat; cursor: pointer; scale: var(--s); opacity: var(--o); filter: grayscale(var(--g)); transition: opacity .3s ease, filter .3s ease, outline-color .25s ease, box-shadow .3s ease, scale .45s cubic-bezier(.2,.8,.2,1), margin .45s cubic-bezier(.2,.8,.2,1); outline: 3px solid transparent; outline-offset: 3px; }
+.yh-tile { --s: 1; --o: .6; --g: .5; position: relative; display: block; flex: none; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 0; background: #8a8780 center / cover no-repeat; cursor: pointer; scale: var(--s); opacity: var(--o); filter: grayscale(var(--g)); transition: opacity .3s ease, filter .3s ease, outline-color .25s ease, box-shadow .3s ease, scale .45s cubic-bezier(.2,.8,.2,1), margin .45s cubic-bezier(.2,.8,.2,1), translate .8s cubic-bezier(.2,.8,.2,1); outline: 3px solid transparent; outline-offset: 3px; }
 .yh-tile video, .yh-tile img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .yh-tile:hover { --o: 1 !important; --g: 0 !important; scale: calc(var(--s) * 1.06); z-index: 2; box-shadow: 0 18px 40px rgba(0,0,0,.28); }
 .yh-tile.has-work::before { content: ""; position: absolute; z-index: 1; left: 8px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: #dcb83e; box-shadow: 0 0 0 2px rgba(32,32,32,.25); }
@@ -136,6 +136,8 @@
 .yh__lanes .yh-tile { cursor: none; }
 .yh__cursor { position: absolute; left: 0; top: 0; z-index: 9; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: #dcb83e; display: grid; place-items: center; pointer-events: none; opacity: 0; scale: .4; transition: opacity .2s ease, scale .25s ease; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
 .yh__cursor.is-on { opacity: 1; scale: 1; }
+.yh__cursor-scroll { grid-area: 1 / 1; display: grid; justify-items: center; gap: 1px; font-size: 11px; font-weight: 600; line-height: 1; color: #202020; transition: opacity .15s ease; }
+.yh__cursor-scroll svg { width: 18px; height: 18px; }
 .yh__cursor svg { grid-area: 1 / 1; width: 24px; height: 24px; fill: none; stroke: #202020; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: opacity .15s ease; }
 .yh__cursor .yh__cursor-play { fill: #202020; stroke: none; opacity: 0; translate: 1px 0; }
 .yh__cursor.is-play .yh__cursor-play { opacity: 1; } .yh__cursor.is-play .yh__cursor-scroll { opacity: 0; }
@@ -157,7 +159,24 @@
 .yh-player__cap a { margin-left: 1em; color: #dcb83e; }
 .yh-player__close { position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #edeae4; color: #202020; font-size: 30px; line-height: 1; cursor: pointer; }
 .yh-player__close:hover { background: #dcb83e; }
+
+/* Intro als een korte film */
+.yh-intro__title .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .06em; margin-bottom: -.06em; }
+.yh-intro__title .w > span { display: inline-block; translate: 0 110%; transition: translate .9s cubic-bezier(.2,.8,.2,1) var(--d); }
+.yh-intro.is-on .w > span { translate: 0 0; }
+.yh .yh__copy { transition: opacity .6s ease, translate .6s cubic-bezier(.2,.8,.2,1); }
+.yh.is-intro:not(.show-l) .yh__half--l .yh__copy, .yh.is-intro:not(.show-r) .yh__half--r .yh__copy { opacity: 0; translate: 0 14px; }
+.yh.is-intro:not(.show-l) .yh__half--l .yh__lanes .yh-tile, .yh.is-intro:not(.show-r) .yh__half--r .yh__lanes .yh-tile { visibility: hidden; }
+.yh.show-l .yh__half--l .yh__lanes .yh-tile, .yh.show-r .yh__half--r .yh__lanes .yh-tile { animation: yhIn .8s cubic-bezier(.2,.8,.2,1) var(--d, 0s) backwards; }
+@keyframes yhIn { from { opacity: 0; translate: 0 48px; scale: .8; } }
+.yh__half--r { transition: clip-path 1s cubic-bezier(.7,0,.2,1); clip-path: inset(0 0 0 0); }
+.yh.is-intro:not(.show-r) .yh__half--r { clip-path: inset(0 100% 0 0); }
+.yh__knob { transition: opacity .4s ease, translate .7s cubic-bezier(.2,.8,.2,1), scale .5s cubic-bezier(.3,1.5,.5,1); }
+.yh.is-intro:not(.show-arrow) .yh__knob { opacity: 0; scale: .4; translate: calc(-50% - 90px) -50%; }
+.yh.is-intro:not(.show-arrow) .yh__knob svg { opacity: 0; }
 @media (max-width: 760px) {
+    .yh.is-intro:not(.show-r) .yh__half--r { clip-path: inset(0 0 100% 0); }
+    .yh.is-intro:not(.show-arrow) .yh__knob { translate: -50% calc(-50% - 60px); }
     .yh { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: 600px; }
     .yh__copy { top: 20px; translate: none; width: auto; left: var(--pad-x) !important; right: var(--pad-x) !important; text-align: left !important; }
     .yh__lanes { touch-action: pan-y; top: auto !important; bottom: 14px; left: 0 !important; right: 0 !important; flex-direction: column; gap: 10px; }
@@ -193,8 +212,8 @@
         <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </nav>
 
-    <div class="yh-intro"><h1 class="yh-intro__title">Motion-first designstudio voor merken en redacties.</h1></div>
-    <section class="yh" id="yh" aria-label="Wat we maken">
+    <div class="yh-intro"><h1 class="yh-intro__title">Motion-first designstudio.</h1></div>
+    <section class="yh is-intro" id="yh" aria-label="Wat we maken">
         <div class="yh__half yh__half--l">
             <div class="yh__copy">
                 <h2 class="yh__title">Motion identiteit</h2>
@@ -423,15 +442,13 @@
     let hovering = null, sel = null, anchor = null, partner = null, panelOwner = null, last = performance.now(), playing = new Set(), mx = 0, my = 0, calm = 0;
     // Grip: scrollen of slepen over de banen duwt ze vooruit of terug, met naloop.
     const vel = { l: 0, r: 0 };
-    root.querySelectorAll('.yh__lanes').forEach(box => {
-        const side = box.dataset.side;
-        box.addEventListener('wheel', e => {
-            const d = narrow() ? (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0) : e.deltaY;
-            if (!d) return;
-            e.preventDefault();
-            vel[side] = Math.max(-6, Math.min(6, vel[side] - d * (e.deltaMode ? 0.18 : 0.006)));
-        }, { passive: false });
-    });
+    const live = { l: false, r: false };
+    // Met het muiswiel scrol je gewoon door de pagina; de banen krijgen daarbij een zetje mee. Door de banen zelf ga je met slepen.
+    let lastScroll = window.scrollY;
+    window.addEventListener('scroll', () => {
+        const d = window.scrollY - lastScroll; lastScroll = window.scrollY;
+        ['l', 'r'].forEach(k => { vel[k] = Math.max(-3, Math.min(3, vel[k] - d * 0.004)); });
+    }, { passive: true });
     let drag = null, dragged = false;
     root.addEventListener('pointerdown', e => {
         const box = e.target.closest('.yh__lanes'); if (!box) return;
@@ -455,7 +472,7 @@
     // Een eigen cursor boven de banen laat zien dat je erdoorheen kunt scrollen.
     const cursor = document.createElement('div');
     cursor.className = 'yh__cursor';
-    cursor.innerHTML = '<svg class="yh__cursor-scroll" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 8l5-5 5 5M7 16l5 5 5-5"/></svg><svg class="yh__cursor-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
+    cursor.innerHTML = '<span class="yh__cursor-scroll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"/></svg>Sleep</span><svg class="yh__cursor-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
     root.append(cursor);
     root.addEventListener('pointermove', e => {
         const r = root.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;
@@ -468,7 +485,6 @@
     });
     root.addEventListener('pointerleave', () => cursor.classList.remove('is-on'));
     // Bij binnenkomst geven de banen een duwtje, zodat je ziet dat ze meebewegen.
-    setTimeout(() => { if (!reduce) { vel.l = -1.4; vel.r = -1.1; } }, 900);
     root.addEventListener('pointerleave', () => { mx = 0; my = 0; hovering = null; });
     root.addEventListener('pointerover', e => { hovering = e.target.closest('.yh-tile'); });
     const play = (tile, on) => {
@@ -513,7 +529,7 @@
         }
         const want = new Set();
         lanes.forEach(lane => {
-            if (!reduce && !(drag && dragged && drag.side === lane.side)) lane.offset += -dt * lane.speed * calm + vel[lane.side] * dt;
+            if (!reduce && !(drag && dragged && drag.side === lane.side)) lane.offset += (-dt * lane.speed * calm + vel[lane.side] * dt) * (live[lane.side] ? 1 : 0);
             const span = (nar ? lane.el.scrollWidth : lane.el.scrollHeight) / 2;
             if (lane.start && lane.offset > 0) lane.offset = 0;
             if (lane.start && lane.offset <= -span) lane.start = false;
@@ -689,6 +705,29 @@
     player.querySelector('.yh-player__close').addEventListener('click', e => { e.stopPropagation(); close(); });
     player.addEventListener('click', e => { if (e.target === player) { e.stopPropagation(); close(); } });
     window.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!player.hidden) close(); else clear(); });
+    // Intro: eerst wie we zijn, dan de merken, dan de pijl, dan pas de productie. Een klik slaat het over.
+    const intro = document.querySelector('.yh-intro');
+    const title = intro.querySelector('.yh-intro__title');
+    title.innerHTML = title.textContent.trim().split(' ').map((w, i) => `<span class="w"><span style="--d:${i * 0.09}s">${esc(w)}</span></span>`).join(' ');
+    lanes.forEach(l => l.tiles.forEach((t, k) => t.style.setProperty('--d', `${Math.min(1.2, (k * laneCount[l.side] + l.n) * 0.09)}s`)));
+    const steps = [];
+    const at = (ms, fn) => steps.push(setTimeout(fn, ms));
+    const finish = () => {
+        steps.forEach(clearTimeout);
+        intro.classList.add('is-on');
+        root.classList.add('show-l', 'show-arrow', 'show-r');
+        live.l = live.r = true;
+        root.classList.remove('is-intro');
+    };
+    if (reduce) finish();
+    else {
+        at(350, () => intro.classList.add('is-on'));
+        at(1200, () => root.classList.add('show-l'));
+        at(2600, () => { live.l = true; root.classList.add('show-arrow'); });
+        at(3100, () => root.classList.add('show-r'));
+        at(4700, () => { live.r = true; root.classList.remove('is-intro'); });
+        root.addEventListener('pointerdown', () => { if (root.classList.contains('is-intro')) finish(); }, { once: true });
+    }
     requestAnimationFrame(tick);
 })();
     </script>

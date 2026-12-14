@@ -280,7 +280,8 @@
         return `<strong class="pg-who">${escape(who)}</strong> <span>${escape(what)}</span>`
             + (item.caseHref ? ` <a class="pg-case word-chip" href="${escape(item.caseHref)}">Bekijk case <span aria-hidden="true">↗</span></a>` : '')
             + more
-            + (kern ? `<em class="pg-kern">${escape(kern)}</em>` : '');
+            + (kern ? `<em class="pg-kern">${escape(kern)}</em>` : '')
+            + ((clientCount[who] || 0) > 1 ? `<em class="pg-hint">Eromheen staat meer werk van ${escape(who)}.</em>` : '');
     };
     document.addEventListener('click', event => {
         const button = event.target.closest('.pg-client');

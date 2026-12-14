@@ -19,6 +19,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "w": 640,
    "h": 540,
    "text": "Aflevering 2",
+   "full": "assets/speeltuin/afh-intro-1-full.mp4",
    "base": true
   },
   {
@@ -28,6 +29,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "w": 540,
    "h": 540,
    "text": "Aflevering 1",
+   "full": "assets/speeltuin/afh-leader-2-full.mp4",
    "base": true
   },
   {
@@ -175,6 +177,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "w": 406,
    "h": 720,
    "text": "PFAS",
+   "full": "assets/speeltuin/gp-pfas-916-full.mp4",
    "desc": "Explainer, staand formaat",
    "base": true
   },
@@ -185,6 +188,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "w": 540,
    "h": 540,
    "text": "Rabobank",
+   "full": "assets/speeltuin/gp-rabo-11-full.mp4",
    "desc": "Short van 30 seconden",
    "base": true
   },
@@ -195,6 +199,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "w": 406,
    "h": 720,
    "text": "PFAS",
+   "full": "assets/speeltuin/gp-pfas-916-full.mp4",
    "desc": "Explainer, staand formaat",
    "base": true
   },
@@ -205,6 +210,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "w": 406,
    "h": 720,
    "text": "Rabobank",
+   "full": "assets/speeltuin/gp-rabo-916-full.mp4",
    "desc": "Short van 30 seconden, staand",
    "base": true
   },
@@ -215,6 +221,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "w": 720,
    "h": 406,
    "text": "Rabobank",
+   "full": "assets/speeltuin/gp-rabo-intro-full.mp4",
    "desc": "Intro van de explainer",
    "base": true
   },
@@ -430,6 +437,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "w": 720,
    "h": 406,
    "text": "Social loop",
+   "full": "assets/speeltuin/sas-loop-2-full.mp4",
    "base": true
   },
   {
@@ -439,6 +447,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "w": 720,
    "h": 406,
    "text": "Social loop",
+   "full": "assets/speeltuin/sas-loop-4-full.mp4",
    "base": true
   },
   {
@@ -448,6 +457,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "w": 720,
    "h": 406,
    "text": "Social loop",
+   "full": "assets/speeltuin/sas-loop-0-full.mp4",
    "base": true
   },
   {
@@ -457,6 +467,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "w": 720,
    "h": 406,
    "text": "Social loop",
+   "full": "assets/speeltuin/sas-loop-1-full.mp4",
    "base": true
   },
   {
@@ -592,6 +603,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "w": 720,
    "h": 406,
    "text": "Airport DOOH",
+   "full": "assets/speeltuin/pol-dooh-1-full.mp4",
    "desc": "Schermen op Schiphol",
    "base": true
   },
@@ -1056,6 +1068,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "w": 406,
    "h": 720,
    "text": "Social",
+   "full": "assets/speeltuin/heyu-social-1-full.mp4",
    "desc": "Kerst: gevoel van samenzijn",
    "base": true
   },
@@ -1066,6 +1079,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "w": 406,
    "h": 720,
    "text": "Social",
+   "full": "assets/speeltuin/heyu-social-2-full.mp4",
    "desc": "Romeinen: bijnamen",
    "base": true
   },

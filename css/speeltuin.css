@@ -285,4 +285,14 @@ body.pg-is-expanded .pg__filters { opacity: 0; pointer-events: none; }
 .pg-kern { display: block; margin-top: 6px; font-style: normal; font-size: .72em; opacity: .65; white-space: normal; max-width: 46ch; }
 .pg-expanded-label { white-space: normal; max-width: min(92vw, 720px); }
 /* Rond het open werk: elke tegel zegt van wie hij is. */
-.is-canvas .pg-tile.is-related .pg-tile__media::before { content: attr(data-client); position: absolute; z-index: 2; left: 10px; bottom: 10px; max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 5px 10px 6px; border-radius: 999px; background: #dcb83e; color: #28282a; font: 600 14px/1 var(--font); pointer-events: none; }
+/* Leesbaar onder het open werk: eigen vlak, volle kleur. */
+.pg-player__label { padding: 10px 14px 12px; margin-left: -14px; background: var(--cream); color: #28282a; white-space: normal; max-width: min(92vw, 760px); }
+.pg-player__label .pg-who, .pg-player__label > span, .pg-expanded-label .pg-who, .pg-expanded-label > span { color: #28282a; opacity: 1; }
+.pg-player__label > span, .pg-expanded-label > span { font-weight: 400; }
+.pg-kern { opacity: 1; color: #28282a; font-size: .74em; }
+.pg-hint { display: block; margin-top: 4px; font-style: normal; font-size: .62em; color: #28282a; opacity: .75; }
+.pg-player__label, .pg-expanded-label { width: max-content; }
+.pg-player__label .word-pop, .pg-expanded-label .word-pop { opacity: 1 !important; }
+.pg-kern, .pg-hint { max-width: 52ch; }
+.pg-player__label em.pg-kern, .pg-expanded-label em.pg-kern { opacity: 1; }
+.pg-player__label em.pg-hint, .pg-expanded-label em.pg-hint { opacity: .8; }

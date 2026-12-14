@@ -94,6 +94,29 @@
                 card.classList.add('is-on', 'is-active');
                 card.querySelector('video')?.play().catch(() => {});
             };
+            let lastX = null, lastY = null, travel = 0;
+            const flip = (px, py) => {
+                if (lastX === null) { lastX = px; lastY = py; if (!active) show(cards[0]); return; }
+                const dx = px - lastX, dy = py - lastY;
+                lastX = px; lastY = py;
+                travel += Math.abs(dx) > Math.abs(dy) ? dx : dy;
+                const STEP = 38;
+                while (Math.abs(travel) >= STEP) {
+                    const i = cards.indexOf(active);
+                    const next = (i + (travel > 0 ? 1 : -1) + cards.length) % cards.length;
+                    travel -= Math.sign(travel) * STEP;
+                    show(cards[next]);
+                }
+            };
+            if (stacked) {
+                let lastScroll = window.scrollY;
+                window.addEventListener('scroll', () => {
+                    const d = window.scrollY - lastScroll; lastScroll = window.scrollY;
+                    if (!cards || !active || !row.matches(':hover')) return;
+                    travel += d;
+                    flip(lastX ?? 0, lastY ?? 0);
+                }, { passive: true });
+            }
             const nearest = x => cards.reduce((best, card) => Math.abs(card._x - x) < Math.abs(best._x - x) ? card : best);
             row.addEventListener('pointerenter', () => {
                 clearTimeout(closing);
@@ -104,7 +127,10 @@
                 if (!cards) return;
                 const r = row.getBoundingClientRect();
                 const x = event.clientX - r.left;
-                show(nearest(x));
+                if (stacked) {
+                    // Testhomepage: elke beweging bladert, opzij én op en neer (ook scrollen over de regel).
+                    flip(event.clientX, event.clientY);
+                } else show(nearest(x));
                 // Testhomepage: de stapel beweegt licht mee met de muis.
                 if (stacked) fan.style.translate = `${((x / r.width) - 0.5) * 70}px ${((event.clientY - r.top) / r.height - 0.5) * 34}px`;
             });
@@ -116,6 +142,7 @@
                     timers.set(card, setTimeout(() => card.classList.remove('is-on'), 80 + i * 90));
                 });
                 active = null;
+                lastX = lastY = null; travel = 0;
                 if (stacked) fan.style.translate = '';
                 closing = setTimeout(() => cards.forEach(card => card.querySelector('video')?.pause()), 1600);
             });

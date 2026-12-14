@@ -348,3 +348,8 @@ button.pg-tag:hover { background: #dcb83e; border-color: #dcb83e; translate: 0 -
 .pg-expanded-label .pg-tag { font-size: 13px; }
 .pg-tag.is-static:hover { background-image: none; }
 .pg-player.is-fit .pg-player__label { min-width: calc(100% - 2 * var(--fit-x, 0px) + 28px); transition: left .4s ease; }
+/* De ingeklapte balk (logo en hamburger) mag de filters niet afdekken. */
+@media (min-width: 1100px) {
+    .page--speeltuin .nav:not(.is-open) { pointer-events: none; }
+    .page--speeltuin .nav:not(.is-open) :is(.nav__logo, .nav__toggle, .nav__theme) { pointer-events: auto; }
+}

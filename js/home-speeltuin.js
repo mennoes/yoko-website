@@ -109,8 +109,29 @@
         const io = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) { el.classList.add('is-in'); io.disconnect(); } }, { threshold });
         io.observe(el);
     };
+    // Show, don't tell: pas als de kop goed in beeld staat (en na een klik op Meer Yoko pas als het scrollen klaar is).
+    // Daarna komen de tekst, de knop en Wat we doen stap voor stap binnen.
     document.querySelectorAll('.pgh-show .pgh-w').forEach((word, k) => word.style.setProperty('--k', k));
-    reveal(document.querySelector('.pgh-show'), 0.4);
+    const show = document.querySelector('.pgh-show'), split = document.querySelector('.pgh-split');
+    if (show && split) {
+        show.classList.add('pgh-anim');
+        const go = () => { show.classList.add('is-in'); split.classList.add('is-in'); };
+        if (reduce || !('IntersectionObserver' in window)) go();
+        else {
+            let settle = 0;
+            const whenStill = () => {
+                clearTimeout(settle);
+                settle = setTimeout(() => { window.removeEventListener('scroll', whenStill); go(); }, 160);
+            };
+            const io = new IntersectionObserver(entries => {
+                if (!entries.some(entry => entry.isIntersecting)) return;
+                io.disconnect();
+                if (document.body.classList.contains('pgh-jumped')) { window.addEventListener('scroll', whenStill, { passive: true }); whenStill(); }
+                else go();
+            }, { rootMargin: '0px 0px -38% 0px' });
+            io.observe(show);
+        }
+    }
     const lead = document.querySelector('[data-pgh-words]');
     if (lead) {
         lead.innerHTML = lead.textContent.trim().split(/\s+/).map((word, k) => `<span class="pgh-w" style="--k:${k}"><i>${word}</i></span>`).join(' ');
@@ -126,13 +147,59 @@
             const r = team.getBoundingClientRect(), vh = window.innerHeight;
             const p = Math.max(0, Math.min(1, (vh - r.top) / r.height));
             team.style.setProperty('--pgh-p', p.toFixed(3));
-            const room = Math.max(0, track.scrollWidth - strip.clientWidth);
-            track.style.transform = `translate3d(${(-p * room).toFixed(1)}px, 0, 0)`;
         };
+        // Onderaan de pagina schuift gewoon scrollen eerst de foto's opzij; pas aan het eind telt het mee voor de volgende pagina.
+        document.addEventListener('wheel', event => {
+            const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
+            const room = strip.scrollWidth - strip.clientWidth;
+            if (!atBottom || Math.abs(event.deltaX) > Math.abs(event.deltaY) || room <= 0) return;
+            const left = strip.scrollLeft;
+            if ((event.deltaY > 0 && left < room - 2) || (event.deltaY < 0 && left > 2)) {
+                event.preventDefault();
+                event.stopPropagation();
+                strip.scrollLeft = left + event.deltaY * 1.2;
+            }
+        }, { capture: true, passive: false });
+        // Met de muis slepen werkt ook.
+        let drag = null;
+        strip.addEventListener('pointerdown', event => { if (event.pointerType !== 'mouse') return; drag = { x: event.clientX, left: strip.scrollLeft, moved: 0 }; });
+        window.addEventListener('pointermove', event => {
+            if (!drag) return;
+            drag.moved = Math.abs(event.clientX - drag.x);
+            if (drag.moved > 4) strip.classList.add('is-dragging');
+            strip.scrollLeft = drag.left - (event.clientX - drag.x);
+        });
+        window.addEventListener('pointerup', () => { drag = null; strip.classList.remove('is-dragging'); });
         window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(slide); } }, { passive: true });
         window.addEventListener('resize', slide);
         track.querySelectorAll('img').forEach(img => img.addEventListener('load', slide));
         slide();
+    }
+
+    // Meer Yoko krimpt mee terwijl je naar beneden scrolt.
+    const down = document.getElementById('pgDown');
+    if (down && header) {
+        const shrink = () => down.style.setProperty('--pgd', Math.max(0, Math.min(1, window.scrollY / (header.offsetHeight * 0.5))).toFixed(3));
+        window.addEventListener('scroll', shrink, { passive: true });
+        shrink();
+    }
+
+    // Meet the team: om en om binnen, van links en van rechts, zodra ze in beeld komen.
+    const crew = document.getElementById('home-crew-grid');
+    if (crew && !reduce && 'IntersectionObserver' in window) {
+        crew.classList.add('pgh-crew-anim');
+        let batch = 0, batchTimer = 0;
+        const io = new IntersectionObserver(entries => {
+            entries.filter(entry => entry.isIntersecting).forEach(entry => {
+                entry.target.style.setProperty('--c', batch++);
+                entry.target.classList.add('is-in');
+                io.unobserve(entry.target);
+            });
+            clearTimeout(batchTimer); batchTimer = setTimeout(() => { batch = 0; }, 400);
+        }, { threshold: 0.2 });
+        const watch = () => [...crew.children].forEach(person => { if (!person._watched) { person._watched = true; io.observe(person); } });
+        new MutationObserver(watch).observe(crew, { childList: true });
+        watch();
     }
 
     // Fotokaarten in de footer: kantelen in 3D mee met de muis, en schuiven licht mee met scrollen.

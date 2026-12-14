@@ -16,14 +16,16 @@
         'HUMAN / Rewind': 'HUMAN', 'Motion reel': 'Studio Yoko', 'Yoko': 'Studio Yoko', 'Yoko Planner': 'Studio Yoko' };
     const CASES = { 'Universiteit van Nederland': ['uvnl', 'universiteit-van-nederland.html'], 'De Afhaalchinees': ['afhaal', 'afhaalchinees.html'],
         'Greenpeace': ['greenpeace', 'greenpeace.html'], 'HUMAN': ['human', 'rewind.html'], 'SAS-ICU': ['sas', 'sas.html'], 'Polarsteps': ['polarsteps', 'polarsteps.html'],
-        'Zin in Morgen': ['zin', 'zin-in-morgen.html'], 'Zero Density': [null, 'case.html?slug=zero-density'], 'Kinderen voor Kinderen': [null, 'case.html?slug=kinderen-voor-kinderen'] };
+        'Zin in Morgen': ['zin', 'zin-in-morgen.html'], 'HEY U!': ['heyu', 'heyu.html'], 'Zero Density': [null, 'case.html?slug=zero-density'], 'Kinderen voor Kinderen': [null, 'case.html?slug=kinderen-voor-kinderen'] };
     items.forEach(item => { item.client = CLIENT_OF[item.project] || item.project; item.caseHref = CASES[item.client]?.[1] || ''; });
     const extra = window.YOKO_SPEELTUIN_EXTRA || {};
+    // De cases staan zelf ook in de speeltuin (een tegel per case plus een paar losse beelden); de rest komt pas bij een klik.
+    const CAT = { 'Zin in Morgen': 'identiteit', 'Polarsteps': 'identiteit', 'HEY U!': 'identiteit' };
     Object.entries(CASES).forEach(([client, [key, href]]) => {
-        if (!items.some(item => item.client === client)) return;   // alleen klanten die al in de speeltuin staan
-        (extra[key] || []).forEach(e => items.push({ ...e, project: client, text: 'Uit de case', client, caseHref: href, cat: 'case', extra: true }));
+        (extra[key] || []).forEach(e => items.push({ ...e, project: client, text: e.text || 'Uit de case', client, caseHref: href, cat: CAT[client] || 'animatie', extra: true }));
     });
-    const own = index => index < baseCount;
+    const own = index => !items[index].extra || !!items[index].base;
+    const ownCount = items.filter((_, index) => own(index)).length;
     const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
     const ZOOM_MIN = 0.4, ZOOM_MAX = 1;
     const PLAY_FROM = 0.7;      // verder uitgezoomd staan er te veel tegels in beeld om allemaal te laten spelen
@@ -43,7 +45,7 @@
     // Welke projecten nu meedoen: alles, of alleen één pijler (zie setFilter).
     let pool = items.map((_, index) => index).filter(own);
     // Genoeg houders om elk project minstens één keer in het patroon te zetten.
-    const target = Math.max(24, needed(), baseCount + 12);
+    const target = Math.max(24, needed(), ownCount + 12);
     canvas.innerHTML = new Array(target).fill(
         '<figure class="pg-tile" tabindex="0" data-item="-1"><span class="pg-tile__media"></span><figcaption><strong></strong><span></span><em class="pg-tile__desc"></em></figcaption></figure>'
     ).join('');
@@ -58,6 +60,7 @@
         mediaBox.innerHTML = item.type === 'video'
             ? `<video muted loop playsinline preload="none"${item.poster ? ` poster="${escape(item.poster)}"` : ''} data-src="${escape(item.src)}"></video>`
             : `<img src="${escape(item.src)}" alt="" draggable="false">`;
+        tile.classList.toggle('is-case', !!item.hero);
         tile.querySelector('figcaption strong').textContent = item.project;
         tile.querySelector('figcaption span').textContent = item.text;
         tile.querySelector('figcaption em').textContent = item.desc || '';
@@ -688,7 +691,7 @@
     let chip = null;
     const setFilter = cat => {
         if (cat === activeCat) return;
-        const next = items.map((_, index) => index).filter(index => own(index) && (cat === 'all' || items[index].cat === cat));
+        const next = items.map((_, index) => index).filter(index => own(index) && (cat === 'all' || (cat === 'case' ? !!items[index].caseHref : items[index].cat === cat)));
         applyPool(cat, next);
     };
     // Klik op een klant: alleen het werk van die klant, plus het materiaal uit de case.
@@ -791,7 +794,7 @@
     filters.forEach(button => button.addEventListener('click', () => setFilter(button.dataset.cat)));
     const wanted = new URLSearchParams(window.location.search).get('cat');
     if (wanted && filters.some(button => button.dataset.cat === wanted)) {
-        pool = items.map((_, index) => index).filter(index => own(index) && items[index].cat === wanted);
+        pool = items.map((_, index) => index).filter(index => own(index) && (wanted === 'case' ? !!items[index].caseHref : items[index].cat === wanted));
         activeCat = wanted;
         filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.cat === wanted)));
     }

@@ -2,25 +2,38 @@
 window.YOKO_SPEELTUIN_EXTRA = {
  "afhaal": [
   {
+   "src": "assets/cases/afhaalchinees-thumb-1400.webp",
+   "poster": "assets/cases/afhaalchinees-thumb-1400.webp",
+   "type": "image",
+   "w": 1400,
+   "h": 788,
+   "hero": true,
+   "base": true,
+   "text": "Animatie & Strategie"
+  },
+  {
    "src": "assets/cases/afhaalchinees/afhaalchinees-serie.mp4",
    "poster": "assets/cases/afhaalchinees/afhaalchinees-serie-poster.webp",
    "type": "video",
    "w": 916,
-   "h": 720
+   "h": 720,
+   "base": true
   },
   {
    "src": "assets/cases/afhaalchinees/s01-highlight-01-web.mp4",
    "poster": "assets/cases/afhaalchinees/s01-highlight-01-web-poster.webp",
    "type": "video",
    "w": 880,
-   "h": 880
+   "h": 880,
+   "base": true
   },
   {
    "src": "assets/cases/afhaalchinees/s01-highlight-03.mp4",
    "poster": "assets/cases/afhaalchinees/s01-highlight-03-poster.webp",
    "type": "video",
    "w": 960,
-   "h": 960
+   "h": 960,
+   "base": true
   },
   {
    "src": "assets/cases/afhaalchinees/s01-02.webp",
@@ -41,7 +54,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "poster": "assets/cases/afhaalchinees/s01-highlight-02-poster.webp",
    "type": "video",
    "w": 960,
-   "h": 810
+   "h": 810,
+   "base": true
   },
   {
    "src": "assets/cases/afhaalchinees/s01-03.webp",
@@ -62,7 +76,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "poster": "assets/cases/afhaalchinees/s01-episode2-grid-poster.webp",
    "type": "video",
    "w": 720,
-   "h": 720
+   "h": 720,
+   "base": true
   },
   {
    "src": "assets/cases/afhaalchinees/s01-episode2-grid-02.jpg",
@@ -116,32 +131,46 @@ window.YOKO_SPEELTUIN_EXTRA = {
  ],
  "greenpeace": [
   {
+   "src": "assets/cases/greenpeace/Tippingpoint_header_lq.mp4",
+   "poster": "assets/cases/greenpeace/thumb.webp",
+   "type": "video",
+   "w": 1400,
+   "h": 788,
+   "hero": true,
+   "base": true,
+   "text": "Explainers"
+  },
+  {
    "src": "assets/cases/greenpeace/gallery/pfas-collage.webp",
    "poster": "assets/cases/greenpeace/gallery/pfas-collage.webp",
    "type": "image",
    "w": 1600,
-   "h": 900
+   "h": 900,
+   "base": true
   },
   {
    "src": "assets/cases/greenpeace/gallery/pfas-water.webp",
    "poster": "assets/cases/greenpeace/gallery/pfas-water.webp",
    "type": "image",
    "w": 1600,
-   "h": 900
+   "h": 900,
+   "base": true
   },
   {
    "src": "assets/cases/greenpeace/gallery/inzicht-1.mp4",
    "poster": "assets/cases/greenpeace/gallery/inzicht-1.webp",
    "type": "video",
    "w": 1280,
-   "h": 720
+   "h": 720,
+   "base": true
   },
   {
    "src": "assets/cases/greenpeace/gallery/inzicht-2.webp",
    "poster": "assets/cases/greenpeace/gallery/inzicht-2.webp",
    "type": "image",
    "w": 1280,
-   "h": 720
+   "h": 720,
+   "base": true
   },
   {
    "src": "assets/cases/greenpeace/gallery/inzicht-3.webp",
@@ -162,7 +191,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "poster": "assets/cases/greenpeace/gallery/making-of.webp",
    "type": "video",
    "w": 960,
-   "h": 960
+   "h": 960,
+   "base": true
   },
   {
    "src": "assets/cases/greenpeace/voeten-af.webp",
@@ -188,32 +218,46 @@ window.YOKO_SPEELTUIN_EXTRA = {
  ],
  "human": [
   {
+   "src": "assets/cases/rewind/rewind-hero-1400.webp",
+   "poster": "assets/cases/rewind/rewind-hero-1400.webp",
+   "type": "image",
+   "w": 1400,
+   "h": 788,
+   "hero": true,
+   "base": true,
+   "text": "Animatie & Strategie"
+  },
+  {
    "src": "assets/cases/rewind/gallery/rewind-fragment-03.mp4",
    "poster": "assets/cases/rewind/gallery/rewind-fragment-03-poster.webp",
    "type": "video",
    "w": 720,
-   "h": 1280
+   "h": 1280,
+   "base": true
   },
   {
    "src": "assets/cases/rewind/gallery/rewind-fragment-01.mp4",
    "poster": "assets/cases/rewind/gallery/rewind-fragment-01-poster.webp",
    "type": "video",
    "w": 720,
-   "h": 1280
+   "h": 1280,
+   "base": true
   },
   {
    "src": "assets/cases/rewind/gallery/rewind-still-01.jpg",
    "poster": "assets/cases/rewind/gallery/rewind-still-01.jpg",
    "type": "image",
    "w": 900,
-   "h": 1600
+   "h": 1600,
+   "base": true
   },
   {
    "src": "assets/cases/rewind/gallery/rewind-still-02.jpg",
    "poster": "assets/cases/rewind/gallery/rewind-still-02.jpg",
    "type": "image",
    "w": 900,
-   "h": 1600
+   "h": 1600,
+   "base": true
   },
   {
    "src": "assets/cases/rewind/gallery/rewind-still-03.jpg",
@@ -227,7 +271,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "poster": "assets/cases/rewind/gallery/rewind-fragment-02-poster.webp",
    "type": "video",
    "w": 720,
-   "h": 1280
+   "h": 1280,
+   "base": true
   },
   {
    "src": "assets/cases/rewind/gallery/rewind-still-04.jpg",
@@ -275,10 +320,13 @@ window.YOKO_SPEELTUIN_EXTRA = {
  "sas": [
   {
    "src": "assets/cases/sas/animation-04.mp4",
-   "poster": "assets/cases/sas/animation-04.webp",
+   "poster": "assets/cases/sas-default.webp",
    "type": "video",
-   "w": 800,
-   "h": 450
+   "w": 2324,
+   "h": 1306,
+   "hero": true,
+   "base": true,
+   "text": "Explainers"
   },
   {
    "src": "assets/cases/sas/frame-004.webp",
@@ -292,7 +340,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "poster": "assets/cases/sas/sas-icu-final-poster.webp",
    "type": "video",
    "w": 960,
-   "h": 540
+   "h": 540,
+   "base": true
   },
   {
    "src": "assets/cases/sas/frame-001.webp",
@@ -313,7 +362,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "poster": "assets/cases/sas/animation-03.webp",
    "type": "video",
    "w": 800,
-   "h": 450
+   "h": 450,
+   "base": true
   },
   {
    "src": "assets/cases/sas/styleframe.webp",
@@ -327,7 +377,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "poster": "assets/cases/sas/animation-02.webp",
    "type": "video",
    "w": 800,
-   "h": 450
+   "h": 450,
+   "base": true
   },
   {
    "src": "assets/cases/sas/frame-003.webp",
@@ -362,14 +413,16 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "poster": "assets/cases/sas/animation-05.webp",
    "type": "video",
    "w": 800,
-   "h": 450
+   "h": 450,
+   "base": true
   },
   {
    "src": "assets/cases/sas/animation-06.mp4",
    "poster": "assets/cases/sas/animation-06.webp",
    "type": "video",
    "w": 800,
-   "h": 450
+   "h": 450,
+   "base": true
   },
   {
    "src": "assets/cases/sas/animation-07.mp4",
@@ -388,39 +441,54 @@ window.YOKO_SPEELTUIN_EXTRA = {
  ],
  "polarsteps": [
   {
+   "src": "assets/cases/polarsteps/thumb-1400.webp",
+   "poster": "assets/cases/polarsteps/thumb-1400.webp",
+   "type": "image",
+   "w": 1400,
+   "h": 1400,
+   "hero": true,
+   "base": true,
+   "text": "Brand & Systeem"
+  },
+  {
    "src": "assets/cases/polarsteps/work/brandmovie.mp4",
    "poster": "assets/cases/polarsteps/work/brandmovie.webp",
    "type": "video",
    "w": 1280,
-   "h": 720
+   "h": 720,
+   "base": true
   },
   {
    "src": "assets/cases/polarsteps/work/overview.mp4",
    "poster": "assets/cases/polarsteps/work/overview.webp",
    "type": "video",
    "w": 1280,
-   "h": 720
+   "h": 720,
+   "base": true
   },
   {
    "src": "assets/cases/polarsteps/work/smooth.mp4",
    "poster": "assets/cases/polarsteps/work/smooth.webp",
    "type": "video",
    "w": 1200,
-   "h": 900
+   "h": 900,
+   "base": true
   },
   {
    "src": "assets/cases/polarsteps/work/rocky.mp4",
    "poster": "assets/cases/polarsteps/work/rocky.webp",
    "type": "video",
    "w": 1200,
-   "h": 900
+   "h": 900,
+   "base": true
   },
   {
    "src": "assets/cases/polarsteps/work/compass.mp4",
    "poster": "assets/cases/polarsteps/work/compass.webp",
    "type": "video",
    "w": 676,
-   "h": 900
+   "h": 900,
+   "base": true
   },
   {
    "src": "assets/cases/polarsteps/work/device.mp4",
@@ -495,6 +563,16 @@ window.YOKO_SPEELTUIN_EXTRA = {
  ],
  "uvnl": [
   {
+   "src": "assets/cases/universiteit-van-nederland/UvNL_Billboard 16x9-site.mp4",
+   "poster": "assets/cases/universiteit-van-nederland/thumb-1400.webp",
+   "type": "video",
+   "w": 1400,
+   "h": 940,
+   "hero": true,
+   "base": true,
+   "text": "Explainers"
+  },
+  {
    "src": "assets/cases/universiteit-van-nederland/gallery/uvnl-gallery-04.jpg",
    "poster": "assets/cases/universiteit-van-nederland/gallery/uvnl-gallery-04.jpg",
    "type": "image",
@@ -506,7 +584,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "poster": "assets/cases/universiteit-van-nederland/gallery/uvnl-compilatie-marieke-poster.webp",
    "type": "video",
    "w": 960,
-   "h": 540
+   "h": 540,
+   "base": true
   },
   {
    "src": "assets/cases/universiteit-van-nederland/gallery/uvnl-gallery-02.jpg",
@@ -527,7 +606,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "poster": "assets/cases/universiteit-van-nederland/gallery/uvnl-muggen-poster.webp",
    "type": "video",
    "w": 960,
-   "h": 540
+   "h": 540,
+   "base": true
   },
   {
    "src": "assets/cases/universiteit-van-nederland/gallery/uvnl-gallery-01.jpg",
@@ -562,7 +642,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "poster": "assets/cases/universiteit-van-nederland/gallery/posters/uvnl-insight-dino.jpg",
    "type": "video",
    "w": 960,
-   "h": 960
+   "h": 960,
+   "base": true
   },
   {
    "src": "assets/cases/universiteit-van-nederland/gallery/uvnl-insight-live-01.jpg",
@@ -583,14 +664,16 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "poster": "assets/cases/universiteit-van-nederland/gallery/posters/uvnl-insight-format-p1.jpg",
    "type": "video",
    "w": 960,
-   "h": 960
+   "h": 960,
+   "base": true
   },
   {
    "src": "assets/cases/universiteit-van-nederland/gallery/uvnl-insight-format-p2.mp4",
    "poster": "assets/cases/universiteit-van-nederland/gallery/posters/uvnl-insight-format-p2.jpg",
    "type": "video",
    "w": 960,
-   "h": 960
+   "h": 960,
+   "base": true
   },
   {
    "src": "assets/cases/universiteit-van-nederland/gallery/uvnl-insight-live-speaker.jpg",
@@ -609,18 +692,30 @@ window.YOKO_SPEELTUIN_EXTRA = {
  ],
  "zin": [
   {
+   "src": "assets/cases/zin/Logo zin.mp4",
+   "poster": "assets/cases/zin/thumb.jpg",
+   "type": "video",
+   "w": 1920,
+   "h": 1080,
+   "hero": true,
+   "base": true,
+   "text": "Brand & Systeem"
+  },
+  {
    "src": "assets/cases/zin/Logo zin_1.webm",
    "poster": "assets/cases/zin/Logo zin_1-poster.webp",
    "type": "video",
    "w": 960,
-   "h": 540
+   "h": 540,
+   "base": true
   },
   {
    "src": "assets/cases/zin/Zin in Morgen (16)/0 rechtsboven.webm",
    "poster": "assets/cases/zin/Zin in Morgen (16)/0 rechtsboven-poster.webp",
    "type": "video",
    "w": 960,
-   "h": 540
+   "h": 540,
+   "base": true
   },
   {
    "src": "assets/cases/zin/Zin in Morgen (16)/1 onder uitdaging.jpg",
@@ -641,7 +736,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "poster": "assets/cases/zin/Zin in Morgen (16)/6 maakten - illustraties/09 Telefoon-poster.webp",
    "type": "video",
    "w": 500,
-   "h": 500
+   "h": 500,
+   "base": true
   },
   {
    "src": "assets/cases/zin/reels/seksadvies-van-oma.jpg",
@@ -719,6 +815,79 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "image",
    "w": 1920,
    "h": 1080
+  }
+ ],
+ "heyu": [
+  {
+   "src": "assets/cases/heyu/bts-set-1400.webp",
+   "poster": "assets/cases/heyu/bts-set-1400.webp",
+   "type": "image",
+   "w": 1400,
+   "h": 1212,
+   "hero": true,
+   "base": true,
+   "text": "Format & Concept"
+  },
+  {
+   "src": "assets/cases/heyu/heyu-format-01.mp4",
+   "poster": "assets/cases/heyu/heyu-format-01-poster.webp",
+   "type": "video",
+   "w": 1280,
+   "h": 720,
+   "base": true
+  },
+  {
+   "src": "assets/cases/heyu/heyu-format-02.mp4",
+   "poster": "assets/cases/heyu/heyu-format-02-poster.webp",
+   "type": "video",
+   "w": 1280,
+   "h": 720,
+   "base": true
+  },
+  {
+   "src": "assets/cases/heyu/heyu-behind-the-scenes-01.webp",
+   "poster": "assets/cases/heyu/heyu-behind-the-scenes-01.webp",
+   "type": "image",
+   "w": 1280,
+   "h": 720,
+   "base": true
+  },
+  {
+   "src": "assets/cases/heyu/heyu-behind-the-scenes-02.webp",
+   "poster": "assets/cases/heyu/heyu-behind-the-scenes-02.webp",
+   "type": "image",
+   "w": 1280,
+   "h": 720,
+   "base": true
+  },
+  {
+   "src": "assets/cases/heyu/10-logo-green.png",
+   "poster": "assets/cases/heyu/10-logo-green.png",
+   "type": "image",
+   "w": 1024,
+   "h": 576,
+   "base": true
+  },
+  {
+   "src": "assets/cases/heyu/13-pattern-studio.webp",
+   "poster": "assets/cases/heyu/13-pattern-studio.webp",
+   "type": "image",
+   "w": 1024,
+   "h": 576
+  },
+  {
+   "src": "assets/cases/heyu/16-format-in-action.png",
+   "poster": "assets/cases/heyu/16-format-in-action.png",
+   "type": "image",
+   "w": 847,
+   "h": 476
+  },
+  {
+   "src": "assets/cases/heyu/14-concept-people.webp",
+   "poster": "assets/cases/heyu/14-concept-people.webp",
+   "type": "image",
+   "w": 1024,
+   "h": 576
   }
  ]
 };

@@ -742,6 +742,25 @@
     // Als header op de homepage: verticaal scrollen scrolt de pagina, alleen opzij scrollen en slepen bewegen het vlak.
     const asHeader = stage.classList.contains('pg--header');
     if (asHeader) window.addEventListener('scroll', () => { if (expanded && window.scrollY > 40) { autoOpen = false; collapse(); } }, { passive: true });
+    // Als header drijft het vlak rustig van links naar rechts, met een lichte golf, tot je het aanraakt.
+    if (asHeader && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let drifting = true, last = 0, t = 0;
+        const stop = () => { drifting = false; };
+        ['pointerdown', 'wheel', 'touchstart'].forEach(type => stage.addEventListener(type, stop, { passive: true, capture: true }));
+        window.addEventListener('keydown', stop);
+        const drift = now => {
+            if (!drifting) return;
+            const dt = last ? Math.min(50, now - last) : 16; last = now;
+            if (!document.hidden && !expanded && !player && window.scrollY < stage.clientHeight) {
+                t += dt / 1000;
+                x += dt * 0.045 / zoom;
+                y += Math.sin(t * 0.7) * dt * 0.018 / zoom;
+                render();
+            }
+            requestAnimationFrame(drift);
+        };
+        requestAnimationFrame(drift);
+    }
     stage.addEventListener('wheel', event => {
         if (asHeader && !event.ctrlKey && !event.metaKey && Math.abs(event.deltaY) >= Math.abs(event.deltaX)) return;
         autoOpen = true;

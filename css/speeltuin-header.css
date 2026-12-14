@@ -313,3 +313,9 @@ body.page--pg-home .home-clients__mark:is([aria-label="Universiteit van Nederlan
 /* Herlaadknop: terug omhoog gaat sneller, en verdwijnen doet hij met een fade, niet met een sprong. */
 .pgh-reload { transition: transform .28s cubic-bezier(.3, .7, .3, 1), opacity .3s ease; }
 .pgh-reload.is-fading { opacity: 0; }
+
+/* Het verloop bovenin minder aanwezig. */
+.page--pg-home .nav::before { opacity: .55; height: 130px; }
+.page--pg-home.pgh-past .nav::before { opacity: 0; }
+/* Herlaadknop groter, en sneller weg. */
+.pgh-reload { width: 76px; height: 76px; margin-left: -38px; font-size: 38px; transition: transform .28s cubic-bezier(.3, .7, .3, 1), opacity .2s ease; }

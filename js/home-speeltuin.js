@@ -89,7 +89,7 @@
                 reload.classList.add('is-pulling');
                 set(0);
                 requestAnimationFrame(() => requestAnimationFrame(() => reload.classList.remove('is-fading', 'is-pulling')));
-            }, 320);
+            }, 220);
         };
         window.addEventListener('wheel', event => {
             if (window.scrollY > 0 || event.deltaY >= 0 || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
@@ -101,7 +101,7 @@
             // Losgelaten: ver genoeg getrokken, dan blijft hij kort staan om op te klikken; anders schiet hij snel terug.
             idle = setTimeout(() => {
                 reload.classList.remove('is-pulling');
-                if (pull > 0.6) { set(1); clearTimeout(shown); shown = setTimeout(fadeOut, 1800); } else set(0);
+                if (pull > 0.6) { set(1); clearTimeout(shown); shown = setTimeout(fadeOut, 1000); } else set(0);
             }, 220);
         }, { passive: true });
         window.addEventListener('scroll', () => { if (window.scrollY > 10 && pull) fadeOut(); }, { passive: true });

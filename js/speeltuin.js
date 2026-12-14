@@ -29,7 +29,7 @@
     let boostImages = 0;
     items.forEach(item => { if (item.extra && item.client === BOOST && (item.type === 'video' || boostImages++ < 4)) item.base = true; });
     // Al het werk van Universiteit van Nederland draagt dezelfde naam en zin, en verwijst naar de case.
-    const SAME_TEXT = { 'Universiteit van Nederland': 'Al tien jaar vaste visuele partner.' };
+    const SAME_TEXT = { 'Universiteit van Nederland': 'Al tien jaar vaste visuele partner.', 'Laugh Is All You Need': 'Vormgevingspakket' };
     items.forEach(item => { const line = SAME_TEXT[item.client]; if (line) { item.project = item.client; item.text = line; item.desc = ''; } });
     const own = index => !items[index].extra || !!items[index].base;
     // Hoeveel werk er per klant is (alleen dan heeft 'Meer van …' zin), en de kernzin van de case.
@@ -41,7 +41,7 @@
     const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
     const ZOOM_MIN = 0.4, ZOOM_MAX = 1;
     const PLAY_FROM = 0.7;      // verder uitgezoomd staan er te veel tegels in beeld om allemaal te laten spelen
-    const GAP = 20, CAPTION = 60;
+    const GAP = 20, CAPTION = 54;
     const baseCol = () => {
         const width = window.innerWidth;
         return Math.max(width < 700 ? 170 : 260, Math.ceil(width / ((width < 700 ? 4 : 6) - 1.8)));
@@ -65,7 +65,8 @@
         if (Number(tile.dataset.item) === position) return;
         const item = items[position];
         tile.dataset.item = position;
-        tile.dataset.ratio = (item.h || 9) / (item.w || 16);
+        // Staand werk wordt in het raster niet hoger dan 4:5, zodat het bijschrift eronder in beeld past.
+        tile.dataset.ratio = Math.min(1.25, (item.h || 9) / (item.w || 16));
         const mediaBox = tile.querySelector('.pg-tile__media');
         // Altijd iets te zien: eerst een wazige mini-versie, dan de poster, dan de video.
         mediaBox.style.backgroundImage = [item.poster && `url("${item.poster}")`, item.lqip && `url("${item.lqip}")`].filter(Boolean).join(', ');
@@ -85,7 +86,7 @@
     const zoomIn = document.getElementById('playgroundZoomIn');
     let cols = 6, colWidth = 0, patternWidth = 0;
     let layout = [], colHeights = [];
-    let x = 0, y = 0, vx = 0, vy = 0, frame = 0, zoom = 1;   // start iets uitgezoomd: dan zie je de bol
+    let x = 0, y = 0, vx = 0, vy = 0, frame = 0, zoom = 0.92;   // start iets uitgezoomd: dan zie je de bol
     let dragging = false, moved = 0, lastX = 0, lastY = 0, lastTime = 0;
     const pointers = new Map();
     let pinchDistance = 0, hovered = null;
@@ -136,7 +137,7 @@
                 let pick = null, fewest = Infinity, best = -1, near = false;
                 pool.forEach(item => {
                     const list = spots.get(item);
-                    const h = colWidth * ((items[item].h || 9) / (items[item].w || 16)) + CAPTION;
+                    const h = colWidth * Math.min(1.25, (items[item].h || 9) / (items[item].w || 16)) + CAPTION;
                     const here = [col * colStep, top + stagger + h / 2];
                     const d = list.length ? Math.min(...list.map(spot => apart(spot, here))) : Infinity;
                     const client = items[item].client;
@@ -299,12 +300,15 @@
             const next = new Set();
             if (!expanded) {
                 const box = stage.getBoundingClientRect(), W = window.innerWidth;
+                // Goed in beeld: het bijschrift (onderaan) staat helemaal in beeld en van het beeld zelf minstens de helft.
+                const top = Math.max(box.top, 0) + 60, bottom = Math.min(box.bottom, window.innerHeight) - 20;
                 tiles.filter(tile => tile.style.visibility !== 'hidden' && Number(tile.dataset.item) >= 0 && !tile.classList.contains('pg-ghost'))
-                    .sort((a, b) => a._d - b._d).slice(0, 10)
+                    .sort((a, b) => a._d - b._d).slice(0, 14)
                     .forEach(tile => {
-                        if (next.size >= 4) return;
+                        if (next.size >= 6) return;
                         const r = tile.getBoundingClientRect();
-                        if (r.left > 8 && r.right < W - 8 && r.top > Math.max(box.top, 0) + 70 && r.bottom < Math.min(box.bottom, window.innerHeight) - 30) next.add(tile);
+                        const seen = Math.min(r.bottom, bottom) - Math.max(r.top, top);
+                        if (r.left > 4 && r.right < W - 4 && r.bottom < bottom && r.bottom > top + 40 && seen > r.height * 0.5) next.add(tile);
                     });
             }
             labelled.forEach(tile => { if (!next.has(tile)) tile.classList.remove('is-centre'); });

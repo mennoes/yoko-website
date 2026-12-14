@@ -88,7 +88,7 @@
         patternWidth = cols * (colWidth + GAP);
         colHeights = new Array(cols).fill(0);
         layout = new Array(tiles.length).fill(null);
-        tiles.forEach(tile => { clearTimeout(tile._swapT); tile.classList.remove('is-swapping', 'is-related'); });
+        tiles.forEach(tile => { clearTimeout(tile._swapT); tile.classList.remove('is-swapping', 'is-related'); tile.querySelectorAll('.pg-tile__old').forEach(node => node.remove()); });
         // Verdeling: elke kolom wordt gevuld tot hij hoog genoeg is. Een werk dat nog niet in het raster staat gaat voor;
         // daarna krijgt elke plek het werk waarvan het andere exemplaar het verst weg staat, gemeten met de echte
         // posities, in schermbreedtes en -hoogtes, en met het rondom doorlopen van het raster meegerekend.
@@ -189,11 +189,12 @@
             placed.push({ tile, entry, sx, sy, scale, rx: -sy * dir * bend, ry: sx * dir * bend });
         });
         // Groeit er een werk, dan schuift alles eromheen even ver naar buiten: precies genoeg om vrij te blijven.
-        if (expanded) {
-            const ex = placed.find(item => item.tile === expanded.tile);
+        [leaving, expanded].forEach(grown => {
+            if (!grown) return;
+            const ex = placed.find(item => item.tile === grown.tile);
             if (ex) {
-                ex.scale += (expanded.target - ex.scale) * expanded.k;
-                const exHalfW = colWidth * zoom * ex.scale / 2, exHalfH = expanded.mediaH * zoom * ex.scale / 2;
+                ex.scale += (grown.target - ex.scale) * grown.k;
+                const exHalfW = colWidth * zoom * ex.scale / 2, exHalfH = grown.mediaH * zoom * ex.scale / 2;
                 let shift = 0;
                 placed.forEach(item => {
                     if (item === ex) return;
@@ -210,14 +211,14 @@
                     item.sx += dx / d * shift; item.sy += dy / d * shift;
                 });
             }
-        }
+        });
         // Alleen de werken die het dichtst bij het midden staan, spelen af; de rest wacht. Zo blijft slepen soepel.
         const PLAY_MAX = 5;
         const playing = new Set(placed.filter(item => item.tile.style.visibility !== 'hidden').sort((p, q) => p.tile._d - q.tile._d).slice(0, PLAY_MAX).map(item => item.tile));
         placed.forEach(({ tile, entry, sx, sy, scale, rx = 0, ry = 0 }) => {
-            const tileH = tile === expanded?.tile ? expanded.mediaH + CAPTION : entry.h;
+            const tileH = tile === expanded?.tile ? expanded.mediaH + CAPTION : tile === leaving?.tile ? leaving.mediaH + CAPTION : entry.h;
             const shownLeft = (sx + W / 2) / zoom - colWidth / 2, shownTop = (sy + H / 2) / zoom - tileH / 2;
-            const bendCss = (rx || ry) && tile !== expanded?.tile ? ` perspective(${Math.round(colWidth * 4)}px) rotateX(${rx.toFixed(3)}rad) rotateY(${ry.toFixed(3)}rad)` : '';
+            const bendCss = (rx || ry) && tile !== expanded?.tile && tile !== leaving?.tile ? ` perspective(${Math.round(colWidth * 4)}px) rotateX(${rx.toFixed(3)}rad) rotateY(${ry.toFixed(3)}rad)` : '';
             tile.style.transform = `translate3d(${shownLeft.toFixed(1)}px, ${shownTop.toFixed(1)}px, 0)${bendCss} scale(${scale.toFixed(3)})`;
             const w = colWidth * zoom * scale, h = entry.h * zoom * scale;
             const visible = W / 2 + sx + w / 2 > 0 && W / 2 + sx - w / 2 < W && H / 2 + sy + h / 2 > 0 && H / 2 + sy - h / 2 < H;
@@ -226,7 +227,7 @@
             const video = tile.querySelector('video');
             if (!video) return;
             // Staat er een werk open, dan staat de rest stil: alle aandacht naar die ene video.
-            const active = expanded ? (tile === expanded.tile && !player) || (tile.classList.contains('is-related') && !tile.classList.contains('is-swapping')) : (zoom >= PLAY_FROM && playing.has(tile)) || tile === hovered;
+            const active = expanded ? (tile === expanded.tile && !player) || tile.classList.contains('is-related') || tile === leaving?.tile : (zoom >= PLAY_FROM && playing.has(tile)) || tile === hovered;
             if (visible && active) {
                 if (!video.getAttribute('src')) video.src = video.dataset.src;
                 if (video.paused) video.play().catch(() => {});
@@ -244,7 +245,7 @@
     // Beweeg je weer, dan krimpt het terug.
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const START_AFTER = 160, GROW_SLOW = 1700, GROW_CLICK = 900;
-    let focusTimer = 0, autoOpen = true, expanded = null, expandFrame = 0;
+    let focusTimer = 0, autoOpen = true, expanded = null, leaving = null, expandFrame = 0;
     const clearFocus = () => { clearTimeout(focusTimer); };
     const centreTile = () => {
         let best = null;
@@ -414,31 +415,68 @@
     };
     // Verband: bij een klik wisselen de tegels rondom naar ander werk van dezelfde klant en materiaal uit de case.
     let swapped = [], keepTile = null;
-    const swapTo = (tile, index, delay) => {
+    // Wisselen gaat in één vloeiende overvloei: het oude beeld ligt nog even bovenop en lost op in het nieuwe.
+    const swapTo = (tile, index, delay = 0) => {
         clearTimeout(tile._swapT);
-        tile.classList.add('is-swapping');
         tile._swapT = setTimeout(() => {
+            if (Number(tile.dataset.item) === index) return;
+            const media = tile.querySelector('.pg-tile__media');
+            tile.querySelectorAll('.pg-tile__old').forEach(node => node.remove());
+            const old = media.cloneNode(true);
+            old.classList.add('pg-tile__old');
+            old.querySelectorAll('video').forEach(node => node.remove());
+            const video = media.querySelector('video');
+            if (video && video.readyState >= 2) {
+                const shot = document.createElement('canvas');
+                shot.width = video.videoWidth; shot.height = video.videoHeight;
+                try { shot.getContext('2d').drawImage(video, 0, 0); old.append(shot); } catch (e) { /* dan blijft de poster staan */ }
+            }
+            Object.assign(old.style, { position: 'absolute', left: `${media.offsetLeft}px`, top: `${media.offsetTop}px`, width: `${media.offsetWidth}px`, height: `${media.offsetHeight}px`, zIndex: 2, pointerEvents: 'none', margin: 0 });
+            tile.append(old);
             fill(tile, index);
-            tile.classList.remove('is-swapping');
             render();
-        }, 220 + delay);
+            requestAnimationFrame(() => requestAnimationFrame(() => { old.style.opacity = '0'; }));
+            setTimeout(() => old.remove(), 700);
+        }, delay);
     };
     const relatedFor = index => {
         const it = items[index];
         const same = items.map((_, i) => i).filter(i => i !== index && items[i].client === it.client && items[i].src !== it.src);
-        return [...same.filter(own), ...same.filter(i => !own(i))].slice(0, 12);
+        const vid = i => items[i].type === 'video';
+        return [...same.filter(i => own(i) && vid(i)), ...same.filter(i => !own(i) && vid(i)), ...same.filter(i => own(i) && !vid(i)), ...same.filter(i => !own(i) && !vid(i))];
     };
+    // Rond het werk komen de werken van dezelfde klant te staan. Wat al klopt blijft gewoon staan; alleen de rest wisselt.
     const showRelated = tile => {
-        const index = Number(tile.dataset.item), rel = relatedFor(index);
-        if (!rel.length) return;
+        const index = Number(tile.dataset.item), client = items[index].client;
+        const rel = relatedFor(index);
+        const before = new Map(swapped.map(entry => [entry.tile, entry.orig]));
+        swapped = [];
+        const want = Math.min(12, rel.length);
         const cx = tile._left + colWidth / 2, cy = tile._top + tile._h / 2;
-        const near = tiles.filter(t => t !== tile && t.style.visibility === 'visible' && Number(t.dataset.item) >= 0 && !t.classList.contains('pg-ghost'))
+        const zone = want ? tiles.filter(t => t !== tile && t.style.visibility === 'visible' && Number(t.dataset.item) >= 0 && !t.classList.contains('pg-ghost'))
             .sort((p, q) => Math.hypot(p._left + colWidth / 2 - cx, p._top + p._h / 2 - cy) - Math.hypot(q._left + colWidth / 2 - cx, q._top + q._h / 2 - cy))
-            .slice(0, rel.length);
-        near.forEach((t, i) => {
-            swapped.push({ tile: t, orig: Number(t.dataset.item) });
+            .slice(0, want) : [];
+        const shown = new Set([items[index].src]);
+        // Wat van de vorige klik nog werk van deze klant laat zien, blijft gewoon staan (zonder rand).
+        const stays = [...before.keys()].filter(t => t !== tile && !zone.includes(t) && items[Number(t.dataset.item)].client === client);
+        stays.forEach(t => shown.add(items[Number(t.dataset.item)].src));
+        const free = [];
+        zone.forEach(t => {
+            const it = items[Number(t.dataset.item)];
+            if (it.client === client && !shown.has(it.src)) shown.add(it.src); else free.push(t);
+        });
+        const next = rel.filter(i => !shown.has(items[i].src));
+        zone.forEach(t => {
+            swapped.push({ tile: t, orig: before.has(t) ? before.get(t) : Number(t.dataset.item) });
             t.classList.add('is-related');
-            if (Number(t.dataset.item) !== rel[i]) swapTo(t, rel[i], 60 + i * 45);
+        });
+        free.forEach((t, i) => { if (next[i] !== undefined) swapTo(t, next[i], 40 + i * 35); });
+        // Tegels die bij de vorige klik meededen maar nu niet meer, krijgen hun eigen werk terug.
+        stays.forEach(t => { t.classList.remove('is-related'); swapped.push({ tile: t, orig: before.get(t) }); });
+        before.forEach((orig, t) => {
+            if (t === tile || zone.includes(t) || stays.includes(t)) return;
+            t.classList.remove('is-related');
+            if (Number(t.dataset.item) !== orig) swapTo(t, orig, 0);
         });
     };
     function restoreRelated() {
@@ -449,6 +487,7 @@
         });
         swapped = [];
     }
+    const shrinkDone = ex => { const li = tiles.indexOf(ex.tile); ex.tile.querySelector('.pg-tile__media').style.height = `${layout[li] ? layout[li].h - CAPTION : Math.round(colWidth * Number(ex.tile.dataset.ratio))}px`; ex.tile.classList.remove('is-expanded'); if (leaving === ex) leaving = null; };
     const collapse = (now = false) => {
         if (!expanded) return;
         closePlayer();
@@ -458,19 +497,25 @@
         document.body.classList.remove('pg-is-expanded');
         canvas.classList.remove('has-expanded');
         restoreRelated();
-        const finish = () => { const li = tiles.indexOf(ex.tile); ex.tile.querySelector('.pg-tile__media').style.height = `${layout[li] ? layout[li].h - CAPTION : Math.round(colWidth * Number(ex.tile.dataset.ratio))}px`; ex.tile.classList.remove('is-expanded'); if (expanded === ex) expanded = null; render(); };
+        if (leaving) shrinkDone(leaving);
+        const finish = () => { shrinkDone(ex); if (expanded === ex) expanded = null; render(); };
         if (now) { cancelAnimationFrame(expandFrame); expanded = null; finish(); return; }
         const k0 = ex.k;
         animate(380, easeOut, e => { ex.k = k0 * (1 - e); render(); }, finish);
     };
     const expandTile = (tile, ms = GROW_CLICK) => {
         if (!tile || Number(tile.dataset.item) < 0 || expanded?.tile === tile) return;
-        keepTile = tile;
-        collapse(true);
-        restoreRelated();
-        keepTile = null;
+        // Klik je door naar een ander werk, dan krimpt het vorige terwijl het nieuwe groeit: geen tussenstap.
+        const prev = expanded;
+        if (leaving) shrinkDone(leaving);
+        if (prev) {
+            closePlayer();
+            restoreVideo(prev.tile);
+            label.classList.remove('is-on');
+            leaving = prev; expanded = null;
+        }
         tile.classList.remove('is-related');
-        clearTimeout(tile._swapT); tile.classList.remove('is-swapping');
+        clearTimeout(tile._swapT);
         clearFocus();
         stopGlide();
         const item = items[Number(tile.dataset.item)];
@@ -498,9 +543,10 @@
             video.src = full; video.loop = true; video.muted = true;
             video.play().catch(() => {});
         }
-        const ex = expanded;
+        const ex = expanded, lv = leaving, lk = lv ? lv.k : 0;
         animate(ms, ms > 2000 ? easeSlow : ease, e => {
             if (expanded !== ex) return;
+            if (lv && leaving === lv) { lv.k = lk * (1 - e); if (e >= 1) shrinkDone(lv); }
             x = x0 + dx * e; y = y0 + dy * e; ex.k = e; render();
             if (e > .8) label.classList.add('is-on');
         }, () => {

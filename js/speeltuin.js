@@ -41,7 +41,7 @@
     const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
     const ZOOM_MIN = 0.4, ZOOM_MAX = 1;
     const PLAY_FROM = 0.7;      // verder uitgezoomd staan er te veel tegels in beeld om allemaal te laten spelen
-    const GAP = 20, CAPTION = 42;
+    const GAP = 20, CAPTION = 60;
     const baseCol = () => {
         const width = window.innerWidth;
         return Math.max(width < 700 ? 170 : 260, Math.ceil(width / ((width < 700 ? 4 : 6) - 1.8)));
@@ -85,7 +85,7 @@
     const zoomIn = document.getElementById('playgroundZoomIn');
     let cols = 6, colWidth = 0, patternWidth = 0;
     let layout = [], colHeights = [];
-    let x = 0, y = 0, vx = 0, vy = 0, frame = 0, zoom = 0.85;   // start iets uitgezoomd: dan zie je de bol
+    let x = 0, y = 0, vx = 0, vy = 0, frame = 0, zoom = 1;   // start iets uitgezoomd: dan zie je de bol
     let dragging = false, moved = 0, lastX = 0, lastY = 0, lastTime = 0;
     const pointers = new Map();
     let pinchDistance = 0, hovered = null;
@@ -118,6 +118,11 @@
         const order = [...Array(cols).keys()];
         for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
         const spots = new Map(pool.map(item => [item, []]));
+        // Startpunt: de cases staan midden in beeld, met Universiteit van Nederland in het hart.
+        const HERO_ORDER = ['Universiteit van Nederland', 'Greenpeace', 'De Afhaalchinees', 'SAS-ICU', 'Polarsteps', 'HUMAN', 'Zin in Morgen', 'HEY U!'];
+        const heroQueue = HERO_ORDER.map(client => pool.find(item => items[item].hero && items[item].client === client)).filter(item => item !== undefined);
+        const midCol = Math.floor(cols / 2), midY = needH / 2;
+        const reachX = Math.max(1, Math.floor(stage.clientWidth / colStep / 2)), reachY = stage.clientHeight * 0.75;
         // Werk van dezelfde klant staat in de buurt, maar verspreid: naast elkaar in de kolommen ernaast,
         // hooguit twee onder elkaar.
         const byClient = new Map();
@@ -141,6 +146,13 @@
                     if (list.length < fewest || (list.length === fewest && ((same && !near) || (same === near && d > best)))) { fewest = list.length; best = d; pick = item; near = same; }
                 });
                 run = above >= 0 && items[pick].client === items[above].client ? run + 1 : 0;
+                const centreY = top + stagger + colWidth * 0.3;
+                if (heroQueue.length && Math.abs(col - midCol) <= reachX && Math.abs(centreY - midY) < reachY) {
+                    const first = heroQueue[0];
+                    const heart = col === midCol && Math.abs(centreY - midY) < colWidth * 0.8;
+                    const choice = items[first].client === HERO_ORDER[0] ? (heart ? first : heroQueue[1]) : first;
+                    if (choice !== undefined) { pick = choice; heroQueue.splice(heroQueue.indexOf(choice), 1); }
+                }
                 above = pick;
                 const tile = tiles[index];
                 fill(tile, pick);
@@ -279,7 +291,27 @@
     };
     // Geen aparte zoom: het werk dat in het midden staat, krijgt alleen zijn naam en rol erbij.
     let centred = null;
+    // Als header: bij elk werk dat helemaal goed in beeld staat de naam erbij, de dichtstbijzijnde vier.
+    const manyLabels = true;
+    let labelled = new Set();
     function scheduleFocus() {
+        if (manyLabels) {
+            const next = new Set();
+            if (!expanded) {
+                const box = stage.getBoundingClientRect(), W = window.innerWidth;
+                tiles.filter(tile => tile.style.visibility !== 'hidden' && Number(tile.dataset.item) >= 0 && !tile.classList.contains('pg-ghost'))
+                    .sort((a, b) => a._d - b._d).slice(0, 10)
+                    .forEach(tile => {
+                        if (next.size >= 4) return;
+                        const r = tile.getBoundingClientRect();
+                        if (r.left > 8 && r.right < W - 8 && r.top > Math.max(box.top, 0) + 70 && r.bottom < Math.min(box.bottom, window.innerHeight) - 30) next.add(tile);
+                    });
+            }
+            labelled.forEach(tile => { if (!next.has(tile)) tile.classList.remove('is-centre'); });
+            next.forEach(tile => tile.classList.add('is-centre'));
+            labelled = next;
+            return;
+        }
         const best = expanded ? null : centreTile();
         if (best === centred) return;
         centred?.classList.remove('is-centre');
@@ -742,19 +774,27 @@
     // Als header op de homepage: verticaal scrollen scrolt de pagina, alleen opzij scrollen en slepen bewegen het vlak.
     const asHeader = stage.classList.contains('pg--header');
     if (asHeader) window.addEventListener('scroll', () => { if (expanded && window.scrollY > 40) { autoOpen = false; collapse(); } }, { passive: true });
-    // Als header drijft het vlak rustig van links naar rechts, met een lichte golf, tot je het aanraakt.
-    if (asHeader && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        let drifting = true, last = 0, t = 0;
-        const stop = () => { drifting = false; };
-        ['pointerdown', 'wheel', 'touchstart'].forEach(type => stage.addEventListener(type, stop, { passive: true, capture: true }));
-        window.addEventListener('keydown', stop);
+    // Het vlak drijft rustig van links naar rechts, met een lichte golf. Raak je het aan, dan staat het stil;
+    // na een paar seconden zonder aanraking, of als je terugscrolt naar boven, gaat het weer drijven (zacht op gang).
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const IDLE = 3500;
+        let touched = 0, last = 0, t = 0, speed = 1;
+        const hold = () => { touched = performance.now(); speed = 0; };
+        ['pointerdown', 'touchstart'].forEach(type => stage.addEventListener(type, hold, { passive: true, capture: true }));
+        stage.addEventListener('wheel', event => {
+            // Gewoon de pagina scrollen telt niet als aanraken.
+            if (asHeader && !event.ctrlKey && !event.metaKey && Math.abs(event.deltaY) >= Math.abs(event.deltaX)) return;
+            hold();
+        }, { passive: true, capture: true });
+        window.addEventListener('keydown', event => { if (!asHeader || window.scrollY < 40) hold(); });
         const drift = now => {
-            if (!drifting) return;
             const dt = last ? Math.min(50, now - last) : 16; last = now;
-            if (!document.hidden && !expanded && !player && window.scrollY < stage.clientHeight) {
+            const inView = !asHeader || window.scrollY < stage.clientHeight;
+            if (!document.hidden && inView && !expanded && !player && !pointers.size && now - touched > IDLE) {
+                speed = Math.min(1, speed + dt / 1200);
                 t += dt / 1000;
-                x += dt * 0.045 / zoom;
-                y += Math.sin(t * 0.7) * dt * 0.018 / zoom;
+                x += speed * dt * 0.045 / zoom;
+                y += speed * Math.sin(t * 0.7) * dt * 0.018 / zoom;
                 render();
             }
             requestAnimationFrame(drift);

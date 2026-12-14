@@ -10,7 +10,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "h": 788,
    "hero": true,
    "base": true,
-   "text": "Bekroonde vormgeving voor Omroep ZWART."
+   "text": "Bekroonde vormgeving voor Omroep ZWART.",
+   "full": "assets/cases/afhaalchinees/afhaalchinees-serie.mp4"
   },
   {
    "src": "assets/speeltuin/afh-intro-1.mp4",
@@ -202,7 +203,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "hero": true,
    "base": true,
    "text": "Milieuvraagstukken, helder in beeld.",
-   "clip": true
+   "full": "assets/speeltuin/gp-tippingpoint-full.mp4"
   },
   {
    "src": "assets/speeltuin/gp-pfas-916.mp4",
@@ -362,7 +363,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "h": 788,
    "hero": true,
    "base": true,
-   "text": "Nieuwsanimaties die jongeren vasthouden."
+   "text": "Nieuwsanimaties die jongeren vasthouden.",
+   "full": "assets/speeltuin/rewind-montage-full.mp4"
   },
   {
    "src": "assets/cases/rewind/gallery/rewind-fragment-03.mp4",
@@ -492,7 +494,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "hero": true,
    "base": true,
    "text": "Van wetenschappelijk onderzoek naar een eigen beeldtaal.",
-   "clip": true
+   "full": "assets/cases/sas/sas-icu-final.mp4"
   },
   {
    "src": "assets/speeltuin/sas-loop-2.mp4",
@@ -681,7 +683,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "h": 1400,
    "hero": true,
    "base": true,
-   "text": "Motion voor een reismerk."
+   "text": "Motion voor een reismerk.",
+   "full": "assets/speeltuin/polarsteps-brandmovie-full.mp4"
   },
   {
    "src": "assets/speeltuin/pol-dooh-1.mp4",
@@ -851,7 +854,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "hero": true,
    "base": true,
    "text": "Al tien jaar vaste visuele partner.",
-   "clip": true
+   "full": "assets/cases/universiteit-van-nederland/uvnl-softlaunch-web.mp4"
   },
   {
    "src": "assets/cases/universiteit-van-nederland/gallery/uvnl-compilatie-marieke.mp4",

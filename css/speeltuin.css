@@ -301,3 +301,9 @@ body.pg-is-expanded .pg__filters { opacity: 0; pointer-events: none; }
 .pg-label-top .pg-case { margin-left: 0; flex: none; }
 .pg-label-line { display: block; margin-top: 2px; color: #28282a; opacity: 1 !important; font-weight: 400; }
 .pg-player__label { min-width: calc(100% + 28px); box-sizing: border-box; }
+
+/* Bijschriften: groter, en ze komen en gaan sneller. */
+.is-canvas .pg-tile figcaption { padding-top: 10px; font-size: 20px; line-height: 1.25; }
+.is-canvas .pg-tile figcaption span { font-size: 17px; opacity: .8; }
+.is-canvas .pg .pg-tile figcaption { transition: opacity .18s ease; }
+@media (max-width: 700px) { .is-canvas .pg-tile figcaption { font-size: 16px; } .is-canvas .pg-tile figcaption span { font-size: 14px; } }

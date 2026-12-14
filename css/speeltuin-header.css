@@ -96,8 +96,8 @@ body.page--pg-home .home-clients__grid { gap: clamp(40px, 4.6vw, 80px) clamp(28p
 @media (prefers-reduced-motion: reduce) { .pgh-logos .home-clients__mark { opacity: 1; transform: none; filter: none; transition: none; } }
 @media (min-width: 721px) { .page--pg-home .nav:not(.is-open) .nav__links { margin-right: 56px; } }
 
-/* Grote kop over de volle breedte, daaronder de twee kolommen. */
-.pgh-show { grid-column: 1 / -1; margin: 0 0 clamp(0px, 1vw, 16px); font-size: clamp(52px, 7.2vw, 128px); font-weight: 700; line-height: .92; letter-spacing: -.06em; }
+/* Grote kop links boven de introtekst; rechts ernaast staat Wat we doen. */
+.pgh-show { margin: 0 0 clamp(28px, 3vw, 48px); font-size: clamp(60px, 8.6vw, 150px); font-weight: 700; line-height: .9; letter-spacing: -.06em; }
 body.page--pg-home .pgh-split .home-work-intro { top: 120px; }
 
 /* Onderaan: Samenwerken is de volgende pagina, met contact in de tekst en de studio beeldvullend. */
@@ -105,16 +105,8 @@ body.page--pg-home .pgh-split .home-work-intro { top: 120px; }
 .pgh-team .page-handoff__eyebrow { margin-bottom: clamp(10px, 1.4vw, 20px); }
 .pgh-team__title { max-width: none; font-size: clamp(48px, 14vw, 180px); color: inherit; text-decoration: none; }
 .pgh-team__lead { max-width: 62ch; margin: clamp(22px, 2.6vw, 40px) 0 0; font-size: clamp(19px, 1.6vw, 26px); line-height: 1.4; }
-.pgh-team__lead a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.pgh-team__photos { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: clamp(8px, 1vw, 16px); align-self: stretch; margin: clamp(40px, 5vw, 80px) calc(-1 * var(--pad-x)) 0; padding: 0 clamp(8px, 1vw, 16px); }
-.pgh-team__photos .pgh-team__photo { width: 100%; height: clamp(260px, 46vh, 560px); object-fit: cover; border-radius: 0; margin: 0; --rot: 0deg; will-change: transform; }
 .pgh-team .page-handoff__arrow { align-self: center; margin-top: clamp(28px, 3vw, 48px); }
 .pgh-team__legal { align-self: center; margin: 18px 0 0; font-size: 12px; opacity: .6; }
-@media (max-width: 720px) {
-    .pgh-team__photos { grid-template-columns: 1fr 1fr; }
-    .pgh-team__photos .pgh-team__photo { height: 34vh; }
-    .pgh-team__photos .pgh-team__photo:nth-child(2) { grid-column: 1 / -1; order: -1; }
-}
 
 /* Wat we doen: de tekst schuift op naar rechts alsof je al klikt; de beelden wisselen direct, zonder vervaging. */
 .pgh-split .exp-row :is(.exp-row__title, .exp-row__text) { transition: translate .45s cubic-bezier(.2, .9, .2, 1), color .2s ease, opacity .2s ease; }
@@ -145,3 +137,57 @@ body:not(.is-canvas) .pg--header::after {
 @keyframes pgh-wait { 0%, 100% { opacity: 0; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.5); } }
 /* Ook voordat de speeltuin geladen is, staat het vlak al op volle hoogte: niets verspringt. */
 body:not(.is-canvas) .pg.pg--header { position: relative; height: 100svh; min-height: 520px; overflow: hidden; }
+
+/* ===== Ronde 12 ===== */
+
+/* Woord voor woord binnen, om en om van onder en van boven: de kop krijgt er gewicht door. */
+.pgh-w { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em .04em .12em; margin: -.06em -.04em -.12em; }
+.pgh-w > i { display: inline-block; font-style: normal; }
+.pgh-anim .pgh-w > i { transform: translateY(110%); transition: transform 1.05s cubic-bezier(.2, .9, .2, 1); transition-delay: calc(var(--k, 0) * 150ms); }
+.pgh-anim .pgh-w:nth-child(even) > i { transform: translateY(-110%); }
+.pgh-show.pgh-anim .pgh-w:nth-of-type(2) > i { transform: translateY(-110%); }
+.pgh-show.pgh-anim .pgh-w:nth-of-type(3) > i { transform: translateY(110%); }
+.pgh-anim.is-in .pgh-w > i, .pgh-show.pgh-anim.is-in .pgh-w > i { transform: none; }
+.pgh-team__lead.pgh-anim .pgh-w > i { transition-duration: .8s; transition-delay: calc(var(--k, 0) * 55ms); }
+
+/* Wat we doen: bij hover geen zwarte lijnen rond het gele vlak, en het geel loopt aan de zijkanten zacht uit. */
+.pgh-split .exp-row, .pgh-split .exp-list { transition: border-color .25s ease; }
+.pgh-split .exp-row { isolation: isolate; }
+.pgh-split .exp-row::before { content: ''; position: absolute; z-index: -1; inset: 0 -64px; background: linear-gradient(90deg, rgba(220, 184, 62, 0), #dcb83e 64px, #dcb83e calc(100% - 64px), rgba(220, 184, 62, 0)); opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+@media (hover: hover) {
+    .pgh-split .exp-row:hover { background: none; border-top-color: transparent; }
+    .pgh-split .exp-row:hover::before { opacity: 1; }
+    .pgh-split .exp-row:hover + .exp-row { border-top-color: transparent; }
+    .pgh-split .exp-list:has(.exp-row:last-child:hover) { border-bottom-color: transparent; }
+}
+
+/* De knop naar beneden: groter. */
+@media (min-width: 701px) {
+    .pg-down { width: 164px; height: 164px; }
+    .pg-down text { font-size: 11px; }
+    .pg-down__arrow { font-size: 46px; }
+}
+
+/* Het logo in het midden boven de speeltuin: het oog gaat naar het midden, en zo naar de knop eronder. */
+@media (min-width: 721px) {
+    .page--pg-home #nav .nav__logo { position: relative; }
+    .page--pg-home:not(.pgh-past) #nav:not(.is-open) .nav__logo { left: calc(50vw - var(--pad-x)); translate: -50% 0; }
+    .page--pg-home #nav .nav__logo { transition: left .85s cubic-bezier(.2, .9, .2, 1), translate .85s cubic-bezier(.2, .9, .2, 1); }
+}
+
+/* We werken voor: grotere logo's, minder ruimte onder de kop. */
+body.page--pg-home .home-clients .worked-for__title { margin-bottom: clamp(24px, 2.6vw, 44px); }
+body.page--pg-home .home-clients__grid { --logo-scale: 1.3; }
+body.page--pg-home .home-clients__mark { height: 116px; }
+@media (max-width: 720px) { body.page--pg-home .home-clients__grid { --logo-scale: 1; } body.page--pg-home .home-clients__mark { height: 72px; } }
+
+/* Samenwerken: kop zoomt mee in naarmate je verder scrolt, en nog meer als je doorscrolt naar de volgende pagina. */
+.pgh-team__title { transform-origin: 0 60%; scale: calc(1 + var(--pgh-p, 0) * .08 + var(--handoff-progress, 0) * .22); transition: scale .25s ease-out; }
+.pgh-team__contact { margin: clamp(14px, 1.4vw, 22px) 0 0; font-size: clamp(19px, 1.6vw, 26px); line-height: 1.4; }
+.pgh-team__contact a { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.pgh-team__strip { align-self: stretch; margin: clamp(40px, 5vw, 80px) calc(-1 * var(--pad-x)) 0; overflow: hidden; scale: calc(1 + var(--handoff-progress, 0) * .14); transition: scale .25s ease-out; }
+.pgh-team__track { display: flex; gap: clamp(8px, 1vw, 16px); width: max-content; padding: 0 clamp(8px, 1vw, 16px); will-change: transform; }
+.pgh-team__track .pgh-team__photo { display: block; width: auto; height: clamp(260px, 46vh, 560px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; margin: 0; --rot: 0deg; }
+.pgh-team__studio { margin: 0; }
+.pgh-team__studio figcaption { margin-top: 12px; font-size: clamp(15px, 1.1vw, 18px); font-weight: 700; }
+@media (max-width: 720px) { .pgh-team__track .pgh-team__photo { height: 34vh; } }

@@ -41,6 +41,48 @@
         }
     }
 
+    // Het logo staat in het midden zolang je in de speeltuin bent; daarna schuift het terug naar links.
+    const header = document.getElementById('playground');
+    if (header) {
+        const past = () => document.body.classList.toggle('pgh-past', window.scrollY > header.offsetHeight * 0.55);
+        window.addEventListener('scroll', past, { passive: true });
+        past();
+    }
+
+    // Show, don't tell en de tekst bij Samenwerken: woord voor woord binnen zodra ze in beeld komen.
+    const reveal = (el, threshold) => {
+        if (!el) return;
+        el.classList.add('pgh-anim');
+        if (reduce || !('IntersectionObserver' in window)) { el.classList.add('is-in'); return; }
+        const io = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) { el.classList.add('is-in'); io.disconnect(); } }, { threshold });
+        io.observe(el);
+    };
+    document.querySelectorAll('.pgh-show .pgh-w').forEach((word, k) => word.style.setProperty('--k', k));
+    reveal(document.querySelector('.pgh-show'), 0.4);
+    const lead = document.querySelector('[data-pgh-words]');
+    if (lead) {
+        lead.innerHTML = lead.textContent.trim().split(/\s+/).map((word, k) => `<span class="pgh-w" style="--k:${k}"><i>${word}</i></span>`).join(' ');
+        reveal(lead, 0.6);
+    }
+
+    // Samenwerken: de foto's schuiven opzij mee met scrollen, de kop zoomt langzaam in naar de volgende pagina.
+    const team = document.querySelector('.pgh-team'), strip = team?.querySelector('.pgh-team__strip'), track = team?.querySelector('.pgh-team__track');
+    if (team && strip && track && !reduce) {
+        let queued = false;
+        const slide = () => {
+            queued = false;
+            const r = team.getBoundingClientRect(), vh = window.innerHeight;
+            const p = Math.max(0, Math.min(1, (vh - r.top) / r.height));
+            team.style.setProperty('--pgh-p', p.toFixed(3));
+            const room = Math.max(0, track.scrollWidth - strip.clientWidth);
+            track.style.transform = `translate3d(${(-p * room).toFixed(1)}px, 0, 0)`;
+        };
+        window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(slide); } }, { passive: true });
+        window.addEventListener('resize', slide);
+        track.querySelectorAll('img').forEach(img => img.addEventListener('load', slide));
+        slide();
+    }
+
     // Fotokaarten in de footer: kantelen in 3D mee met de muis, en schuiven licht mee met scrollen.
     const photos = [...document.querySelectorAll('.footer__photo, .pgh-team__photo')];
     if (photos.length && !reduce) {

@@ -118,7 +118,7 @@
     const zoomIn = document.getElementById('playgroundZoomIn');
     let cols = 6, colWidth = 0, patternWidth = 0;
     let layout = [], colHeights = [];
-    let x = 0, y = 0, vx = 0, vy = 0, frame = 0, zoom = 0.92;   // start iets uitgezoomd: dan zie je de bol
+    let x = 0, y = 0, vx = 0, vy = 0, frame = 0, zoom = 0.86;   // start iets uitgezoomd: dan zie je de bol
     let dragging = false, moved = 0, lastX = 0, lastY = 0, lastTime = 0;
     const pointers = new Map();
     let pinchDistance = 0, hovered = null;
@@ -216,7 +216,7 @@
         // De positie is de optelsom van de schaal (p' = s), dus de ruimte tussen tegels krimpt precies even hard mee:
         // er overlapt nooit iets.
         // CENTRE: hoeveel groter het midden is. Naar de rand zakt de schaal naar FLOOR.
-        const CENTRE = 1.25, R0 = half * 0.14, SPAN = half * 0.9, FLOOR = 0.5, DROP = CENTRE - FLOOR, E = 1.4;
+        const CENTRE = 1.36, R0 = half * 0.1, SPAN = half * 0.9, FLOOR = 0.5, DROP = CENTRE - FLOOR, E = 1.4;
         const sphere = d => {
             if (d <= R0) return { p: d * CENTRE, s: CENTRE, t: 0 };
             const t = Math.min(1, (d - R0) / SPAN), u = d - R0;
@@ -336,7 +336,7 @@
                 // Goed in beeld: het bijschrift (onderaan) staat helemaal in beeld en van het beeld zelf minstens de helft.
                 const top = Math.max(box.top, 0) + 60, bottom = Math.min(box.bottom, window.innerHeight) - 20;
                 // Hoe dichter bij het midden, hoe beter leesbaar. In de breedte valt het snel weg, in de hoogte pas later.
-                const cx = W / 2, cy = (top + bottom) / 2, rx = W * 0.27, ry = (bottom - top) * 0.62;
+                const cx = W / 2, cy = (top + bottom) / 2, rx = W * 0.27, ry = (bottom - top) * 0.85;
                 tiles.filter(tile => tile.style.visibility !== 'hidden' && Number(tile.dataset.item) >= 0 && !tile.classList.contains('pg-ghost'))
                     .sort((a, b) => a._d - b._d).slice(0, 16)
                     .forEach(tile => {
@@ -855,12 +855,10 @@
         const IDLE = 2200;
         let touched = -1e9, last = 0, t = 0, speed = 1;
         const hold = () => { touched = performance.now(); speed = 0; };
-        ['pointerdown', 'touchstart'].forEach(type => stage.addEventListener(type, hold, { passive: true, capture: true }));
-        stage.addEventListener('wheel', event => {
-            // Gewoon de pagina scrollen telt niet als aanraken.
-            if (asHeader && !event.ctrlKey && !event.metaKey && Math.abs(event.deltaY) >= Math.abs(event.deltaX)) return;
-            hold();
-        }, { passive: true, capture: true });
+        // Alleen echt aanraken (klikken, slepen) zet het stil. Scrollen, ook opzij, laat het drijven.
+        // Op een telefoon telt een veeg omhoog (de pagina scrollen) niet: pas bij loslaten na tikken of opzij slepen.
+        stage.addEventListener('pointerdown', event => { if (event.pointerType === 'mouse') hold(); }, { passive: true, capture: true });
+        stage.addEventListener('pointerup', event => { if (event.pointerType !== 'mouse') hold(); }, { passive: true, capture: true });
         // Alleen toetsen die het vlak echt bewegen houden het stil; Cmd, Ctrl, sneltoetsen en dergelijke niet.
         window.addEventListener('keydown', event => {
             if (event.metaKey || event.ctrlKey || event.altKey || !/^(Arrow|Page|Home|End|\+|-|=|_)/.test(event.key)) return;

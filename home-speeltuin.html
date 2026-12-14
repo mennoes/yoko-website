@@ -85,7 +85,7 @@
     </style>
     <link rel="stylesheet" href="css/rhythm.css?v=3">
     <link rel="stylesheet" href="css/speeltuin.css?v=52">
-    <link rel="stylesheet" href="css/speeltuin-header.css?v=15">
+    <link rel="stylesheet" href="css/speeltuin-header.css?v=17">
     <link rel="stylesheet" href="css/night.css?v=13">
 </head>
 <body class="page--home page--pg-home">
@@ -118,8 +118,8 @@
     <div id="home-selected-grid" hidden></div>
 
     <div class="pgh-split">
-    <h1 class="pgh-show">Show,<br>don&rsquo;t tell.</h1>
     <section class="home-work-intro">
+            <h1 class="pgh-show"><span class="pgh-w"><i>Show,</i></span><br><span class="pgh-w"><i>don&rsquo;t</i></span> <span class="pgh-w"><i>tell.</i></span></h1>
             <div class="home-work-intro__copy">
                 <p class="home-work-intro__body home-work-intro__body--continuous">We maken ingewikkelde verhalen begrijpelijk, merken herkenbaar en producties&nbsp;slimmer.<span class="hero-clients">We zijn een motion design studio en al jaren visuele partner van Universiteit van Nederland, Greenpeace, HUMAN, KRO-NCRV, Omroep ZWART en Nieuwsuur.</span></p>
             </div>
@@ -197,11 +197,20 @@
     <section class="page-handoff pgh-team" id="contact" data-scroll-next="samenwerken.html" aria-label="Ga verder naar samenwerken">
         <span class="page-handoff__eyebrow">Volgende pagina</span>
         <a class="page-handoff__title pgh-team__title" href="samenwerken.html">Samenwerken</a>
-        <p class="pgh-team__lead">Eén project of een vaste partner voor jaren. Zo pakken we het aan.<br>Vertel wat je wilt maken: <a href="mailto:hello@studioyoko.nl">hello@studioyoko.nl</a>, Hooghiemstraplein 158, Utrecht.</p>
-        <div class="pgh-team__photos">
-            <img loading="lazy" decoding="async" src="assets/about-01.jpg" alt="Studio Yoko team" class="pgh-team__photo">
-            <img loading="lazy" decoding="async" src="assets/about-03.jpg" alt="De studio van Studio Yoko in Utrecht" class="pgh-team__photo">
-            <img loading="lazy" decoding="async" src="assets/about-02.jpg" alt="Studio Yoko team" class="pgh-team__photo">
+        <p class="pgh-team__lead" data-pgh-words>E&eacute;n project of een vaste partner voor jaren. Zo pakken we het aan.</p>
+        <p class="pgh-team__contact">Meteen contact? <a href="mailto:hello@studioyoko.nl">hello@studioyoko.nl</a></p>
+        <div class="pgh-team__strip" aria-label="Zo werken we">
+            <div class="pgh-team__track">
+                <img loading="lazy" decoding="async" src="assets/about-01.jpg" alt="Studio Yoko team" class="pgh-team__photo">
+                <img loading="lazy" decoding="async" src="assets/cases/zin/process-uitvraag.webp" alt="Post-its uit een creatieve sessie voor Zin in Morgen" class="pgh-team__photo">
+                <figure class="pgh-team__studio">
+                    <img loading="lazy" decoding="async" src="assets/about-03.jpg" alt="De studio van Studio Yoko in Utrecht" class="pgh-team__photo">
+                    <figcaption>Hooghiemstraplein 158, Utrecht</figcaption>
+                </figure>
+                <img loading="lazy" decoding="async" src="assets/cases/zin/process-richtingen.webp" alt="Twee ontwerprichtingen naast elkaar" class="pgh-team__photo">
+                <img loading="lazy" decoding="async" src="assets/team-03.jpg" alt="Samen aan het werk in de studio" class="pgh-team__photo">
+                <img loading="lazy" decoding="async" src="assets/about-02.jpg" alt="Studio Yoko team" class="pgh-team__photo">
+            </div>
         </div>
         <span class="page-handoff__arrow" aria-hidden="true">↓</span>
         <p class="pgh-team__legal">©<span data-current-year>2026</span> Studio Yoko BV&nbsp;&nbsp;·&nbsp;&nbsp;Privacy&nbsp;&nbsp;·&nbsp;&nbsp;Juridisch</p>
@@ -213,14 +222,14 @@
     <script src="data/speeltuin.js?v=40"></script>
     <script src="data/speeltuin-extra.js?v=8"></script>
     <script src="data/speeltuin-thumbs.js?v=1"></script>
-    <script src="js/speeltuin.js?v=69"></script>
+    <script src="js/speeltuin.js?v=70"></script>
     <script>window.YOKO_CONFIG = { mode: 'homepage', maxItems: 12 };</script>
     <script defer src="data/cases.js?v=16"></script>
     <script defer src="js/lottie.min.js?v=1"></script>
     <script defer src="js/main.js?v=71"></script>
     <script defer src="js/team-puppets.js?v=6"></script>
     <script defer src="js/home.js?v=31"></script>
-    <script defer src="js/home-speeltuin.js?v=4"></script>
+    <script defer src="js/home-speeltuin.js?v=6"></script>
     <script>
         const down = document.getElementById('pgDown');
         // De knop staat op het canvas: niet laten meeslepen.

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <script>try{if(localStorage.getItem('yoko-theme')==='night')document.documentElement.setAttribute('data-theme','night')}catch(e){}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Yoko — test: speeltuin als header</title>
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Studio Yoko is een motion design studio uit Utrecht. We maken ingewikkelde verhalen begrijpelijk, merken herkenbaar en producties slimmer.">
+    <link rel="canonical" href="https://mennoes.github.io/yoko-website/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Studio Yoko">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:title" content="Studio Yoko — Motion design studio Utrecht">
+    <meta property="og:description" content="Studio Yoko is een motion design studio uit Utrecht. We maken ingewikkelde verhalen begrijpelijk, merken herkenbaar en producties slimmer.">
+    <meta property="og:url" content="https://mennoes.github.io/yoko-website/">
+    <meta property="og:image" content="https://mennoes.github.io/yoko-website/assets/og/studio-yoko.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="preload" href="assets/fonts/Aeonik-Regular.otf" as="font" type="font/otf" crossorigin>
+    <link rel="preload" href="assets/fonts/Aeonik-Bold.otf" as="font" type="font/otf" crossorigin>
+    <link rel="stylesheet" href="css/style.css?v=204">
+    <link rel="stylesheet" href="css/nav-desktop.css?v=11">
+    <link rel="stylesheet" href="css/home.css?v=64">
+    <link rel="stylesheet" href="css/team.css?v=7">
+    <style>
+        .home-work-intro__body--continuous { max-width: none; }
+        .home-work-intro__desktop-line { display: block; }
+        .home-top {
+            background:
+                linear-gradient(rgba(176, 198, 235, var(--page-tint-opacity)), rgba(176, 198, 235, var(--page-tint-opacity))),
+                var(--cream);
+        }
+        @media (min-width: 721px) {
+            .home-top {
+                display: grid;
+                grid-template-columns: minmax(0, .9fr) minmax(440px, 1.1fr);
+                grid-template-areas: "copy reel";
+                align-items: center;
+                gap: clamp(40px, 6vw, 110px);
+                padding: clamp(100px, 9vw, 138px) var(--pad-x) clamp(34px, 4vw, 64px);
+            }
+            .home-top .reel {
+                grid-area: reel;
+                position: relative;
+                top: auto;
+                padding: 0;
+                background: transparent;
+                box-shadow: none;
+                clip-path: none;
+            }
+            .home-top .reel__video { width: 100%; max-height: none; }
+            .home-work-intro {
+                grid-area: copy;
+                grid-template-columns: minmax(0, 1fr);
+                align-items: start;
+                gap: 0;
+                padding: 0;
+                background: transparent;
+            }
+            .home-work-intro__title { font-size: clamp(38px, 4.1vw, 68px); }
+            .home-work-intro__body { font-size: clamp(17px, 1.45vw, 24px); line-height: 1.36; }
+            .home-work-intro__desktop-line { display: inline; }
+            .home-work-intro__cta { margin-top: 24px; }
+        }
+        .reel__trigger { position:relative; display:block; width:100%; padding:0; border:0; background:transparent; color:inherit; cursor:zoom-in; overflow:hidden; }
+        .reel__trigger .reel__video { pointer-events:none; }
+        .reel__trigger-label { display:block; padding-top:8px; color:var(--dark); text-align:left; font:500 14px/1.35 var(--font); text-decoration:underline; text-underline-offset:3px; }
+        .reel__trigger:focus-visible { outline:3px solid var(--dark); outline-offset:4px; }
+        .home-reel-dialog { width:min(94vw,1500px); max-width:none; max-height:92vh; margin:auto; padding:0; border:0; background:#111; overflow:visible; }
+        .home-reel-dialog::backdrop { background:rgba(20,20,20,.9); }
+        .home-reel-dialog__video { display:block; width:100%; max-height:88vh; background:#111; }
+        .home-reel-dialog__close { position:absolute; z-index:2; top:12px; right:12px; width:46px; height:46px; border:0; border-radius:50%; background:var(--cream); color:var(--dark); font:400 28px/1 var(--font); cursor:pointer; }
+        @media (max-width: 720px) {
+            .home-top { display: flex; flex-direction: column; }
+            .home-top .reel { order: 1; position: relative; top: auto; }
+            .home-top .home-work-intro { order: 2; }
+            .home-work-intro__desktop-line { display: inline; }
+            .home-reel-dialog { width:calc(100vw - 20px); }
+        }
+    </style>
+    <link rel="stylesheet" href="css/rhythm.css?v=3">
+    <link rel="stylesheet" href="css/speeltuin.css?v=44">
+    <link rel="stylesheet" href="css/speeltuin-header.css?v=1">
+    <link rel="stylesheet" href="css/night.css?v=13">
+</head>
+<body class="page--home page--pg-home">
+
+    <!-- ===== NAVIGATIE ===== -->
+    <nav class="nav" id="nav">
+        <a href="index.html" class="nav__logo"><div class="nav__logo-ani" id="navLogoAni" role="img" aria-label="Studio Yoko"></div></a>
+        <div class="nav__links">
+            <a href="work.html">werk</a>
+            <a href="samenwerken.html">samenwerken</a>
+            <a href="about.html">over</a>
+            <a href="#contact">contact</a>
+        </div>
+        <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+
+    <main class="pg pg--header" id="playground" aria-label="Speeltuin: los werk van Studio Yoko">
+        <div class="pg__canvas" id="playgroundCanvas"></div>
+        <button class="pg-down" type="button" id="pgDown" aria-label="Scroll naar beneden">
+            <svg viewBox="0 0 112 112" aria-hidden="true"><defs><path id="pgDownRing" d="M56 56 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0"/></defs><text><textPath href="#pgDownRing" textLength="248">Meer Yoko • Meer Yoko • </textPath></text></svg>
+            <span class="pg-down__arrow" aria-hidden="true">↓</span>
+        </button>
+    </main>
+
+    <section class="home-work-intro">
+            <div class="home-work-intro__copy">
+                <h1 class="home-work-intro__title">Goed verhaal. Sterk beeld.</h1>
+                <p class="home-work-intro__body home-work-intro__body--continuous">We maken ingewikkelde verhalen begrijpelijk, merken herkenbaar en producties&nbsp;slimmer.<span class="hero-clients">We zijn een motion design studio en al jaren visuele partner van Universiteit van Nederland, Greenpeace, HUMAN, KRO-NCRV, Omroep ZWART en Nieuwsuur.</span></p>
+            </div>
+            <a class="home-work-intro__cta" href="samenwerken.html">
+                <span>Samenwerken</span>
+                <span class="home-work-intro__cta-arrow" aria-hidden="true">↗</span>
+            </a>
+    </section>
+
+
+    <div class="page-flow">
+
+    <!-- ===== WERK: SELECTIE LOS VAN EXPERTISE ===== -->
+    <div id="home-selected-grid" hidden></div>
+
+    <section class="home-expertise" aria-labelledby="home-expertise-title">
+        <h2 class="home-section-label" id="home-expertise-title">Wat we doen</h2>
+        <div class="exp-list">
+            <div class="exp-row" data-previews="[[&quot;assets/cases/zin/Logo zin_1.webm&quot;, &quot;Zin&quot;, &quot;video&quot;, &quot;zin-in-morgen.html&quot;], [&quot;assets/home/wat-identiteit.webp&quot;, &quot;Universiteit van Nederland&quot;, &quot;image&quot;, &quot;universiteit-van-nederland.html&quot;], [&quot;assets/speeltuin/radio10.mp4&quot;, &quot;Radio 10&quot;, &quot;video&quot;, &quot;speeltuin.html?open=radio10.mp4&quot;], [&quot;assets/speeltuin/knrm-intro.mp4&quot;, &quot;KNRM&quot;, &quot;video&quot;, &quot;speeltuin.html?open=knrm-intro.mp4&quot;], [&quot;assets/speeltuin/insify.mp4&quot;, &quot;Insify&quot;, &quot;video&quot;, &quot;speeltuin.html?open=insify.mp4&quot;]]">
+                <a class="exp-row__link" href="identiteit.html" aria-label="Motion identiteit"></a>
+                <span class="exp-row__n"><span class="exp-row__num">01</span> Begin</span>
+                <h3 class="exp-row__title">Motion identiteit</h3>
+                <p class="exp-row__text">We ontwerpen identiteiten vanuit beweging. Van een logo-animatie tot een complete huisstijl waarmee je team dagelijks kan&nbsp;werken.</p>
+                <span class="exp-row__arrow" aria-hidden="true">→</span>
+                <span class="exp-trail"></span>
+            </div>
+            <div class="exp-row" data-previews="[[&quot;assets/speeltuin/gp-tippingpoint.mp4&quot;, &quot;Greenpeace&quot;, &quot;video&quot;, &quot;speeltuin.html?open=gp-tippingpoint.mp4&quot;], [&quot;assets/cases/sas/animation-01.mp4&quot;, &quot;SAS-ICU&quot;, &quot;video&quot;, &quot;sas.html&quot;], [&quot;assets/cases/afhaalchinees/s02-selfie.mp4&quot;, &quot;De Afhaalchinees&quot;, &quot;video&quot;, &quot;afhaalchinees.html&quot;], [&quot;assets/speeltuin/polarsteps-brandmovie.mp4&quot;, &quot;Polarsteps&quot;, &quot;video&quot;, &quot;polarsteps.html&quot;], [&quot;assets/speeltuin/witte-man.mp4&quot;, &quot;De Witte Man&quot;, &quot;video&quot;, &quot;speeltuin.html?open=witte-man.mp4&quot;]]">
+                <a class="exp-row__link" href="animatie.html" aria-label="Animatie &amp; vormgeving"></a>
+                <span class="exp-row__n"><span class="exp-row__num">02</span> Productie</span>
+                <h3 class="exp-row__title">Animatie &amp; vormgeving</h3>
+                <p class="exp-row__text">Van complexe wetenschap tot scherpe journalistiek. We verdiepen ons in de inhoud en vertalen die naar animaties, illustraties en graphics die je verhaal sterker&nbsp;maken.</p>
+                <span class="exp-row__arrow" aria-hidden="true">→</span>
+                <span class="exp-trail"></span>
+            </div>
+            <div class="exp-row" data-previews="[[&quot;assets/home/trail/tool-titelbalk.mp4&quot;, &quot;UvNL Titelbalk-tool&quot;, &quot;video&quot;, &quot;uvnl-titelbalk-tool.html&quot;], [&quot;assets/home/trail/tool-planner.mp4&quot;, &quot;Yoko Planner&quot;, &quot;video&quot;, &quot;speeltuin.html?open=tool-planner.mp4&quot;]]">
+                <a class="exp-row__link" href="tools.html" aria-label="Tools"></a>
+                <span class="exp-row__n"><span class="exp-row__num">03</span> Op schaal</span>
+                <h3 class="exp-row__title">Tools</h3>
+                <p class="exp-row__text">We bouwen software en slimme tools waarmee je team zelf graphics, animaties en andere visuele content maakt. In je eigen huisstijl, zonder steeds opnieuw te&nbsp;beginnen.</p>
+                <span class="exp-row__arrow" aria-hidden="true">→</span>
+                <span class="exp-trail"></span>
+            </div>
+        </div>
+        <div class="home-expertise__footer">
+            <a class="home-expertise__link" href="samenwerken.html">Samenwerken? <span aria-hidden="true">↗</span></a>
+        </div>
+    </section>
+
+    <section class="home-crew" aria-labelledby="home-crew-title">
+        <div class="home-crew__header">
+            <h2 class="home-crew__title" id="home-crew-title">Over ons</h2>
+            <a class="home-crew__about" href="about.html">Maak kennis met Yoko ↗</a>
+        </div>
+        <div class="home-crew__grid" id="home-crew-grid" data-yoko-team></div>
+    </section>
+
+
+    <!-- ===== OPDRACHTGEVERS ===== -->
+    <section class="worked-for worked-for--logos home-clients js-fade" aria-labelledby="home-clients-title">
+        <svg class="home-clients__filter" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs><filter id="client-logo-ink"><feFlood/><feComposite in2="SourceAlpha" operator="in"/></filter></defs>
+        </svg>
+        <h2 class="worked-for__title" id="home-clients-title">We werken voor</h2>
+        <div class="home-clients__grid">
+            <div class="home-clients__mark" role="img" aria-label="Universiteit van Nederland"><svg viewBox="27 27 286 65" style="--w:168px;--r:4.400" aria-hidden="true"><defs><clipPath id="client-crop-0"><rect x="27" y="27" width="286" height="65"/></clipPath></defs><image clip-path="url(#client-crop-0)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
+            <div class="home-clients__mark" role="img" aria-label="Greenpeace"><svg viewBox="562 30 410 66" style="--w:168px;--r:6.212" aria-hidden="true"><defs><clipPath id="client-crop-1"><rect x="562" y="30" width="410" height="66"/></clipPath></defs><image clip-path="url(#client-crop-1)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
+            <div class="home-clients__mark home-clients__mark--nieuwsuur" role="img" aria-label="Nieuwsuur"><span aria-hidden="true"></span></div>
+            <div class="home-clients__mark" role="img" aria-label="NPO"><svg viewBox="1147 0 304 116" style="--w:152px;--r:2.621" aria-hidden="true"><defs><clipPath id="client-crop-2"><rect x="1147" y="0" width="304" height="116"/></clipPath></defs><image clip-path="url(#client-crop-2)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
+            <div class="home-clients__mark" role="img" aria-label="RTL 4"><svg viewBox="101 221 120 124" style="--w:56px;--r:0.968" aria-hidden="true"><defs><clipPath id="client-crop-3"><rect x="101" y="221" width="120" height="124"/></clipPath></defs><image clip-path="url(#client-crop-3)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
+            <div class="home-clients__mark home-clients__mark--omdenken" role="img" aria-label="Omdenken"><img src="assets/omdenken-logo-mask.svg" alt="" width="120" height="120" loading="lazy" aria-hidden="true"></div>
+            <div class="home-clients__mark" role="img" aria-label="NWO"><svg viewBox="1297 187 105 167" style="--w:54px;--r:0.629" aria-hidden="true"><defs><clipPath id="client-crop-5"><rect x="1297" y="187" width="105" height="167"/></clipPath></defs><image clip-path="url(#client-crop-5)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
+            <div class="home-clients__mark home-clients__mark--zwart" role="img" aria-label="Omroep ZWART"><span aria-hidden="true"></span></div>
+            <div class="home-clients__mark home-clients__mark--human" role="img" aria-label="HUMAN"><span aria-hidden="true"></span></div>
+            <div class="home-clients__mark" role="img" aria-label="Polarsteps"><svg viewBox="0 0 630 120" style="--w:168px;--r:5.25" aria-hidden="true"><image href="assets/client-polarsteps.svg" width="630" height="120"/></svg></div>
+            <div class="home-clients__mark" role="img" aria-label="VPRO"><svg viewBox="46 678 252 77" style="--w:168px;--r:3.273" aria-hidden="true"><defs><clipPath id="client-crop-9"><rect x="46" y="678" width="252" height="77"/></clipPath></defs><image clip-path="url(#client-crop-9)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
+            <div class="home-clients__mark" role="img" aria-label="NTR"><svg viewBox="930 674 210 69" style="--w:168px;--r:3.043" aria-hidden="true"><defs><clipPath id="client-crop-10"><rect x="930" y="674" width="210" height="69"/></clipPath></defs><image clip-path="url(#client-crop-10)" href="assets/client-logos.webp" width="1488" height="782"/></svg></div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER: MEET THE TEAM + LET'S TALK ===== -->
+    <footer class="footer" id="contact">
+        <svg class="footer__ok" aria-hidden="true" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="300" cy="300" r="300" fill="#2C272C"/>
+            <path d="M281.479 101.464C289.079 101.464 295.908 105.402 300.534 112.716C312.429 131.282 320.69 151.423 325.426 173.139C325.757 174.601 326.087 175.952 327.409 177.527C329.391 169.763 331.264 162.112 333.356 154.348C334.127 151.31 334.898 148.047 336.33 145.234C339.855 138.37 346.684 134.545 353.733 134.545C356.156 134.545 358.579 134.995 360.892 135.895C370.805 139.833 375.871 149.96 373.118 160.874C366.84 185.853 360.451 210.832 354.063 235.924L442.067 415.842C448.786 431.144 437.992 448.36 421.581 448.585L335.119 449.26C335.009 449.26 335.009 449.26 334.898 449.26C334.458 449.26 334.127 449.26 333.797 449.26C325.536 448.81 318.267 443.409 314.852 435.645L298.551 398.739L298.992 397.276C291.833 404.59 283.242 410.328 273.219 414.266C258.019 420.23 243.37 423.268 229.162 423.268C204.269 423.268 181.029 413.704 159.992 393.338C152.282 385.799 145.784 376.235 140.937 366.446C132.456 349.231 126.289 331.003 127.39 311.199C127.61 306.698 128.161 301.973 129.703 297.697C132.456 290.046 139.506 285.432 147.105 285.432C148.097 285.432 149.088 285.545 150.189 285.657C159.331 287.12 165.83 294.096 166.491 303.548L166.711 302.985C166.931 308.499 167.702 314.237 169.024 320.088C174.751 345.967 189.4 364.983 202.727 364.983C203.829 364.983 204.82 364.871 205.811 364.646C219.91 361.383 226.298 336.066 220.02 308.161C214.292 282.282 199.643 263.266 186.316 263.266C185.215 263.266 184.223 263.379 183.232 263.604C177.945 264.841 170.566 270.805 167.702 277.331C165.389 278.344 162.856 279.019 160.212 279.019C159.111 279.019 157.899 278.906 156.688 278.681C142.479 275.531 139.726 257.753 148.868 246.051C164.178 226.585 184.334 217.359 208.675 217.246C208.785 217.246 208.785 217.246 208.895 217.246C220.681 217.246 231.695 220.622 243.48 225.797C238.854 212.858 233.237 201.718 225.527 192.042C219.469 184.503 212.861 177.864 206.472 171.001C200.194 164.362 197.991 154.573 201.185 146.472C204.71 137.695 212.53 132.069 221.672 132.069C221.672 132.069 221.672 132.069 221.782 132.069C227.84 132.069 233.017 134.32 237.532 138.483C256.807 156.261 271.677 177.189 281.81 201.606C282.471 203.181 283.131 204.644 284.563 206.107C284.563 204.756 284.453 203.406 284.453 202.056C282.911 178.54 275.642 157.049 263.085 137.245C254.164 123.293 261.213 105.29 276.743 101.914C278.395 101.577 279.937 101.464 281.479 101.464Z" fill="#DCB83E"/>
+        </svg>
+        <div class="footer__cols">
+            <section class="footer__team js-fade" id="studio">
+                <p class="footer__label">Studio</p>
+                <h2 class="footer__title">Samenwerken?</h2>
+                <p class="footer__lead">Eén project of een vaste partner voor jaren. Zo pakken we het aan.</p>
+                <div class="footer__photos">
+                    <img loading="lazy" decoding="async" src="assets/about-01.jpg" alt="Studio Yoko team" class="footer__photo">
+                    <img loading="lazy" decoding="async" src="assets/about-02.jpg" alt="Studio Yoko team" class="footer__photo">
+                </div>
+                <a href="samenwerken.html" class="cta-link footer__cta"><span class="cta-arrow">→</span> Samenwerken</a>
+            </section>
+            <section class="footer__contact footer__contact--direct">
+                <p class="footer__label">Contact</p>
+                <h2 class="footer__title">Neem contact op.</h2>
+                <p class="footer__lead">Vertel wat je wilt maken.</p>
+                <div class="footer__info">
+                    <a href="mailto:hello@studioyoko.nl" class="cta-link footer__email">
+                        <span class="cta-arrow">→</span> hello@studioyoko.nl
+                    </a>
+                    <address class="footer__address">
+                        Hooghiemstraplein 158<br>
+                        3514 AZ Utrecht
+                    </address>
+                </div>
+                <img loading="lazy" decoding="async" src="assets/about-03.jpg" alt="De studio van Studio Yoko in Utrecht" class="footer__contact-photo">
+            </section>
+        </div>
+        <p class="footer__legal">©<span data-current-year>2026</span> Studio Yoko BV&nbsp;&nbsp;·&nbsp;&nbsp;Privacy&nbsp;&nbsp;·&nbsp;&nbsp;Juridisch</p>
+    </footer>
+
+    <a class="page-handoff page-handoff--work" href="work.html" data-scroll-next="work.html" aria-label="Ga verder naar werk">
+        <span class="handoff-rows" aria-hidden="true"></span>
+        <span class="page-handoff__eyebrow">Volgende pagina</span>
+        <span class="page-handoff__title">Bekijk ons werk</span>
+        <span class="page-handoff__arrow" aria-hidden="true">↓</span>
+    </a>
+
+    </div><!-- /.page-flow -->
+
+    <script src="data/cases.js?v=16"></script>
+    <script>window.YOKO_CONFIG = { mode: 'homepage', maxItems: 12 };</script>
+    <script src="js/lottie.min.js?v=1"></script>
+    <script src="js/main.js?v=70"></script>
+    <script src="js/team-puppets.js?v=6"></script>
+    <script src="js/home.js?v=29"></script>
+    <script src="data/speeltuin.js?v=37"></script>
+    <script src="data/speeltuin-extra.js?v=7"></script>
+    <script src="js/speeltuin.js?v=57"></script>
+    <script>
+        const down = document.getElementById('pgDown');
+        // De knop staat op het canvas: niet laten meeslepen.
+        down?.addEventListener('pointerdown', event => event.stopPropagation());
+        down?.addEventListener('click', event => {
+            event.stopPropagation();
+            const next = document.querySelector('.home-work-intro');
+            window.scrollTo({ top: next ? next.getBoundingClientRect().top + window.scrollY : window.innerHeight, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

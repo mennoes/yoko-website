@@ -1,0 +1,30 @@
+/* Test: de speeltuin als (bijna) schermvullende header op de homepage. */
+.page--pg-home { background: var(--cream); }
+.is-canvas .pg.pg--header { position: relative; inset: auto; top: auto; bottom: auto; height: 100svh; min-height: 520px; --pg-bar: 0px; --pg-foot: 120px; touch-action: none; }
+.pg--header .pg__intro, .pg--header .pg__filters, .pg--header .pg__zoom, .pg--header .pg__back { display: none !important; }
+@media (hover: none), (pointer: coarse) { .is-canvas .pg.pg--header { touch-action: pan-y; } }
+
+/* Menu rechtsboven, ingeklapt; het logo blijft staan. */
+.page--pg-home .nav { position: fixed; background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.page--pg-home .nav:not(.is-open) .nav__links { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+.page--pg-home .nav__toggle { opacity: 1; transform: translateY(-50%) scale(1); pointer-events: auto; }
+.page--pg-home .nav__logo { padding: 6px 10px; margin-left: -10px; background: var(--cream); }
+
+/* De knop naar beneden: een gele schijf met draaiende tekst en een pijl die op en neer veert. */
+.pg-down { position: absolute; z-index: 30; left: 50%; bottom: clamp(18px, 3.2vh, 36px); translate: -50% 0; width: 112px; height: 112px; padding: 0; border: 0; border-radius: 50%; background: #dcb83e; color: #28282a; cursor: pointer; box-shadow: 0 14px 40px rgba(40, 40, 42, .22); transition: scale .35s cubic-bezier(.2, .9, .2, 1.4), background .2s ease; }
+.pg-down, .pg-down * { cursor: pointer !important; }
+.pg-down:hover { scale: 1.08; }
+.pg-down:focus-visible { outline: 3px solid #28282a; outline-offset: 4px; }
+.pg-down svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: pg-down-spin 14s linear infinite; }
+.pg-down text { font: 700 11.5px/1 var(--font); letter-spacing: .14em; text-transform: uppercase; fill: #28282a; }
+.pg-down__arrow { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-size: 34px; font-weight: 700; line-height: 1; animation: pg-down-bob 1.6s cubic-bezier(.45, 0, .55, 1) infinite; }
+.pg-down:hover svg { animation-duration: 5s; }
+.pg-down::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #dcb83e; z-index: -1; animation: pg-down-pulse 2.4s ease-out infinite; }
+@keyframes pg-down-spin { to { rotate: 360deg; } }
+@keyframes pg-down-bob { 0%, 100% { translate: -50% -62%; } 50% { translate: -50% -30%; } }
+@keyframes pg-down-pulse { 0% { scale: 1; opacity: .55; } 100% { scale: 1.6; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pg-down svg, .pg-down__arrow, .pg-down::before { animation: none; } }
+@media (max-width: 700px) { .pg-down { width: 92px; height: 92px; } .pg-down text { font-size: 13px; } }
+
+/* Wat eronder komt: de introtekst, daarna de rest van de homepage. */
+body.page--pg-home .home-work-intro { padding: clamp(64px, 8vw, 120px) var(--pad-x) clamp(28px, 3vw, 48px); background: var(--cream); }

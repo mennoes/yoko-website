@@ -28,6 +28,9 @@
     const BOOST = 'Universiteit van Nederland';
     let boostImages = 0;
     items.forEach(item => { if (item.extra && item.client === BOOST && (item.type === 'video' || boostImages++ < 4)) item.base = true; });
+    // Al het werk van Universiteit van Nederland draagt dezelfde naam en zin, en verwijst naar de case.
+    const SAME_TEXT = { 'Universiteit van Nederland': 'Al tien jaar vaste visuele partner.' };
+    items.forEach(item => { const line = SAME_TEXT[item.client]; if (line) { item.project = item.client; item.text = line; item.desc = ''; } });
     const own = index => !items[index].extra || !!items[index].base;
     // Hoeveel werk er per klant is (alleen dan heeft 'Meer van …' zin), en de kernzin van de case.
     const clientCount = {};
@@ -736,7 +739,11 @@
     };
     stage.addEventListener('pointerup', release);
     stage.addEventListener('pointercancel', release);
+    // Als header op de homepage: verticaal scrollen scrolt de pagina, alleen opzij scrollen en slepen bewegen het vlak.
+    const asHeader = stage.classList.contains('pg--header');
+    if (asHeader) window.addEventListener('scroll', () => { if (expanded && window.scrollY > 40) { autoOpen = false; collapse(); } }, { passive: true });
     stage.addEventListener('wheel', event => {
+        if (asHeader && !event.ctrlKey && !event.metaKey && Math.abs(event.deltaY) >= Math.abs(event.deltaX)) return;
         autoOpen = true;
         collapse();
         event.preventDefault();
@@ -756,7 +763,7 @@
         if (event.key === '-' || event.key === '_') { zoomTo(clampZoom(zoom - 0.2)); return; }
         if (event.key === '+' || event.key === '=') { zoomTo(clampZoom(zoom + 0.2)); return; }
         const step = { ArrowLeft: [120, 0], ArrowRight: [-120, 0], ArrowUp: [0, 120], ArrowDown: [0, -120] }[event.key];
-        if (!step) return;
+        if (!step || (asHeader && window.scrollY > 40)) return;
         event.preventDefault();
         x += step[0] / zoom; y += step[1] / zoom;
         render();

@@ -345,6 +345,8 @@
         const rect = media.getBoundingClientRect();
         const slides = item.slides?.length ? item.slides : [{ src: item.full || item.src, label: '' }];
         const many = slides.length > 1;
+        // Een korte clip zonder langere versie speelt als stil beeld door, zonder geluid en bediening.
+        const clip = !!item.clip && !item.slides?.length;
         let index = 0;
         const el = document.createElement('div');
         el.className = 'pg-player';
@@ -359,7 +361,8 @@
         // Telefoon: geen zware systeembediening over het beeld, maar een klein geluidsknopje en een dun balkje.
         const touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
         let bar = null, sound = null;
-        if (touch) {
+        if (clip) el.classList.add('is-clip');
+        if (touch && !clip) {
             el.classList.add('is-touch');
             stageEl.insertAdjacentHTML('afterend', '<span class="pg-player__bar"><i></i></span><button class="pg-player__sound" type="button" aria-label="Geluid aan"></button><button class="pg-player__full" type="button" aria-label="Volledig scherm"></button>');
             el.querySelector('.pg-player__full').addEventListener('click', () => {
@@ -402,7 +405,7 @@
                 if (many) slideTimer = setTimeout(() => show(index + 1), 5000);
             } else {
                 const video = document.createElement('video');
-                video.controls = !touch; video.playsInline = true; video.loop = !many;
+                video.controls = !touch && !clip; video.playsInline = true; video.loop = !many; video.muted = clip;
                 if (touch) {
                     video.addEventListener('timeupdate', () => { if (bar && video.duration) bar.style.width = `${(video.currentTime / video.duration) * 100}%`; });
                     video.addEventListener('volumechange', () => el._syncSound?.());

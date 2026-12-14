@@ -296,3 +296,8 @@ body.pg-is-expanded .pg__filters { opacity: 0; pointer-events: none; }
 .pg-kern, .pg-hint { max-width: 52ch; }
 .pg-player__label em.pg-kern, .pg-expanded-label em.pg-kern { opacity: 1; }
 .pg-player__label em.pg-hint, .pg-expanded-label em.pg-hint { opacity: .8; }
+/* Bijschrift: klant links, case rechts, daaronder één zin. */
+.pg-label-top { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.pg-label-top .pg-case { margin-left: 0; flex: none; }
+.pg-label-line { display: block; margin-top: 2px; color: #28282a; opacity: 1 !important; font-weight: 400; }
+.pg-player__label { min-width: calc(100% + 28px); box-sizing: border-box; }

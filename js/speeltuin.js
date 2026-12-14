@@ -285,16 +285,13 @@
     }
 
     // Onder het werk: de klant (klikbaar: dan zie je al het werk van die klant) en, als die er is, de case.
+    // Bijschrift: klant met rechts de case, daaronder één zin. Alleen als er geen zin is, de kernzin van de case.
     const captionHtml = item => {
         const who = item.client || item.project || '';
-        const what = [item.project !== who ? item.project : '', item.text].filter(Boolean).join(' · ');
-        const more = (clientCount[who] || 0) > 1 ? ` <button class="pg-client word-chip" type="button" data-client="${escape(who)}">Meer van ${escape(who)}</button>` : '';
-        const kern = item.desc || SUMMARY[who] || '';
-        return `<strong class="pg-who">${escape(who)}</strong> <span>${escape(what)}</span>`
-            + (item.caseHref ? ` <a class="pg-case word-chip" href="${escape(item.caseHref)}">Bekijk case <span aria-hidden="true">↗</span></a>` : '')
-            + more
-            + (kern ? `<em class="pg-kern">${escape(kern)}</em>` : '')
-            + ((clientCount[who] || 0) > 1 ? `<em class="pg-hint">Eromheen staat meer werk van ${escape(who)}.</em>` : '');
+        const what = [item.project !== who ? item.project : '', item.text].filter(Boolean).join(' · ') || item.desc || SUMMARY[who] || '';
+        return `<span class="pg-label-top"><strong class="pg-who">${escape(who)}</strong>`
+            + (item.caseHref ? `<a class="pg-case word-chip" href="${escape(item.caseHref)}">Bekijk case <span aria-hidden="true">↗</span></a>` : '')
+            + `</span>` + (what ? `<span class="pg-label-line">${escape(what)}</span>` : '');
     };
     document.addEventListener('click', event => {
         const button = event.target.closest('.pg-client');

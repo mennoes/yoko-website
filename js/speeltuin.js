@@ -28,9 +28,25 @@
     const BOOST = 'Universiteit van Nederland';
     let boostImages = 0;
     items.forEach(item => { if (item.extra && item.client === BOOST && (item.type === 'video' || boostImages++ < 4)) item.base = true; });
+    // Indeling: wat voor werk het is, en voor welke omroep. Daarop kun je klikken: dan zie je al dat soort werk.
+    const NET = { 'What the Fact': 'KRO-NCRV', 'Omroep ZWART': 'Omroep ZWART', 'De Afhaalchinees': 'Omroep ZWART', 'HUMAN': 'HUMAN',
+        'Argos': 'VPRO', 'MAX Masterclass': 'MAX', 'Kinderen voor Kinderen': 'BNNVARA', 'Zomerschool': 'VRT' };
+    const kindOf = item => {
+        const text = String(item.text || '');
+        if (/motion (identiteit|branding)/i.test(text)) return 'Motion identiteit';
+        if (/explainer|uitgelegd/i.test(text)) return 'Explainer';
+        if (item.cat === 'identiteit' && /^(leader|bumper|intro|vormgeving|titelshot)|leader|bumper|studiodecor|wipes|vormgevingspakket/i.test(text)) return 'Vormgevingspakket';
+        return '';
+    };
+    items.forEach(item => {
+        item.kind = kindOf(item);
+        item.net = NET[item.client] || '';
+        // Een leader of bumper is onderdeel van het pakket: zo heet het ook.
+        if (item.kind === 'Vormgevingspakket' && /^(leader|bumper|intro|vormgeving|titelshot)( (en|,) [a-z ,]+| podcast| 200 jaar)?$/i.test(String(item.text).trim())) item.text = 'Vormgevingspakket';
+    });
     // Al het werk van Universiteit van Nederland draagt dezelfde naam en zin, en verwijst naar de case.
     const SAME_TEXT = { 'Universiteit van Nederland': 'Al tien jaar vaste visuele partner.', 'Laugh Is All You Need': 'Vormgevingspakket' };
-    items.forEach(item => { const line = SAME_TEXT[item.client]; if (line) { item.project = item.client; item.text = line; item.desc = ''; } });
+    items.forEach(item => { const line = SAME_TEXT[item.client]; if (line) { item.project = item.client; item.text = line; item.desc = ''; if (item.client !== 'Laugh Is All You Need') item.kind = ''; } });
     const own = index => !items[index].extra || !!items[index].base;
     // Hoeveel werk er per klant is (alleen dan heeft 'Meer van …' zin), en de kernzin van de case.
     const clientCount = {};
@@ -325,16 +341,34 @@
 
     // Onder het werk: de klant (klikbaar: dan zie je al het werk van die klant) en, als die er is, de case.
     // Bijschrift: klant met rechts de case, daaronder één zin. Alleen als er geen zin is, de kernzin van de case.
+    const tagButton = (group, value) => `<button class="pg-tag" type="button" data-group="${group}:${escape(value)}">${escape(value)}</button>`;
+    const tagLine = (item, what) => {
+        const kindCount = item.kind ? items.filter(other => other.kind === item.kind).length : 0;
+        const netCount = item.net ? items.filter(other => other.net === item.net).length : 0;
+        const parts = [];
+        const kindTag = item.kind && kindCount > 1 ? tagButton('kind', item.kind) : escape(item.kind || '');
+        if (item.kind && what === item.kind) parts.push(kindTag);
+        else { if (what) parts.push(escape(what)); if (item.kind) parts.push(kindTag); }
+        if (item.net && netCount > 1) parts.push(tagButton('net', item.net));
+        else if (item.net) parts.push(escape(item.net));
+        return parts.join('<span class="pg-tag-sep">, </span>');
+    };
     const captionHtml = item => {
         const who = item.client || item.project || '';
         const what = [item.project !== who ? item.project : '', item.text].filter(Boolean).join(' · ') || item.desc || SUMMARY[who] || '';
         return `<span class="pg-label-top"><strong class="pg-who">${escape(who)}</strong>`
             + (item.caseHref ? `<a class="pg-case word-chip" href="${escape(item.caseHref)}">Bekijk case <span aria-hidden="true">↗</span></a>` : '')
-            + `</span>` + (what ? `<span class="pg-label-line">${escape(what)}</span>` : '');
+            + `</span>` + (what || item.kind || item.net ? `<span class="pg-label-line">${tagLine(item, what)}</span>` : '');
     };
     document.addEventListener('click', event => {
         const button = event.target.closest('.pg-client');
-        if (button) { event.stopPropagation(); showClient(button.dataset.client); }
+        if (button) { event.stopPropagation(); showClient(button.dataset.client); return; }
+        const tag = event.target.closest('.pg-tag');
+        if (tag) {
+            event.stopPropagation();
+            const [group, ...rest] = tag.dataset.group.split(':'); const value = rest.join(':');
+            showGroup(value, item => item[group] === value);
+        }
     });
     const label = document.createElement('p');
     label.className = 'pg-expanded-label';
@@ -854,19 +888,21 @@
         applyPool(cat, next);
     };
     // Klik op een klant: alleen het werk van die klant, plus het materiaal uit de case.
-    function showClient(client) {
+    function showClient(client) { showGroup(client, item => item.client === client); }
+    // Alleen een groep laten zien (een klant, een soort werk, een omroep), met een knop om terug te gaan naar alles.
+    function showGroup(name, test) {
         autoOpen = false;
         collapse(true);
-        const next = items.map((_, index) => index).filter(index => items[index].client === client);
+        const next = items.map((_, index) => index).filter(index => test(items[index]) && (own(index) || items[index].client === name));
         if (!next.length) return;
-        if (!chip && filterBox) {
+        if (!chip) {
             chip = document.createElement('button');
             chip.type = 'button'; chip.className = 'pg__chip';
             chip.addEventListener('click', () => setFilter('all'));
-            filterBox.append(chip);
+            (filterBox || stage).append(chip);
         }
-        if (chip) { chip.innerHTML = `${escape(client)} <span aria-hidden="true">×</span>`; chip.setAttribute('aria-label', `${client}, filter wissen`); }
-        applyPool('client:' + client, next);
+        chip.innerHTML = `${escape(name)} <span aria-hidden="true">×</span>`; chip.setAttribute('aria-label', `${name}, filter wissen`);
+        applyPool('client:' + name, next);
     }
     const applyPool = (cat, next) => {
         if (cat === activeCat || !next.length) return;
@@ -969,6 +1005,15 @@
             y = stage.clientHeight / (2 * zoom) - entry.h / 2 - entry.top - stagger;
             render();
         }
+    }
+    // Binnenkomst: het werk komt van links naar rechts in beeld.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        tiles.forEach(tile => {
+            const r = tile.getBoundingClientRect();
+            tile.style.setProperty('--in', `${Math.max(0, Math.min(1, r.left / window.innerWidth)) * 900 + 150}ms`);
+        });
+        canvas.classList.add('is-intro');
+        setTimeout(() => canvas.classList.remove('is-intro'), 2200);
     }
     const opened = new URLSearchParams(window.location.search).get('open');
     if (opened) {

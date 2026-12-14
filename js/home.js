@@ -51,7 +51,19 @@
                     return card;
                 });
             };
+            // Smalle kolom (testhomepage): alle kaartjes op één stapel links naast de tekst;
+            // opzij bewegen over de regel bladert door de projecten.
+            const stacked = !!row.closest('.pgh-split');
             const place = () => {
+                if (stacked) {
+                    const w = cards[0].offsetWidth, mid = row.offsetHeight / 2;
+                    cards.forEach((card, i) => {
+                        card._x = (i + 0.5) / cards.length * row.offsetWidth;
+                        card.style.left = `${-w * 0.5 - 40 + (i % 3 - 1) * 10}px`;
+                        card.style.top = `${mid + LIFTS[i % LIFTS.length] * 0.6}px`;
+                    });
+                    return;
+                }
                 const text = row.querySelector('.exp-row__text');
                 const title = row.querySelector('.exp-row__title');
                 const w = cards[0].offsetWidth;

@@ -1,0 +1,74 @@
+/* Testhomepage met de speeltuin als header: binnenkomst, beelden bij Wat we doen, logo's en fotokaarten. */
+(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Wat we doen: per pijler het werk uit de speeltuin, de cases eerst. Opzij bewegen over de regel bladert erdoorheen.
+    const items = Array.isArray(window.YOKO_SPEELTUIN) ? window.YOKO_SPEELTUIN : [];
+    const extra = window.YOKO_SPEELTUIN_EXTRA || {};
+    const heroes = Object.values(extra).map(list => list.find(item => item.hero)).filter(Boolean);
+    const CAT_OF_ROW = ['identiteit', 'animatie', 'tools'];
+    const HERO_CAT = { 'Zin in Morgen': 'identiteit', 'Polarsteps': 'identiteit', 'HEY U!': 'identiteit' };
+    document.querySelectorAll('.pgh-split .exp-row').forEach((row, index) => {
+        const cat = CAT_OF_ROW[index];
+        const own = JSON.parse(row.dataset.previews || '[]');
+        const seen = new Set(own.map(entry => entry[0]));
+        const add = (src, label, type) => { if (!src || seen.has(src)) return; seen.add(src); own.push([src, label, type, '']); };
+        if (cat !== 'tools') heroes.filter(hero => (HERO_CAT[hero.client || ''] || 'animatie') === cat && hero.type === 'video').forEach(hero => add(hero.src, hero.client || '', 'video'));
+        items.filter(item => item.cat === cat && item.type === 'video' && !item.extra && /\.mp4/.test(item.src)).forEach(item => add(item.src, item.project, 'video'));
+        row.dataset.previews = JSON.stringify(own.slice(0, 14));
+    });
+
+    // Binnenkomst: het logo schuift naar binnen, de menu-items komen van rechts, daarna klapt het menu in.
+    if (reduce) document.body.classList.remove('nav-intro');
+    else setTimeout(() => document.body.classList.remove('nav-intro'), 2600);
+
+    // We werken voor: de logo's komen een voor een binnen zodra ze in beeld komen.
+    const grid = document.querySelector('.home-clients__grid');
+    if (grid) {
+        [...grid.children].forEach((mark, i) => mark.style.setProperty('--i', i));
+        grid.classList.add('pgh-logos');
+        if (reduce || !('IntersectionObserver' in window)) grid.classList.add('is-in');
+        else {
+            const io = new IntersectionObserver(entries => {
+                if (entries.some(entry => entry.isIntersecting)) { grid.classList.add('is-in'); io.disconnect(); }
+            }, { threshold: 0.25 });
+            io.observe(grid);
+        }
+    }
+
+    // Fotokaarten in de footer: kantelen in 3D mee met de muis, en schuiven licht mee met scrollen.
+    const photos = [...document.querySelectorAll('.footer__photo')];
+    if (photos.length && !reduce) {
+        const state = new Map(photos.map(photo => [photo, { rx: 0, ry: 0, lift: 0 }]));
+        const apply = photo => {
+            const st = state.get(photo);
+            const r = photo.getBoundingClientRect();
+            const par = ((r.top + r.height / 2) - window.innerHeight / 2) * -0.06 * (photos.indexOf(photo) % 2 ? 1.4 : 1);
+            photo.style.transform = `perspective(900px) translateY(${par.toFixed(1)}px) rotate(var(--rot, 0deg)) rotateX(${st.rx}deg) rotateY(${st.ry}deg) scale(${1 + st.lift * 0.04})`;
+        };
+        photos.forEach(photo => {
+            photo.style.transition = 'transform .5s cubic-bezier(.2, .9, .2, 1), box-shadow .5s ease';
+            photo.addEventListener('pointermove', event => {
+                const r = photo.getBoundingClientRect();
+                const px = (event.clientX - r.left) / r.width - 0.5, py = (event.clientY - r.top) / r.height - 0.5;
+                Object.assign(state.get(photo), { rx: (-py * 14).toFixed(2), ry: (px * 16).toFixed(2), lift: 1 });
+                photo.style.transition = 'transform .12s ease-out, box-shadow .3s ease';
+                photo.style.boxShadow = `${(-px * 24).toFixed(0)}px ${(18 - py * 18).toFixed(0)}px 48px rgba(0, 0, 0, .35)`;
+                apply(photo);
+            });
+            photo.addEventListener('pointerleave', () => {
+                Object.assign(state.get(photo), { rx: 0, ry: 0, lift: 0 });
+                photo.style.transition = 'transform .7s cubic-bezier(.2, .9, .2, 1), box-shadow .5s ease';
+                photo.style.boxShadow = '';
+                apply(photo);
+            });
+        });
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => { photos.forEach(apply); ticking = false; });
+        }, { passive: true });
+        photos.forEach(apply);
+    }
+})();

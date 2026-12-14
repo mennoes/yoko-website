@@ -102,8 +102,11 @@
             });
             row.addEventListener('pointermove', event => {
                 if (!cards) return;
-                const x = event.clientX - row.getBoundingClientRect().left;
+                const r = row.getBoundingClientRect();
+                const x = event.clientX - r.left;
                 show(nearest(x));
+                // Testhomepage: de stapel beweegt licht mee met de muis.
+                if (stacked) fan.style.translate = `${((x / r.width) - 0.5) * 70}px ${((event.clientY - r.top) / r.height - 0.5) * 34}px`;
             });
             row.addEventListener('pointerleave', () => {
                 if (!cards) return;
@@ -113,6 +116,7 @@
                     timers.set(card, setTimeout(() => card.classList.remove('is-on'), 80 + i * 90));
                 });
                 active = null;
+                if (stacked) fan.style.translate = '';
                 closing = setTimeout(() => cards.forEach(card => card.querySelector('video')?.pause()), 1600);
             });
             window.addEventListener('resize', () => { if (cards) place(); }, { passive: true });

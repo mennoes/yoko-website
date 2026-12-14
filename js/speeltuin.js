@@ -833,7 +833,7 @@
     // Het vlak drijft rustig van links naar rechts, met een lichte golf. Raak je het aan, dan staat het stil;
     // na een paar seconden zonder aanraking, of als je terugscrolt naar boven, gaat het weer drijven (zacht op gang).
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const IDLE = 3500;
+        const IDLE = 2200;
         let touched = 0, last = 0, t = 0, speed = 1;
         const hold = () => { touched = performance.now(); speed = 0; };
         ['pointerdown', 'touchstart'].forEach(type => stage.addEventListener(type, hold, { passive: true, capture: true }));
@@ -842,12 +842,16 @@
             if (asHeader && !event.ctrlKey && !event.metaKey && Math.abs(event.deltaY) >= Math.abs(event.deltaX)) return;
             hold();
         }, { passive: true, capture: true });
-        window.addEventListener('keydown', event => { if (!asHeader || window.scrollY < 40) hold(); });
+        // Alleen toetsen die het vlak echt bewegen houden het stil; Cmd, Ctrl, sneltoetsen en dergelijke niet.
+        window.addEventListener('keydown', event => {
+            if (event.metaKey || event.ctrlKey || event.altKey || !/^(Arrow|Page|Home|End|\+|-|=|_)/.test(event.key)) return;
+            if (!asHeader || window.scrollY < 40) hold();
+        });
         const drift = now => {
             const dt = last ? Math.min(50, now - last) : 16; last = now;
             const inView = !asHeader || window.scrollY < stage.clientHeight;
             if (!document.hidden && inView && !expanded && !player && !pointers.size && now - touched > IDLE) {
-                speed = Math.min(1, speed + dt / 1200);
+                speed = Math.min(1, speed + dt / 900);
                 t += dt / 1000;
                 x += speed * dt * 0.045 / zoom;
                 y += speed * Math.sin(t * 0.7) * dt * 0.018 / zoom;
@@ -872,7 +876,7 @@
         render();
     }, { passive: false });
     window.addEventListener('keydown', event => {
-        if (dialog?.open) return;
+        if (dialog?.open || event.metaKey || event.ctrlKey || event.altKey) return;
         if (event.key === 'Escape' && expanded) { autoOpen = false; collapse(); return; }
         if (event.key === 'Enter' && document.activeElement?.classList.contains('pg-tile')) { expandTile(document.activeElement); return; }
         if (event.key === '-' || event.key === '_') { zoomTo(clampZoom(zoom - 0.2)); return; }

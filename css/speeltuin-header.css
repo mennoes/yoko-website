@@ -75,8 +75,8 @@ body.page--pg-home .pgh-split h2.home-section-label { margin: 6px 0 14px; font-s
 /* Wat we doen: bij hover een zwart vlak met gele tekst; de beelden liggen links naast de regel. */
 .pgh-split .exp-row { padding-left: 16px; padding-right: 16px; transition: background .25s ease; }
 @media (hover: hover) {
-    .pgh-split .exp-row:hover { background: #28282a; }
-    .pgh-split .exp-row:hover :is(.exp-row__title, .exp-row__n, .exp-row__arrow, .exp-row__num, .exp-row__text) { color: #dcb83e; opacity: 1; }
+    .pgh-split .exp-row:hover { background: #dcb83e; }
+    .pgh-split .exp-row:hover :is(.exp-row__title, .exp-row__n, .exp-row__arrow, .exp-row__num, .exp-row__text) { color: #28282a; opacity: 1; }
     .pgh-split .exp-list:hover .exp-row:not(:hover) :is(.exp-row__title, .exp-row__text, .exp-row__n, .exp-row__arrow) { opacity: .35; }
 }
 .pgh-split .exp-row .exp-trail { inset: 0; overflow: visible; }
@@ -95,9 +95,6 @@ body.page--pg-home .home-clients__grid { gap: clamp(40px, 4.6vw, 80px) clamp(28p
 .pgh-logos.is-in .home-clients__mark { opacity: 1; transform: none; filter: none; }
 @media (prefers-reduced-motion: reduce) { .pgh-logos .home-clients__mark { opacity: 1; transform: none; filter: none; transition: none; } }
 @media (min-width: 721px) { .page--pg-home .nav:not(.is-open) .nav__links { margin-right: 56px; } }
-/* Focus op de rij: de tekst links wijkt als de previews eroverheen vallen */
-.pgh-split .home-work-intro { transition: opacity .35s ease; }
-@media (hover: hover) and (min-width: 901px) { .pgh-split:has(.exp-row:hover) .home-work-intro { opacity: .12; } }
 
 /* Grote kop over de volle breedte, daaronder de twee kolommen. */
 .pgh-show { grid-column: 1 / -1; margin: 0 0 clamp(0px, 1vw, 16px); font-size: clamp(64px, 12.5vw, 232px); font-weight: 700; line-height: .88; letter-spacing: -.06em; }
@@ -118,3 +115,9 @@ body.page--pg-home .pgh-split .home-work-intro { top: 120px; }
     .pgh-team__photos .pgh-team__photo { height: 34vh; }
     .pgh-team__photos .pgh-team__photo:nth-child(2) { grid-column: 1 / -1; order: -1; }
 }
+
+/* Wat we doen: de tekst schuift op naar rechts alsof je al klikt; de beelden wisselen direct, zonder vervaging. */
+.pgh-split .exp-row :is(.exp-row__title, .exp-row__text) { transition: translate .45s cubic-bezier(.2, .9, .2, 1), color .2s ease, opacity .2s ease; }
+@media (hover: hover) { .pgh-split .exp-row:hover :is(.exp-row__title, .exp-row__text) { translate: 18px 0; } }
+.pgh-split .exp-trail { transition: translate .6s cubic-bezier(.2, .9, .2, 1); }
+.pgh-split .exp-trail__item, .pgh-split .exp-trail__item.is-on, .pgh-split .exp-trail__item.is-active { animation: none; transition: transform .45s cubic-bezier(.2, .9, .2, 1), scale .5s ease; }

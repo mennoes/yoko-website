@@ -1273,3 +1273,28 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+// Contact in de footer: geen los plaatje van de studio, maar een rustige slideshow van de kantoorfoto's.
+(() => {
+    const init = () => {
+        const photo = document.querySelector('.footer__contact-photo');
+        if (!photo || photo.closest('.footer__slides')) return;
+        const SRC = ['assets/about-03.jpg', 'assets/studio-interior-2026.webp', 'assets/about-01.jpg', 'assets/about-02.jpg'];
+        const box = document.createElement('div');
+        box.className = 'footer__contact-photo footer__slides';
+        box.setAttribute('role', 'img');
+        box.setAttribute('aria-label', 'De studio van Studio Yoko in Utrecht');
+        box.innerHTML = SRC.map((src, i) => `<img src="${src}" alt="" loading="lazy" decoding="async"${i ? '' : ' class="is-on"'}>`).join('');
+        photo.replaceWith(box);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const slides = [...box.children];
+        let i = 0;
+        setInterval(() => {
+            if (document.hidden) return;
+            slides[i].classList.remove('is-on');
+            i = (i + 1) % slides.length;
+            slides[i].classList.add('is-on');
+        }, 3200);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

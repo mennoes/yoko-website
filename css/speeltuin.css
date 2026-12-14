@@ -259,3 +259,16 @@ body.pg-is-expanded .pg__filters { opacity: 0; pointer-events: none; }
 .pg-tile figcaption strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* De omschrijving staat in de speler; onder de tegels blijft het bij naam en soort werk, zodat de witruimte klein blijft */
 .is-canvas .pg-tile__desc { display: none; }
+/* Verband: werk van dezelfde klant rond het geopende werk, de klant onder het werk en een link naar de case */
+.is-canvas .pg__canvas.has-expanded .pg-tile.is-related { opacity: 1; }
+.is-canvas .pg-tile.is-related .pg-tile__media { box-shadow: 0 0 0 3px #dcb83e; }
+.is-canvas .pg-tile .pg-tile__media { transition: opacity .22s ease, filter .22s ease; }
+.is-canvas .pg-tile.is-swapping .pg-tile__media, .is-canvas .pg-tile.is-swapping figcaption { opacity: 0; }
+.pg-expanded-label.is-on { pointer-events: auto; }
+.pg-client { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; text-decoration-color: #dcb83e; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.pg-client:hover { text-decoration-color: currentColor; }
+.pg-case { display: inline-block; margin-left: .6em; padding: .3em .75em .35em; border-radius: 999px; background: var(--dark); color: var(--cream); font-size: .62em; font-weight: 600; text-decoration: none; vertical-align: middle; transition: background .2s ease, color .2s ease; }
+.pg-case:hover { background: #dcb83e; color: #28282a; }
+.pg-expanded-label .pg-case { font-size: .85em; }
+.is-canvas .pg__filters .pg__chip { background: #dcb83e; border-color: #dcb83e; color: #28282a; }
+.is-canvas .pg__filters .pg__chip[hidden] { display: none; }

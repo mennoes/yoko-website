@@ -9,6 +9,21 @@
     if (!stage || !canvas) return;
     if (!items.length) { document.body.classList.add('is-empty'); return; }
 
+    // Klant en case per werk. Werk van dezelfde klant staat bij elkaar, en bij een klik komt al het werk
+    // van die klant eromheen, aangevuld met materiaal uit de case (data/speeltuin-extra.js).
+    const baseCount = items.length;
+    const CLIENT_OF = { 'Werkplaats': 'Universiteit van Nederland', 'Het Lab': 'Universiteit van Nederland', 'UvNL Titelbalk-tool': 'Universiteit van Nederland',
+        'HUMAN / Rewind': 'HUMAN', 'Motion reel': 'Studio Yoko', 'Yoko': 'Studio Yoko', 'Yoko Planner': 'Studio Yoko' };
+    const CASES = { 'Universiteit van Nederland': ['uvnl', 'universiteit-van-nederland.html'], 'De Afhaalchinees': ['afhaal', 'afhaalchinees.html'],
+        'Greenpeace': ['greenpeace', 'greenpeace.html'], 'HUMAN': ['human', 'rewind.html'], 'SAS-ICU': ['sas', 'sas.html'], 'Polarsteps': ['polarsteps', 'polarsteps.html'],
+        'Zin in Morgen': ['zin', 'zin-in-morgen.html'], 'Zero Density': [null, 'case.html?slug=zero-density'], 'Kinderen voor Kinderen': [null, 'case.html?slug=kinderen-voor-kinderen'] };
+    items.forEach(item => { item.client = CLIENT_OF[item.project] || item.project; item.caseHref = CASES[item.client]?.[1] || ''; });
+    const extra = window.YOKO_SPEELTUIN_EXTRA || {};
+    Object.entries(CASES).forEach(([client, [key, href]]) => {
+        if (!items.some(item => item.client === client)) return;   // alleen klanten die al in de speeltuin staan
+        (extra[key] || []).forEach(e => items.push({ ...e, project: client, text: 'Uit de case', client, caseHref: href, cat: 'case', extra: true }));
+    });
+    const own = index => index < baseCount;
     const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
     const ZOOM_MIN = 0.4, ZOOM_MAX = 1;
     const PLAY_FROM = 0.7;      // verder uitgezoomd staan er te veel tegels in beeld om allemaal te laten spelen
@@ -26,9 +41,9 @@
     };
     // De tegels zijn lege houders; welke tegel welk project toont, hangt af van de indeling (zie build).
     // Welke projecten nu meedoen: alles, of alleen één pijler (zie setFilter).
-    let pool = items.map((_, index) => index);
+    let pool = items.map((_, index) => index).filter(own);
     // Genoeg houders om elk project minstens één keer in het patroon te zetten.
-    const target = Math.max(24, needed(), items.length + 12);
+    const target = Math.max(24, needed(), baseCount + 12);
     canvas.innerHTML = new Array(target).fill(
         '<figure class="pg-tile" tabindex="0" data-item="-1"><span class="pg-tile__media"></span><figcaption><strong></strong><span></span><em class="pg-tile__desc"></em></figcaption></figure>'
     ).join('');
@@ -70,6 +85,7 @@
         patternWidth = cols * (colWidth + GAP);
         colHeights = new Array(cols).fill(0);
         layout = new Array(tiles.length).fill(null);
+        tiles.forEach(tile => { clearTimeout(tile._swapT); tile.classList.remove('is-swapping', 'is-related'); });
         // Verdeling: elke kolom wordt gevuld tot hij hoog genoeg is. Een werk dat nog niet in het raster staat gaat voor;
         // daarna krijgt elke plek het werk waarvan het andere exemplaar het verst weg staat, gemeten met de echte
         // posities, in schermbreedtes en -hoogtes, en met het rondom doorlopen van het raster meegerekend.
@@ -89,16 +105,20 @@
         let index = 0;
         order.forEach(col => {
             const stagger = col % 2 ? needH * 0.37 : 0;
+            let above = -1;
             while (colHeights[col] < needH && index < tiles.length) {
                 const top = colHeights[col];
-                let pick = null, fewest = Infinity, best = -1;
+                // Eerst wat het minst vaak staat; daarbij gaat werk van dezelfde klant als erboven voor, zodat dat bij elkaar staat.
+                let pick = null, fewest = Infinity, best = -1, near = false;
                 pool.forEach(item => {
                     const list = spots.get(item);
                     const h = colWidth * ((items[item].h || 9) / (items[item].w || 16)) + CAPTION;
                     const here = [col * colStep, top + stagger + h / 2];
                     const d = list.length ? Math.min(...list.map(spot => apart(spot, here))) : Infinity;
-                    if (list.length < fewest || (list.length === fewest && d > best)) { fewest = list.length; best = d; pick = item; }
+                    const same = above >= 0 && item !== above && items[item].client === items[above].client;
+                    if (list.length < fewest || (list.length === fewest && ((same && !near) || (same === near && d > best)))) { fewest = list.length; best = d; pick = item; near = same; }
                 });
+                above = pick;
                 const tile = tiles[index];
                 fill(tile, pick);
                 const mediaHeight = Math.round(colWidth * Number(tile.dataset.ratio));
@@ -203,7 +223,7 @@
             const video = tile.querySelector('video');
             if (!video) return;
             // Staat er een werk open, dan staat de rest stil: alle aandacht naar die ene video.
-            const active = expanded ? tile === expanded.tile && !player : (zoom >= PLAY_FROM && playing.has(tile)) || tile === hovered;
+            const active = expanded ? (tile === expanded.tile && !player) || (tile.classList.contains('is-related') && !tile.classList.contains('is-swapping')) : (zoom >= PLAY_FROM && playing.has(tile)) || tile === hovered;
             if (visible && active) {
                 if (!video.getAttribute('src')) video.src = video.dataset.src;
                 if (video.paused) video.play().catch(() => {});
@@ -241,6 +261,17 @@
         centred?.classList.add('is-centre');
     }
 
+    // Onder het werk: de klant (klikbaar: dan zie je al het werk van die klant) en, als die er is, de case.
+    const captionHtml = item => {
+        const who = item.client || item.project || '';
+        const what = [item.project !== who ? item.project : '', item.text].filter(Boolean).join(' · ');
+        return `<button class="pg-client word-chip" type="button" data-client="${escape(who)}">${escape(who)}</button> <span>${escape(what)}</span>`
+            + (item.caseHref ? ` <a class="pg-case word-chip" href="${escape(item.caseHref)}">Bekijk case <span aria-hidden="true">↗</span></a>` : '');
+    };
+    document.addEventListener('click', event => {
+        const button = event.target.closest('.pg-client');
+        if (button) { event.stopPropagation(); showClient(button.dataset.client); }
+    });
     const label = document.createElement('p');
     label.className = 'pg-expanded-label';
     label.innerHTML = '<strong></strong><span></span>';
@@ -295,7 +326,7 @@
         el.style.cssText = `left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`;
         // Bij een carrousel zie je rechts naast de speler al een stukje van de volgende.
         el.innerHTML = `<div class="pg-player__stage"></div>
-            <p class="pg-player__label"><strong>${escape(item.project || '')}</strong> <span>${escape(item.text || '')}</span>${item.desc ? `<em>${escape(item.desc)}</em>` : ''}</p>
+            <p class="pg-player__label">${captionHtml(item)}${item.desc ? `<em>${escape(item.desc)}</em>` : ''}</p>
             <button class="pg-player__close" type="button" aria-label="Sluiten">×</button>
             ${many ? `<button class="pg-player__peek" type="button" aria-label="Volgende"></button>
             <div class="pg-player__nav"><button type="button" data-step="-1" aria-label="Vorige">←</button><span></span><button type="button" data-step="1" aria-label="Volgende">→</button></div>` : ''}`;
@@ -378,6 +409,43 @@
         requestAnimationFrame(() => el.classList.add('is-on'));
         tile.querySelector('video')?.pause();
     };
+    // Verband: bij een klik wisselen de tegels rondom naar ander werk van dezelfde klant en materiaal uit de case.
+    let swapped = [], keepTile = null;
+    const swapTo = (tile, index, delay) => {
+        clearTimeout(tile._swapT);
+        tile.classList.add('is-swapping');
+        tile._swapT = setTimeout(() => {
+            fill(tile, index);
+            tile.classList.remove('is-swapping');
+            render();
+        }, 220 + delay);
+    };
+    const relatedFor = index => {
+        const it = items[index];
+        const same = items.map((_, i) => i).filter(i => i !== index && items[i].client === it.client && items[i].src !== it.src);
+        return [...same.filter(own), ...same.filter(i => !own(i))].slice(0, 12);
+    };
+    const showRelated = tile => {
+        const index = Number(tile.dataset.item), rel = relatedFor(index);
+        if (!rel.length) return;
+        const cx = tile._left + colWidth / 2, cy = tile._top + tile._h / 2;
+        const near = tiles.filter(t => t !== tile && t.style.visibility === 'visible' && Number(t.dataset.item) >= 0 && !t.classList.contains('pg-ghost'))
+            .sort((p, q) => Math.hypot(p._left + colWidth / 2 - cx, p._top + p._h / 2 - cy) - Math.hypot(q._left + colWidth / 2 - cx, q._top + q._h / 2 - cy))
+            .slice(0, rel.length);
+        near.forEach((t, i) => {
+            swapped.push({ tile: t, orig: Number(t.dataset.item) });
+            t.classList.add('is-related');
+            if (Number(t.dataset.item) !== rel[i]) swapTo(t, rel[i], 60 + i * 45);
+        });
+    };
+    function restoreRelated() {
+        swapped.forEach(({ tile, orig }) => {
+            tile.classList.remove('is-related');
+            if (tile === keepTile) return;   // het werk waar je net op klikte, blijft staan
+            if (Number(tile.dataset.item) !== orig) swapTo(tile, orig, 0);
+        });
+        swapped = [];
+    }
     const collapse = (now = false) => {
         if (!expanded) return;
         closePlayer();
@@ -386,14 +454,20 @@
         label.classList.remove('is-on');
         document.body.classList.remove('pg-is-expanded');
         canvas.classList.remove('has-expanded');
-        const finish = () => { ex.tile.querySelector('.pg-tile__media').style.height = `${Math.round(colWidth * Number(ex.tile.dataset.ratio))}px`; ex.tile.classList.remove('is-expanded'); if (expanded === ex) expanded = null; render(); };
+        restoreRelated();
+        const finish = () => { const li = tiles.indexOf(ex.tile); ex.tile.querySelector('.pg-tile__media').style.height = `${layout[li] ? layout[li].h - CAPTION : Math.round(colWidth * Number(ex.tile.dataset.ratio))}px`; ex.tile.classList.remove('is-expanded'); if (expanded === ex) expanded = null; render(); };
         if (now) { cancelAnimationFrame(expandFrame); expanded = null; finish(); return; }
         const k0 = ex.k;
         animate(380, easeOut, e => { ex.k = k0 * (1 - e); render(); }, finish);
     };
     const expandTile = (tile, ms = GROW_CLICK) => {
         if (!tile || Number(tile.dataset.item) < 0 || expanded?.tile === tile) return;
+        keepTile = tile;
         collapse(true);
+        restoreRelated();
+        keepTile = null;
+        tile.classList.remove('is-related');
+        clearTimeout(tile._swapT); tile.classList.remove('is-swapping');
         clearFocus();
         stopGlide();
         const item = items[Number(tile.dataset.item)];
@@ -411,8 +485,8 @@
         tile.classList.add('is-expanded');
         canvas.classList.add('has-expanded');
         document.body.classList.add('pg-is-expanded');
-        label.querySelector('strong').textContent = item.project || '';
-        label.querySelector('span').textContent = item.text || '';
+        label.innerHTML = captionHtml(item);
+        showRelated(tile);
         // De volledige versie speelt meteen; het geluid gaat aan zodra het werk het scherm vult.
         const video = tile.querySelector('video');
         const full = item.full || item.slides?.[0]?.src;
@@ -610,12 +684,33 @@
         canvas.querySelectorAll('.pg-ghost').forEach(ghost => ghost.remove());
         tiles.forEach(tile => { tile.style.transitionDelay = ''; tile.style.transition = ''; tile.style.translate = ''; tile.classList.remove('is-in-start'); });
     };
+    const filterBox = document.querySelector('.pg__filters');
+    let chip = null;
     const setFilter = cat => {
         if (cat === activeCat) return;
-        const next = items.map((_, index) => index).filter(index => cat === 'all' || items[index].cat === cat);
+        const next = items.map((_, index) => index).filter(index => own(index) && (cat === 'all' || items[index].cat === cat));
+        applyPool(cat, next);
+    };
+    // Klik op een klant: alleen het werk van die klant, plus het materiaal uit de case.
+    function showClient(client) {
+        autoOpen = false;
+        collapse(true);
+        const next = items.map((_, index) => index).filter(index => items[index].client === client);
         if (!next.length) return;
+        if (!chip && filterBox) {
+            chip = document.createElement('button');
+            chip.type = 'button'; chip.className = 'pg__chip';
+            chip.addEventListener('click', () => setFilter('all'));
+            filterBox.append(chip);
+        }
+        if (chip) { chip.innerHTML = `${escape(client)} <span aria-hidden="true">×</span>`; chip.setAttribute('aria-label', `${client}, filter wissen`); }
+        applyPool('client:' + client, next);
+    }
+    const applyPool = (cat, next) => {
+        if (cat === activeCat || !next.length) return;
         activeCat = cat;
         filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.cat === cat)));
+        if (chip) { chip.hidden = !cat.startsWith('client:'); chip.setAttribute('aria-pressed', String(!chip.hidden)); }
         stopGlide();
         clearTimeout(switching);
         settle();
@@ -696,7 +791,7 @@
     filters.forEach(button => button.addEventListener('click', () => setFilter(button.dataset.cat)));
     const wanted = new URLSearchParams(window.location.search).get('cat');
     if (wanted && filters.some(button => button.dataset.cat === wanted)) {
-        pool = items.map((_, index) => index).filter(index => items[index].cat === wanted);
+        pool = items.map((_, index) => index).filter(index => own(index) && items[index].cat === wanted);
         activeCat = wanted;
         filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.cat === wanted)));
     }

@@ -1028,15 +1028,6 @@
             render();
         }
     }
-    // Binnenkomst: het werk komt van links naar rechts in beeld.
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        tiles.forEach(tile => {
-            const r = tile.getBoundingClientRect();
-            tile.style.setProperty('--in', `${Math.max(0, Math.min(1, r.left / window.innerWidth)) * 900 + 150}ms`);
-        });
-        canvas.classList.add('is-intro');
-        setTimeout(() => canvas.classList.remove('is-intro'), 2200);
-    }
     const opened = new URLSearchParams(window.location.search).get('open');
     if (opened) {
         const path = item => String(item.src || '').split('?')[0];

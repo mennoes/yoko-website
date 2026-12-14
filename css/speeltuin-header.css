@@ -14,7 +14,7 @@
 .page--pg-home.nav-intro .nav:not(.is-open) .nav__links { pointer-events: auto; }
 .page--pg-home.nav-intro .nav:not(.is-open) .nav__links a { opacity: 1; transform: none; transition: none; animation: pgh-link-in .7s cubic-bezier(.2, .9, .2, 1) backwards; animation-delay: calc(.35s + (4 - var(--i, 0)) * 90ms); }
 .page--pg-home.nav-intro .nav__toggle { opacity: 0; transform: translateY(-50%) scale(.6); pointer-events: none; transition: none; }
-.page--pg-home .nav__logo { opacity: 1; animation: pgh-logo-in .9s cubic-bezier(.2, .9, .2, 1) backwards .1s; }
+.page--pg-home .nav__logo { opacity: 1; animation: none; }
 .page--pg-home .nav__links a:nth-child(1) { --i: 1; } .page--pg-home .nav__links a:nth-child(2) { --i: 2; } .page--pg-home .nav__links a:nth-child(3) { --i: 3; } .page--pg-home .nav__links a:nth-child(4) { --i: 4; }
 @keyframes pgh-link-in { from { opacity: 0; transform: translateX(60px); } }
 @keyframes pgh-logo-in { from { opacity: 0; transform: translateX(-80px); } }
@@ -97,7 +97,7 @@ body.page--pg-home .home-clients__grid { gap: clamp(40px, 4.6vw, 80px) clamp(28p
 @media (min-width: 721px) { .page--pg-home .nav:not(.is-open) .nav__links { margin-right: 56px; } }
 
 /* Grote kop over de volle breedte, daaronder de twee kolommen. */
-.pgh-show { grid-column: 1 / -1; margin: 0 0 clamp(0px, 1vw, 16px); font-size: clamp(64px, 12.5vw, 232px); font-weight: 700; line-height: .88; letter-spacing: -.06em; }
+.pgh-show { grid-column: 1 / -1; margin: 0 0 clamp(0px, 1vw, 16px); font-size: clamp(52px, 7.2vw, 128px); font-weight: 700; line-height: .92; letter-spacing: -.06em; }
 body.page--pg-home .pgh-split .home-work-intro { top: 120px; }
 
 /* Onderaan: Samenwerken is de volgende pagina, met contact in de tekst en de studio beeldvullend. */
@@ -121,3 +121,16 @@ body.page--pg-home .pgh-split .home-work-intro { top: 120px; }
 @media (hover: hover) { .pgh-split .exp-row:hover :is(.exp-row__title, .exp-row__text) { translate: 18px 0; } }
 .pgh-split .exp-trail { transition: translate .6s cubic-bezier(.2, .9, .2, 1); }
 .pgh-split .exp-trail__item, .pgh-split .exp-trail__item.is-on, .pgh-split .exp-trail__item.is-active { animation: none; transition: transform .45s cubic-bezier(.2, .9, .2, 1), scale .5s ease; }
+
+/* Menu openen: het logo schuift van links naar zijn plek in het menu, het werk links komt in beeld,
+   de menu-items schuiven met vertraging van rechts naar links binnen. */
+@media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
+    .page--pg-home #nav .nav__logo { position: relative; transition: left .85s cubic-bezier(.2, .9, .2, 1); }
+    .page--pg-home #nav:not(.is-open) .nav__logo { left: 0; }
+    .page--pg-home .nav.is-open .nav__preview { animation: pgh-preview-in .9s cubic-bezier(.2, .9, .2, 1) both; }
+    .page--pg-home .nav.is-open .nav__scene.is-current { animation: pgh-scene-in 1.4s cubic-bezier(.2, .9, .2, 1) both; }
+    .page--pg-home .nav.is-open .nav__links a { position: relative; animation: pgh-menu-link-in .75s cubic-bezier(.2, .9, .2, 1) backwards !important; animation-delay: calc(.3s + var(--i, 0) * 85ms) !important; }
+    @keyframes pgh-preview-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes pgh-scene-in { from { transform: scale(1.12) translateX(-6%); } }
+    @keyframes pgh-menu-link-in { from { left: 90px; clip-path: inset(0 0 0 100%); } to { left: 0; clip-path: inset(0 -20% 0 0); } }
+}

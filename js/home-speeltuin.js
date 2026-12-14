@@ -18,9 +18,6 @@
         row.dataset.previews = JSON.stringify(own.slice(0, 14));
     });
 
-    // Binnenkomst: het logo schuift naar binnen, de menu-items komen van rechts, daarna klapt het menu in.
-    if (reduce) document.body.classList.remove('nav-intro');
-    else setTimeout(() => document.body.classList.remove('nav-intro'), 2600);
 
     // We werken voor: de logo's komen een voor een binnen zodra ze in beeld komen.
     const grid = document.querySelector('.home-clients__grid');

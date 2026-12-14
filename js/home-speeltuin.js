@@ -152,7 +152,7 @@
         reveal(lead, 0.6);
     }
 
-    // Samenwerken: de foto's schuiven opzij mee met scrollen, de kop zoomt langzaam in naar de volgende pagina.
+    // Samenwerken: de foto's schuif je opzij met de trackpad of door te slepen; gewoon scrollen gaat door naar beneden.
     const team = document.querySelector('.pgh-team'), strip = team?.querySelector('.pgh-team__strip'), track = team?.querySelector('.pgh-team__track');
     if (team && strip && track && !reduce) {
         let queued = false;
@@ -162,18 +162,6 @@
             const p = Math.max(0, Math.min(1, (vh - r.top) / r.height));
             team.style.setProperty('--pgh-p', p.toFixed(3));
         };
-        // Onderaan de pagina schuift gewoon scrollen eerst de foto's opzij; pas aan het eind telt het mee voor de volgende pagina.
-        document.addEventListener('wheel', event => {
-            const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
-            const room = strip.scrollWidth - strip.clientWidth;
-            if (!atBottom || Math.abs(event.deltaX) > Math.abs(event.deltaY) || room <= 0) return;
-            const left = strip.scrollLeft;
-            if ((event.deltaY > 0 && left < room - 2) || (event.deltaY < 0 && left > 2)) {
-                event.preventDefault();
-                event.stopPropagation();
-                strip.scrollLeft = left + event.deltaY * 1.2;
-            }
-        }, { capture: true, passive: false });
         // Met de muis slepen werkt ook.
         let drag = null;
         strip.addEventListener('pointerdown', event => { if (event.pointerType !== 'mouse') return; drag = { x: event.clientX, left: strip.scrollLeft, moved: 0 }; });
@@ -190,22 +178,38 @@
         slide();
     }
 
-    // Meet the team: om en om binnen, van links en van rechts, zodra ze in beeld komen.
+    // Meet the team: iedereen komt een voor een van onder binnen, in de volgorde van het raster.
     const crew = document.getElementById('home-crew-grid');
     if (crew && !reduce && 'IntersectionObserver' in window) {
         crew.classList.add('pgh-crew-anim');
-        let batch = 0, batchTimer = 0;
         const io = new IntersectionObserver(entries => {
-            entries.filter(entry => entry.isIntersecting).forEach(entry => {
-                entry.target.style.setProperty('--c', batch++);
-                entry.target.classList.add('is-in');
-                io.unobserve(entry.target);
-            });
-            clearTimeout(batchTimer); batchTimer = setTimeout(() => { batch = 0; }, 400);
-        }, { threshold: 0.2 });
-        const watch = () => [...crew.children].forEach(person => { if (!person._watched) { person._watched = true; io.observe(person); } });
-        new MutationObserver(watch).observe(crew, { childList: true });
-        watch();
+            if (!entries.some(entry => entry.isIntersecting) || !crew.children.length) return;
+            io.disconnect();
+            [...crew.children].forEach((person, k) => { person.style.setProperty('--c', k); });
+            requestAnimationFrame(() => crew.classList.add('is-in'));
+        }, { rootMargin: '0px 0px -18% 0px' });
+        const start = () => { if (crew.children.length) io.observe(crew); };
+        new MutationObserver(start).observe(crew, { childList: true });
+        start();
+    }
+
+    // Koppen onderaan (Meet the team, We werken voor, Samenwerken) komen rustig van onder binnen.
+    document.querySelectorAll('.home-crew__title, .home-clients .worked-for__title, .pgh-team .page-handoff__eyebrow, .pgh-team__title').forEach(head => {
+        head.classList.add('pgh-rise');
+        reveal(head, 0.4);
+    });
+
+    // Naar Samenwerken: een crèmekleurig vlak schuift van onder over het scherm, daarna opent de pagina.
+    if (team && !reduce) {
+        new MutationObserver(() => {
+            if (!team.classList.contains('is-entering') || document.querySelector('.pgh-wipe')) return;
+            const wipe = document.createElement('div');
+            wipe.className = 'pgh-wipe';
+            document.body.append(wipe);
+            wipe.getBoundingClientRect();
+            document.body.classList.add('pgh-leaving');
+        }).observe(team, { attributes: true, attributeFilter: ['class'] });
+        window.addEventListener('pageshow', () => { document.querySelector('.pgh-wipe')?.remove(); document.body.classList.remove('pgh-leaving'); });
     }
 
     // Fotokaarten in de footer: kantelen in 3D mee met de muis, en schuiven licht mee met scrollen.

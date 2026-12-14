@@ -1058,7 +1058,11 @@ function initScrollHandoff() {
         if (!destination || navigating) return;
         navigating = true;
         const animated = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (animated) {
+        if (animated && handoff.dataset.handoff === 'wipe') {
+            // Deze pagina regelt zelf de overgang (een vlak dat van onder over het scherm schuift).
+            try { sessionStorage.setItem('yoko-arrive', '1'); } catch (e) {}
+            handoff.classList.add('is-entering');
+        } else if (animated) {
             try { sessionStorage.setItem('yoko-arrive', '1'); } catch (e) {}
             // Het vlak groeit rustig uit tot schermvullend, zodat je ziet dat je naar de volgende pagina gaat.
             const r = handoff.getBoundingClientRect();

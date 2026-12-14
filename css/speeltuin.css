@@ -353,3 +353,16 @@ button.pg-tag:hover { background: #dcb83e; border-color: #dcb83e; translate: 0 -
     .page--speeltuin .nav:not(.is-open) { pointer-events: none; }
     .page--speeltuin .nav:not(.is-open) :is(.nav__logo, .nav__toggle, .nav__theme) { pointer-events: auto; }
 }
+
+/* Terug naar waar je vandaan kwam: grote knop links, verticaal in het midden, uitgelijnd met het logo. */
+.pg__return { position: absolute; z-index: 1001; left: var(--pad-x); top: 50%; translate: 0 -50%; display: inline-flex; align-items: center; gap: 12px; padding: 18px 30px 18px 24px; border: 0; border-radius: 999px; background: #fff; color: #28282a; font: 700 clamp(20px, 1.6vw, 26px)/1 var(--font); cursor: pointer; box-shadow: 0 14px 40px rgba(40, 40, 42, .2); transition: background .2s ease, translate .3s cubic-bezier(.2, .9, .2, 1); animation: pg-return-in .5s cubic-bezier(.2, .9, .2, 1); }
+.pg__return span { font-size: 1.15em; transition: translate .3s cubic-bezier(.2, .9, .2, 1); }
+.pg__return:hover { background: #dcb83e; }
+.pg__return:hover span { translate: -5px 0; }
+.pg__return[hidden] { display: none; }
+.is-canvas .pg__return { position: fixed; }
+.pg--header .pg__return { position: absolute; }
+@keyframes pg-return-in { from { opacity: 0; translate: -24px -50%; } }
+@media (max-width: 700px) { .pg__return { top: auto; bottom: 22px; translate: none; padding: 14px 22px 14px 18px; font-size: 18px; } @keyframes pg-return-in { from { opacity: 0; } } }
+/* Het groepsknopje bovenin op de hoogte van het logo. */
+.pg--header .pg__chip { top: 29px; z-index: 1001; }

@@ -806,7 +806,7 @@
         if (event.key === 'ArrowLeft') { event.preventDefault(); showSlide(slide - 1); }
     });
 
-    const isControl = target => target.closest('.pg__back, .pg__zoom, .pg__filters');
+    const isControl = target => target.closest('.pg__back, .pg__zoom, .pg__filters, .pg__chip, .pg__return');
     // Nooit tekst selecteren of beeld meeslepen: alleen het vlak beweegt.
     stage.addEventListener('dragstart', event => event.preventDefault());
     stage.addEventListener('selectstart', event => event.preventDefault());
@@ -861,7 +861,7 @@
             const hit = document.elementFromPoint(event.clientX, event.clientY)?.closest('.pg-tile');
             if (hit && hit === expanded?.tile) { const v = hit.querySelector('video'); if (v) { v.muted = !v.muted; v.play().catch(() => {}); } return; }
             if (hit) expandTile(hit);
-            else if (!expanded && activeCat.startsWith('client:')) setFilter('all');
+            else if (!expanded && trail.length) goBack();
             else { autoOpen = false; collapse(); }
             return;
         }
@@ -944,7 +944,28 @@
     };
     const filterBox = document.querySelector('.pg__filters');
     let chip = null;
-    const setFilter = cat => {
+    // Terug: elke klik op een tag onthoudt waar je vandaan kwam (de groep en het werk dat open stond).
+    let trail = [], group = null, backBtn = null;
+    const syncBack = () => { if (backBtn) backBtn.hidden = !trail.length; };
+    const reopen = index => {
+        if (index == null) return;
+        setTimeout(() => {
+            const tile = tiles.filter(t => t.style.visibility === 'visible' && Number(t.dataset.item) === index)
+                .sort((p, q) => centre(p._left, p._top, p._h) - centre(q._left, q._top, q._h))[0];
+            if (tile) expandTile(tile);
+        }, 650);
+    };
+    function goBack() {
+        const step = trail.pop();
+        if (!step) return;
+        if (step.group) showGroup(step.group.name, step.group.test, true);
+        else { collapse(true); setFilter(step.cat, true); }
+        syncBack();
+        reopen(step.item);
+    }
+    const setFilter = (cat, internal = false) => {
+        if (!internal) { trail = []; group = null; syncBack(); }
+        else group = null;
         if (cat === activeCat) return;
         const next = items.map((_, index) => index).filter(index => own(index) && (cat === 'all' || (cat === 'case' ? !!items[index].caseHref : items[index].cat === cat)));
         applyPool(cat, next);
@@ -952,15 +973,28 @@
     // Klik op een klant: alleen het werk van die klant, plus het materiaal uit de case.
     function showClient(client) { showGroup(client, item => item.client === client); }
     // Alleen een groep laten zien (een klant, een soort werk, een omroep), met een knop om terug te gaan naar alles.
-    function showGroup(name, test) {
+    function showGroup(name, test, internal = false) {
         autoOpen = false;
-        collapse(true);
         const next = items.map((_, index) => index).filter(index => test(items[index]) && (own(index) || items[index].client === name));
         if (!next.length) return;
+        if ('client:' + name === activeCat) { collapse(); return; }
+        if (!internal) trail.push({ cat: activeCat, group, item: expanded ? Number(expanded.tile.dataset.item) : null });
+        group = { name, test };
+        collapse(true);
+        if (!backBtn) {
+            backBtn = document.createElement('button');
+            backBtn.type = 'button'; backBtn.className = 'pg__return'; backBtn.hidden = true;
+            backBtn.innerHTML = '<span aria-hidden="true">←</span> Terug';
+            backBtn.addEventListener('pointerdown', event => event.stopPropagation());
+            backBtn.addEventListener('click', event => { event.stopPropagation(); goBack(); });
+            stage.append(backBtn);
+        }
+        syncBack();
         if (!chip) {
             chip = document.createElement('button');
             chip.type = 'button'; chip.className = 'pg__chip';
-            chip.addEventListener('click', () => setFilter('all'));
+            chip.addEventListener('pointerdown', event => event.stopPropagation());
+            chip.addEventListener('click', event => { event.stopPropagation(); setFilter('all'); });
             (filterBox || stage).append(chip);
         }
         chip.innerHTML = `${escape(name)} <span aria-hidden="true">×</span>`; chip.setAttribute('aria-label', `${name}, filter wissen`);

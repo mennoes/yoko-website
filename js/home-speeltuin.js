@@ -68,6 +68,31 @@
         });
     }
 
+    // Voorbij de bovenkant scrollen (twee vingers omhoog terwijl je al bovenaan staat): er zakt een herlaadknop in beeld.
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const reload = document.createElement('button');
+        reload.type = 'button';
+        reload.className = 'pgh-reload';
+        reload.setAttribute('aria-label', 'Pagina opnieuw laden');
+        reload.textContent = '↻';
+        reload.addEventListener('click', () => window.location.reload());
+        document.body.append(reload);
+        let pull = 0, idle = 0, shown = 0;
+        const set = value => { pull = Math.max(0, Math.min(1, value)); reload.style.setProperty('--pull', pull.toFixed(3)); };
+        window.addEventListener('wheel', event => {
+            if (window.scrollY > 0 || event.deltaY >= 0 || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+            reload.classList.add('is-pulling');
+            set(pull + Math.min(-event.deltaY, 60) / 260);
+            clearTimeout(idle);
+            // Losgelaten: ver genoeg getrokken, dan blijft hij even staan om op te klikken; anders schiet hij terug.
+            idle = setTimeout(() => {
+                reload.classList.remove('is-pulling');
+                if (pull > 0.6) { set(1); clearTimeout(shown); shown = setTimeout(() => set(0), 3500); } else set(0);
+            }, 220);
+        }, { passive: true });
+        window.addEventListener('scroll', () => { if (window.scrollY > 60 && pull) { clearTimeout(shown); set(0); } }, { passive: true });
+    }
+
     // Het logo staat in het midden zolang je in de speeltuin bent; daarna schuift het terug naar links.
     const header = document.getElementById('playground');
     if (header) {

@@ -208,3 +208,43 @@ body.page--pg-home .home-clients__mark { height: 116px; }
 .page--pg-home .nav:not(.is-open) .nav__links a { transition: none !important; }
 /* Tot de logo-animatie geladen is (trage verbinding), staat het logo er al als plaatje. */
 .page--pg-home .nav__logo-ani:empty { background: url('../assets/logo.svg') center / contain no-repeat; }
+
+/* ===== Ronde 14 ===== */
+
+/* Test: de Meer Yoko-knop groter, en hij ademt en zendt ringen uit zodat hij meer opvalt. */
+@media (min-width: 701px) {
+    .pg-down { width: 196px; height: 196px; }
+    .pg-down__arrow { font-size: 56px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .pg-down { animation: pgh-breathe 2.4s ease-in-out infinite; }
+    .pg-down:hover { animation: none; scale: 1.08; }
+    .pg-down::before { animation: pgh-ring 2.4s ease-out infinite; }
+    .pg-down::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 50%; border: 2px solid #dcb83e; animation: pgh-ring 2.4s ease-out 1.2s infinite; }
+    @keyframes pgh-breathe { 0%, 100% { scale: 1; } 50% { scale: 1.07; } }
+    @keyframes pgh-ring { 0% { scale: 1; opacity: .7; } 100% { scale: 1.9; opacity: 0; } }
+}
+
+/* Het logo in het midden boven de speeltuin: in Yoko-geel. */
+.page--pg-home:not(.pgh-past) .nav:not(.is-open) .nav__logo-ani { filter: none !important; }
+.page--pg-home:not(.pgh-past) .nav:not(.is-open) .nav__logo-ani svg path { fill: #dcb83e !important; }
+.page--pg-home .nav__logo-ani:empty { background: #dcb83e; mask: url('../assets/logo.svg') center / contain no-repeat; -webkit-mask: url('../assets/logo.svg') center / contain no-repeat; }
+
+/* Bovenin over de hele breedte: de achtergrond zacht vervaagd en wazig, zodat logo en menu goed leesbaar zijn. */
+.page--pg-home .nav::before {
+    content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 132px; pointer-events: none;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--cream) 30%, transparent), transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    mask-image: linear-gradient(to bottom, #000 40%, transparent); -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+    transition: opacity .3s ease;
+}
+.page--pg-home .nav.is-open::before { opacity: 0; }
+
+/* Het maantje blijft klikbaar als het menu is ingeklapt. */
+.page--pg-home .nav:not(.is-open) .nav__theme { pointer-events: auto; }
+
+/* Voorbij de bovenkant scrollen: geen wit, maar de paginakleur en een knop om te herladen. */
+html:has(body.page--pg-home) { background: var(--cream); }
+.pgh-reload { position: fixed; z-index: 1200; left: 50%; top: 92px; width: 56px; height: 56px; margin-left: -28px; padding: 0; border: 0; border-radius: 50%; background: #dcb83e; color: #28282a; font: 700 28px/1 var(--font); cursor: pointer; box-shadow: 0 10px 30px rgba(0, 0, 0, .2); transform: translateY(calc((var(--pull, 0) - 1) * 190px)) rotate(calc(var(--pull, 0) * 300deg)); transition: transform .45s cubic-bezier(.2, .9, .2, 1); }
+.pgh-reload.is-pulling { transition: none; }
+.pgh-reload:hover { scale: 1.08; }

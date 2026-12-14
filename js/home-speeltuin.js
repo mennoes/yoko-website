@@ -77,20 +77,34 @@
         reload.textContent = '↻';
         reload.addEventListener('click', () => window.location.reload());
         document.body.append(reload);
-        let pull = 0, idle = 0, shown = 0;
+        let pull = 0, idle = 0, shown = 0, fading = 0;
         const set = value => { pull = Math.max(0, Math.min(1, value)); reload.style.setProperty('--pull', pull.toFixed(3)); };
+        // Weg met een korte fade; daarna springt hij onzichtbaar terug naar zijn rustplek.
+        const fadeOut = () => {
+            clearTimeout(shown); clearTimeout(idle); clearTimeout(fading);
+            if (!pull) return;
+            reload.classList.remove('is-pulling');
+            reload.classList.add('is-fading');
+            fading = setTimeout(() => {
+                reload.classList.add('is-pulling');
+                set(0);
+                requestAnimationFrame(() => requestAnimationFrame(() => reload.classList.remove('is-fading', 'is-pulling')));
+            }, 320);
+        };
         window.addEventListener('wheel', event => {
             if (window.scrollY > 0 || event.deltaY >= 0 || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+            clearTimeout(fading);
+            reload.classList.remove('is-fading');
             reload.classList.add('is-pulling');
             set(pull + Math.min(-event.deltaY, 60) / 260);
             clearTimeout(idle);
-            // Losgelaten: ver genoeg getrokken, dan blijft hij even staan om op te klikken; anders schiet hij terug.
+            // Losgelaten: ver genoeg getrokken, dan blijft hij kort staan om op te klikken; anders schiet hij snel terug.
             idle = setTimeout(() => {
                 reload.classList.remove('is-pulling');
-                if (pull > 0.6) { set(1); clearTimeout(shown); shown = setTimeout(() => set(0), 3500); } else set(0);
+                if (pull > 0.6) { set(1); clearTimeout(shown); shown = setTimeout(fadeOut, 1800); } else set(0);
             }, 220);
         }, { passive: true });
-        window.addEventListener('scroll', () => { if (window.scrollY > 60 && pull) { clearTimeout(shown); set(0); } }, { passive: true });
+        window.addEventListener('scroll', () => { if (window.scrollY > 10 && pull) fadeOut(); }, { passive: true });
     }
 
     // Het logo staat in het midden zolang je in de speeltuin bent; daarna schuift het terug naar links.

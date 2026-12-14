@@ -300,3 +300,16 @@ body.page--pg-home .home-clients__mark:is([aria-label="Universiteit van Nederlan
 .pgh-team__step figcaption span { font-weight: 400; opacity: .6; }
 .pgh-team__track img { -webkit-user-drag: none; user-select: none; }
 .pgh-team__step .pgh-team__photo { aspect-ratio: auto !important; object-fit: contain; }
+
+/* Samenwerken-zin: alleen een klein stukje van onder en vooral de opacity, met een heel kleine vertraging per woord. */
+.pgh-team__lead .pgh-w { overflow: visible; }
+.pgh-team__lead.pgh-anim .pgh-w > i, .pgh-team__lead.pgh-anim .pgh-w:nth-child(even) > i { transform: translateY(.28em); opacity: 0; transition: transform 1.2s cubic-bezier(.22, 1, .36, 1), opacity 1.2s ease; transition-delay: calc(var(--k, 0) * 35ms); }
+.pgh-team__lead.pgh-anim.is-in .pgh-w > i, .pgh-team__lead.pgh-anim.is-in .pgh-w:nth-child(even) > i { transform: none; opacity: 1; }
+
+/* Logo's: een voor een uit een blur, langzaam en zwaar. */
+.pgh-logos .home-clients__mark { opacity: 0; transform: translateY(10px) scale(.97); filter: blur(16px); transition: opacity 1.6s ease, transform 1.9s cubic-bezier(.22, 1, .36, 1), filter 1.8s cubic-bezier(.22, 1, .36, 1); transition-delay: calc(var(--i, 0) * 150ms); }
+.pgh-logos.is-in .home-clients__mark { opacity: 1; transform: none; filter: blur(0); }
+
+/* Herlaadknop: terug omhoog gaat sneller, en verdwijnen doet hij met een fade, niet met een sprong. */
+.pgh-reload { transition: transform .28s cubic-bezier(.3, .7, .3, 1), opacity .3s ease; }
+.pgh-reload.is-fading { opacity: 0; }

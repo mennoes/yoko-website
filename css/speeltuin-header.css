@@ -319,3 +319,22 @@ body.page--pg-home .home-clients__mark:is([aria-label="Universiteit van Nederlan
 .page--pg-home.pgh-past .nav::before { opacity: 0; }
 /* Herlaadknop groter, en sneller weg. */
 .pgh-reload { width: 76px; height: 76px; margin-left: -38px; font-size: 38px; transition: transform .28s cubic-bezier(.3, .7, .3, 1), opacity .2s ease; }
+
+/* ===== Ronde: sneller en strakker ===== */
+/* Show, don't tell: vanaf het begin verborgen (geen flits), korter na elkaar. */
+.pgh-split { --start: .15s; }
+.pgh-jumped .pgh-split { --start: .1s; }
+.pgh-show.pgh-anim .pgh-w > i, .pgh-show.pgh-anim .pgh-w:nth-of-type(2) > i, .pgh-show.pgh-anim .pgh-w:nth-of-type(3) > i, .pgh-show.pgh-anim .pgh-w:nth-child(even) > i { transform: translateY(112%); transition: none; }
+.pgh-show.pgh-anim.is-in .pgh-w > i, .pgh-show.pgh-anim.is-in .pgh-w:nth-of-type(n) > i { transform: none; transition: transform .85s cubic-bezier(.16, .84, .24, 1); transition-delay: calc(var(--start) + var(--k, 0) * .36s); }
+/* Daarna: eerste zin, dan de tweede, dan Wat we doen regel voor regel, dan de knop. De lijnen reageren meteen op hover. */
+.pgh-split .pgh-seq, .pgh-split .exp-row.pgh-seq { --d: calc(var(--start) + 1.2s + var(--s, 0) * .17s); transition-property: opacity, translate, border-color, background-color; transition-duration: .7s, .8s, 0s, .25s; transition-timing-function: ease, cubic-bezier(.16, .84, .24, 1), linear, ease; transition-delay: var(--d), var(--d), 0s, 0s; }
+.pgh-split .pgh-line, .pgh-split .hero-clients.pgh-seq { display: block; }
+.pgh-split .exp-list { transition: none; }
+@media (hover: hover) {
+    .pgh-split .exp-row:hover::before { transition-duration: .12s; }
+}
+/* Meer Yoko krimpt niet meer mee met scrollen. */
+.pg-down { transform: none; }
+/* Samenwerken: groter, rechts onder Wat we doen. */
+.pgh-split .home-expertise__footer { display: flex; justify-content: flex-end; margin-top: clamp(24px, 2.4vw, 36px); }
+.pgh-split .pgh-cta { margin: 0; padding: 16px 30px; font-size: clamp(19px, 1.5vw, 23px); gap: 14px; }

@@ -135,14 +135,14 @@
             let settle = 0;
             const whenStill = () => {
                 clearTimeout(settle);
-                settle = setTimeout(() => { window.removeEventListener('scroll', whenStill); go(); }, 160);
+                settle = setTimeout(() => { window.removeEventListener('scroll', whenStill); go(); }, 90);
             };
             const io = new IntersectionObserver(entries => {
                 if (!entries.some(entry => entry.isIntersecting)) return;
                 io.disconnect();
                 if (document.body.classList.contains('pgh-jumped')) { window.addEventListener('scroll', whenStill, { passive: true }); whenStill(); }
                 else go();
-            }, { rootMargin: '0px 0px -38% 0px' });
+            }, { rootMargin: '0px 0px -22% 0px' });
             io.observe(show);
         }
     }
@@ -188,14 +188,6 @@
         window.addEventListener('resize', slide);
         track.querySelectorAll('img').forEach(img => img.addEventListener('load', slide));
         slide();
-    }
-
-    // Meer Yoko krimpt mee terwijl je naar beneden scrolt.
-    const down = document.getElementById('pgDown');
-    if (down && header) {
-        const shrink = () => down.style.setProperty('--pgd', Math.max(0, Math.min(1, window.scrollY / (header.offsetHeight * 0.5))).toFixed(3));
-        window.addEventListener('scroll', shrink, { passive: true });
-        shrink();
     }
 
     // Meet the team: om en om binnen, van links en van rechts, zodra ze in beeld komen.

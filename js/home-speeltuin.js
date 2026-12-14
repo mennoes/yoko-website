@@ -2,6 +2,14 @@
 (() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Klantlogo's staan ver onder de speeltuin: pas laden als je erheen scrolt, zodat de speeltuin eerst alles krijgt.
+    const lazyLogos = [...document.querySelectorAll('image[data-href]')];
+    const showLogos = () => lazyLogos.forEach(image => image.setAttribute('href', image.dataset.href));
+    if (lazyLogos.length && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) { showLogos(); io.disconnect(); } }, { rootMargin: '800px 0px' });
+        io.observe(lazyLogos[0].closest('section, div') || lazyLogos[0]);
+    } else showLogos();
+
     // Wat we doen: per pijler het werk uit de speeltuin, de cases eerst. Opzij bewegen over de regel bladert erdoorheen.
     const items = Array.isArray(window.YOKO_SPEELTUIN) ? window.YOKO_SPEELTUIN : [];
     const extra = window.YOKO_SPEELTUIN_EXTRA || {};

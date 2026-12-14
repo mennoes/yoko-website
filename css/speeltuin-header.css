@@ -134,3 +134,14 @@ body.page--pg-home .pgh-split .home-work-intro { top: 120px; }
     @keyframes pgh-scene-in { from { transform: scale(1.12) translateX(-6%); } }
     @keyframes pgh-menu-link-in { from { left: 90px; clip-path: inset(0 0 0 100%); } to { left: 0; clip-path: inset(0 -20% 0 0); } }
 }
+
+/* Trage verbinding: tot de speeltuin er staat, een rustige gele stip in het midden. Bij een snelle verbinding komt hij nooit in beeld. */
+body:not(.is-canvas) .pg--header::after {
+    content: ''; position: absolute; left: 50%; top: 50%; z-index: 3;
+    width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+    background: #dcb83e; opacity: 0;
+    animation: pgh-wait 1.1s ease-in-out .45s infinite;
+}
+@keyframes pgh-wait { 0%, 100% { opacity: 0; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.5); } }
+/* Ook voordat de speeltuin geladen is, staat het vlak al op volle hoogte: niets verspringt. */
+body:not(.is-canvas) .pg.pg--header { position: relative; height: 100svh; min-height: 520px; overflow: hidden; }

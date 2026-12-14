@@ -85,10 +85,13 @@
         tile.dataset.ratio = Math.min(1.25, (item.h || 9) / (item.w || 16));
         const mediaBox = tile.querySelector('.pg-tile__media');
         // Altijd iets te zien: eerst een wazige mini-versie, dan de poster, dan de video.
-        mediaBox.style.backgroundImage = [item.poster && `url("${item.poster}")`, item.lqip && `url("${item.lqip}")`].filter(Boolean).join(', ');
+        // De echte poster en het beeld laden pas als de tegel in beeld komt (zie wake), zodat een trage verbinding
+        // eerst alleen binnenhaalt wat je ziet.
+        mediaBox.style.backgroundImage = item.lqip ? `url("${item.lqip}")` : '';
         mediaBox.innerHTML = item.type === 'video'
-            ? `<video muted loop playsinline preload="none"${item.poster ? ` poster="${escape(item.poster)}"` : ''} data-src="${escape(item.src)}"></video>`
-            : `<img src="${escape(item.src)}" alt="" draggable="false">`;
+            ? `<video muted loop playsinline preload="none" data-src="${escape(item.src)}"></video>`
+            : `<img data-src="${escape(item.src)}" alt="" draggable="false">`;
+        tile._asleep = item;
         tile.classList.toggle('is-case', !!item.hero);
         mediaBox.dataset.client = item.client || '';
         tile.querySelector('figcaption strong').textContent = item.project;
@@ -96,6 +99,19 @@
         tile.querySelector('figcaption em').textContent = item.desc || '';
     };
     const tiles = [...canvas.querySelectorAll('.pg-tile')];
+    // In het raster volstaat een kleine versie van zware beelden (data/speeltuin-thumbs.js); groot komt het origineel.
+    const THUMBS = window.YOKO_THUMBS || {};
+    const wake = tile => {
+        const item = tile._asleep;
+        if (!item) return;
+        tile._asleep = null;
+        const mediaBox = tile.querySelector('.pg-tile__media');
+        const poster = item.poster && (THUMBS[item.poster] || item.poster);
+        mediaBox.style.backgroundImage = [poster && `url("${poster}")`, item.lqip && `url("${item.lqip}")`].filter(Boolean).join(', ');
+        const video = mediaBox.querySelector('video'), img = mediaBox.querySelector('img');
+        if (video && poster) video.poster = poster;
+        if (img && !img.getAttribute('src')) img.src = THUMBS[img.dataset.src] || img.dataset.src;
+    };
 
     const dialog = document.getElementById('playgroundDialog');
     const zoomOut = document.getElementById('playgroundZoomOut');
@@ -274,6 +290,7 @@
             const w = colWidth * zoom * scale, h = entry.h * zoom * scale;
             const visible = W / 2 + sx + w / 2 > 0 && W / 2 + sx - w / 2 < W && H / 2 + sy + h / 2 > 0 && H / 2 + sy - h / 2 < H;
             tile.style.visibility = visible ? 'visible' : 'hidden';
+            if (visible) wake(tile);
             // Video's laden en spelen alleen zolang ze in beeld zijn. Ver uitgezoomd speelt alleen de tegel onder de muis.
             const video = tile.querySelector('video');
             if (!video) return;
@@ -538,7 +555,7 @@
             }
             Object.assign(old.style, { position: 'absolute', left: `${media.offsetLeft}px`, top: `${media.offsetTop}px`, width: `${media.offsetWidth}px`, height: `${media.offsetHeight}px`, zIndex: 2, pointerEvents: 'none', margin: 0 });
             tile.append(old);
-            fill(tile, index);
+            fill(tile, index); wake(tile);
             render();
             requestAnimationFrame(() => requestAnimationFrame(() => { old.style.opacity = '0'; }));
             setTimeout(() => old.remove(), 700);
@@ -649,8 +666,10 @@
             return pick(v => v.hero) ?? pick(v => v.full && v.project === it.project) ?? pick(v => v.project === it.project) ?? pick(v => v.full) ?? vids[0] ?? index;
         };
         const film = filmFor(Number(tile.dataset.item));
-        if (film !== Number(tile.dataset.item)) fill(tile, film);
+        if (film !== Number(tile.dataset.item)) { fill(tile, film); wake(tile); }
         const item = items[Number(tile.dataset.item)];
+        const bigImg = tile.querySelector('.pg-tile__media img');
+        if (bigImg && bigImg.dataset.src && bigImg.getAttribute('src') !== bigImg.dataset.src) bigImg.src = bigImg.dataset.src;
         const W = stage.clientWidth, H = stage.clientHeight;
         // Groot getoond krijgt het werk zijn eigen verhouding terug.
         const media = tile.querySelector('.pg-tile__media');
@@ -834,7 +853,7 @@
     // na een paar seconden zonder aanraking, of als je terugscrolt naar boven, gaat het weer drijven (zacht op gang).
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const IDLE = 2200;
-        let touched = 0, last = 0, t = 0, speed = 1;
+        let touched = -1e9, last = 0, t = 0, speed = 1;
         const hold = () => { touched = performance.now(); speed = 0; };
         ['pointerdown', 'touchstart'].forEach(type => stage.addEventListener(type, hold, { passive: true, capture: true }));
         stage.addEventListener('wheel', event => {

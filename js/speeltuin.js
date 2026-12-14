@@ -927,6 +927,24 @@
         x += step[0] / zoom; y += step[1] / zoom;
         render();
     });
+    // Husselen: het vlak zoeft naar een heel ander stuk van de speeltuin, even uitgezoomd onderweg.
+    let shuffleFrame = 0;
+    window.pgShuffle = () => {
+        autoOpen = false; collapse(); stopGlide(); clearFocus();
+        const z0 = zoom, x0 = x, y0 = y, W = stage.clientWidth, H = stage.clientHeight;
+        const dx = (Math.random() < .5 ? -1 : 1) * W * (1.4 + Math.random() * 1.2), dy = (Math.random() - .5) * H * 2.6;
+        const start = performance.now(), ms = reduceMotion ? 1 : 1800;
+        cancelAnimationFrame(shuffleFrame);
+        const step = now => {
+            const t = Math.min(1, (now - start) / ms), e = ease(t);
+            x = x0 + dx * e / z0; y = y0 + dy * e / z0;
+            zoom = Math.max(ZOOM_MIN, z0 * (1 - Math.sin(Math.PI * t) * .32));
+            render();
+            if (t < 1) shuffleFrame = requestAnimationFrame(step);
+            else { zoom = z0; render(); autoOpen = true; scheduleFocus(); }
+        };
+        shuffleFrame = requestAnimationFrame(step);
+    };
     zoomOut?.addEventListener('click', () => zoomTo(clampZoom(zoom - 0.3)));
     zoomIn?.addEventListener('click', () => zoomTo(clampZoom(zoom + 0.3)));
     dialog?.querySelector('.pg-dialog__close').addEventListener('click', () => dialog.close());

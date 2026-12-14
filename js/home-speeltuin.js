@@ -73,13 +73,19 @@
         const reload = document.createElement('button');
         reload.type = 'button';
         reload.className = 'pgh-reload';
-        reload.setAttribute('aria-label', 'Pagina opnieuw laden');
-        reload.textContent = '↻';
-        reload.addEventListener('click', () => window.location.reload());
+        reload.setAttribute('aria-label', 'Hussel de speeltuin');
+        reload.innerHTML = '<span class="pgh-reload__icon" aria-hidden="true">↻</span><span class="pgh-reload__label">Husselen maar</span>';
+        reload.addEventListener('click', () => {
+            if (typeof window.pgShuffle !== 'function') { window.location.reload(); return; }
+            reload.classList.add('is-spinning');
+            setTimeout(() => reload.classList.remove('is-spinning'), 900);
+            window.pgShuffle();
+            clearTimeout(shown); shown = setTimeout(fadeOut, 2400);
+        });
         document.body.append(reload);
         let pull = 0, idle = 0, shown = 0, fading = 0;
         const set = value => { pull = Math.max(0, Math.min(1, value)); reload.style.setProperty('--pull', pull.toFixed(3)); };
-        // Weg met een korte fade; daarna springt hij onzichtbaar terug naar zijn rustplek.
+        // Weg met een rustige fade en krimp; daarna springt hij onzichtbaar terug naar zijn rustplek.
         const fadeOut = () => {
             clearTimeout(shown); clearTimeout(idle); clearTimeout(fading);
             if (!pull) return;
@@ -89,7 +95,7 @@
                 reload.classList.add('is-pulling');
                 set(0);
                 requestAnimationFrame(() => requestAnimationFrame(() => reload.classList.remove('is-fading', 'is-pulling')));
-            }, 220);
+            }, 950);
         };
         window.addEventListener('wheel', event => {
             if (window.scrollY > 0 || event.deltaY >= 0 || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
@@ -101,12 +107,32 @@
             // Losgelaten: ver genoeg getrokken, dan blijft hij kort staan om op te klikken; anders schiet hij snel terug.
             idle = setTimeout(() => {
                 reload.classList.remove('is-pulling');
-                if (pull > 0.6) { set(1); clearTimeout(shown); shown = setTimeout(fadeOut, 1000); } else set(0);
+                if (pull > 0.6) { set(1); clearTimeout(shown); shown = setTimeout(fadeOut, 2200); } else set(0);
             }, 220);
         }, { passive: true });
         window.addEventListener('scroll', () => { if (window.scrollY > 10 && pull) fadeOut(); }, { passive: true });
     }
 
+    // Meer Yoko: eerst ontstaat de speeltuin, een tel later komt de knop erbij.
+    const down = document.getElementById('pgDown');
+    if (down) {
+        let done = false;
+        const showDown = () => { if (!done) { done = true; down.classList.add('is-in'); } };
+        if (reduce) showDown();
+        else {
+            const later = () => setTimeout(showDown, 1000);
+            if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+            setTimeout(showDown, 4000);
+        }
+    }
+    // Escape in de speeltuin (en niets open): door naar Show, don't tell, net als Meer Yoko.
+    window.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || event.metaKey || event.ctrlKey || event.altKey) return;
+        if (document.body.classList.contains('pg-is-expanded') || document.querySelector('.pg-player, dialog[open], .nav.is-open, .pg__return')) return;
+        const header = document.getElementById('playground');
+        if (!down || !header || window.scrollY > header.offsetHeight * 0.5) return;
+        down.click();
+    }, true);
     // Het logo staat in het midden zolang je in de speeltuin bent; daarna schuift het terug naar links.
     const header = document.getElementById('playground');
     if (header) {
@@ -210,6 +236,17 @@
             document.body.classList.add('pgh-leaving');
         }).observe(team, { attributes: true, attributeFilter: ['class'] });
         window.addEventListener('pageshow', () => { document.querySelector('.pgh-wipe')?.remove(); document.body.classList.remove('pgh-leaving'); });
+    }
+    // De Samenwerken-knop en -kop onderaan gaan met dezelfde overgang naar de volgende pagina.
+    if (team && !reduce) {
+        team.querySelectorAll('a[href="samenwerken.html"]').forEach(link => link.addEventListener('click', event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
+            event.preventDefault();
+            if (team.classList.contains('is-entering')) return;
+            try { sessionStorage.setItem('yoko-arrive', '1'); } catch (e) {}
+            team.classList.add('is-entering');
+            setTimeout(() => { window.location.href = link.href; }, 1100);
+        }));
     }
 
     // Fotokaarten in de footer: kantelen in 3D mee met de muis, en schuiven licht mee met scrollen.

@@ -24,6 +24,10 @@
     Object.entries(CASES).forEach(([client, [key, href]]) => {
         (extra[key] || []).forEach(e => items.push({ ...e, project: client, text: e.text || '', client, caseHref: href, cat: CAT[client] || 'animatie', extra: true }));
     });
+    // Universiteit van Nederland is de langste samenwerking; daar staat meer van in de speeltuin.
+    const BOOST = 'Universiteit van Nederland';
+    let boostImages = 0;
+    items.forEach(item => { if (item.extra && item.client === BOOST && (item.type === 'video' || boostImages++ < 4)) item.base = true; });
     const own = index => !items[index].extra || !!items[index].base;
     // Hoeveel werk er per klant is (alleen dan heeft 'Meer van …' zin), en de kernzin van de case.
     const clientCount = {};
@@ -877,6 +881,16 @@
 
     document.body.classList.add('is-canvas');
     build();
+    // Bij binnenkomst staat de tegel van Universiteit van Nederland in het midden.
+    if (!new URLSearchParams(window.location.search).get('open')) {
+        const start = tiles.findIndex((tile, index) => layout[index] && items[tile.dataset.item]?.client === BOOST && items[tile.dataset.item]?.hero);
+        if (start >= 0) {
+            const entry = layout[start], stagger = entry.col % 2 ? colHeights[entry.col] * 0.37 : 0;
+            x = stage.clientWidth / (2 * zoom) - colWidth / 2 - entry.col * (colWidth + GAP);
+            y = stage.clientHeight / (2 * zoom) - entry.h / 2 - entry.top - stagger;
+            render();
+        }
+    }
     const opened = new URLSearchParams(window.location.search).get('open');
     if (opened) {
         const path = item => String(item.src || '').split('?')[0];

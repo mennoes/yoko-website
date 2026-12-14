@@ -22,7 +22,7 @@
     // De cases staan zelf ook in de speeltuin (een tegel per case plus een paar losse beelden); de rest komt pas bij een klik.
     const CAT = { 'Zin in Morgen': 'identiteit', 'Polarsteps': 'identiteit', 'HEY U!': 'identiteit' };
     Object.entries(CASES).forEach(([client, [key, href]]) => {
-        (extra[key] || []).forEach(e => items.push({ ...e, project: client, text: e.text || 'Uit de case', client, caseHref: href, cat: CAT[client] || 'animatie', extra: true }));
+        (extra[key] || []).forEach(e => items.push({ ...e, project: client, text: e.text || '', client, caseHref: href, cat: CAT[client] || 'animatie', extra: true }));
     });
     const own = index => !items[index].extra || !!items[index].base;
     // Hoeveel werk er per klant is (alleen dan heeft 'Meer van …' zin), en de kernzin van de case.

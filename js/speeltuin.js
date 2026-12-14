@@ -318,13 +318,20 @@
                 const box = stage.getBoundingClientRect(), W = window.innerWidth;
                 // Goed in beeld: het bijschrift (onderaan) staat helemaal in beeld en van het beeld zelf minstens de helft.
                 const top = Math.max(box.top, 0) + 60, bottom = Math.min(box.bottom, window.innerHeight) - 20;
+                // Hoe dichter bij het midden, hoe beter leesbaar. In de breedte valt het snel weg, in de hoogte pas later.
+                const cx = W / 2, cy = (top + bottom) / 2, rx = W * 0.27, ry = (bottom - top) * 0.62;
                 tiles.filter(tile => tile.style.visibility !== 'hidden' && Number(tile.dataset.item) >= 0 && !tile.classList.contains('pg-ghost'))
-                    .sort((a, b) => a._d - b._d).slice(0, 14)
+                    .sort((a, b) => a._d - b._d).slice(0, 16)
                     .forEach(tile => {
-                        if (next.size >= 6) return;
+                        if (next.size >= 7) return;
                         const r = tile.getBoundingClientRect();
                         const seen = Math.min(r.bottom, bottom) - Math.max(r.top, top);
-                        if (r.left > 4 && r.right < W - 4 && r.bottom < bottom && r.bottom > top + 40 && seen > r.height * 0.5) next.add(tile);
+                        if (!(r.left > 4 && r.right < W - 4 && r.bottom < bottom && r.bottom > top + 40 && seen > r.height * 0.5)) return;
+                        const d = Math.hypot(((r.left + r.right) / 2 - cx) / rx, ((r.top + r.bottom) / 2 - cy) / ry);
+                        const lab = Math.round(Math.min(1, Math.max(0, (1.1 - d) / 0.55)) * 10) / 10;
+                        if (lab <= 0) return;
+                        if (tile._lab !== lab) { tile._lab = lab; tile.style.setProperty('--lab', lab); }
+                        next.add(tile);
                     });
             }
             labelled.forEach(tile => { if (!next.has(tile)) tile.classList.remove('is-centre'); });
@@ -349,8 +356,9 @@
         const kindTag = item.kind && kindCount > 1 ? tagButton('kind', item.kind) : escape(item.kind || '');
         if (item.kind && what === item.kind) parts.push(kindTag);
         else { if (what) parts.push(escape(what)); if (item.kind) parts.push(kindTag); }
-        if (item.net && netCount > 1) parts.push(tagButton('net', item.net));
-        else if (item.net) parts.push(escape(item.net));
+        // De omroep alleen als die er nog niet staat (in de zin of als klantnaam), maar dan wel klikbaar in de zin zelf.
+        if (item.net && item.net !== item.client && !String(what).includes(item.net)) parts.push(netCount > 1 ? tagButton('net', item.net) : escape(item.net));
+        else if (item.net && netCount > 1 && String(what).includes(item.net) && parts.length) parts[0] = parts[0].replace(escape(item.net), tagButton('net', item.net));
         return parts.join('<span class="pg-tag-sep">, </span>');
     };
     const captionHtml = item => {
@@ -465,7 +473,7 @@
             el._syncSound = syncSound;
         }
         // Achter de speler staat de poster (en daaronder de mini-versie), zodat hij nooit leeg is tijdens het laden.
-        stageEl.style.backgroundImage = [item.poster && `url("${item.poster}")`, item.lqip && `url("${item.lqip}")`].filter(Boolean).join(', ');
+        stageEl.style.backgroundImage = [item.poster && `url("${item.poster}")`, item.type !== 'video' && `url("${item.src}")`, item.lqip && `url("${item.lqip}")`].filter(Boolean).join(', ');
         const peek = el.querySelector('.pg-player__peek');
         const show = (next, time = 0) => {
             clearTimeout(slideTimer);
@@ -632,6 +640,16 @@
         clearTimeout(tile._swapT);
         clearFocus();
         stopGlide();
+        // Vaste regel: een klik opent altijd een film. Een stilstaand beeld wordt eerst de film van hetzelfde project.
+        const filmFor = index => {
+            const it = items[index];
+            if (it.type === 'video' || (it.full && !isImage(it.full))) return index;
+            const vids = items.map((_, i) => i).filter(i => items[i].type === 'video' && items[i].client === it.client);
+            const pick = test => vids.find(i => test(items[i]));
+            return pick(v => v.hero) ?? pick(v => v.full && v.project === it.project) ?? pick(v => v.project === it.project) ?? pick(v => v.full) ?? vids[0] ?? index;
+        };
+        const film = filmFor(Number(tile.dataset.item));
+        if (film !== Number(tile.dataset.item)) fill(tile, film);
         const item = items[Number(tile.dataset.item)];
         const W = stage.clientWidth, H = stage.clientHeight;
         // Groot getoond krijgt het werk zijn eigen verhouding terug.
@@ -667,7 +685,7 @@
             if (expanded !== ex) return;
             tagClient(tile);
             render();
-            if (video) openPlayer(tile, item, video.currentTime || 0);
+            if (video || (item.full && !isImage(item.full))) openPlayer(tile, item, video?.currentTime || 0);
         });
     };
 

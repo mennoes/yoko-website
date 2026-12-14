@@ -37,7 +37,7 @@
     }
 
     // Fotokaarten in de footer: kantelen in 3D mee met de muis, en schuiven licht mee met scrollen.
-    const photos = [...document.querySelectorAll('.footer__photo')];
+    const photos = [...document.querySelectorAll('.footer__photo, .pgh-team__photo')];
     if (photos.length && !reduce) {
         const state = new Map(photos.map(photo => [photo, { rx: 0, ry: 0, lift: 0 }]));
         const apply = photo => {

@@ -115,10 +115,13 @@
         const order = [...Array(cols).keys()];
         for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
         const spots = new Map(pool.map(item => [item, []]));
+        // Werk van dezelfde klant staat in de buurt, maar verspreid: naast elkaar in de kolommen ernaast,
+        // hooguit twee onder elkaar.
+        const byClient = new Map();
         let index = 0;
         order.forEach(col => {
             const stagger = col % 2 ? needH * 0.37 : 0;
-            let above = -1;
+            let above = -1, run = 0;
             while (colHeights[col] < needH && index < tiles.length) {
                 const top = colHeights[col];
                 // Eerst wat het minst vaak staat; daarbij gaat werk van dezelfde klant als erboven voor, zodat dat bij elkaar staat.
@@ -128,15 +131,21 @@
                     const h = colWidth * ((items[item].h || 9) / (items[item].w || 16)) + CAPTION;
                     const here = [col * colStep, top + stagger + h / 2];
                     const d = list.length ? Math.min(...list.map(spot => apart(spot, here))) : Infinity;
-                    const same = above >= 0 && item !== above && items[item].client === items[above].client;
+                    const client = items[item].client;
+                    const beside = (byClient.get(client) || []).some(([c, cy]) => c !== col && Math.abs(c - col) <= 1 && Math.abs(cy - here[1]) < colWidth * 0.9);
+                    const below = above >= 0 && item !== above && client === items[above].client;
+                    const same = below ? run < 1 && !beside : beside && !(above >= 0 && client === items[above].client);
                     if (list.length < fewest || (list.length === fewest && ((same && !near) || (same === near && d > best)))) { fewest = list.length; best = d; pick = item; near = same; }
                 });
+                run = above >= 0 && items[pick].client === items[above].client ? run + 1 : 0;
                 above = pick;
                 const tile = tiles[index];
                 fill(tile, pick);
                 const mediaHeight = Math.round(colWidth * Number(tile.dataset.ratio));
                 const h = mediaHeight + CAPTION;
                 spots.get(pick).push([col * colStep, top + stagger + h / 2]);
+                if (!byClient.has(items[pick].client)) byClient.set(items[pick].client, []);
+                byClient.get(items[pick].client).push([col, top + stagger + h / 2]);
                 layout[index] = { col, top, h };
                 colHeights[col] += h + GAP;
                 tile.style.width = `${colWidth}px`;

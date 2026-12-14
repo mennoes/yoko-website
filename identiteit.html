@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="css/style.css?v=206">
     <link rel="stylesheet" href="css/rhythm.css?v=3">
     <link rel="stylesheet" href="css/night.css?v=12">
-    <link rel="stylesheet" href="css/service.css?v=17">
+    <link rel="stylesheet" href="css/service.css?v=18">
 </head>
 <body class="page--service">
 
@@ -143,5 +143,24 @@
 
     <script src="js/lottie.min.js?v=1"></script>
     <script src="js/main.js?v=72"></script>
+    <script>
+        // De tekst onder Alles beweegt sluit precies aan op de rechterkant van het menu: het blok krimpt tot de langste regel.
+        (() => {
+            const body = document.querySelector('.svc-manifest--top .svc-manifest__body');
+            if (!body) return;
+            const fit = () => {
+                body.style.width = '';
+                if (window.innerWidth <= 720) return;
+                const range = document.createRange(); range.selectNodeContents(body);
+                const rects = [...range.getClientRects()];
+                if (!rects.length) return;
+                const left = body.getBoundingClientRect().left;
+                body.style.width = `${Math.ceil(Math.max(...rects.map(r => r.right)) - left) + 1}px`;
+            };
+            fit();
+            document.fonts?.ready.then(fit);
+            window.addEventListener('resize', fit);
+        })();
+    </script>
 </body>
 </html>

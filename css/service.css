@@ -270,3 +270,5 @@ body[class] .svc .svc-manifest .svc-manifest__body { grid-column: 2; max-width: 
 /* Identiteit: "Alles beweegt." is meteen de opening van de pagina. */
 .svc-manifest--top { padding-top: clamp(28px, 3.4vw, 56px); padding-bottom: clamp(48px, 5vw, 88px); }
 .svc-manifest--top .svc-manifest__statement { margin-top: 0; }
+/* Tekst onder Alles beweegt: rechts uitgelijnd met het menu. */
+@media (min-width: 721px) { body[class] .svc .svc-manifest--top .svc-manifest__body { justify-self: end; } }

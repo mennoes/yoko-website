@@ -29,7 +29,7 @@
     let boostImages = 0;
     items.forEach(item => { if (item.extra && item.client === BOOST && (item.type === 'video' || boostImages++ < 4)) item.base = true; });
     // Indeling: wat voor werk het is, en voor welke omroep. Daarop kun je klikken: dan zie je al dat soort werk.
-    const NET = { 'What the Fact': 'KRO-NCRV', 'Omroep ZWART': 'Omroep ZWART', 'De Afhaalchinees': 'Omroep ZWART', 'HUMAN': 'HUMAN',
+    const NET = { 'What the Fact': 'KRO-NCRV', 'Omroep ZWART': 'Omroep ZWART', 'De Afhaalchinees': 'Omroep ZWART', 'HUMAN': 'HUMAN', 'HUMAN / Rewind': 'HUMAN',
         'Argos': 'VPRO', 'MAX Masterclass': 'MAX', 'Kinderen voor Kinderen': 'BNNVARA', 'Zomerschool': 'VRT' };
     const kindOf = item => {
         const text = String(item.text || '');
@@ -41,6 +41,8 @@
     items.forEach(item => {
         item.kind = kindOf(item);
         item.net = NET[item.client] || '';
+        // Publieke omroepen vallen samen onder NPO: daar kun je ook op klikken.
+        item.npo = /^(KRO-NCRV|Omroep ZWART|HUMAN|VPRO|MAX|BNNVARA|NTR|EO|AVROTROS|NOS|PowNed|WNL)$/.test(item.net) ? 'NPO' : '';
         // Een leader of bumper is onderdeel van het pakket: zo heet het ook.
         if (item.kind === 'Vormgevingspakket' && /^(leader|bumper|intro|vormgeving|titelshot)( (en|,) [a-z ,]+| podcast| 200 jaar)?$/i.test(String(item.text).trim())) item.text = 'Vormgevingspakket';
     });
@@ -365,25 +367,27 @@
 
     // Onder het werk: de klant (klikbaar: dan zie je al het werk van die klant) en, als die er is, de case.
     // Bijschrift: klant met rechts de case, daaronder één zin. Alleen als er geen zin is, de kernzin van de case.
-    const tagButton = (group, value) => `<button class="pg-tag" type="button" data-group="${group}:${escape(value)}">${escape(value)}</button>`;
-    const tagLine = (item, what) => {
-        const kindCount = item.kind ? items.filter(other => other.kind === item.kind).length : 0;
-        const netCount = item.net ? items.filter(other => other.net === item.net).length : 0;
-        const parts = [];
-        const kindTag = item.kind && kindCount > 1 ? tagButton('kind', item.kind) : escape(item.kind || '');
-        if (item.kind && what === item.kind) parts.push(kindTag);
-        else { if (what) parts.push(escape(what)); if (item.kind) parts.push(kindTag); }
-        // De omroep alleen als die er nog niet staat (in de zin of als klantnaam), maar dan wel klikbaar in de zin zelf.
-        if (item.net && item.net !== item.client && !String(what).includes(item.net)) parts.push(netCount > 1 ? tagButton('net', item.net) : escape(item.net));
-        else if (item.net && netCount > 1 && String(what).includes(item.net) && parts.length) parts[0] = parts[0].replace(escape(item.net), tagButton('net', item.net));
-        return parts.join('<span class="pg-tag-sep">, </span>');
+    // Onder het bijschrift: witte, ronde tags (klant, omroep, NPO, soort werk). Klik je erop, dan zie je alles uit die groep.
+    const tagPill = (group, value) => {
+        const count = items.filter(other => other[group] === value).length;
+        return count > 1
+            ? `<button class="pg-tag" type="button" data-group="${group}:${escape(value)}">${escape(value)}</button>`
+            : `<span class="pg-tag is-static">${escape(value)}</span>`;
+    };
+    const tagPills = item => {
+        const tags = [];
+        if (item.client) tags.push(tagPill('client', item.client));
+        if (item.net && item.net !== item.client) tags.push(tagPill('net', item.net));
+        if (item.npo) tags.push(tagPill('npo', item.npo));
+        if (item.kind) tags.push(tagPill('kind', item.kind));
+        return tags.length ? `<span class="pg-tags">${tags.join('')}</span>` : '';
     };
     const captionHtml = item => {
         const who = item.client || item.project || '';
         const what = [item.project !== who ? item.project : '', item.text].filter(Boolean).join(' · ') || item.desc || SUMMARY[who] || '';
         return `<span class="pg-label-top"><strong class="pg-who">${escape(who)}</strong>`
             + (item.caseHref ? `<a class="pg-case word-chip" href="${escape(item.caseHref)}">Bekijk case <span aria-hidden="true">↗</span></a>` : '')
-            + `</span>` + (what || item.kind || item.net ? `<span class="pg-label-line">${tagLine(item, what)}</span>` : '');
+            + `</span>` + (what ? `<span class="pg-label-line">${escape(what)}</span>` : '') + tagPills(item);
     };
     document.addEventListener('click', event => {
         const button = event.target.closest('.pg-client');
@@ -424,7 +428,7 @@
     function syncPlayer() {
         if (!player || !expanded) return;
         const r = expanded.tile.querySelector('.pg-tile__media').getBoundingClientRect();
-        player.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+        Object.assign(player.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
     }
     const closePlayer = () => {
         if (!player) return;
@@ -450,7 +454,7 @@
         el.className = 'pg-player';
         el.style.cssText = `left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`;
         // Bij een carrousel zie je rechts naast de speler al een stukje van de volgende.
-        el.innerHTML = `<div class="pg-player__stage"></div>
+        el.innerHTML = `<div class="pg-player__poster"></div><div class="pg-player__stage"></div>
             <p class="pg-player__label">${captionHtml(item)}</p>
             <button class="pg-player__close" type="button" aria-label="Sluiten">×</button>
             ${many ? `<button class="pg-player__peek" type="button" aria-label="Volgende"></button>
@@ -490,7 +494,7 @@
             el._syncSound = syncSound;
         }
         // Achter de speler staat de poster (en daaronder de mini-versie), zodat hij nooit leeg is tijdens het laden.
-        stageEl.style.backgroundImage = [item.poster && `url("${item.poster}")`, item.type !== 'video' && `url("${item.src}")`, item.lqip && `url("${item.lqip}")`].filter(Boolean).join(', ');
+        el.querySelector('.pg-player__poster').style.backgroundImage = [item.poster && `url("${item.poster}")`, item.type !== 'video' && `url("${item.src}")`, item.lqip && `url("${item.lqip}")`].filter(Boolean).join(', ');
         const peek = el.querySelector('.pg-player__peek');
         const show = (next, time = 0) => {
             clearTimeout(slideTimer);
@@ -509,6 +513,21 @@
                     video.addEventListener('volumechange', () => el._syncSound?.());
                     video.addEventListener('play', () => { el.classList.remove('is-paused'); el._syncSound?.(); });
                 }
+                // Zodra de film speelt, verdwijnt de poster. Heeft de film een andere vorm dan het vlak
+                // (een staande 9:16 in een liggend kader), dan zie je alleen de film, zonder zwarte randen.
+                video.addEventListener('playing', () => el.classList.add('is-playing'), { once: true });
+                video.addEventListener('loadedmetadata', () => {
+                    const box = stageEl.getBoundingClientRect();
+                    if (!video.videoWidth || !box.height) return;
+                    const va = video.videoWidth / video.videoHeight, sa = box.width / box.height;
+                    const fit = Math.abs(va / sa - 1) > 0.12;
+                    el.classList.toggle('is-fit', fit);
+                    if (!fit) return;
+                    const w = va < sa ? box.height * va : box.width, h = va < sa ? box.height : box.width / va;
+                    el.style.setProperty('--fit-x', `${Math.round((box.width - w) / 2)}px`);
+                    el.style.setProperty('--fit-y', `${Math.round((box.height - h) / 2)}px`);
+                    video.classList.add(va < sa ? 'is-tall' : 'is-wide');
+                }, { once: true });
                 video.src = src;
                 if (time) video.addEventListener('loadedmetadata', () => { video.currentTime = time; }, { once: true });
                 video.addEventListener('ended', () => { if (many) show(index + 1); });
@@ -694,17 +713,19 @@
             video.src = full; video.loop = true; video.muted = true;
             video.play().catch(() => {});
         }
+        // Komt er een speler, dan verschijnt alleen het grote bijschrift daaronder (geen klein tussenlabel).
+        const willPlay = !!(video || (item.full && !isImage(item.full)));
         const ex = expanded, lv = leaving, lk = lv ? lv.k : 0;
         animate(ms, ms > 2000 ? easeSlow : ease, e => {
             if (expanded !== ex) return;
             if (lv && leaving === lv) { lv.k = lk * (1 - e); if (e >= 1) shrinkDone(lv); }
             x = x0 + dx * e; y = y0 + dy * e; ex.k = e; render();
-            if (e > .8) label.classList.add('is-on');
+            if (e > .8 && !willPlay) label.classList.add('is-on');
         }, () => {
             if (expanded !== ex) return;
             tagClient(tile);
             render();
-            if (video || (item.full && !isImage(item.full))) openPlayer(tile, item, video?.currentTime || 0);
+            if (willPlay) openPlayer(tile, item, video?.currentTime || 0);
         });
     };
 
@@ -839,7 +860,9 @@
             vx = vy = 0;
             const hit = document.elementFromPoint(event.clientX, event.clientY)?.closest('.pg-tile');
             if (hit && hit === expanded?.tile) { const v = hit.querySelector('video'); if (v) { v.muted = !v.muted; v.play().catch(() => {}); } return; }
-            if (hit) expandTile(hit); else { autoOpen = false; collapse(); }
+            if (hit) expandTile(hit);
+            else if (!expanded && activeCat.startsWith('client:')) setFilter('all');
+            else { autoOpen = false; collapse(); }
             return;
         }
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) frame = requestAnimationFrame(glide);

@@ -248,3 +248,8 @@ html:has(body.page--pg-home) { background: var(--cream); }
 .pgh-reload { position: fixed; z-index: 1200; left: 50%; top: 92px; width: 56px; height: 56px; margin-left: -28px; padding: 0; border: 0; border-radius: 50%; background: #dcb83e; color: #28282a; font: 700 28px/1 var(--font); cursor: pointer; box-shadow: 0 10px 30px rgba(0, 0, 0, .2); transform: translateY(calc((var(--pull, 0) - 1) * 190px)) rotate(calc(var(--pull, 0) * 300deg)); transition: transform .45s cubic-bezier(.2, .9, .2, 1); }
 .pgh-reload.is-pulling { transition: none; }
 .pgh-reload:hover { scale: 1.08; }
+
+/* Staat er een werk groot, dan wordt de knop klein en zakt hij naar beneden. */
+.pg-down { transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.2, .9, .2, 1), scale .35s cubic-bezier(.2, .9, .2, 1.4), background .2s ease; }
+body.pg-is-expanded .pg-down { transform: translateY(clamp(6px, 1.6vh, 18px)) scale(.42); animation: none; }
+body.pg-is-expanded .pg-down::before, body.pg-is-expanded .pg-down::after { animation: none; opacity: 0; }

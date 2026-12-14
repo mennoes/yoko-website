@@ -324,3 +324,27 @@ body.pg-is-expanded .pg__filters { opacity: 0; pointer-events: none; }
     .page--speeltuin.is-canvas .pg__filters button { padding: 12px 21px; font-size: clamp(16px, 1.2vw, 19px); }
     body.page--speeltuin:has(.nav.is-open) .pg__filters { opacity: 0; pointer-events: none; }
 }
+
+/* Speler: poster als eigen laag die wegfaded zodra de film speelt. */
+.pg-player__poster { position: absolute; inset: 0; background: #111 center / contain no-repeat; transition: opacity .6s ease; pointer-events: none; }
+.pg-player__stage { position: relative; z-index: 1; background: transparent !important; }
+.pg-player.is-playing .pg-player__poster { opacity: 0; }
+/* Andere vorm dan het kader (9:16 in 16:9): alleen de film, geen zwarte vlakken eromheen. */
+.pg-player { transition: opacity .25s ease, background-color .6s ease, box-shadow .6s ease; }
+.pg-player.is-fit.is-playing { background-color: transparent; box-shadow: none; }
+.pg-player.is-fit .pg-player__stage { display: flex; align-items: center; justify-content: center; }
+.pg-player.is-fit .pg-player__stage video.is-tall { width: auto; height: 100%; max-width: 100%; }
+.pg-player.is-fit .pg-player__stage video.is-wide { width: 100%; height: auto; max-height: 100%; }
+.pg-player.is-fit .pg-player__stage video { box-shadow: 0 30px 80px rgba(0, 0, 0, .28); background: #111; }
+.pg-player.is-fit .pg-player__close { right: calc(var(--fit-x, 0px) + 12px); top: calc(var(--fit-y, 0px) + 12px); z-index: 2; }
+.pg-player.is-fit .pg-player__label { left: var(--fit-x, 0px); top: calc(100% - var(--fit-y, 0px) + 14px); }
+.pg-player__close { z-index: 2; }
+
+/* Tags: witte ronde knoppen onder het bijschrift. */
+.pg-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.pg-tag { display: inline-flex; align-items: center; padding: .42em .95em .48em; border: 1px solid rgba(40, 40, 42, .14); border-radius: 999px; background: #fff; color: #28282a; font: inherit; font-size: max(13px, .6em); font-weight: 600; line-height: 1.1; white-space: nowrap; box-shadow: 0 2px 8px rgba(40, 40, 42, .08); transition: background-color .2s ease, border-color .2s ease, translate .2s ease; }
+button.pg-tag:hover { background: #dcb83e; border-color: #dcb83e; translate: 0 -1px; }
+.pg-tag.is-static { cursor: default !important; color: rgba(40, 40, 42, .6); box-shadow: none; }
+.pg-expanded-label .pg-tag { font-size: 13px; }
+.pg-tag.is-static:hover { background-image: none; }
+.pg-player.is-fit .pg-player__label { min-width: calc(100% - 2 * var(--fit-x, 0px) + 28px); transition: left .4s ease; }

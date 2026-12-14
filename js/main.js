@@ -675,6 +675,10 @@ function initHeroReveal() {
 }
 
 // ===== MENU =====
+const NAV_SLIDES = {
+    samen: ['assets/team-02-new.webp', 'assets/cases/zin/process-uitvraag.webp', 'assets/team-03.jpg', 'assets/cases/zin/process-richtingen.webp', 'assets/about-01.jpg'],
+    contact: ['assets/studio-interior-2026.webp', 'assets/about-03.jpg', 'assets/about-02.jpg', 'assets/about-01.jpg'],
+};
 function initNavMenu() {
     const nav = document.getElementById('nav');
     const toggle = document.getElementById('navToggle');
@@ -695,9 +699,25 @@ function initNavMenu() {
                 const layer = document.createElement('div');
                 layer.className = 'nav__scene nav__scene--' + scene;
                 layer.dataset.scene = scene;
+                // Samenwerken en contact: een paar beelden die elkaar afwisselen.
+                (NAV_SLIDES[scene] || []).forEach((src, i) => {
+                    const slide = document.createElement('span');
+                    slide.className = 'nav__slide' + (i ? '' : ' is-on');
+                    slide.style.backgroundImage = `url("${src}")`;
+                    layer.append(slide);
+                });
+                if (NAV_SLIDES[scene]) layer.classList.add('has-slides');
                 panel.append(layer);
             }
             links.append(panel);
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+                if (!nav.classList.contains('is-open')) return;
+                const layer = panel.querySelector('.nav__scene.is-current.has-slides');
+                if (!layer) return;
+                const slides = [...layer.children], at = slides.findIndex(slide => slide.classList.contains('is-on'));
+                slides[at]?.classList.remove('is-on');
+                slides[(at + 1) % slides.length].classList.add('is-on');
+            }, 2600);
         }
         const scene = scenes.get(link?.getAttribute('href')) || 'werk';
         for (const layer of panel.children) layer.classList.toggle('is-current', layer.dataset.scene === scene);

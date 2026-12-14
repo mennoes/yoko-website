@@ -206,3 +206,9 @@
     }
     .nav:not(.is-open) .nav__links a { transition: opacity 0.2s ease; }
 }
+
+/* Samenwerken en contact in het menu: een paar beelden die elkaar afwisselen. */
+.nav__slide { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; transition: opacity .8s ease; }
+.nav__slide.is-on { opacity: 1; }
+.nav__scene--samen.has-slides::after { display: none; }
+

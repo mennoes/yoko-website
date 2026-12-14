@@ -315,3 +315,12 @@ body.pg-is-expanded .pg__filters { opacity: 0; pointer-events: none; }
 .pg-tag, .pg-tag * { cursor: pointer !important; }
 .pg--header .pg__chip { position: absolute; z-index: 30; left: 50%; top: 92px; translate: -50% 0; padding: 10px 18px; border: 0; border-radius: 999px; background: #dcb83e; color: #28282a; font: 600 17px/1 var(--font); cursor: pointer; box-shadow: 0 10px 30px rgba(40, 40, 42, .2); }
 .pg--header .pg__chip[hidden] { display: none; }
+
+/* Losse speeltuin: bovenin alleen het menu-icoon, de filters staan daardoor hoger en groter. Geen uitleg onderaan. */
+.page--speeltuin .nav:not(.is-open) .nav__links a { opacity: 0 !important; pointer-events: none !important; animation: none !important; }
+.page--speeltuin .pg__intro { display: none !important; }
+@media (min-width: 1100px) {
+    .page--speeltuin.is-canvas .pg__filters { top: 21px; z-index: 1001; gap: 8px; }
+    .page--speeltuin.is-canvas .pg__filters button { padding: 12px 21px; font-size: clamp(16px, 1.2vw, 19px); }
+    body.page--speeltuin:has(.nav.is-open) .pg__filters { opacity: 0; pointer-events: none; }
+}

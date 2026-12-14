@@ -41,6 +41,33 @@
         }
     }
 
+    // Menu: dicht gaat precies andersom als open (via het logo, het kruisje of Escape). Het beeld links beweegt mee met de muis.
+    const nav = document.getElementById('nav'), toggle = document.getElementById('navToggle');
+    const wide = window.matchMedia('(min-width: 721px)');
+    if (nav && toggle && !reduce) {
+        let passing = false;
+        const closeSoftly = event => {
+            if (passing || !wide.matches || !nav.classList.contains('is-open') || nav.classList.contains('is-closing')) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            nav.classList.add('is-closing');
+            setTimeout(() => {
+                passing = true;
+                toggle.click();
+                passing = false;
+                nav.classList.remove('is-closing');
+            }, 680);
+        };
+        toggle.addEventListener('click', closeSoftly, true);
+        nav.querySelector('.nav__logo')?.addEventListener('click', closeSoftly, true);
+        window.addEventListener('keydown', event => { if (event.key === 'Escape') closeSoftly(event); }, true);
+        nav.addEventListener('pointermove', event => {
+            if (!nav.classList.contains('is-open')) return;
+            nav.style.setProperty('--mx', ((event.clientX / window.innerWidth - 0.5) * 2).toFixed(3));
+            nav.style.setProperty('--my', ((event.clientY / window.innerHeight - 0.5) * 2).toFixed(3));
+        });
+    }
+
     // Het logo staat in het midden zolang je in de speeltuin bent; daarna schuift het terug naar links.
     const header = document.getElementById('playground');
     if (header) {

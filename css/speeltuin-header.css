@@ -114,17 +114,30 @@ body.page--pg-home .pgh-split .home-work-intro { top: 120px; }
 .pgh-split .exp-trail { transition: translate .6s cubic-bezier(.2, .9, .2, 1); }
 .pgh-split .exp-trail__item, .pgh-split .exp-trail__item.is-on, .pgh-split .exp-trail__item.is-active { animation: none; transition: transform .45s cubic-bezier(.2, .9, .2, 1), scale .5s ease; }
 
-/* Menu openen: het logo schuift van links naar zijn plek in het menu, het werk links komt in beeld,
-   de menu-items schuiven met vertraging van rechts naar links binnen. */
+/* Menu openen: het logo schuift naar zijn plek in het menu, het werk links veegt binnen van links,
+   het lichte vlak met de tekst schuift van rechts naar links binnen en vervaagt erin; de items iets sneller.
+   Dicht (is-closing): precies andersom. */
 @media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
-    .page--pg-home #nav .nav__logo { position: relative; transition: left .85s cubic-bezier(.2, .9, .2, 1); }
-    .page--pg-home #nav:not(.is-open) .nav__logo { left: 0; }
+    .page--pg-home #nav .nav__logo { position: relative; transition: left .85s cubic-bezier(.2, .9, .2, 1), translate .85s cubic-bezier(.2, .9, .2, 1); }
+    .page--pg-home .nav.is-open .nav__links { background: transparent !important; }
+    .page--pg-home .nav.is-open .nav__links::before { content: ''; position: absolute; z-index: -1; inset: 0 0 0 var(--split); background: var(--cream); animation: pgh-panel-in .8s cubic-bezier(.2, .9, .2, 1) both; }
     .page--pg-home .nav.is-open .nav__preview { animation: pgh-preview-in .9s cubic-bezier(.2, .9, .2, 1) both; }
-    .page--pg-home .nav.is-open .nav__scene.is-current { animation: pgh-scene-in 1.4s cubic-bezier(.2, .9, .2, 1) both; }
-    .page--pg-home .nav.is-open .nav__links a { position: relative; animation: pgh-menu-link-in .75s cubic-bezier(.2, .9, .2, 1) backwards !important; animation-delay: calc(.3s + var(--i, 0) * 85ms) !important; }
+    .page--pg-home .nav.is-open .nav__links a { position: relative; animation: pgh-menu-link-in .55s cubic-bezier(.2, .9, .2, 1) backwards !important; animation-delay: calc(.22s + var(--i, 0) * 70ms) !important; }
+    .page--pg-home .nav.is-open.is-closing .nav__links::before { animation: pgh-panel-out .6s cubic-bezier(.6, 0, .8, .4) forwards; }
+    .page--pg-home .nav.is-open.is-closing .nav__preview { animation: pgh-preview-out .65s cubic-bezier(.6, 0, .8, .4) forwards; }
+    .page--pg-home .nav.is-open.is-closing .nav__links a { animation: pgh-menu-link-out .4s cubic-bezier(.6, 0, .8, .4) forwards !important; animation-delay: calc((4 - var(--i, 0)) * 50ms) !important; }
+    .page--pg-home .nav.is-open.is-closing .nav__toggle { opacity: 0; transition: opacity .3s ease; }
+    .page--pg-home:not(.pgh-past) #nav.is-open.is-closing .nav__logo { left: calc(50vw - var(--pad-x)); translate: -50% 0; }
+    .page--pg-home.pgh-past #nav.is-open.is-closing .nav__logo { left: 0; }
+    @keyframes pgh-panel-in { from { transform: translateX(30%); opacity: 0; } }
+    @keyframes pgh-panel-out { to { transform: translateX(30%); opacity: 0; } }
     @keyframes pgh-preview-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-    @keyframes pgh-scene-in { from { transform: scale(1.12) translateX(-6%); } }
-    @keyframes pgh-menu-link-in { from { left: 90px; clip-path: inset(0 0 0 100%); } to { left: 0; clip-path: inset(0 -20% 0 0); } }
+    @keyframes pgh-preview-out { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 100% 0 0); } }
+    /* filter in plaats van opacity: het menu zet opacity vast op 1. */
+    @keyframes pgh-menu-link-in { from { left: 70px; filter: opacity(0); } to { left: 0; filter: opacity(1); } }
+    @keyframes pgh-menu-link-out { to { left: 70px; filter: opacity(0); } }
+    /* Geen animatie bij wisselen van beeld; het beeld beweegt wel licht mee met de muis. */
+    .page--pg-home .nav.is-open .nav__scene { inset: -24px; translate: calc(var(--mx, 0) * -22px) calc(var(--my, 0) * -16px); transition: opacity .25s ease, translate .6s cubic-bezier(.2, .9, .2, 1); }
 }
 
 /* Trage verbinding: tot de speeltuin er staat, een rustige gele stip in het midden. Bij een snelle verbinding komt hij nooit in beeld. */
@@ -191,3 +204,7 @@ body.page--pg-home .home-clients__mark { height: 116px; }
 .pgh-team__studio { margin: 0; }
 .pgh-team__studio figcaption { margin-top: 12px; font-size: clamp(15px, 1.1vw, 18px); font-weight: 700; }
 @media (max-width: 720px) { .pgh-team__track .pgh-team__photo { height: 34vh; } }
+/* Na het sluiten niet nog even de losse menu-items bovenin laten zien. */
+.page--pg-home .nav:not(.is-open) .nav__links a { transition: none !important; }
+/* Tot de logo-animatie geladen is (trage verbinding), staat het logo er al als plaatje. */
+.page--pg-home .nav__logo-ani:empty { background: url('../assets/logo.svg') center / contain no-repeat; }

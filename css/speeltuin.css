@@ -278,3 +278,12 @@ body.pg-is-expanded .pg__filters { opacity: 0; pointer-events: none; }
 /* Wisselen: het oude beeld lost op in het nieuwe. */
 .is-canvas .pg-tile .pg-tile__old { background-size: cover; background-position: center; transition: opacity .55s ease; }
 .is-canvas .pg-tile .pg-tile__old canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Onder het open werk: wie, wat, een kernzin, en door naar meer van die klant. */
+.pg-who { font-weight: 700; margin-right: .2em; }
+.pg-client { margin-left: .5em; padding: .3em .75em .35em; border: 0; border-radius: 999px; background: #dcb83e; color: #28282a; font: inherit; font-size: .62em; font-weight: 600; text-decoration: none; vertical-align: middle; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.pg-client:hover { background: var(--dark); color: var(--cream); }
+.pg-expanded-label .pg-client { font-size: .85em; }
+.pg-kern { display: block; margin-top: 6px; font-style: normal; font-size: .72em; opacity: .65; white-space: normal; max-width: 46ch; }
+.pg-expanded-label { white-space: normal; max-width: min(92vw, 720px); }
+/* Rond het open werk: elke tegel zegt van wie hij is. */
+.is-canvas .pg-tile.is-related .pg-tile__media::before { content: attr(data-client); position: absolute; z-index: 2; left: 10px; bottom: 10px; max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 5px 10px 6px; border-radius: 999px; background: #dcb83e; color: #28282a; font: 600 14px/1 var(--font); pointer-events: none; }

@@ -2,6 +2,7 @@
 window.YOKO_SPEELTUIN_EXTRA = {
  "afhaal": [
   {
+   "desc": "Bekroonde vormgeving voor Omroep ZWART.",
    "src": "assets/cases/afhaalchinees-thumb-1400.webp",
    "poster": "assets/cases/afhaalchinees-thumb-1400.webp",
    "type": "image",
@@ -10,6 +11,24 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "hero": true,
    "base": true,
    "text": "Animatie & Strategie"
+  },
+  {
+   "src": "assets/speeltuin/afh-intro-1.mp4",
+   "poster": "assets/speeltuin/afh-intro-1.webp",
+   "type": "video",
+   "w": 640,
+   "h": 540,
+   "text": "Aflevering 2",
+   "base": true
+  },
+  {
+   "src": "assets/speeltuin/afh-leader-2.mp4",
+   "poster": "assets/speeltuin/afh-leader-2.webp",
+   "type": "video",
+   "w": 540,
+   "h": 540,
+   "text": "Aflevering 1",
+   "base": true
   },
   {
    "src": "assets/cases/afhaalchinees/afhaalchinees-serie.mp4",
@@ -25,6 +44,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 880,
    "h": 880,
+   "desc": "Animatiefragment uit De Afhaalchinees",
    "base": true
   },
   {
@@ -33,6 +53,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 960,
    "h": 960,
+   "desc": "Animatiefragment uit De Afhaalchinees",
    "base": true
   },
   {
@@ -41,7 +62,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 960,
    "h": 810,
-   "base": true
+   "desc": "Animatiefragment uit aflevering 1 van De Afhaalchinees"
   },
   {
    "src": "assets/cases/afhaalchinees/s01-episode2-grid.mp4",
@@ -49,7 +70,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 720,
    "h": 720,
-   "base": true
+   "desc": "Animatiefragment uit aflevering 2 van De Afhaalchinees"
   },
   {
    "src": "assets/cases/afhaalchinees/s02-selfie.mp4",
@@ -91,60 +112,53 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "poster": "assets/cases/afhaalchinees/s01-02.webp",
    "type": "image",
    "w": 1920,
-   "h": 1080
+   "h": 1080,
+   "desc": "Grafische scène over adoptie in Nederland"
   },
   {
    "src": "assets/cases/afhaalchinees/s01-01.webp",
    "poster": "assets/cases/afhaalchinees/s01-01.webp",
    "type": "image",
    "w": 1920,
-   "h": 1080
+   "h": 1080,
+   "desc": "Collageanimatie uit seizoen 1 van De Afhaalchinees"
   },
   {
    "src": "assets/cases/afhaalchinees/s01-03.webp",
    "poster": "assets/cases/afhaalchinees/s01-03.webp",
    "type": "image",
    "w": 1920,
-   "h": 1080
+   "h": 1080,
+   "desc": "Collage met kinderen in dozen"
   },
   {
    "src": "assets/cases/afhaalchinees/s01-episode2-grid-01.jpg",
    "poster": "assets/cases/afhaalchinees/s01-episode2-grid-01.jpg",
    "type": "image",
    "w": 1080,
-   "h": 1080
+   "h": 1080,
+   "desc": "Collageanimatie over adoptieouders"
   },
   {
    "src": "assets/cases/afhaalchinees/s01-episode2-grid-02.jpg",
    "poster": "assets/cases/afhaalchinees/s01-episode2-grid-02.jpg",
    "type": "image",
    "w": 1080,
-   "h": 1080
+   "h": 1080,
+   "desc": "Collageanimatie over adoptieonderzoek"
   },
   {
    "src": "assets/cases/afhaalchinees/s01-episode2-grid-03.jpg",
    "poster": "assets/cases/afhaalchinees/s01-episode2-grid-03.jpg",
    "type": "image",
    "w": 1080,
-   "h": 1080
-  },
-  {
-   "src": "assets/cases/afhaalchinees/s01-04.webp",
-   "poster": "assets/cases/afhaalchinees/s01-04.webp",
-   "type": "image",
-   "w": 1920,
-   "h": 1080
-  },
-  {
-   "src": "assets/cases/afhaalchinees/s01-06.webp",
-   "poster": "assets/cases/afhaalchinees/s01-06.webp",
-   "type": "image",
-   "w": 1280,
-   "h": 1080
+   "h": 1080,
+   "desc": "Collageanimatie over een medisch dossier"
   }
  ],
  "greenpeace": [
   {
+   "desc": "Milieuvraagstukken, helder in beeld.",
    "src": "assets/cases/greenpeace/Tippingpoint_header_lq.mp4",
    "poster": "assets/cases/greenpeace/thumb.webp",
    "type": "video",
@@ -155,27 +169,13 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "text": "Explainers"
   },
   {
-   "src": "assets/speeltuin/gp-rabo-intro.mp4",
-   "poster": "assets/speeltuin/gp-rabo-intro.webp",
-   "type": "video",
-   "w": 720,
-   "h": 406,
-   "base": true
-  },
-  {
-   "src": "assets/speeltuin/gp-rabo-916.mp4",
-   "poster": "assets/speeltuin/gp-rabo-916.webp",
+   "src": "assets/speeltuin/gp-pfas-916.mp4",
+   "poster": "assets/speeltuin/gp-pfas-916.webp",
    "type": "video",
    "w": 406,
    "h": 720,
-   "base": true
-  },
-  {
-   "src": "assets/speeltuin/gp-pfas-916b.mp4",
-   "poster": "assets/speeltuin/gp-pfas-916b.webp",
-   "type": "video",
-   "w": 406,
-   "h": 720,
+   "text": "PFAS",
+   "desc": "Explainer, staand formaat",
    "base": true
   },
   {
@@ -184,14 +184,38 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 540,
    "h": 540,
+   "text": "Rabobank",
+   "desc": "Short van 30 seconden",
    "base": true
   },
   {
-   "src": "assets/speeltuin/gp-pfas-916.mp4",
-   "poster": "assets/speeltuin/gp-pfas-916.webp",
+   "src": "assets/speeltuin/gp-pfas-916b.mp4",
+   "poster": "assets/speeltuin/gp-pfas-916b.webp",
    "type": "video",
    "w": 406,
    "h": 720,
+   "text": "PFAS",
+   "desc": "Explainer, staand formaat",
+   "base": true
+  },
+  {
+   "src": "assets/speeltuin/gp-rabo-916.mp4",
+   "poster": "assets/speeltuin/gp-rabo-916.webp",
+   "type": "video",
+   "w": 406,
+   "h": 720,
+   "text": "Rabobank",
+   "desc": "Short van 30 seconden, staand",
+   "base": true
+  },
+  {
+   "src": "assets/speeltuin/gp-rabo-intro.mp4",
+   "poster": "assets/speeltuin/gp-rabo-intro.webp",
+   "type": "video",
+   "w": 720,
+   "h": 406,
+   "text": "Rabobank",
+   "desc": "Intro van de explainer",
    "base": true
   },
   {
@@ -199,49 +223,56 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "poster": "assets/cases/greenpeace/gallery/inzicht-1.webp",
    "type": "video",
    "w": 1280,
-   "h": 720
+   "h": 720,
+   "desc": "Een molen van bos naast een wereldbol die verkleurt: het kantelpunt uit Tipping Point"
   },
   {
    "src": "assets/cases/greenpeace/gallery/making-of.mp4",
    "poster": "assets/cases/greenpeace/gallery/making-of.webp",
    "type": "video",
    "w": 960,
-   "h": 960
+   "h": 960,
+   "desc": "Maakproces op de studiotafel"
   },
   {
    "src": "assets/cases/greenpeace/gallery/pfas-collage.webp",
    "poster": "assets/cases/greenpeace/gallery/pfas-collage.webp",
    "type": "image",
    "w": 1600,
-   "h": 900
+   "h": 900,
+   "desc": "PFAS: collage, rastertextuur en typografie uit de animatie"
   },
   {
    "src": "assets/cases/greenpeace/gallery/pfas-water.webp",
    "poster": "assets/cases/greenpeace/gallery/pfas-water.webp",
    "type": "image",
    "w": 1600,
-   "h": 900
+   "h": 900,
+   "desc": "PFAS: water en vervuiling verbeeld in mixed media"
   },
   {
    "src": "assets/cases/greenpeace/gallery/inzicht-2.webp",
    "poster": "assets/cases/greenpeace/gallery/inzicht-2.webp",
    "type": "image",
    "w": 1280,
-   "h": 720
+   "h": 720,
+   "desc": "Collage van een man met een rood vlak als hoofd, still uit Tipping Point"
   },
   {
    "src": "assets/cases/greenpeace/gallery/inzicht-3.webp",
    "poster": "assets/cases/greenpeace/gallery/inzicht-3.webp",
    "type": "image",
    "w": 1280,
-   "h": 720
+   "h": 720,
+   "desc": "Archiefbeeld van een bosbrand verwerkt in een gelaagde collage"
   },
   {
    "src": "assets/cases/greenpeace/gallery/inzicht-4.webp",
    "poster": "assets/cases/greenpeace/gallery/inzicht-4.webp",
    "type": "image",
    "w": 1280,
-   "h": 720
+   "h": 720,
+   "desc": "Uitgeknipte handen tegen een gele zon, detail uit Tipping Point"
   },
   {
    "src": "assets/cases/greenpeace/voeten-af.webp",
@@ -262,11 +293,13 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "poster": "assets/cases/greenpeace/gallery/tippingpoint-still.webp",
    "type": "image",
    "w": 1600,
-   "h": 1600
+   "h": 1600,
+   "desc": "Tipping point: filmstill"
   }
  ],
  "human": [
   {
+   "desc": "Nieuwsanimaties die jongeren vasthouden.",
    "src": "assets/cases/rewind/rewind-hero-1400.webp",
    "poster": "assets/cases/rewind/rewind-hero-1400.webp",
    "type": "image",
@@ -282,6 +315,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 720,
    "h": 1280,
+   "desc": "Compilatie van REWIND-animaties, fragment drie",
    "base": true
   },
   {
@@ -290,6 +324,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 720,
    "h": 1280,
+   "desc": "REWIND-animatie, fragment één",
    "base": true
   },
   {
@@ -298,6 +333,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 720,
    "h": 1280,
+   "desc": "REWIND-animatie, fragment twee",
    "base": true
   },
   {
@@ -306,6 +342,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "image",
    "w": 900,
    "h": 1600,
+   "desc": "Still uit een REWIND-animatie",
    "base": true
   },
   {
@@ -314,6 +351,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "image",
    "w": 900,
    "h": 1600,
+   "desc": "Still uit een REWIND-animatie",
    "base": true
   },
   {
@@ -321,53 +359,61 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "poster": "assets/cases/rewind/gallery/rewind-still-03.jpg",
    "type": "image",
    "w": 900,
-   "h": 1600
+   "h": 1600,
+   "desc": "Still uit een REWIND-animatie"
   },
   {
    "src": "assets/cases/rewind/gallery/rewind-still-04.jpg",
    "poster": "assets/cases/rewind/gallery/rewind-still-04.jpg",
    "type": "image",
    "w": 900,
-   "h": 1600
+   "h": 1600,
+   "desc": "Still uit een REWIND-animatie"
   },
   {
    "src": "assets/cases/rewind/gallery/rewind-still-05.jpg",
    "poster": "assets/cases/rewind/gallery/rewind-still-05.jpg",
    "type": "image",
    "w": 900,
-   "h": 1600
+   "h": 1600,
+   "desc": "Still uit een REWIND-animatie"
   },
   {
    "src": "assets/cases/rewind/gallery/rewind-still-06.jpg",
    "poster": "assets/cases/rewind/gallery/rewind-still-06.jpg",
    "type": "image",
    "w": 900,
-   "h": 1600
+   "h": 1600,
+   "desc": "Still uit een REWIND-animatie"
   },
   {
    "src": "assets/cases/rewind/gallery/rewind-what-blockchain.jpg",
    "poster": "assets/cases/rewind/gallery/rewind-what-blockchain.jpg",
    "type": "image",
    "w": 500,
-   "h": 593
+   "h": 593,
+   "desc": "REWIND-visual over blockchain"
   },
   {
    "src": "assets/cases/rewind/gallery/rewind-what-supplements.jpg",
    "poster": "assets/cases/rewind/gallery/rewind-what-supplements.jpg",
    "type": "image",
    "w": 504,
-   "h": 593
+   "h": 593,
+   "desc": "REWIND-visual over supplementen"
   },
   {
    "src": "assets/cases/rewind/gallery/rewind-what-public-private.jpg",
    "poster": "assets/cases/rewind/gallery/rewind-what-public-private.jpg",
    "type": "image",
    "w": 482,
-   "h": 593
+   "h": 593,
+   "desc": "REWIND-visual over de publieke en private sector"
   }
  ],
  "sas": [
   {
+   "desc": "Van wetenschappelijk onderzoek naar een eigen beeldtaal.",
    "src": "assets/cases/sas/animation-04.mp4",
    "poster": "assets/cases/sas-default.webp",
    "type": "video",
@@ -378,11 +424,48 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "text": "Explainers"
   },
   {
+   "src": "assets/speeltuin/sas-loop-2.mp4",
+   "poster": "assets/speeltuin/sas-loop-2.webp",
+   "type": "video",
+   "w": 720,
+   "h": 406,
+   "text": "Social loop",
+   "base": true
+  },
+  {
+   "src": "assets/speeltuin/sas-loop-4.mp4",
+   "poster": "assets/speeltuin/sas-loop-4.webp",
+   "type": "video",
+   "w": 720,
+   "h": 406,
+   "text": "Social loop",
+   "base": true
+  },
+  {
+   "src": "assets/speeltuin/sas-loop-0.mp4",
+   "poster": "assets/speeltuin/sas-loop-0.webp",
+   "type": "video",
+   "w": 720,
+   "h": 406,
+   "text": "Social loop",
+   "base": true
+  },
+  {
+   "src": "assets/speeltuin/sas-loop-1.mp4",
+   "poster": "assets/speeltuin/sas-loop-1.webp",
+   "type": "video",
+   "w": 720,
+   "h": 406,
+   "text": "Social loop",
+   "base": true
+  },
+  {
    "src": "assets/cases/sas/sas-icu-final.mp4",
    "poster": "assets/cases/sas/sas-icu-final-poster.webp",
    "type": "video",
    "w": 960,
    "h": 540,
+   "desc": "Volledige SAS-ICU-film met geluid",
    "base": true
   },
   {
@@ -391,7 +474,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 800,
    "h": 450,
-   "base": true
+   "desc": "SAS-ICU, animatiefragment drie"
   },
   {
    "src": "assets/cases/sas/animation-02.mp4",
@@ -399,7 +482,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 800,
    "h": 450,
-   "base": true
+   "desc": "De definitieve geanimeerde scène, SAS ICU 02"
   },
   {
    "src": "assets/cases/sas/animation-05.mp4",
@@ -407,7 +490,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 800,
    "h": 450,
-   "base": true
+   "desc": "SAS-ICU, animatiefragment vijf"
   },
   {
    "src": "assets/cases/sas/animation-06.mp4",
@@ -415,81 +498,84 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 800,
    "h": 450,
-   "base": true
+   "desc": "SAS-ICU, animatiefragment zes"
   },
   {
    "src": "assets/cases/sas/animation-07.mp4",
    "poster": "assets/cases/sas/animation-07.webp",
    "type": "video",
    "w": 800,
-   "h": 450
+   "h": 450,
+   "desc": "SAS-ICU, animatiefragment zeven"
   },
   {
    "src": "assets/cases/sas/frame-004.webp",
    "poster": "assets/cases/sas/frame-004.webp",
    "type": "image",
    "w": 1600,
-   "h": 900
+   "h": 900,
+   "desc": "Versnelde preview van de volledige SAS-ICU-film"
   },
   {
    "src": "assets/cases/sas/frame-001.webp",
    "poster": "assets/cases/sas/frame-001.webp",
    "type": "image",
    "w": 1600,
-   "h": 900
+   "h": 900,
+   "desc": "Een hand houdt een lichtgevende bol vast"
   },
   {
    "src": "assets/cases/sas/frame-002.webp",
    "poster": "assets/cases/sas/frame-002.webp",
    "type": "image",
    "w": 1600,
-   "h": 900
+   "h": 900,
+   "desc": "Kleurrijke informatiestromen komen samen rondom één punt"
   },
   {
    "src": "assets/cases/sas/styleframe.webp",
    "poster": "assets/cases/sas/styleframe.webp",
    "type": "image",
    "w": 1600,
-   "h": 900
+   "h": 900,
+   "desc": "Dezelfde compositie uitgewerkt als styleframe met kleur, licht en textuur"
   },
   {
    "src": "assets/cases/sas/frame-003.webp",
    "poster": "assets/cases/sas/frame-003.webp",
    "type": "image",
    "w": 1600,
-   "h": 900
+   "h": 900,
+   "desc": "Een patiënt tussen een wirwar van visuele informatiestromen"
   },
   {
    "src": "assets/cases/sas/frame-005.webp",
    "poster": "assets/cases/sas/frame-005.webp",
    "type": "image",
    "w": 1600,
-   "h": 900
+   "h": 900,
+   "desc": "Rethinking alarms, verbeeld met concentrische cirkels en een lichtgevende kern"
   },
   {
    "src": "assets/cases/sas/frame-006.webp",
    "poster": "assets/cases/sas/frame-006.webp",
    "type": "image",
    "w": 1600,
-   "h": 900
+   "h": 900,
+   "desc": "Lijnen komen samen rondom een centrale lichtgevende bol"
   },
   {
    "src": "assets/cases/sas/frame-007.webp",
    "poster": "assets/cases/sas/frame-007.webp",
    "type": "image",
    "w": 1600,
-   "h": 900
-  },
-  {
-   "src": "assets/cases/sas/frame-008.webp",
-   "poster": "assets/cases/sas/frame-008.webp",
-   "type": "image",
-   "w": 1600,
-   "h": 900
+   "h": 900,
+   "desc": "Future of healthcare, het afsluitende beeld van de animatie"
   }
  ],
  "polarsteps": [
   {
+   "desc": "Motion voor een reismerk.",
    "src": "assets/cases/polarsteps/thumb-1400.webp",
    "poster": "assets/cases/polarsteps/thumb-1400.webp",
    "type": "image",
@@ -500,11 +586,22 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "text": "Brand & Systeem"
   },
   {
+   "src": "assets/speeltuin/pol-dooh-1.mp4",
+   "poster": "assets/speeltuin/pol-dooh-1.webp",
+   "type": "video",
+   "w": 720,
+   "h": 406,
+   "text": "Airport DOOH",
+   "desc": "Schermen op Schiphol",
+   "base": true
+  },
+  {
    "src": "assets/cases/polarsteps/work/brandmovie.mp4",
    "poster": "assets/cases/polarsteps/work/brandmovie.webp",
    "type": "video",
    "w": 1280,
    "h": 720,
+   "desc": "Polarsteps brandfilm",
    "base": true
   },
   {
@@ -513,6 +610,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 1280,
    "h": 720,
+   "desc": "Brand page: overzicht",
    "base": true
   },
   {
@@ -521,6 +619,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 1200,
    "h": 900,
+   "desc": "Principe: Smooth",
    "base": true
   },
   {
@@ -529,6 +628,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 1200,
    "h": 900,
+   "desc": "Principe: Rocky",
    "base": true
   },
   {
@@ -537,81 +637,92 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 676,
    "h": 900,
-   "base": true
+   "desc": "Concept: het kompas"
   },
   {
    "src": "assets/cases/polarsteps/work/device.mp4",
    "poster": "assets/cases/polarsteps/work/device.webp",
    "type": "video",
    "w": 1200,
-   "h": 900
+   "h": 900,
+   "desc": "De app in beweging"
   },
   {
    "src": "assets/cases/polarsteps/work/mercator.mp4",
    "poster": "assets/cases/polarsteps/work/mercator.webp",
    "type": "video",
    "w": 1280,
-   "h": 720
+   "h": 720,
+   "desc": "Mercator-kaart"
   },
   {
    "src": "assets/cases/polarsteps/work/mercator-ad.mp4",
    "poster": "assets/cases/polarsteps/work/mercator-ad.webp",
    "type": "video",
    "w": 1280,
-   "h": 720
+   "h": 720,
+   "desc": "Mercator-ad, Zuid-Amerika"
   },
   {
    "src": "assets/cases/polarsteps/work/travel-together.mp4",
    "poster": "assets/cases/polarsteps/work/travel-together.webp",
    "type": "video",
    "w": 900,
-   "h": 900
+   "h": 900,
+   "desc": "Summer ad: Travel Together"
   },
   {
    "src": "assets/cases/polarsteps/work/scratch-map.mp4",
    "poster": "assets/cases/polarsteps/work/scratch-map.webp",
    "type": "video",
    "w": 900,
-   "h": 900
+   "h": 900,
+   "desc": "Summer ad: Scratch map"
   },
   {
    "src": "assets/cases/polarsteps/work/review-hands.mp4",
    "poster": "assets/cases/polarsteps/work/review-hands.webp",
    "type": "video",
    "w": 900,
-   "h": 900
+   "h": 900,
+   "desc": "Summer ad: reviews"
   },
   {
    "src": "assets/cases/polarsteps/work/obelisk.mp4",
    "poster": "assets/cases/polarsteps/work/obelisk.webp",
    "type": "video",
    "w": 1280,
-   "h": 720
+   "h": 720,
+   "desc": "Luchthaven, Frankrijk"
   },
   {
    "src": "assets/cases/polarsteps/work/dooh-fr.mp4",
    "poster": "assets/cases/polarsteps/work/dooh-fr.webp",
    "type": "video",
    "w": 1280,
-   "h": 720
+   "h": 720,
+   "desc": "Luchthavenscherm, 30 seconden"
   },
   {
    "src": "assets/cases/polarsteps/work/vakantiebeurs.mp4",
    "poster": "assets/cases/polarsteps/work/vakantiebeurs.webp",
    "type": "video",
    "w": 1920,
-   "h": 540
+   "h": 540,
+   "desc": "Ledwand Vakantiebeurs"
   },
   {
    "src": "assets/cases/polarsteps/work/spheres.mp4",
    "poster": "assets/cases/polarsteps/work/spheres.webp",
    "type": "video",
    "w": 900,
-   "h": 900
+   "h": 900,
+   "desc": "Spheres"
   }
  ],
  "uvnl": [
   {
+   "desc": "Al tien jaar vaste visuele partner.",
    "src": "assets/cases/universiteit-van-nederland/UvNL_Billboard 16x9-site.mp4",
    "poster": "assets/cases/universiteit-van-nederland/thumb-1400.webp",
    "type": "video",
@@ -627,6 +738,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 960,
    "h": 540,
+   "desc": "Preview van explaineranimaties",
    "base": true
   },
   {
@@ -680,81 +792,93 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "poster": "assets/cases/universiteit-van-nederland/gallery/uvnl-gallery-04.jpg",
    "type": "image",
    "w": 2000,
-   "h": 1125
+   "h": 1125,
+   "desc": "Visuele kaart van het menselijk brein"
   },
   {
    "src": "assets/cases/universiteit-van-nederland/gallery/uvnl-gallery-02.jpg",
    "poster": "assets/cases/universiteit-van-nederland/gallery/uvnl-gallery-02.jpg",
    "type": "image",
    "w": 2000,
-   "h": 1125
+   "h": 1125,
+   "desc": "Grafische uitleg bij het skelet van een Supersaurus"
   },
   {
    "src": "assets/cases/universiteit-van-nederland/gallery/uvnl-gallery-03.jpg",
    "poster": "assets/cases/universiteit-van-nederland/gallery/uvnl-gallery-03.jpg",
    "type": "image",
    "w": 2000,
-   "h": 1125
+   "h": 1125,
+   "desc": "Grafische uitleg over CO2"
   },
   {
    "src": "assets/cases/universiteit-van-nederland/gallery/uvnl-gallery-01.jpg",
    "poster": "assets/cases/universiteit-van-nederland/gallery/uvnl-gallery-01.jpg",
    "type": "image",
    "w": 2000,
-   "h": 1202
+   "h": 1202,
+   "desc": "Visuele uitleg over rolroeren van een vliegtuig"
   },
   {
    "src": "assets/cases/universiteit-van-nederland/gallery/uvnl-grid-haarzakjes.png",
    "poster": "assets/cases/universiteit-van-nederland/gallery/uvnl-grid-haarzakjes.png",
    "type": "image",
    "w": 790,
-   "h": 444
+   "h": 444,
+   "desc": "Animatie van een haarzakje"
   },
   {
    "src": "assets/cases/universiteit-van-nederland/gallery/uvnl-grid-crater.jpg",
    "poster": "assets/cases/universiteit-van-nederland/gallery/uvnl-grid-crater.jpg",
    "type": "image",
    "w": 1800,
-   "h": 1012
+   "h": 1012,
+   "desc": "Grafische uitleg over de Bacolor Crater"
   },
   {
    "src": "assets/cases/universiteit-van-nederland/gallery/uvnl-grid-huis-geld.jpg",
    "poster": "assets/cases/universiteit-van-nederland/gallery/uvnl-grid-huis-geld.jpg",
    "type": "image",
    "w": 1800,
-   "h": 1012
+   "h": 1012,
+   "desc": "Grafische uitleg over woningkosten"
   },
   {
    "src": "assets/cases/universiteit-van-nederland/gallery/uvnl-insight-live-01.jpg",
    "poster": "assets/cases/universiteit-van-nederland/gallery/uvnl-insight-live-01.jpg",
    "type": "image",
    "w": 1280,
-   "h": 1280
+   "h": 1280,
+   "desc": "Universiteit van Nederland Live met publiek"
   },
   {
    "src": "assets/cases/universiteit-van-nederland/gallery/uvnl-insight-live-06.jpg",
    "poster": "assets/cases/universiteit-van-nederland/gallery/uvnl-insight-live-06.jpg",
    "type": "image",
    "w": 1280,
-   "h": 1280
+   "h": 1280,
+   "desc": "Wetenschapper op het podium bij Universiteit van Nederland Live"
   },
   {
    "src": "assets/cases/universiteit-van-nederland/gallery/uvnl-insight-live-speaker.jpg",
    "poster": "assets/cases/universiteit-van-nederland/gallery/uvnl-insight-live-speaker.jpg",
    "type": "image",
    "w": 2000,
-   "h": 1178
+   "h": 1178,
+   "desc": "Wetenschapper op het podium tijdens Universiteit van Nederland Live"
   },
   {
    "src": "assets/cases/universiteit-van-nederland/gallery/posters/uvnl-compilatie-marieke.jpg",
    "poster": "assets/cases/universiteit-van-nederland/gallery/posters/uvnl-compilatie-marieke.jpg",
    "type": "image",
    "w": 960,
-   "h": 540
+   "h": 540,
+   "desc": "Preview van explaineranimaties"
   }
  ],
  "zin": [
   {
+   "desc": "Volledige rebranding, daarna vaste partner en templates voor de redactie.",
    "src": "assets/cases/zin/Logo zin.mp4",
    "poster": "assets/cases/zin/thumb.jpg",
    "type": "video",
@@ -770,6 +894,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 960,
    "h": 540,
+   "desc": "Zin in Morgen",
    "base": true
   },
   {
@@ -786,6 +911,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 500,
    "h": 500,
+   "desc": "Geanimeerde ZIN!-illustratie Telefoon",
    "base": true
   },
   {
@@ -794,6 +920,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 500,
    "h": 500,
+   "desc": "Illustratie Overprikkeld",
    "base": true
   },
   {
@@ -802,6 +929,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 960,
    "h": 540,
+   "desc": "ZIN! eindkaart",
    "base": true
   },
   {
@@ -809,95 +937,109 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "poster": "assets/cases/zin/Zin in Morgen (16)/1 onder uitdaging.jpg",
    "type": "image",
    "w": 790,
-   "h": 444
+   "h": 444,
+   "desc": "Visuele verkenning voor Zin in Morgen"
   },
   {
    "src": "assets/cases/zin/Zin in Morgen (16)/1 onder uitdaging 2.jpg",
    "poster": "assets/cases/zin/Zin in Morgen (16)/1 onder uitdaging 2.jpg",
    "type": "image",
    "w": 790,
-   "h": 444
+   "h": 444,
+   "desc": "Tweede visuele verkenning voor Zin in Morgen"
   },
   {
    "src": "assets/cases/zin/reels/seksadvies-van-oma.jpg",
    "poster": "assets/cases/zin/reels/seksadvies-van-oma.jpg",
    "type": "image",
    "w": 421,
-   "h": 748
+   "h": 748,
+   "desc": "ZIN!-reel: Seksadvies van oma"
   },
   {
    "src": "assets/cases/zin/reels/eigen-grenzen-bewaken.jpg",
    "poster": "assets/cases/zin/reels/eigen-grenzen-bewaken.jpg",
    "type": "image",
    "w": 421,
-   "h": 748
+   "h": 748,
+   "desc": "ZIN!-reel: Eigen grenzen bewaken"
   },
   {
    "src": "assets/cases/zin/reels/bijna-dood-ervaring.jpg",
    "poster": "assets/cases/zin/reels/bijna-dood-ervaring.jpg",
    "type": "image",
    "w": 421,
-   "h": 748
+   "h": 748,
+   "desc": "ZIN!-reel: Bijna-doodervaring"
   },
   {
    "src": "assets/cases/zin/Zin in Morgen (16)/5 maakten -  huisstijl/1.jpg",
    "poster": "assets/cases/zin/Zin in Morgen (16)/5 maakten -  huisstijl/1.jpg",
    "type": "image",
    "w": 1920,
-   "h": 1080
+   "h": 1080,
+   "desc": "ZIN! huisstijltoepassing 1"
   },
   {
    "src": "assets/cases/zin/Zin in Morgen (16)/5 maakten -  huisstijl/2.jpg",
    "poster": "assets/cases/zin/Zin in Morgen (16)/5 maakten -  huisstijl/2.jpg",
    "type": "image",
    "w": 1920,
-   "h": 1080
+   "h": 1080,
+   "desc": "ZIN! huisstijltoepassing 2"
   },
   {
    "src": "assets/cases/zin/Zin in Morgen (16)/5 maakten -  huisstijl/3.jpg",
    "poster": "assets/cases/zin/Zin in Morgen (16)/5 maakten -  huisstijl/3.jpg",
    "type": "image",
    "w": 1920,
-   "h": 1080
+   "h": 1080,
+   "desc": "ZIN! huisstijltoepassing 3"
   },
   {
    "src": "assets/cases/zin/Zin in Morgen (16)/5 maakten -  huisstijl/4.jpg",
    "poster": "assets/cases/zin/Zin in Morgen (16)/5 maakten -  huisstijl/4.jpg",
    "type": "image",
    "w": 1920,
-   "h": 1080
+   "h": 1080,
+   "desc": "ZIN! huisstijltoepassing 4"
   },
   {
    "src": "assets/cases/zin/Zin in Morgen (16)/5 maakten -  huisstijl/5.jpg",
    "poster": "assets/cases/zin/Zin in Morgen (16)/5 maakten -  huisstijl/5.jpg",
    "type": "image",
    "w": 1920,
-   "h": 1080
+   "h": 1080,
+   "desc": "ZIN! huisstijltoepassing 5"
   },
   {
    "src": "assets/cases/zin/Zin in Morgen (16)/5 maakten -  huisstijl/6.jpg",
    "poster": "assets/cases/zin/Zin in Morgen (16)/5 maakten -  huisstijl/6.jpg",
    "type": "image",
    "w": 1920,
-   "h": 1080
+   "h": 1080,
+   "desc": "ZIN! huisstijltoepassing 6"
   },
   {
    "src": "assets/cases/zin/Zin in Morgen (16)/5 maakten -  huisstijl/7.jpg",
    "poster": "assets/cases/zin/Zin in Morgen (16)/5 maakten -  huisstijl/7.jpg",
    "type": "image",
    "w": 2000,
-   "h": 935
+   "h": 935,
+   "desc": "ZIN! huisstijltoepassing 8"
   },
   {
    "src": "assets/cases/zin/Zin in Morgen (16)/5 maakten -  huisstijl/8.jpg",
    "poster": "assets/cases/zin/Zin in Morgen (16)/5 maakten -  huisstijl/8.jpg",
    "type": "image",
    "w": 1920,
-   "h": 1080
+   "h": 1080,
+   "desc": "ZIN! huisstijltoepassing 9"
   }
  ],
  "heyu": [
   {
+   "desc": "Van kijkersvraag tot eigen format.",
    "src": "assets/cases/heyu/bts-set-1400.webp",
    "poster": "assets/cases/heyu/bts-set-1400.webp",
    "type": "image",
@@ -908,11 +1050,32 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "text": "Format & Concept"
   },
   {
+   "src": "assets/speeltuin/heyu-social-1.mp4",
+   "poster": "assets/speeltuin/heyu-social-1.webp",
+   "type": "video",
+   "w": 406,
+   "h": 720,
+   "text": "Social",
+   "desc": "Kerst: gevoel van samenzijn",
+   "base": true
+  },
+  {
+   "src": "assets/speeltuin/heyu-social-2.mp4",
+   "poster": "assets/speeltuin/heyu-social-2.webp",
+   "type": "video",
+   "w": 406,
+   "h": 720,
+   "text": "Social",
+   "desc": "Romeinen: bijnamen",
+   "base": true
+  },
+  {
    "src": "assets/cases/heyu/heyu-format-01.mp4",
    "poster": "assets/cases/heyu/heyu-format-01-poster.webp",
    "type": "video",
    "w": 1280,
    "h": 720,
+   "desc": "HEY U!-logo in beweging",
    "base": true
   },
   {
@@ -921,6 +1084,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 1280,
    "h": 720,
+   "desc": "Wetenschapper in de herkenbare blauwe HEY U!-set",
    "base": true
   },
   {
@@ -929,6 +1093,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "image",
    "w": 1280,
    "h": 720,
+   "desc": "Opnames van HEY U! achter de schermen",
    "base": true
   },
   {
@@ -937,7 +1102,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "image",
    "w": 1280,
    "h": 720,
-   "base": true
+   "desc": "De kleurrijke HEY U!-set met stoel en decorblokken"
   },
   {
    "src": "assets/cases/heyu/10-logo-green.png",
@@ -945,28 +1110,31 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "image",
    "w": 1024,
    "h": 576,
-   "base": true
+   "desc": "Het HEY U!-logo"
   },
   {
    "src": "assets/cases/heyu/13-pattern-studio.webp",
    "poster": "assets/cases/heyu/13-pattern-studio.webp",
    "type": "image",
    "w": 1024,
-   "h": 576
+   "h": 576,
+   "desc": "Het U-patroon in de studio"
   },
   {
    "src": "assets/cases/heyu/16-format-in-action.png",
    "poster": "assets/cases/heyu/16-format-in-action.png",
    "type": "image",
    "w": 847,
-   "h": 476
+   "h": 476,
+   "desc": "Het HEY U!-format in beeld"
   },
   {
    "src": "assets/cases/heyu/14-concept-people.webp",
    "poster": "assets/cases/heyu/14-concept-people.webp",
    "type": "image",
    "w": 1024,
-   "h": 576
+   "h": 576,
+   "desc": "Conceptbeeld voor een vraag over relaties"
   }
  ]
 };

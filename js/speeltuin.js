@@ -12,7 +12,7 @@
     // Klant en case per werk. Werk van dezelfde klant staat bij elkaar, en bij een klik komt al het werk
     // van die klant eromheen, aangevuld met materiaal uit de case (data/speeltuin-extra.js).
     const baseCount = items.length;
-    const CLIENT_OF = { 'Werkplaats': 'Universiteit van Nederland', 'Het Lab': 'Universiteit van Nederland', 'UvNL Titelbalk-tool': 'Universiteit van Nederland',
+    const CLIENT_OF = { 'De Vooruitblik': 'Universiteit van Vlaanderen', 'Werkplaats': 'Universiteit van Nederland', 'Het Lab': 'Universiteit van Nederland', 'UvNL Titelbalk-tool': 'Universiteit van Nederland',
         'HUMAN / Rewind': 'HUMAN', 'Motion reel': 'Studio Yoko', 'Yoko': 'Studio Yoko', 'Yoko Planner': 'Studio Yoko' };
     const CASES = { 'Universiteit van Nederland': ['uvnl', 'universiteit-van-nederland.html'], 'De Afhaalchinees': ['afhaal', 'afhaalchinees.html'],
         'Greenpeace': ['greenpeace', 'greenpeace.html'], 'HUMAN': ['human', 'rewind.html'], 'SAS-ICU': ['sas', 'sas.html'], 'Polarsteps': ['polarsteps', 'polarsteps.html'],
@@ -25,6 +25,11 @@
         (extra[key] || []).forEach(e => items.push({ ...e, project: client, text: e.text || 'Uit de case', client, caseHref: href, cat: CAT[client] || 'animatie', extra: true }));
     });
     const own = index => !items[index].extra || !!items[index].base;
+    // Hoeveel werk er per klant is (alleen dan heeft 'Meer van …' zin), en de kernzin van de case.
+    const clientCount = {};
+    items.forEach(item => { clientCount[item.client] = (clientCount[item.client] || 0) + 1; });
+    const SUMMARY = {};
+    Object.entries(CASES).forEach(([client, [key]]) => { const hero = (extra[key] || []).find(e => e.hero); if (hero?.desc) SUMMARY[client] = hero.desc; });
     const ownCount = items.filter((_, index) => own(index)).length;
     const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
     const ZOOM_MIN = 0.4, ZOOM_MAX = 1;
@@ -61,6 +66,7 @@
             ? `<video muted loop playsinline preload="none"${item.poster ? ` poster="${escape(item.poster)}"` : ''} data-src="${escape(item.src)}"></video>`
             : `<img src="${escape(item.src)}" alt="" draggable="false">`;
         tile.classList.toggle('is-case', !!item.hero);
+        mediaBox.dataset.client = item.client || '';
         tile.querySelector('figcaption strong').textContent = item.project;
         tile.querySelector('figcaption span').textContent = item.text;
         tile.querySelector('figcaption em').textContent = item.desc || '';
@@ -269,8 +275,12 @@
     const captionHtml = item => {
         const who = item.client || item.project || '';
         const what = [item.project !== who ? item.project : '', item.text].filter(Boolean).join(' · ');
-        return `<button class="pg-client word-chip" type="button" data-client="${escape(who)}">${escape(who)}</button> <span>${escape(what)}</span>`
-            + (item.caseHref ? ` <a class="pg-case word-chip" href="${escape(item.caseHref)}">Bekijk case <span aria-hidden="true">↗</span></a>` : '');
+        const more = (clientCount[who] || 0) > 1 ? ` <button class="pg-client word-chip" type="button" data-client="${escape(who)}">Meer van ${escape(who)}</button>` : '';
+        const kern = item.desc || SUMMARY[who] || '';
+        return `<strong class="pg-who">${escape(who)}</strong> <span>${escape(what)}</span>`
+            + (item.caseHref ? ` <a class="pg-case word-chip" href="${escape(item.caseHref)}">Bekijk case <span aria-hidden="true">↗</span></a>` : '')
+            + more
+            + (kern ? `<em class="pg-kern">${escape(kern)}</em>` : '');
     };
     document.addEventListener('click', event => {
         const button = event.target.closest('.pg-client');
@@ -330,7 +340,7 @@
         el.style.cssText = `left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`;
         // Bij een carrousel zie je rechts naast de speler al een stukje van de volgende.
         el.innerHTML = `<div class="pg-player__stage"></div>
-            <p class="pg-player__label">${captionHtml(item)}${item.desc ? `<em>${escape(item.desc)}</em>` : ''}</p>
+            <p class="pg-player__label">${captionHtml(item)}</p>
             <button class="pg-player__close" type="button" aria-label="Sluiten">×</button>
             ${many ? `<button class="pg-player__peek" type="button" aria-label="Volgende"></button>
             <div class="pg-player__nav"><button type="button" data-step="-1" aria-label="Vorige">←</button><span></span><button type="button" data-step="1" aria-label="Volgende">→</button></div>` : ''}`;
@@ -445,6 +455,17 @@
         const vid = i => items[i].type === 'video';
         return [...same.filter(i => own(i) && vid(i)), ...same.filter(i => !own(i) && vid(i)), ...same.filter(i => own(i) && !vid(i)), ...same.filter(i => !own(i) && !vid(i))];
     };
+    // Ook werk van deze klant dat al vanzelf in beeld staat, hoort erbij en krijgt het label.
+    const tagClient = (tile, before = new Map()) => {
+        const client = items[Number(tile.dataset.item)].client;
+        const known = new Set(swapped.map(entry => entry.tile));
+        tiles.forEach(t => {
+            if (t === tile || known.has(t) || t.style.visibility !== 'visible' || Number(t.dataset.item) < 0 || t.classList.contains('pg-ghost')) return;
+            if (items[Number(t.dataset.item)].client !== client) return;
+            t.classList.add('is-related');
+            swapped.push({ tile: t, orig: before.has(t) ? before.get(t) : Number(t.dataset.item) });
+        });
+    };
     // Rond het werk komen de werken van dezelfde klant te staan. Wat al klopt blijft gewoon staan; alleen de rest wisselt.
     const showRelated = tile => {
         const index = Number(tile.dataset.item), client = items[index].client;
@@ -466,13 +487,19 @@
             if (it.client === client && !shown.has(it.src)) shown.add(it.src); else free.push(t);
         });
         const next = rel.filter(i => !shown.has(items[i].src));
+        stays.forEach(t => t.classList.add('is-related'));
+        // Is er niets meer om te tonen, dan doet een vrije plek niet mee (en krijgt hij zijn eigen werk terug).
+        const unused = new Set(free.slice(next.length));
         zone.forEach(t => {
+            if (unused.has(t)) return;
             swapped.push({ tile: t, orig: before.has(t) ? before.get(t) : Number(t.dataset.item) });
             t.classList.add('is-related');
         });
         free.forEach((t, i) => { if (next[i] !== undefined) swapTo(t, next[i], 40 + i * 35); });
+        unused.forEach(t => { t.classList.remove('is-related'); if (before.has(t) && Number(t.dataset.item) !== before.get(t)) swapTo(t, before.get(t), 0); });
+        tagClient(tile, before);
         // Tegels die bij de vorige klik meededen maar nu niet meer, krijgen hun eigen werk terug.
-        stays.forEach(t => { t.classList.remove('is-related'); swapped.push({ tile: t, orig: before.get(t) }); });
+        stays.forEach(t => { swapped.push({ tile: t, orig: before.get(t) }); });
         before.forEach((orig, t) => {
             if (t === tile || zone.includes(t) || stays.includes(t)) return;
             t.classList.remove('is-related');
@@ -551,6 +578,8 @@
             if (e > .8) label.classList.add('is-on');
         }, () => {
             if (expanded !== ex) return;
+            tagClient(tile);
+            render();
             if (video) openPlayer(tile, item, video.currentTime || 0);
         });
     };

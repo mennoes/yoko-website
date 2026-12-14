@@ -120,9 +120,9 @@
         const showDown = () => { if (!done) { done = true; down.classList.add('is-in'); } };
         if (reduce) showDown();
         else {
-            const later = () => setTimeout(showDown, 1000);
+            const later = () => setTimeout(showDown, 450);
             if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
-            setTimeout(showDown, 4000);
+            setTimeout(showDown, 3000);
         }
     }
     // Escape in de speeltuin (en niets open): door naar Show, don't tell, net als Meer Yoko.

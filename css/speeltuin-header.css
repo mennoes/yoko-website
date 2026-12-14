@@ -403,3 +403,6 @@ body[class] .pgh-team .page-handoff__eyebrow { color: #28282a; font-weight: 400;
 .pgh-reload.is-spinning .pgh-reload__icon { rotate: calc(var(--pull, 0) * 300deg); animation: pgh-spin .9s cubic-bezier(.2, .9, .2, 1); }
 @keyframes pgh-spin { to { transform: rotate(720deg); } }
 .pgh-team .pgh-team__cta { padding: 16px 30px; font-size: clamp(19px, 1.5vw, 23px); }
+/* Meer Yoko: duidelijk van onder omhoog, schiet iets door en veert terug. */
+.pg-down { translate: -50% 220px; transition: transform .5s cubic-bezier(.2, .9, .2, 1), scale .35s cubic-bezier(.2, .9, .2, 1.4), background .2s ease, opacity .35s ease, translate .95s cubic-bezier(.3, 1.65, .5, 1); }
+.pg-down.is-in { translate: -50% 0; }

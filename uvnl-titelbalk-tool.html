@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
-    <script>try{if(localStorage.getItem('yoko-theme')==='night')document.documentElement.setAttribute('data-theme','night')}catch(e){}</script>
+    <script>(function(){var night=false;try{var d=new Date(),z=Intl.DateTimeFormat().resolvedOptions().timeZone||'',P={'Europe/Amsterdam':[52.1,5.1],'Europe/Brussels':[50.8,4.4],'Europe/London':[51.5,-.1],'Europe/Berlin':[52.5,13.4],'Europe/Paris':[48.9,2.4],'Europe/Madrid':[40.4,-3.7],'Europe/Lisbon':[38.7,-9.1],'Europe/Rome':[41.9,12.5],'Europe/Stockholm':[59.3,18.1],'America/New_York':[40.7,-74],'America/Chicago':[41.9,-87.6],'America/Los_Angeles':[34.1,-118.2],'Asia/Tokyo':[35.7,139.7],'Australia/Sydney':[-33.9,151.2]},c=P[z]||[z.indexOf('Europe')===0?50:z.indexOf('Australia')===0?-30:z.indexOf('America')===0?38:30,-d.getTimezoneOffset()/4],r=Math.PI/180,n=d/864e5-10957.5,g=(357.529+.98560028*n)*r,L=(280.459+.98564736*n+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=(23.439-3.6e-7*n)*r,D=Math.asin(Math.sin(e)*Math.sin(L)),A=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),H=(280.46061837+360.98564736629*n+c[1])*r-A;night=Math.asin(Math.sin(c[0]*r)*Math.sin(D)+Math.cos(c[0]*r)*Math.cos(D)*Math.cos(H))/r<-4}catch(x){}window.yokoAutoNight=night;var s=null,k=null;try{s=localStorage.getItem('yoko-theme');k=localStorage.getItem('yoko-theme-auto')}catch(x){}var q=(k||'').split('|');if(s&&q[0]===String(night)&&Date.now()-q[1]<5e7?s==='night':night)document.documentElement.setAttribute('data-theme','night')})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UvNL Titelbalk Generator — Studio Yoko</title>
     <meta name="description" content="Een tool waarmee de redactie van Universiteit van Nederland vanuit één titel automatisch alle socialformaten maakt.">
@@ -157,7 +157,7 @@
 
     <script src="data/cases.js?v=16"></script>
     <script src="js/lottie.min.js?v=1"></script>
-    <script src="js/main.js?v=72"></script>
+    <script src="js/main.js?v=75"></script>
     <script src="js/next-cases.js?v=5"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {

@@ -1268,7 +1268,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 });
 
-// Nachtmodus: een schakelaar in het menu. De keuze wordt onthouden; zonder keuze is de site licht.
+// Nachtmodus: vanzelf donker als de zon bij jou onder is (zie het scriptje in de head); met de schakelaar in het menu kies je zelf.
 (() => {
     const KEY = 'yoko-theme';
     const root = document.documentElement;
@@ -1289,7 +1289,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         button.addEventListener('click', () => {
             root.classList.add('is-theme-switching');
             if (isNight()) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'night');
-            try { localStorage.setItem(KEY, isNight() ? 'night' : 'day'); } catch (error) { /* privévenster */ }
+            // Een eigen keuze geldt tot de zon bij jou weer opkomt of ondergaat; daarna gaat het weer vanzelf.
+            try { localStorage.setItem(KEY, isNight() ? 'night' : 'day'); localStorage.setItem(KEY + '-auto', `${!!window.yokoAutoNight}|${Date.now()}`); } catch (error) { /* privévenster */ }
             paint();
             setTimeout(() => root.classList.remove('is-theme-switching'), 450);
         });

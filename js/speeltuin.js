@@ -24,6 +24,8 @@
     Object.entries(CASES).forEach(([client, [key, href]]) => {
         (extra[key] || []).forEach(e => items.push({ ...e, project: client, text: e.text || '', client, caseHref: href, cat: CAT[client] || 'animatie', extra: true }));
     });
+    // HEY U!: de social-clips laten alleen een pratend hoofd zien, niets van ons werk. Die doen niet mee.
+    for (let i = items.length - 1; i >= 0; i--) if (/heyu-social/.test(items[i].src)) items.splice(i, 1);
     // Greenpeace begint met de smeltende aarde uit Tipping Point; de Rabo-explainer (dierenleed, stikstof) komt pas bij een klik.
     {
         const melt = items.findIndex(item => /\/gp-tippingpoint\.mp4/.test(item.src));

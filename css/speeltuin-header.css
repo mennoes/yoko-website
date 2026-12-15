@@ -467,3 +467,15 @@ body.pg-is-expanded .pg-down:hover { transform: translateY(clamp(6px, 1.6vh, 18p
 .pgh-team .pgh-team__reach .pgh-team__cta { margin: 0; align-self: flex-end; }
 /* Strip: geen parallax of kanteling, foto's duwen elkaar opzij. */
 .pgh-team__track .pgh-team__photo { position: relative; transform: none; transition: transform .5s cubic-bezier(.22, 1, .36, 1); transform-origin: 50% 50%; }
+
+/* Menu open: het logo schuift weer van links naar zijn plek rechts (left had een beginwaarde nodig om te kunnen animeren). */
+@media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
+    .page--pg-home #nav:not(.is-open) .nav__logo { left: 0; }
+}
+/* Menu open terwijl de speeltuin nog in beeld is: bij werk geen beeld links, de speeltuin zelf loopt door. */
+@media (min-width: 721px) {
+    .pgh-in-play .nav.is-open .nav__preview:has(.nav__scene--werk.is-current) { background: transparent; }
+    .pgh-in-play .nav.is-open .nav__scene--werk { visibility: hidden; }
+}
+/* Shuffle: vervaagt eerder, en rustiger. */
+.pgh-reload { transition: transform .28s cubic-bezier(.3, .7, .3, 1), opacity 1.3s ease, scale 1.3s cubic-bezier(.4, 0, .2, 1); }

@@ -80,7 +80,7 @@
             reload.classList.add('is-spinning');
             setTimeout(() => reload.classList.remove('is-spinning'), 900);
             window.pgShuffle();
-            clearTimeout(shown); shown = setTimeout(fadeOut, 2400);
+            clearTimeout(shown); shown = setTimeout(fadeOut, 1100);
         });
         document.body.append(reload);
         let pull = 0, idle = 0, shown = 0, fading = 0;
@@ -95,7 +95,7 @@
                 reload.classList.add('is-pulling');
                 set(0);
                 requestAnimationFrame(() => requestAnimationFrame(() => reload.classList.remove('is-fading', 'is-pulling')));
-            }, 950);
+            }, 1350);
         };
         window.addEventListener('wheel', event => {
             if (window.scrollY > 0 || event.deltaY >= 0 || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
@@ -107,7 +107,7 @@
             // Losgelaten: ver genoeg getrokken, dan blijft hij kort staan om op te klikken; anders schiet hij snel terug.
             idle = setTimeout(() => {
                 reload.classList.remove('is-pulling');
-                if (pull > 0.6) { set(1); clearTimeout(shown); shown = setTimeout(fadeOut, 2200); } else set(0);
+                if (pull > 0.6) { set(1); clearTimeout(shown); shown = setTimeout(fadeOut, 900); } else set(0);
             }, 220);
         }, { passive: true });
         window.addEventListener('scroll', () => { if (window.scrollY > 10 && pull) fadeOut(); }, { passive: true });
@@ -148,7 +148,11 @@
     // Het logo staat in het midden zolang je in de speeltuin bent; daarna schuift het terug naar links.
     const header = document.getElementById('playground');
     if (header) {
-        const past = () => document.body.classList.toggle('pgh-past', window.scrollY > header.offsetHeight * 0.55);
+        const past = () => {
+            document.body.classList.toggle('pgh-past', window.scrollY > header.offsetHeight * 0.55);
+            // Zolang de speeltuin nog voor meer dan de helft in beeld is, laat het menu hem zien in plaats van een beeld.
+            document.body.classList.toggle('pgh-in-play', window.scrollY < header.offsetHeight * 0.5);
+        };
         window.addEventListener('scroll', past, { passive: true });
         past();
     }

@@ -1053,10 +1053,11 @@
         if (!backBtn) {
             backBtn = document.createElement('button');
             backBtn.type = 'button'; backBtn.className = 'pg__return'; backBtn.hidden = true;
-            backBtn.innerHTML = '<span aria-hidden="true">←</span> Terug';
+            backBtn.innerHTML = '<span aria-hidden="true">←</span> Overzicht';
             backBtn.addEventListener('pointerdown', event => event.stopPropagation());
             backBtn.addEventListener('click', event => { event.stopPropagation(); goBack(); });
-            stage.append(backBtn);
+            // Op de testhome staat de speeltuin in een eigen laag; knoppen erin zouden onder het menu vallen.
+            (stage.closest('.pg--header') ? document.body : stage).append(backBtn);
         }
         syncBack();
         if (!chip) {
@@ -1064,7 +1065,7 @@
             chip.type = 'button'; chip.className = 'pg__chip';
             chip.addEventListener('pointerdown', event => event.stopPropagation());
             chip.addEventListener('click', event => { event.stopPropagation(); setFilter('all'); });
-            (filterBox || stage).append(chip);
+            (stage.closest('.pg--header') ? document.body : filterBox || stage).append(chip);
         }
         chip.innerHTML = `${escape(name)} <span aria-hidden="true">×</span>`; chip.setAttribute('aria-label', `${name}, filter wissen`);
         clearTimeout(groupTimer);

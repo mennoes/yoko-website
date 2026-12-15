@@ -313,8 +313,8 @@ body.pg-is-expanded .pg__filters { opacity: 0; pointer-events: none; }
 .pg-tag { display: inline; padding: 0 0 3px; border: 0; color: inherit; font: inherit; cursor: pointer; text-decoration: none; background: linear-gradient(#dcb83e, #dcb83e) 0 100% / 100% 3px no-repeat; transition: background-size .2s ease; }
 .pg-tag:hover { background-image: linear-gradient(currentColor, currentColor); }
 .pg-tag, .pg-tag * { cursor: pointer !important; }
-.pg--header .pg__chip { position: absolute; z-index: 30; left: 50%; top: 92px; translate: -50% 0; padding: 10px 18px; border: 0; border-radius: 999px; background: #dcb83e; color: #28282a; font: 600 17px/1 var(--font); cursor: pointer; box-shadow: 0 10px 30px rgba(40, 40, 42, .2); }
-.pg--header .pg__chip[hidden] { display: none; }
+.page--pg-home .pg__chip { position: absolute; z-index: 30; left: 50%; top: 92px; translate: -50% 0; padding: 10px 18px; border: 0; border-radius: 999px; background: #dcb83e; color: #28282a; font: 600 17px/1 var(--font); cursor: pointer; box-shadow: 0 10px 30px rgba(40, 40, 42, .2); }
+.page--pg-home .pg__chip[hidden] { display: none; }
 
 /* Losse speeltuin: bovenin alleen het menu-icoon, de filters staan daardoor hoger en groter. Geen uitleg onderaan. */
 .page--speeltuin .nav:not(.is-open) .nav__links a { opacity: 0 !important; pointer-events: none !important; animation: none !important; }
@@ -361,16 +361,16 @@ button.pg-tag:hover { background: #dcb83e; border-color: #dcb83e; translate: 0 -
 .pg__return:hover span { translate: -5px 0; }
 .pg__return[hidden] { display: none; }
 .is-canvas .pg__return { position: fixed; }
-.pg--header .pg__return { position: absolute; }
+.page--pg-home .pg__return { position: absolute; }
 @keyframes pg-return-in { from { opacity: 0; translate: -24px -50%; } }
 @media (max-width: 700px) { .pg__return { top: auto; bottom: 22px; translate: none; padding: 14px 22px 14px 18px; font-size: 18px; } @keyframes pg-return-in { from { opacity: 0; } } }
 /* Het groepsknopje bovenin op de hoogte van het logo. */
-.pg--header .pg__chip { top: 29px; z-index: 1001; }
+.page--pg-home .pg__chip { top: 29px; z-index: 1001; }
 /* Het vlak onder het open werk loopt zacht uit in plaats van een harde rand. */
 .pg-player__label, .pg-expanded-label { box-shadow: 0 0 16px 12px var(--cream); }
 /* Op de home blijven het filterlabel en Terug staan als je verder scrolt, net als logo en menu. */
-.pg--header .pg__chip, .pg--header .pg__return { position: fixed; transition: opacity .3s ease, background .2s ease, translate .3s cubic-bezier(.2, .9, .2, 1); }
-.page--pg-home.pgh-past .pg--header .pg__chip, .page--pg-home.pgh-past .pg--header .pg__return { opacity: 0; pointer-events: none; }
+.page--pg-home .pg__chip, .page--pg-home .pg__return { position: fixed; transition: opacity .3s ease, background .2s ease, translate .3s cubic-bezier(.2, .9, .2, 1); }
+.page--pg-home.pgh-past .pg__chip, .page--pg-home.pgh-past .pg__return { opacity: 0; pointer-events: none; }
 /* Uitnodiging bij een kort moment: een geel rondje naast het beeld dat de hele film opent. */
 .pg-player__more { position: absolute; z-index: 3; right: -64px; top: 50%; width: 128px; height: 128px; margin-top: -64px; padding: 0 14px; border: 0; border-radius: 50%; background: #dcb83e; color: #28282a; font: 700 15px/1.15 var(--font); display: grid; place-content: center; justify-items: center; gap: 8px; cursor: pointer; box-shadow: 0 16px 40px rgba(40, 40, 42, .25); scale: 0; animation: pg-more-in .7s cubic-bezier(.34, 1.56, .64, 1) .9s forwards; transition: background-color .2s ease; }
 .pg-player__more i { width: 0; height: 0; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent currentColor; margin-left: 4px; transition: translate .25s ease; }
@@ -382,7 +382,13 @@ button.pg-tag:hover { background: #dcb83e; border-color: #dcb83e; translate: 0 -
 /* Nachtmodus: het bijschrift onder het open werk volgt de themakleuren, anders valt donkere tekst weg op het donkere vlak. */
 html[data-theme="night"] :is(.pg-player__label, .pg-expanded-label), html[data-theme="night"] :is(.pg-player__label, .pg-expanded-label) :is(.pg-who, .pg-label-line, > span) { color: var(--dark); }
 /* Gekozen thema bovenin: duidelijker, met een groot rond kruisje om het filter weg te klikken. */
-.is-canvas .pg__chip, .pg--header .pg__chip { display: inline-flex; align-items: center; gap: 12px; padding: 7px 7px 7px 20px; border: 0; border-radius: 999px; background: #dcb83e; color: #28282a; font: 600 18px/1 var(--font); cursor: pointer; box-shadow: 0 10px 30px rgba(40, 40, 42, .2); }
-.is-canvas .pg__chip[hidden], .pg--header .pg__chip[hidden] { display: none; }
+.is-canvas .pg__chip, .page--pg-home .pg__chip { display: inline-flex; align-items: center; gap: 12px; padding: 7px 7px 7px 20px; border: 0; border-radius: 999px; background: #dcb83e; color: #28282a; font: 600 18px/1 var(--font); cursor: pointer; box-shadow: 0 10px 30px rgba(40, 40, 42, .2); }
+.is-canvas .pg__chip[hidden], .page--pg-home .pg__chip[hidden] { display: none; }
 .pg__chip span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #28282a; color: #edeae4; font-size: 21px; line-height: 1; transition: rotate .25s ease, scale .25s ease; }
 .pg__chip:hover span { rotate: 90deg; scale: 1.08; }
+
+/* Terug heet nu Overzicht: een grote ronde knop links in beeld. */
+.pg__return { flex-direction: column; justify-content: center; gap: 4px; width: clamp(104px, 8.5vw, 132px); height: clamp(104px, 8.5vw, 132px); padding: 0; border-radius: 50%; font: 700 clamp(15px, 1.15vw, 18px)/1 var(--font); }
+.pg__return span { font-size: 1.9em; line-height: .9; }
+.pg__return:hover span { translate: -6px 0; }
+@media (max-width: 700px) { .pg__return { top: calc(100svh - 110px); bottom: auto; width: 88px; height: 88px; padding: 0; font-size: 14px; } }

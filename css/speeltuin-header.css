@@ -602,3 +602,7 @@ body.page--pg-home .home-clients__mark[aria-label="NPO"] { --ow: 192; }
     .pg-down { --pgd-size: clamp(92px, min(8.2vw, 13vh), 128px); width: var(--pgd-size); height: var(--pgd-size); }
     .pg-down__arrow { font-size: calc(var(--pgd-size) * .29); }
 }
+
+/* De speeltuin blijft staan als je scrolt: de rest van de pagina schuift er als een vel overheen. */
+.is-canvas .pg.pg--header, body:not(.is-canvas) .pg.pg--header { position: sticky; top: 0; z-index: 0; }
+.page--pg-home.pgh-covered .pg.pg--header { visibility: hidden; }

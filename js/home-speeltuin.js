@@ -186,6 +186,12 @@
             document.body.classList.toggle('pgh-past', window.scrollY > header.offsetHeight * 0.55);
             // Zolang de speeltuin nog voor meer dan de helft in beeld is, laat het menu hem zien in plaats van een beeld.
             document.body.classList.toggle('pgh-in-play', window.scrollY < header.offsetHeight * 0.5);
+            // De speeltuin blijft staan terwijl de pagina eroverheen schuift. Is hij helemaal bedekt, dan hoeft hij niet meer te tekenen of te spelen.
+            const covered = window.scrollY > header.offsetHeight + 40;
+            if (covered !== document.body.classList.contains('pgh-covered')) {
+                document.body.classList.toggle('pgh-covered', covered);
+                if (covered) header.querySelectorAll('video').forEach(v => v.pause());
+            }
         };
         window.addEventListener('scroll', past, { passive: true });
         past();

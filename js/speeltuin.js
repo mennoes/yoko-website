@@ -333,7 +333,8 @@
             if (!video) return;
             // Staat er een werk open, dan staat de rest stil: alle aandacht naar die ene video.
             const active = expanded ? (tile === expanded.tile && !player) || tile.classList.contains('is-related') || tile === leaving?.tile : (zoom >= PLAY_FROM && playing.has(tile)) || tile === hovered;
-            if (visible && active) {
+            // Op de testhome staat de speeltuin vast onder de pagina; is hij helemaal bedekt, dan speelt er niets.
+            if (visible && active && !document.body.classList.contains('pgh-covered')) {
                 if (!video.getAttribute('src')) video.src = video.dataset.src;
                 if (video.paused) video.play().catch(() => {});
             } else if (!video.paused) {

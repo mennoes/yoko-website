@@ -36,16 +36,6 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "desc": "Grafische vormgeving en animatie voor de documentaireserie van Omroep ZWART."
   },
   {
-   "src": "assets/cases/afhaalchinees/afhaalchinees-serie.mp4",
-   "poster": "assets/cases/afhaalchinees/afhaalchinees-serie-poster.webp",
-   "type": "video",
-   "w": 916,
-   "h": 720,
-   "base": true,
-   "text": "Seizoen 1 en 2",
-   "desc": "Grafische vormgeving en animatie voor de documentaireserie van Omroep ZWART."
-  },
-  {
    "src": "assets/cases/afhaalchinees/s01-highlight-01-web.mp4",
    "poster": "assets/cases/afhaalchinees/s01-highlight-01-web-poster.webp",
    "type": "video",

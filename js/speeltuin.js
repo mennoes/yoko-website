@@ -65,8 +65,17 @@
     // Soms is werk meer dan één ding: dan staan er meer klikbare soorten onder.
     const KINDS = { 'VWS': ['Uitlegvideo'], 'Medische Scholing': ['Uitlegvideo'], 'Reference Man': ['Uitlegvideo', 'Graphics', 'Motion identiteit'], 'Massage.nl': ['Motion identiteit'] };
     const TEXT = { 'Reference Man': 'Complete vormgeving met graphics voor alle animaties eromheen', 'Massage.nl': '' };
+    // Thema per klant, voor werk dat er zelf nog geen heeft: daarop kun je onder elk werk filteren.
+    const THEME = {
+        'Argos': 'Uitlegvideo', 'Greenpeace': 'Uitlegvideo', 'SAS-ICU': 'Uitlegvideo', 'HUMAN': 'Uitlegvideo', 'Wat zegt de Wetenschap?': 'Uitlegvideo',
+        'What the Fact': 'Uitlegvideo', 'Wonen Zuid': 'Uitlegvideo', 'Universiteit van Nederland': 'Uitlegvideo',
+        'Polarsteps': 'Motion identiteit', 'Zin in Morgen': 'Motion identiteit', 'HEY U!': 'Motion identiteit', 'De Burger Reserve': 'Motion identiteit',
+        'Zero Density': 'Campagne', 'Insify': 'Campagne', 'Unicef': 'Campagne', 'Antoni van Leeuwenhoek': 'Campagne', 'Universiteit van Vlaanderen': 'Campagne',
+        'De Afhaalchinees': 'Animatie', 'Omroep ZWART': 'Animatie', 'Het Filiaal': 'Animatie', 'Gerard Joling & Donnie': 'Animatie', 'Studio Yoko': 'Animatie'
+    };
     items.forEach(item => {
-        item.kinds = KINDS[item.client] || (item.kind ? [item.kind] : []);
+        item.kinds = KINDS[item.client] || (item.kind ? [item.kind] : THEME[item.client] ? [THEME[item.client]] : []);
+        if (item.cat === 'tools' && !item.kinds.includes('Tool')) item.kinds = [...item.kinds, 'Tool'];
         if (item.client in TEXT) { item.text = TEXT[item.client]; item.desc = ''; }
         // Losse clips die ook zelf in de speeltuin staan, komen niet in een carrousel maar als tegels rond het werk.
         if (item.slides?.length > 1 && item.slides.slice(1).every(slide => items.some(other => other !== item && other.src === slide.src))) {
@@ -400,7 +409,7 @@
         ? `<button class="pg-tag" type="button" data-group="${group}:${escape(value)}">${escape(value)}</button>` : '';
     const tagPills = item => {
         const tags = [];
-        if (item.client) tags.push(tagPill('client', item.client));
+        // Geen tag met de naam van het werk zelf: die staat er al boven. Alleen thema's en omroep.
         if (item.net && item.net !== item.client) tags.push(tagPill('net', item.net));
         if (item.npo) tags.push(tagPill('npo', item.npo));
         item.kinds.forEach(kind => tags.push(tagPill('kind', kind)));

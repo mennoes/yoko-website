@@ -579,3 +579,20 @@ body.page--pg-home .home-clients__mark[aria-label="NPO"] { --ow: 192; }
 .pgh-split.is-in .pgh-next { opacity: 1; transition-delay: 2.4s; }
 .pgh-split.is-in .pgh-next.is-done { opacity: 0; transition-delay: 0s; pointer-events: none; }
 @media (max-width: 720px) { .pgh-next { display: none; } }
+
+/* Logo's: alles iets kleiner en onderling in balans. Zware logo's (HUMAN, VPRO, NTR, Universiteit van Nederland)
+   krijgen minder breedte dan lichte, dunne logo's als Polarsteps en Greenpeace. */
+@media (min-width: 721px) {
+    body.page--pg-home .home-clients__mark[aria-label="Universiteit van Nederland"] { --ow: 176; }
+    body.page--pg-home .home-clients__mark[aria-label="Greenpeace"] { --ow: 226; }
+    body.page--pg-home .home-clients__mark[aria-label="Nieuwsuur"] { --ow: 200; }
+    body.page--pg-home .home-clients__mark[aria-label="NPO"] { --ow: 162; }
+    body.page--pg-home .home-clients__mark[aria-label="Omroep ZWART"] { --ow: 178; }
+    body.page--pg-home .home-clients__mark[aria-label="HUMAN"] { --ow: 150; }
+    body.page--pg-home .home-clients__mark[aria-label="Polarsteps"] { --ow: 212; }
+    body.page--pg-home .home-clients__mark[aria-label="VPRO"] { --ow: 138; }
+    body.page--pg-home .home-clients__mark[aria-label="NTR"] { --ow: 132; }
+    body.page--pg-home .home-clients__mark[aria-label="RTL 4"] > svg { width: auto !important; height: 60px !important; }
+    body.page--pg-home .home-clients__mark[aria-label="Omdenken"] > img { width: 90px !important; height: 90px !important; }
+    body.page--pg-home .home-clients__mark[aria-label="NWO"] > svg { width: auto !important; height: 84px !important; }
+}

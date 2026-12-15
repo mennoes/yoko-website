@@ -381,3 +381,8 @@ button.pg-tag:hover { background: #dcb83e; border-color: #dcb83e; translate: 0 -
 @media (prefers-reduced-motion: reduce) { .pg-player__more { animation: none; scale: 1; } }
 /* Nachtmodus: het bijschrift onder het open werk volgt de themakleuren, anders valt donkere tekst weg op het donkere vlak. */
 html[data-theme="night"] :is(.pg-player__label, .pg-expanded-label), html[data-theme="night"] :is(.pg-player__label, .pg-expanded-label) :is(.pg-who, .pg-label-line, > span) { color: var(--dark); }
+/* Gekozen thema bovenin: duidelijker, met een groot rond kruisje om het filter weg te klikken. */
+.is-canvas .pg__chip, .pg--header .pg__chip { display: inline-flex; align-items: center; gap: 12px; padding: 7px 7px 7px 20px; border: 0; border-radius: 999px; background: #dcb83e; color: #28282a; font: 600 18px/1 var(--font); cursor: pointer; box-shadow: 0 10px 30px rgba(40, 40, 42, .2); }
+.is-canvas .pg__chip[hidden], .pg--header .pg__chip[hidden] { display: none; }
+.pg__chip span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #28282a; color: #edeae4; font-size: 21px; line-height: 1; transition: rotate .25s ease, scale .25s ease; }
+.pg__chip:hover span { rotate: 90deg; scale: 1.08; }

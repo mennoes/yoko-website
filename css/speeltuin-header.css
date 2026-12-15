@@ -453,3 +453,10 @@ body.pg-is-expanded .pg-down:hover { transform: translateY(clamp(6px, 1.6vh, 18p
     }
     .pg-down:hover svg { animation-duration: 14s; }
 }
+
+/* Reveal onder de speeltuin iets sneller. */
+.pgh-show.pgh-anim.is-in .pgh-w:nth-of-type(1) > i { transition-duration: 1.4s; }
+.pgh-show.pgh-anim.is-in .pgh-w:nth-of-type(2) > i { transition-duration: .45s; transition-delay: calc(var(--start) + .85s); }
+.pgh-show.pgh-anim.is-in .pgh-w:nth-of-type(3) > i { transition-duration: .45s; transition-delay: calc(var(--start) + .92s); }
+.pgh-split .pgh-seq, .pgh-split .exp-row.pgh-seq { --d: calc(var(--start) + 1.35s + var(--s, 0) * .14s); }
+.pgh-split .home-expertise .pgh-seq, .pgh-split .home-expertise .exp-row.pgh-seq { --d: calc(var(--start) + 1.65s + var(--s, 0) * .14s); }

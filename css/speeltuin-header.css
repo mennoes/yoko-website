@@ -553,3 +553,15 @@ body.pg-is-expanded .pg-down:hover { transform: translateY(clamp(6px, 1.6vh, 18p
 
 /* Telefoon: bovenaan trekken is van ons (de herlaadknop), niet van de browser. */
 @media (hover: none), (pointer: coarse) { html:has(body.page--pg-home) { overscroll-behavior-y: none; } }
+
+/* Logo's: Nieuwsuur en NPO iets groter. */
+body.page--pg-home .home-clients__mark[aria-label="Nieuwsuur"] { --ow: 234; }
+body.page--pg-home .home-clients__mark[aria-label="NPO"] { --ow: 192; }
+@media (max-width: 720px) {
+    body.page--pg-home .home-clients__mark[aria-label="Nieuwsuur"] > :is(svg, span) { scale: 1.12; }
+    body.page--pg-home .home-clients__mark[aria-label="NPO"] > svg { width: 98% !important; }
+}
+
+/* Samenwerken? onderin: iets kleiner. */
+.pgh-team__title { font-size: clamp(44px, 10.5vw, 140px); }
+@media (max-width: 720px) { .pgh-team__title { font-size: clamp(36px, 10.5vw, 48px) !important; } }

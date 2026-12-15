@@ -74,7 +74,7 @@
         reload.type = 'button';
         reload.className = 'pgh-reload';
         reload.setAttribute('aria-label', 'Shuffle de speeltuin');
-        reload.innerHTML = '<span class="pgh-reload__icon" aria-hidden="true">↻</span><span class="pgh-reload__label">Shuffle</span>';
+        reload.innerHTML = '<span class="pgh-reload__icon" aria-hidden="true">↻</span>';
         reload.addEventListener('click', () => {
             if (typeof window.pgShuffle !== 'function') { window.location.reload(); return; }
             reload.classList.add('is-spinning');

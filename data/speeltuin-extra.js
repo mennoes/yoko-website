@@ -492,9 +492,9 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 720,
    "h": 406,
-   "text": "Social loop",
+   "text": "Honderden signalen, één helder beeld.",
    "full": "assets/cases/sas/sas-icu-final.mp4",
-   "desc": "Losse loop uit de film, voor socials.",
+   "desc": "Loop uit de film, voor socials.",
    "base": true
   },
   {
@@ -503,9 +503,9 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 720,
    "h": 406,
-   "text": "Social loop",
+   "text": "Complexe zorg in eenvoudige vormen.",
    "full": "assets/cases/sas/sas-icu-final.mp4",
-   "desc": "Losse loop uit de film, voor socials.",
+   "desc": "Loop uit de film, voor socials.",
    "base": true
   },
   {
@@ -514,9 +514,9 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 720,
    "h": 406,
-   "text": "Social loop",
+   "text": "Alles draait om de patiënt.",
    "full": "assets/cases/sas/sas-icu-final.mp4",
-   "desc": "Losse loop uit de film, voor socials.",
+   "desc": "Loop uit de film, voor socials.",
    "base": true
   },
   {
@@ -525,9 +525,9 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 720,
    "h": 406,
-   "text": "Social loop",
+   "text": "Eerst de mens, dan de data.",
    "full": "assets/cases/sas/sas-icu-final.mp4",
-   "desc": "Losse loop uit de film, voor socials.",
+   "desc": "Loop uit de film, voor socials.",
    "base": true
   },
   {
@@ -538,7 +538,7 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "h": 540,
    "desc": "De volledige explainer, met geluid.",
    "base": true,
-   "text": "De film"
+   "text": "Ruim twee minuten van probleem naar oplossing."
   },
   {
    "src": "assets/cases/sas/animation-03.mp4",
@@ -546,8 +546,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 800,
    "h": 450,
-   "desc": "Scène uit de film over onderzoek op de intensive care.",
-   "text": "Explainer",
+   "desc": "Scène uit de explainer voor SAS-ICU.",
+   "text": "Eén patiënt, tientallen meetwaarden.",
    "full": "assets/cases/sas/sas-icu-final.mp4"
   },
   {
@@ -556,8 +556,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 800,
    "h": 450,
-   "desc": "Scène uit de film over onderzoek op de intensive care.",
-   "text": "Explainer",
+   "desc": "Scène uit de explainer voor SAS-ICU.",
+   "text": "Waar alle informatie samenkomt.",
    "full": "assets/cases/sas/sas-icu-final.mp4"
   },
   {
@@ -566,8 +566,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 800,
    "h": 450,
-   "desc": "Scène uit de film over onderzoek op de intensive care.",
-   "text": "Explainer",
+   "desc": "Scène uit de explainer voor SAS-ICU.",
+   "text": "Alarmen opnieuw bedacht.",
    "full": "assets/cases/sas/sas-icu-final.mp4"
   },
   {
@@ -576,8 +576,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 800,
    "h": 450,
-   "desc": "Scène uit de film over onderzoek op de intensive care.",
-   "text": "Explainer",
+   "desc": "Scène uit de explainer voor SAS-ICU.",
+   "text": "Op weg naar de zorg van morgen.",
    "full": "assets/cases/sas/sas-icu-final.mp4"
   },
   {
@@ -586,8 +586,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "video",
    "w": 800,
    "h": 450,
-   "desc": "Scène uit de film over onderzoek op de intensive care.",
-   "text": "Explainer",
+   "desc": "Scène uit de explainer voor SAS-ICU.",
+   "text": "Rust brengen op een drukke IC.",
    "full": "assets/cases/sas/sas-icu-final.mp4"
   },
   {
@@ -596,8 +596,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "image",
    "w": 1600,
    "h": 900,
-   "desc": "Uit de explainer over onderzoek op de intensive care.",
-   "text": "Versnelde preview van de volledige SAS-ICU-film"
+   "desc": "Styleframe uit de explainer voor SAS-ICU.",
+   "text": "Elke meting een eigen scherm."
   },
   {
    "src": "assets/cases/sas/frame-001.webp",
@@ -605,8 +605,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "image",
    "w": 1600,
    "h": 900,
-   "desc": "Uit de explainer over onderzoek op de intensive care.",
-   "text": "Een hand houdt een lichtgevende bol vast"
+   "desc": "Styleframe uit de explainer voor SAS-ICU.",
+   "text": "Kennis die je kunt vastpakken."
   },
   {
    "src": "assets/cases/sas/frame-002.webp",
@@ -614,8 +614,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "image",
    "w": 1600,
    "h": 900,
-   "desc": "Uit de explainer over onderzoek op de intensive care.",
-   "text": "Kleurrijke informatiestromen komen samen rondom één punt"
+   "desc": "Styleframe uit de explainer voor SAS-ICU.",
+   "text": "Losse metingen, één richting."
   },
   {
    "src": "assets/cases/sas/styleframe.webp",
@@ -623,8 +623,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "image",
    "w": 1600,
    "h": 900,
-   "desc": "Dezelfde compositie uitgewerkt als styleframe met kleur, licht en textuur",
-   "text": "Styleframe"
+   "desc": "Uitgewerkt in kleur, licht en textuur.",
+   "text": "Van veel lijnen naar één."
   },
   {
    "src": "assets/cases/sas/frame-003.webp",
@@ -632,8 +632,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "image",
    "w": 1600,
    "h": 900,
-   "desc": "Uit de explainer over onderzoek op de intensive care.",
-   "text": "Een patiënt tussen een wirwar van visuele informatiestromen"
+   "desc": "Styleframe uit de explainer voor SAS-ICU.",
+   "text": "De patiënt in een wirwar van data."
   },
   {
    "src": "assets/cases/sas/frame-005.webp",
@@ -641,8 +641,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "image",
    "w": 1600,
    "h": 900,
-   "desc": "Rethinking alarms, verbeeld met concentrische cirkels en een lichtgevende kern",
-   "text": "Styleframe"
+   "desc": "Styleframe uit de explainer voor SAS-ICU.",
+   "text": "Rethinking alarms."
   },
   {
    "src": "assets/cases/sas/frame-006.webp",
@@ -650,8 +650,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "image",
    "w": 1600,
    "h": 900,
-   "desc": "Uit de explainer over onderzoek op de intensive care.",
-   "text": "Lijnen komen samen rondom een centrale lichtgevende bol"
+   "desc": "Styleframe uit de explainer voor SAS-ICU.",
+   "text": "Informatie in een vaste baan."
   },
   {
    "src": "assets/cases/sas/frame-007.webp",
@@ -659,8 +659,8 @@ window.YOKO_SPEELTUIN_EXTRA = {
    "type": "image",
    "w": 1600,
    "h": 900,
-   "desc": "Uit de explainer over onderzoek op de intensive care.",
-   "text": "Future of healthcare, het afsluitende beeld van de animatie"
+   "desc": "Styleframe uit de explainer voor SAS-ICU.",
+   "text": "Future of healthcare."
   }
  ],
  "polarsteps": [

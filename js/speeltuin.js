@@ -24,6 +24,17 @@
     Object.entries(CASES).forEach(([client, [key, href]]) => {
         (extra[key] || []).forEach(e => items.push({ ...e, project: client, text: e.text || '', client, caseHref: href, cat: CAT[client] || 'animatie', extra: true }));
     });
+    // Greenpeace begint met de smeltende aarde uit Tipping Point; de Rabo-explainer (dierenleed, stikstof) komt pas bij een klik.
+    {
+        const melt = items.findIndex(item => /\/gp-tippingpoint\.mp4/.test(item.src));
+        const hero = items.find(item => item.client === 'Greenpeace' && item.hero);
+        if (melt >= 0 && hero) {
+            const m = items[melt];
+            Object.assign(hero, { src: m.src, poster: m.poster, w: m.w, h: m.h, lqip: m.lqip, full: m.full || hero.full });
+            items.splice(melt, 1);
+        }
+        items.forEach(item => { if (/\/gp-rabo/.test(item.src)) { item.extra = true; item.base = false; } });
+    }
     // Universiteit van Nederland is de langste samenwerking; daar staat meer van in de speeltuin.
     const BOOST = 'Universiteit van Nederland';
     let boostImages = 0;
@@ -593,7 +604,9 @@
         const it = items[index];
         const same = items.map((_, i) => i).filter(i => i !== index && items[i].client === it.client && items[i].src !== it.src);
         const vid = i => items[i].type === 'video';
-        return [...same.filter(i => own(i) && vid(i)), ...same.filter(i => !own(i) && vid(i)), ...same.filter(i => own(i) && !vid(i)), ...same.filter(i => !own(i) && !vid(i))];
+        const late = i => /gp-rabo/.test(items[i].src);
+        return [...same.filter(i => own(i) && vid(i)), ...same.filter(i => !own(i) && vid(i)), ...same.filter(i => own(i) && !vid(i)), ...same.filter(i => !own(i) && !vid(i))]
+            .sort((p, q) => late(p) - late(q));
     };
     // Ook werk van deze klant dat al vanzelf in beeld staat, hoort erbij en krijgt het label.
     const tagClient = (tile, before = new Map()) => {
@@ -1007,7 +1020,11 @@
         if ('client:' + name === activeCat) { collapse(); return; }
         if (!internal) trail.push({ cat: activeCat, group, item: expanded ? Number(expanded.tile.dataset.item) : null });
         group = { name, test };
-        collapse(true);
+        // Staat er een werk open, dan zoomt dat eerst rustig terug op zijn plek; daarna wisselt het vlak eromheen,
+        // met dat werk als vast punt in het midden.
+        const openItem = expanded ? Number(expanded.tile.dataset.item) : null;
+        const calm = openItem !== null && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (calm) collapse(); else collapse(true);
         if (!backBtn) {
             backBtn = document.createElement('button');
             backBtn.type = 'button'; backBtn.className = 'pg__return'; backBtn.hidden = true;
@@ -1025,8 +1042,11 @@
             (filterBox || stage).append(chip);
         }
         chip.innerHTML = `${escape(name)} <span aria-hidden="true">×</span>`; chip.setAttribute('aria-label', `${name}, filter wissen`);
-        applyPool('client:' + name, next);
+        clearTimeout(groupTimer);
+        if (calm) groupTimer = setTimeout(() => { anchorItem = openItem; applyPool('client:' + name, next); anchorItem = null; }, 420);
+        else applyPool('client:' + name, next);
     }
+    let groupTimer = 0, anchorItem = null;
     const applyPool = (cat, next) => {
         if (cat === activeCat || !next.length) return;
         activeCat = cat;
@@ -1049,7 +1069,7 @@
         build();
 
         // Het blijvende project dat het dichtst bij het midden staat, blijft precies op zijn plek.
-        const anchor = old.filter(rec => keep.has(rec.item)).sort((p, q) => p.far - q.far)[0];
+        const anchor = old.filter(rec => keep.has(rec.item)).sort((p, q) => (q.item === anchorItem) - (p.item === anchorItem) || p.far - q.far)[0];
         if (anchor) {
             let best = null, bestFar = Infinity;
             tiles.forEach((tile, index) => {

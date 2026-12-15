@@ -156,6 +156,7 @@
     let cols = 6, colWidth = 0, patternWidth = 0;
     let layout = [], colHeights = [];
     let heartTile = -1;
+    const visitSeed = 1 + Math.floor(Math.random() * 2147483645);
     let x = 0, y = 0, vx = 0, vy = 0, frame = 0, zoom = 0.86;   // start iets uitgezoomd: dan zie je de bol
     let dragging = false, moved = 0, lastX = 0, lastY = 0, lastTime = 0;
     const pointers = new Map();
@@ -184,7 +185,8 @@
             let dy = Math.abs(a[1] - b[1]); dy = Math.min(dy, needH - dy);
             return Math.max(dx / viewW, dy / viewH);
         };
-        let seed = 7;
+        // Elk bezoek een andere indeling; binnen een bezoek (ook na een resize) blijft hij gelijk.
+        let seed = visitSeed;
         const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
         const order = [...Array(cols).keys()];
         for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
@@ -192,6 +194,11 @@
         // Daaromheen geen tweede tegel van een case, zodat er ruimte is voor ander werk.
         const HERO_ORDER = ['Universiteit van Nederland', 'Greenpeace', 'De Afhaalchinees', 'SAS-ICU', 'Polarsteps', 'HUMAN', 'Zin in Morgen', 'HEY U!', 'Zero Density', 'Kinderen voor Kinderen'];
         const heroes = HERO_ORDER.map(client => pool.find(item => items[item].hero && items[item].client === client) ?? pool.find(item => items[item].client === client)).filter(item => item !== undefined);
+        // Welke case waar rond het hart staat, wisselt ook per bezoek; Universiteit van Nederland blijft in het hart.
+        for (let i = heroes.length - 1; i > 1; i--) { const j = 1 + Math.floor(random() * i); [heroes[i], heroes[j]] = [heroes[j], heroes[i]]; }
+        // De volgorde waarin werk wordt bekeken bepaalt bij gelijke stand wat er komt: ook die wisselt per bezoek.
+        const mixed = [...pool];
+        for (let i = mixed.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [mixed[i], mixed[j]] = [mixed[j], mixed[i]]; }
         const heroClients = new Set(heroes.map(item => items[item].client));
         const midCol = Math.floor(cols / 2), midY = needH / 2;
         // Eén verdeling. forced: welke plek (kolom:volgnummer) welk werk krijgt; near: plekken rond het startpunt.
@@ -215,8 +222,8 @@
                     // Eerst wat het minst vaak staat; daarbij gaat werk van dezelfde klant als erboven voor, zodat dat bij elkaar staat.
                     let pick = forced.has(key) ? forced.get(key) : null, fewest = Infinity, best = -1, close = false;
                     if (pick === null) {
-                        const pickable = near.has(key) ? pool.filter(item => !heroClients.has(items[item].client)) : pool;
-                        (pickable.length ? pickable : pool).forEach(item => {
+                        const pickable = near.has(key) ? mixed.filter(item => !heroClients.has(items[item].client)) : mixed;
+                        (pickable.length ? pickable : mixed).forEach(item => {
                             const own = spots.get(item);
                             const list = clientSpots.get(items[item].client) || [];
                             const h = colWidth * Math.min(1.25, (items[item].h || 9) / (items[item].w || 16)) + CAPTION;
@@ -257,17 +264,42 @@
         let slots = run(new Map(), new Set());
         heartTile = -1;
         if (heroes.length > 1) {
-            // Het hart: de plek in de middelste kolom die het dichtst bij het midden ligt. Daaromheen de dichtstbijzijnde
-            // plekken, gemeten zoals je ze bij binnenkomst ziet, voor de andere cases. Omdat een case een andere maat
-            // kan hebben dan wat er eerst stond, schuift het raster wat; daarom een paar keer opnieuw.
+            // Daarna schuiven de cases naar de plekken die je bij binnenkomst ziet. Alleen de inhoud van tegels wisselt;
+            // de rest van de verdeling blijft staan, de kolommen sluiten daarna weer aan.
             const W = stage.clientWidth, H = stage.clientHeight;
-            let heartKey = null, last = '';
+            const ratioOf = item => Math.min(1.25, (items[item].h || 9) / (items[item].w || 16));
+            const at = slot => Number(tiles[slot.index].dataset.item);
+            const byCol = new Map();
+            slots.forEach(slot => { if (!byCol.has(slot.col)) byCol.set(slot.col, []); byCol.get(slot.col).push(slot); });
+            const loopOf = col => Math.max(colHeights[col], height + colWidth * 1.4);
+            const shift = col => col % 2 ? loopOf(col) * 0.37 : 0;
+            const restack = () => {
+                byCol.forEach((list, col) => {
+                    let top = 0;
+                    list.forEach(slot => {
+                        const tile = tiles[slot.index];
+                        const mediaHeight = Math.round(colWidth * Number(tile.dataset.ratio));
+                        tile.querySelector('.pg-tile__media').style.height = `${mediaHeight}px`;
+                        slot.top = top; slot.h = mediaHeight + CAPTION;
+                        layout[slot.index] = { col, top, h: slot.h };
+                        top += slot.h + GAP;
+                    });
+                    colHeights[col] = top;
+                });
+            };
+            const heart = slots.filter(s => s.col === midCol).sort((a, b) => Math.abs(a.y - midY) - Math.abs(b.y - midY))[0];
+            const count = new Map();
+            slots.forEach(slot => { const client = items[at(slot)].client; count.set(client, (count.get(client) || 0) + 1); });
+            const put = (slot, item) => {
+                const was = items[at(slot)].client;
+                count.set(was, count.get(was) - 1);
+                count.set(items[item].client, (count.get(items[item].client) || 0) + 1);
+                fill(tiles[slot.index], item);
+            };
+            put(heart, heroes[0]);
+            restack();
             for (let round = 0; round < 6; round++) {
-                const heart = slots.find(s => s.key === heartKey) || slots.filter(s => s.col === midCol).sort((a, b) => Math.abs(a.y - midY) - Math.abs(b.y - midY))[0];
-                heartKey = heart.key;
                 // Precies zoals render het straks neerzet, met het hart in het midden (zie de start onderaan).
-                const loopOf = col => Math.max(colHeights[col], height + colWidth * 1.4);
-                const shift = col => col % 2 ? loopOf(col) * 0.37 : 0;
                 const x0 = W / (2 * zoom) - colWidth / 2 - heart.col * colStep, y0 = H / (2 * zoom) - heart.h / 2 - heart.top - shift(heart.col);
                 const far = s => {
                     const left = mod(s.col * colStep + x0 + colWidth, patternWidth) - colWidth;
@@ -276,17 +308,31 @@
                     return Math.max(Math.abs(sx) / W, Math.abs(sy) / H) + Math.hypot(sx / W, sy / H) * 0.01;
                 };
                 const ranked = slots.filter(s => s !== heart).sort((a, b) => far(a) - far(b));
-                const forced = new Map([[heart.key, heroes[0]]]);
-                heroes.slice(1).forEach((item, i) => ranked[i] && forced.set(ranked[i].key, item));
-                const reach = far(ranked[Math.min(ranked.length - 1, heroes.length + 8)]);
-                const near = new Set(ranked.filter(s => far(s) <= reach && !forced.has(s.key)).map(s => s.key));
-                const sig = [...forced.keys()].join();
-                if (sig === last) break;
-                last = sig;
-                seed = 7;
-                slots = run(forced, near);
+                const front = ranked.slice(0, heroes.length - 1);
+                const around = ranked.slice(0, heroes.length + 14);
+                let changed = false;
+                // Elke case die nog niet vooraan staat, krijgt de voorste plek zonder case; liefst een met dezelfde maat.
+                heroes.slice(1).forEach(hero => {
+                    if (front.some(slot => at(slot) === hero)) return;
+                    const free = front.filter(slot => !heroes.includes(at(slot)));
+                    const slot = free.find(s => Math.abs(ratioOf(at(s)) - ratioOf(hero)) < 0.02) || free[0];
+                    if (slot) { put(slot, hero); changed = true; }
+                });
+                // Rond het startpunt geen tweede tegel van een case en geen werk dat er al staat: daar komt ander werk
+                // met dezelfde maat, het werk dat het minst vaak staat.
+                const seen = new Set([heart, ...front].map(slot => items[at(slot)].client));
+                around.slice(heroes.length - 1).forEach(slot => {
+                    const client = items[at(slot)].client;
+                    if (!heroClients.has(client) && !seen.has(client)) { seen.add(client); return; }
+                    const ratio = Number(tiles[slot.index].dataset.ratio);
+                    const swap = mixed.filter(item => !heroClients.has(items[item].client) && !seen.has(items[item].client) && Math.abs(ratioOf(item) - ratio) < 0.02)
+                        .sort((a, b) => (count.get(items[a].client) || 0) - (count.get(items[b].client) || 0))[0];
+                    if (swap !== undefined) { put(slot, swap); seen.add(items[swap].client); changed = true; }
+                });
+                if (!changed) break;
+                restack();
             }
-            heartTile = slots.find(s => s.key === heartKey)?.index ?? -1;
+            heartTile = heart.index;
         }
         colHeights = colHeights.map(total => Math.max(total, height + colWidth * 1.4));
         render();

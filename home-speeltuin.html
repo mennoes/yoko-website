@@ -85,7 +85,7 @@
     </style>
     <link rel="stylesheet" href="css/rhythm.css?v=3">
     <link rel="stylesheet" href="css/speeltuin.css?v=57">
-    <link rel="stylesheet" href="css/speeltuin-header.css?v=38">
+    <link rel="stylesheet" href="css/speeltuin-header.css?v=39">
     <link rel="stylesheet" href="css/night.css?v=13">
 </head>
 <body class="page--home page--pg-home">
@@ -228,7 +228,7 @@
     <script defer src="js/main.js?v=74"></script>
     <script defer src="js/team-puppets.js?v=6"></script>
     <script defer src="js/home.js?v=32"></script>
-    <script defer src="js/home-speeltuin.js?v=21"></script>
+    <script defer src="js/home-speeltuin.js?v=22"></script>
     <script>
         const down = document.getElementById('pgDown');
         // De knop staat op het canvas: niet laten meeslepen.
@@ -240,8 +240,11 @@
             document.body.classList.add('pgh-jumped');
             // Zelf scrollen, rustig op gang en rustig tot stilstand; Show komt onderweg al binnen.
             const from = window.scrollY, to = header ? header.offsetHeight : window.innerHeight, start = performance.now();
-            const ms = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 1150;
-            const curve = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            const ms = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 1400;
+            // cubic-bezier(.55, 0, .1, 1): rustig op gang, en een lange, zachte uitloop tot stilstand.
+            const bez = (a, b) => u => 3 * a * u * (1 - u) * (1 - u) + 3 * b * u * u * (1 - u) + u * u * u;
+            const bx = bez(.55, .1), by = bez(0, 1);
+            const curve = t => { let lo = 0, hi = 1; for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; if (bx(mid) < t) lo = mid; else hi = mid; } return by((lo + hi) / 2); };
             const step = now => {
                 const t = Math.min(1, (now - start) / ms);
                 window.scrollTo({ top: from + (to - from) * curve(t), behavior: 'instant' });

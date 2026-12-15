@@ -69,7 +69,8 @@
     }
 
     // Voorbij de bovenkant scrollen (twee vingers omhoog terwijl je al bovenaan staat): er zakt een herlaadknop in beeld.
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    {
         const reload = document.createElement('button');
         reload.type = 'button';
         reload.className = 'pgh-reload';
@@ -97,7 +98,7 @@
                 requestAnimationFrame(() => requestAnimationFrame(() => reload.classList.remove('is-fading', 'is-pulling')));
             }, 1350);
         };
-        window.addEventListener('wheel', event => {
+        if (finePointer) window.addEventListener('wheel', event => {
             if (window.scrollY > 0 || event.deltaY >= 0 || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
             clearTimeout(fading);
             reload.classList.remove('is-fading');
@@ -111,6 +112,39 @@
             }, 220);
         }, { passive: true });
         window.addEventListener('scroll', () => { if (window.scrollY > 10 && pull) fadeOut(); }, { passive: true });
+        // Telefoon: bovenaan verder naar beneden trekken laat de knop zakken. En wie van verder op de pagina
+        // terug naar boven veegt, schiet meteen door tot de bovenkant: dan zakt hij vanzelf even in beeld.
+        if (!finePointer) {
+            let startY = null, wasDown = false;
+            const release = () => {
+                reload.classList.remove('is-pulling');
+                if (pull > 0.45) { set(1); clearTimeout(shown); shown = setTimeout(fadeOut, 2600); } else set(0);
+            };
+            window.addEventListener('touchstart', event => {
+                startY = window.scrollY <= 0 && event.touches.length === 1 ? event.touches[0].clientY : null;
+            }, { passive: true });
+            window.addEventListener('touchmove', event => {
+                if (startY === null || window.scrollY > 0) return;
+                const dy = event.touches[0].clientY - startY;
+                if (dy <= 0) return;
+                clearTimeout(fading); clearTimeout(shown);
+                reload.classList.remove('is-fading');
+                reload.classList.add('is-pulling');
+                set(dy / 160);
+            }, { passive: true });
+            window.addEventListener('touchend', () => { if (startY !== null && pull) release(); startY = null; }, { passive: true });
+            window.addEventListener('scroll', () => {
+                const y = window.scrollY;
+                if (y > window.innerHeight * 0.6) wasDown = true;
+                if (y <= 0 && wasDown) {
+                    wasDown = false;
+                    clearTimeout(fading);
+                    reload.classList.remove('is-fading', 'is-pulling');
+                    set(1);
+                    clearTimeout(shown); shown = setTimeout(fadeOut, 2600);
+                }
+            }, { passive: true });
+        }
     }
 
     // Meer Yoko: eerst ontstaat de speeltuin, een tel later komt de knop erbij.
@@ -250,17 +284,43 @@
         reveal(head, 0.4);
     });
 
-    // Naar Samenwerken: een crèmekleurig vlak schuift van onder over het scherm, daarna opent de pagina.
+    // Naar Samenwerken: we zoomen in op de foto uit de strip die het dichtst bij het midden staat.
+    // Die groeit tot schermvullend en loopt daarna over in het lichte wit van de Samenwerken-pagina.
+    const zoomAway = () => {
+        if (document.querySelector('.pgh-zoom')) return;
+        const W = window.innerWidth, H = window.innerHeight;
+        const pick = [...document.querySelectorAll('.pgh-team__track .pgh-team__photo')]
+            .map(photo => ({ photo, r: photo.getBoundingClientRect() }))
+            .filter(({ r }) => r.right > 0 && r.left < W && r.bottom > 0 && r.top < H && r.width)
+            .sort((p, q) => Math.abs(p.r.left + p.r.width / 2 - W / 2) - Math.abs(q.r.left + q.r.width / 2 - W / 2))[0];
+        const zoom = document.createElement('div');
+        zoom.className = 'pgh-zoom';
+        const r = pick ? pick.r : { left: 0, top: 0, width: W, height: H };
+        const radius = pick ? getComputedStyle(pick.photo).borderRadius : '0px';
+        Object.assign(zoom.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, borderRadius: radius });
+        if (pick) {
+            const img = document.createElement('img');
+            img.src = pick.photo.currentSrc || pick.photo.src; img.alt = '';
+            zoom.append(img);
+            pick.photo.style.visibility = 'hidden';
+            img.animate([{ scale: 1 }, { scale: 1.08 }], { duration: 1400, easing: 'ease-in', fill: 'forwards' });
+        }
+        document.body.append(zoom);
+        document.body.classList.add('pgh-leaving');
+        zoom.animate([
+            { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, borderRadius: radius },
+            { left: '0px', top: '0px', width: `${W}px`, height: `${H}px`, borderRadius: '0px' }
+        ], { duration: pick ? 950 : 1, easing: 'cubic-bezier(.65, 0, .2, 1)', fill: 'forwards' });
+        requestAnimationFrame(() => requestAnimationFrame(() => zoom.classList.add('is-white')));
+    };
     if (team && !reduce) {
-        new MutationObserver(() => {
-            if (!team.classList.contains('is-entering') || document.querySelector('.pgh-wipe')) return;
-            const wipe = document.createElement('div');
-            wipe.className = 'pgh-wipe';
-            document.body.append(wipe);
-            wipe.getBoundingClientRect();
-            document.body.classList.add('pgh-leaving');
-        }).observe(team, { attributes: true, attributeFilter: ['class'] });
-        window.addEventListener('pageshow', () => { document.querySelector('.pgh-wipe')?.remove(); document.body.classList.remove('pgh-leaving'); });
+        new MutationObserver(() => { if (team.classList.contains('is-entering')) zoomAway(); })
+            .observe(team, { attributes: true, attributeFilter: ['class'] });
+        window.addEventListener('pageshow', () => {
+            document.querySelector('.pgh-zoom')?.remove();
+            document.body.classList.remove('pgh-leaving');
+            document.querySelectorAll('.pgh-team__photo').forEach(photo => { photo.style.visibility = ''; });
+        });
     }
     // De Samenwerken-knop en -kop onderaan gaan met dezelfde overgang naar de volgende pagina.
     if (team && !reduce) {
@@ -270,7 +330,7 @@
             if (team.classList.contains('is-entering')) return;
             try { sessionStorage.setItem('yoko-arrive', '1'); } catch (e) {}
             team.classList.add('is-entering');
-            setTimeout(() => { window.location.href = link.href; }, 1100);
+            setTimeout(() => { window.location.href = link.href; }, 1400);
         }));
     }
 

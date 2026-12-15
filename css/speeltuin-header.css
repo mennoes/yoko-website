@@ -521,18 +521,20 @@ body.pg-is-expanded .pg-down:hover { transform: translateY(clamp(6px, 1.6vh, 18p
     body.page--pg-home .home-clients__mark[aria-label="NWO"] > svg { width: auto !important; height: 48px !important; }
 }
 
-/* Meer Yoko: bovenin de overshoot het grootst (en 15px hoger), dan op zijn plek en nog even in- en uitschalen. */
+/* Meer Yoko: omhoog tot boven zijn plek, dan valt hij als een bal terug (traag bovenin, sneller naar beneden),
+   stuit twee keer steeds lager op en komt tot rust, met nog een zachte scale in en uit. */
 @media (prefers-reduced-motion: no-preference) {
-    .pg-down.is-in, .pg-down.is-in:hover { animation: pgh-down-in 2s both, pgh-breathe 2.4s ease-in-out 2s infinite; }
+    .pg-down.is-in, .pg-down.is-in:hover { animation: pgh-down-in 2.8s both, pgh-breathe 2.4s ease-in-out 2.8s infinite; }
     @keyframes pgh-down-in {
-        0% { opacity: 0; translate: -50% 300px; scale: .9; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-        8% { opacity: 1; }
-        34% { translate: -50% -111px; scale: 1.28; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
-        50% { translate: -50% 18px; scale: .96; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-        60% { translate: -50% -6px; scale: 1; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-        68% { translate: -50% 0; scale: 1; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-        78% { translate: -50% 0; scale: 1.14; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-        88% { translate: -50% 0; scale: .95; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+        0% { opacity: 0; translate: -50% 300px; scale: .9; animation-timing-function: cubic-bezier(.2, .75, .35, 1); }
+        7% { opacity: 1; }
+        30% { translate: -50% -111px; scale: 1.28; animation-timing-function: cubic-bezier(.55, 0, .8, .45); }
+        50% { translate: -50% 0; scale: 1; animation-timing-function: cubic-bezier(.2, .55, .45, 1); }
+        59% { translate: -50% -34px; scale: 1.06; animation-timing-function: cubic-bezier(.55, 0, .8, .45); }
+        68% { translate: -50% 0; scale: 1; animation-timing-function: cubic-bezier(.2, .55, .45, 1); }
+        73% { translate: -50% -9px; animation-timing-function: cubic-bezier(.55, 0, .8, .45); }
+        78% { translate: -50% 0; scale: 1; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+        88% { translate: -50% 0; scale: 1.1; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
         100% { opacity: 1; translate: -50% 0; scale: 1; }
     }
 }

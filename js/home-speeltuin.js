@@ -118,6 +118,18 @@
     if (down) {
         let done = false;
         const showDown = () => { if (!done) { done = true; down.classList.add('is-in'); } };
+        // Hover: de tekstring draait geleidelijk sneller en daarna weer rustig, zonder te verspringen.
+        const ring = () => down.querySelector('svg')?.getAnimations?.()[0];
+        let rate = 1, goal = 1, rateFrame = 0;
+        const ease = () => {
+            rate += (goal - rate) * 0.08;
+            if (Math.abs(goal - rate) < 0.01) rate = goal;
+            ring()?.updatePlaybackRate(rate);
+            rateFrame = rate === goal ? 0 : requestAnimationFrame(ease);
+        };
+        const speed = value => { goal = value; if (!rateFrame) rateFrame = requestAnimationFrame(ease); };
+        down.addEventListener('pointerenter', () => speed(2.8));
+        down.addEventListener('pointerleave', () => speed(1));
         if (reduce) showDown();
         else {
             const later = () => setTimeout(showDown, 450);

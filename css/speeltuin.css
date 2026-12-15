@@ -392,3 +392,5 @@ html[data-theme="night"] :is(.pg-player__label, .pg-expanded-label), html[data-t
 .pg__return span { font-size: 1.9em; line-height: .9; }
 .pg__return:hover span { translate: -6px 0; }
 @media (max-width: 700px) { .pg__return { top: calc(100svh - 110px); bottom: auto; width: 88px; height: 88px; padding: 0; font-size: 14px; } }
+/* Mobiel: het groepsknopje onder de logobalk in plaats van ertussen, met een donkere rand zodat het loskomt van het werk eronder. */
+@media (max-width: 700px) { .page--pg-home .pg__chip { top: 92px; font-size: 17px; box-shadow: 0 0 0 3px #28282a, 0 12px 32px rgba(0, 0, 0, .45); } }

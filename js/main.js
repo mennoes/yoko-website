@@ -1200,8 +1200,9 @@ function initScrollHandoff() {
         if (touchStartY === null || !atHandoffStop()) return;
         const currentY = event.touches[0]?.clientY ?? touchStartY;
         const pulled = touchStartY - currentY;
-        setProgress(pulled / 220);
-        if (pulled >= 220) enterNextPage();
+        const need = handoff.dataset.handoff === 'wipe' ? 140 : 220;   // op de testhome hoef je minder ver te trekken
+        setProgress(pulled / need);
+        if (pulled >= need) enterNextPage();
     }, { passive: true });
 }
 

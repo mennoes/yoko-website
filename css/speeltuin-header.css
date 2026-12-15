@@ -479,3 +479,44 @@ body.pg-is-expanded .pg-down:hover { transform: translateY(clamp(6px, 1.6vh, 18p
 }
 /* Shuffle: vervaagt eerder, en rustiger. */
 .pgh-reload { transition: transform .28s cubic-bezier(.3, .7, .3, 1), opacity 1.3s ease, scale 1.3s cubic-bezier(.4, 0, .2, 1); }
+
+/* ===== Mobiel en timing, ronde 20 ===== */
+/* Show en de rest iets eerder. */
+.pgh-split, .pgh-jumped .pgh-split { --start: .05s; }
+
+/* Meer Yoko: recht van onder omhoog, zonder draai, met een flinke overshoot. */
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes pgh-down-in {
+        0% { opacity: 0; translate: -50% 300px; scale: 1.2; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+        12% { opacity: 1; }
+        52% { translate: -50% -96px; scale: 1.08; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+        72% { translate: -50% 24px; scale: .97; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+        87% { translate: -50% -8px; scale: 1.01; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+        100% { opacity: 1; translate: -50% 0; scale: 1; }
+    }
+}
+
+/* Mobiel: Wat we doen en de Samenwerken-knop komen pas binnen als je ernaartoe scrolt. */
+.pgh-mob-seq .pgh-split.is-in .pgh-seq:not(.is-seen), .pgh-mob-seq .pgh-split.is-in .exp-row.pgh-seq:not(.is-seen) { opacity: 0; translate: 0 26px; }
+
+/* Meet the team: veel subtieler. */
+.pgh-crew-anim .crew-person, .pgh-crew-anim .crew-person:nth-child(even) { translate: 0 18px; transition: opacity 1s ease, translate 1.2s cubic-bezier(.22, 1, .36, 1); transition-delay: calc(.05s + var(--c, 0) * .1s); }
+
+@media (max-width: 720px) {
+    /* Koppen op mobiel in dezelfde maat; Samenwerken past binnen de marge. */
+    .pgh-team__title { font-size: clamp(40px, 12vw, 54px) !important; }
+    .pgh-team .pgh-team__cta { padding: 13px 24px; font-size: 18px; }
+
+    /* Logo's in balans: brede logo's vullen hun vak, hoge en grote logo's kleiner. */
+    body.page--pg-home .home-clients__grid { column-gap: 14px; row-gap: 4px; }
+    body.page--pg-home .home-clients__mark { height: 64px; }
+    body.page--pg-home .home-clients__mark:is([aria-label="Universiteit van Nederland"], [aria-label="Greenpeace"], [aria-label="Nieuwsuur"], [aria-label="Polarsteps"]) > :is(svg, span) { width: 100% !important; }
+    body.page--pg-home .home-clients__mark[aria-label="NPO"] > svg { width: 86% !important; }
+    body.page--pg-home .home-clients__mark[aria-label="Omroep ZWART"] > span { width: 90% !important; }
+    body.page--pg-home .home-clients__mark[aria-label="HUMAN"] > span { width: 80% !important; }
+    body.page--pg-home .home-clients__mark[aria-label="VPRO"] > svg { width: 70% !important; }
+    body.page--pg-home .home-clients__mark[aria-label="NTR"] > svg { width: 64% !important; }
+    body.page--pg-home .home-clients__mark[aria-label="RTL 4"] > svg { width: auto !important; height: 38px !important; }
+    body.page--pg-home .home-clients__mark[aria-label="Omdenken"] > img { width: 46px !important; height: 46px !important; }
+    body.page--pg-home .home-clients__mark[aria-label="NWO"] > svg { width: auto !important; height: 48px !important; }
+}

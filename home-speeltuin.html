@@ -85,7 +85,7 @@
     </style>
     <link rel="stylesheet" href="css/rhythm.css?v=3">
     <link rel="stylesheet" href="css/speeltuin.css?v=56">
-    <link rel="stylesheet" href="css/speeltuin-header.css?v=36">
+    <link rel="stylesheet" href="css/speeltuin-header.css?v=37">
     <link rel="stylesheet" href="css/night.css?v=13">
 </head>
 <body class="page--home page--pg-home">
@@ -225,10 +225,10 @@
     <script>window.YOKO_CONFIG = { mode: 'homepage', maxItems: 12 };</script>
     <script defer src="data/cases.js?v=16"></script>
     <script defer src="js/lottie.min.js?v=1"></script>
-    <script defer src="js/main.js?v=73"></script>
+    <script defer src="js/main.js?v=74"></script>
     <script defer src="js/team-puppets.js?v=6"></script>
     <script defer src="js/home.js?v=32"></script>
-    <script defer src="js/home-speeltuin.js?v=20"></script>
+    <script defer src="js/home-speeltuin.js?v=21"></script>
     <script>
         const down = document.getElementById('pgDown');
         // De knop staat op het canvas: niet laten meeslepen.
@@ -238,7 +238,16 @@
             // Precies tot onder de speeltuin, niet verder; de tekst begint daarna pas te verschijnen.
             const header = document.getElementById('playground');
             document.body.classList.add('pgh-jumped');
-            window.scrollTo({ top: header ? header.offsetHeight : window.innerHeight, behavior: 'smooth' });
+            // Zelf scrollen, rustig op gang en rustig tot stilstand; Show komt onderweg al binnen.
+            const from = window.scrollY, to = header ? header.offsetHeight : window.innerHeight, start = performance.now();
+            const ms = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 1150;
+            const curve = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            const step = now => {
+                const t = Math.min(1, (now - start) / ms);
+                window.scrollTo({ top: from + (to - from) * curve(t), behavior: 'instant' });
+                if (t < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
         });
     </script>
 </body>

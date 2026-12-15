@@ -174,19 +174,28 @@
         const go = () => { show.classList.add('is-in'); split.classList.add('is-in'); };
         if (reduce || !('IntersectionObserver' in window)) go();
         else {
-            let settle = 0;
-            const whenStill = () => {
-                clearTimeout(settle);
-                settle = setTimeout(() => { window.removeEventListener('scroll', whenStill); go(); }, 90);
-            };
             const io = new IntersectionObserver(entries => {
                 if (!entries.some(entry => entry.isIntersecting)) return;
                 io.disconnect();
-                if (document.body.classList.contains('pgh-jumped')) { window.addEventListener('scroll', whenStill, { passive: true }); whenStill(); }
-                else go();
-            }, { rootMargin: '0px 0px -22% 0px' });
+                go();
+            }, { rootMargin: '0px 0px -8% 0px' });
             io.observe(show);
         }
+    }
+    // Op mobiel staat alles onder elkaar: daar komt elk blok pas binnen als je ernaartoe scrolt.
+    if (split && !reduce && 'IntersectionObserver' in window && window.matchMedia('(max-width: 720px)').matches) {
+        document.body.classList.add('pgh-mob-seq');
+        let inAt = 0;
+        new MutationObserver(() => { if (!inAt && split.classList.contains('is-in')) inAt = performance.now(); }).observe(split, { attributes: true, attributeFilter: ['class'] });
+        const seen = new IntersectionObserver(entries => entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            // Later in beeld gescrold: meteen binnen, niet wachten op de volgorde van bovenaan.
+            if (inAt && performance.now() - inAt > 1200) el.style.setProperty('--d', '.05s');
+            el.classList.add('is-seen');
+            seen.unobserve(el);
+        }), { rootMargin: '0px 0px -12% 0px' });
+        split.querySelectorAll('.pgh-seq').forEach(el => seen.observe(el));
     }
     const lead = document.querySelector('[data-pgh-words]');
     if (lead) {

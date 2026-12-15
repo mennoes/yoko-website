@@ -34,7 +34,7 @@
     const kindOf = item => {
         const text = String(item.text || '');
         if (/motion (identiteit|branding)/i.test(text)) return 'Motion identiteit';
-        if (/explainer|uitgelegd/i.test(text)) return 'Explainer';
+        if (/explainer|uitgelegd/i.test(text)) return 'Uitlegvideo';
         if (item.cat === 'identiteit' && /^(leader|bumper|intro|vormgeving|titelshot)|leader|bumper|studiodecor|wipes|vormgevingspakket/i.test(text)) return 'Vormgevingspakket';
         return '';
     };
@@ -49,6 +49,17 @@
     // Al het werk van Universiteit van Nederland draagt dezelfde naam en zin, en verwijst naar de case.
     const SAME_TEXT = { 'Universiteit van Nederland': 'Al tien jaar vaste visuele partner.', 'Laugh Is All You Need': 'Vormgevingspakket' };
     items.forEach(item => { const line = SAME_TEXT[item.client]; if (line) { item.project = item.client; item.text = line; item.desc = ''; if (item.client !== 'Laugh Is All You Need') item.kind = ''; } });
+    // Soms is werk meer dan één ding: dan staan er meer klikbare soorten onder.
+    const KINDS = { 'VWS': ['Uitlegvideo'], 'Medische Scholing': ['Uitlegvideo'], 'Reference Man': ['Uitlegvideo', 'Graphics', 'Motion identiteit'], 'Massage.nl': ['Motion identiteit'] };
+    const TEXT = { 'Reference Man': 'Complete vormgeving met graphics voor alle animaties eromheen', 'Massage.nl': '' };
+    items.forEach(item => {
+        item.kinds = KINDS[item.client] || (item.kind ? [item.kind] : []);
+        if (item.client in TEXT) { item.text = TEXT[item.client]; item.desc = ''; }
+        // Losse clips die ook zelf in de speeltuin staan, komen niet in een carrousel maar als tegels rond het werk.
+        if (item.slides?.length > 1 && item.slides.slice(1).every(slide => items.some(other => other !== item && other.src === slide.src))) {
+            item.full = item.full || item.slides[0].src; delete item.slides;
+        }
+    });
     const own = index => !items[index].extra || !!items[index].base;
     // Hoeveel werk er per klant is (alleen dan heeft 'Meer van …' zin), en de kernzin van de case.
     const clientCount = {};
@@ -368,19 +379,17 @@
     // Onder het werk: de klant (klikbaar: dan zie je al het werk van die klant) en, als die er is, de case.
     // Bijschrift: klant met rechts de case, daaronder één zin. Alleen als er geen zin is, de kernzin van de case.
     // Onder het bijschrift: witte, ronde tags (klant, omroep, NPO, soort werk). Klik je erop, dan zie je alles uit die groep.
-    const tagPill = (group, value) => {
-        const count = items.filter(other => other[group] === value).length;
-        return count > 1
-            ? `<button class="pg-tag" type="button" data-group="${group}:${escape(value)}">${escape(value)}</button>`
-            : `<span class="pg-tag is-static">${escape(value)}</span>`;
-    };
+    const inGroup = (group, value) => item => group === 'kind' ? item.kinds.includes(value) : item[group] === value;
+    // Alleen wat je kunt aanklikken staat eronder: een tag met maar één werk erachter laat niets zien.
+    const tagPill = (group, value) => items.filter(inGroup(group, value)).length > 1
+        ? `<button class="pg-tag" type="button" data-group="${group}:${escape(value)}">${escape(value)}</button>` : '';
     const tagPills = item => {
         const tags = [];
         if (item.client) tags.push(tagPill('client', item.client));
         if (item.net && item.net !== item.client) tags.push(tagPill('net', item.net));
         if (item.npo) tags.push(tagPill('npo', item.npo));
-        if (item.kind) tags.push(tagPill('kind', item.kind));
-        return tags.length ? `<span class="pg-tags">${tags.join('')}</span>` : '';
+        item.kinds.forEach(kind => tags.push(tagPill('kind', kind)));
+        return tags.filter(Boolean).length ? `<span class="pg-tags">${tags.join('')}</span>` : '';
     };
     const captionHtml = item => {
         const who = item.client || item.project || '';
@@ -396,7 +405,7 @@
         if (tag) {
             event.stopPropagation();
             const [group, ...rest] = tag.dataset.group.split(':'); const value = rest.join(':');
-            showGroup(value, item => item[group] === value);
+            showGroup(value, inGroup(group, value));
         }
     });
     const label = document.createElement('p');

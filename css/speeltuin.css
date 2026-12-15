@@ -366,3 +366,8 @@ button.pg-tag:hover { background: #dcb83e; border-color: #dcb83e; translate: 0 -
 @media (max-width: 700px) { .pg__return { top: auto; bottom: 22px; translate: none; padding: 14px 22px 14px 18px; font-size: 18px; } @keyframes pg-return-in { from { opacity: 0; } } }
 /* Het groepsknopje bovenin op de hoogte van het logo. */
 .pg--header .pg__chip { top: 29px; z-index: 1001; }
+/* Het vlak onder het open werk loopt zacht uit in plaats van een harde rand. */
+.pg-player__label, .pg-expanded-label { box-shadow: 0 0 16px 12px var(--cream); }
+/* Op de home blijven het filterlabel en Terug staan als je verder scrolt, net als logo en menu. */
+.pg--header .pg__chip, .pg--header .pg__return { position: fixed; transition: opacity .3s ease, background .2s ease, translate .3s cubic-bezier(.2, .9, .2, 1); }
+.page--pg-home.pgh-past .pg--header .pg__chip, .page--pg-home.pgh-past .pg--header .pg__return { opacity: 0; pointer-events: none; }

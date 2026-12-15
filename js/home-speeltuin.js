@@ -278,6 +278,20 @@
         start();
     }
 
+    // Onder Show, don't tell: een seintje dat Meet the team eronder staat; een klik scrolt er rustig heen.
+    const next = document.querySelector('.pgh-next'), crewSection = document.querySelector('.home-crew');
+    if (next && crewSection) {
+        next.addEventListener('click', () => {
+            const from = window.scrollY, to = crewSection.getBoundingClientRect().top + from, start = performance.now();
+            const ms = reduce ? 1 : 1100;
+            const curve = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            const step = now => { const t = Math.min(1, (now - start) / ms); window.scrollTo({ top: from + (to - from) * curve(t), behavior: 'instant' }); if (t < 1) requestAnimationFrame(step); };
+            requestAnimationFrame(step);
+        });
+        // Zodra Meet the team zelf in beeld komt, is het seintje niet meer nodig.
+        new IntersectionObserver(([entry]) => next.classList.toggle('is-done', entry.isIntersecting), { rootMargin: '0px 0px -12% 0px' }).observe(crewSection);
+    }
+
     // Koppen onderaan (Meet the team, We werken voor, Samenwerken) komen rustig van onder binnen.
     document.querySelectorAll('.home-crew__title, .home-clients .worked-for__title, .pgh-team .page-handoff__eyebrow, .pgh-team__title').forEach(head => {
         head.classList.add('pgh-rise');

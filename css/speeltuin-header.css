@@ -460,3 +460,10 @@ body.pg-is-expanded .pg-down:hover { transform: translateY(clamp(6px, 1.6vh, 18p
 .pgh-show.pgh-anim.is-in .pgh-w:nth-of-type(3) > i { transition-duration: .45s; transition-delay: calc(var(--start) + .92s); }
 .pgh-split .pgh-seq, .pgh-split .exp-row.pgh-seq { --d: calc(var(--start) + 1.35s + var(--s, 0) * .14s); }
 .pgh-split .home-expertise .pgh-seq, .pgh-split .home-expertise .exp-row.pgh-seq { --d: calc(var(--start) + 1.65s + var(--s, 0) * .14s); }
+
+/* Footer: contact en adres links, Samenwerken-knop rechts ernaast. */
+.pgh-team__reach { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; align-self: stretch; margin-top: clamp(14px, 1.4vw, 22px); }
+.pgh-team__reach .pgh-team__contact { margin: 0; }
+.pgh-team .pgh-team__reach .pgh-team__cta { margin: 0; align-self: flex-end; }
+/* Strip: geen parallax of kanteling, foto's duwen elkaar opzij. */
+.pgh-team__track .pgh-team__photo { position: relative; transform: none; transition: transform .5s cubic-bezier(.22, 1, .36, 1); transform-origin: 50% 50%; }

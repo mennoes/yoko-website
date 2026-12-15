@@ -262,7 +262,23 @@
     }
 
     // Fotokaarten in de footer: kantelen in 3D mee met de muis, en schuiven licht mee met scrollen.
-    const photos = [...document.querySelectorAll('.footer__photo, .pgh-team__photo')];
+    // De foto's in de strip kantelen niet: daar duwt een foto bij hover zijn buren opzij, zodat niets overlapt.
+    const stripPhotos = [...document.querySelectorAll('.pgh-team__track .pgh-team__photo')];
+    if (stripPhotos.length && !reduce) {
+        const GROW = 1.06;
+        stripPhotos.forEach((photo, i) => {
+            photo.addEventListener('pointerenter', () => {
+                const push = photo.offsetWidth * (GROW - 1) / 2;
+                stripPhotos.forEach((other, k) => {
+                    other.style.transform = k === i ? `scale(${GROW})` : `translateX(${k < i ? -push : push}px)`;
+                    other.style.zIndex = k === i ? '1' : '';
+                });
+            });
+            photo.addEventListener('pointerleave', () => stripPhotos.forEach(other => { other.style.transform = ''; }));
+        });
+    }
+
+    const photos = [...document.querySelectorAll('.footer__photo')];
     if (photos.length && !reduce) {
         const state = new Map(photos.map(photo => [photo, { rx: 0, ry: 0, lift: 0 }]));
         const apply = photo => {

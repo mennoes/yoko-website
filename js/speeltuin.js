@@ -71,9 +71,8 @@
             item.full = item.full || item.slides[0].src; delete item.slides;
         }
     });
-    // Laugh Is All You Need: niet alle korte momenten los in het vlak; twee staan er, de rest komt bij een klik.
-    let laughClips = 0;
-    items.forEach(item => { if (item.client === 'Laugh Is All You Need' && item.clip && laughClips++ >= 2) { item.extra = true; item.base = false; } });
+    // Laugh Is All You Need: de korte momenten staan niet los in het vlak; ze komen pas rondom als je op het werk klikt.
+    items.forEach(item => { if (item.client === 'Laugh Is All You Need' && item.clip) { item.extra = true; item.base = false; } });
     const own = index => !items[index].extra || !!items[index].base;
     // Hoeveel werk er per klant is (alleen dan heeft 'Meer van …' zin), en de kernzin van de case.
     const clientCount = {};

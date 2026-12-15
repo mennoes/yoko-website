@@ -596,3 +596,9 @@ body.page--pg-home .home-clients__mark[aria-label="NPO"] { --ow: 192; }
     body.page--pg-home .home-clients__mark[aria-label="Omdenken"] > img { width: 90px !important; height: 90px !important; }
     body.page--pg-home .home-clients__mark[aria-label="NWO"] > svg { width: auto !important; height: 84px !important; }
 }
+
+/* Meer Yoko: iets kleiner, en meeschalend met het venster (op een MacBook kleiner dan op een groot scherm). */
+@media (min-width: 701px) {
+    .pg-down { --pgd-size: clamp(92px, min(8.2vw, 13vh), 128px); width: var(--pgd-size); height: var(--pgd-size); }
+    .pg-down__arrow { font-size: calc(var(--pgd-size) * .29); }
+}

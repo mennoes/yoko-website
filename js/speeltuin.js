@@ -71,6 +71,9 @@
             item.full = item.full || item.slides[0].src; delete item.slides;
         }
     });
+    // Laugh Is All You Need: niet alle korte momenten los in het vlak; twee staan er, de rest komt bij een klik.
+    let laughClips = 0;
+    items.forEach(item => { if (item.client === 'Laugh Is All You Need' && item.clip && laughClips++ >= 2) { item.extra = true; item.base = false; } });
     const own = index => !items[index].extra || !!items[index].base;
     // Hoeveel werk er per klant is (alleen dan heeft 'Meer van …' zin), en de kernzin van de case.
     const clientCount = {};
@@ -484,6 +487,17 @@
         const touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
         let bar = null, sound = null;
         if (clip) el.classList.add('is-clip');
+        // Een kort moment nodigt uit tot de hele film(s) van hetzelfde werk: een rond knopje naast het beeld.
+        const longs = clip ? items.filter(other => other.client === item.client && !other.clip && other.full && !isImage(other.full)) : [];
+        if (longs.length) {
+            el.insertAdjacentHTML('beforeend', `<button class="pg-player__more" type="button"><i aria-hidden="true"></i><span>${longs.length > 1 ? 'Bekijk de films' : 'Bekijk de hele film'}</span></button>`);
+            const more = el.querySelector('.pg-player__more');
+            more.addEventListener('pointerdown', event => event.stopPropagation());
+            more.addEventListener('click', event => {
+                event.stopPropagation();
+                openPlayer(tile, longs.length > 1 ? { ...longs[0], slides: longs.map(other => ({ src: other.full, label: '' })) } : longs[0]);
+            });
+        }
         if (touch && !clip) {
             el.classList.add('is-touch');
             stageEl.insertAdjacentHTML('afterend', '<span class="pg-player__bar"><i></i></span><button class="pg-player__sound" type="button" aria-label="Geluid aan"></button><button class="pg-player__full" type="button" aria-label="Volledig scherm"></button>');

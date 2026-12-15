@@ -371,3 +371,13 @@ button.pg-tag:hover { background: #dcb83e; border-color: #dcb83e; translate: 0 -
 /* Op de home blijven het filterlabel en Terug staan als je verder scrolt, net als logo en menu. */
 .pg--header .pg__chip, .pg--header .pg__return { position: fixed; transition: opacity .3s ease, background .2s ease, translate .3s cubic-bezier(.2, .9, .2, 1); }
 .page--pg-home.pgh-past .pg--header .pg__chip, .page--pg-home.pgh-past .pg--header .pg__return { opacity: 0; pointer-events: none; }
+/* Uitnodiging bij een kort moment: een geel rondje naast het beeld dat de hele film opent. */
+.pg-player__more { position: absolute; z-index: 3; right: -64px; top: 50%; width: 128px; height: 128px; margin-top: -64px; padding: 0 14px; border: 0; border-radius: 50%; background: #dcb83e; color: #28282a; font: 700 15px/1.15 var(--font); display: grid; place-content: center; justify-items: center; gap: 8px; cursor: pointer; box-shadow: 0 16px 40px rgba(40, 40, 42, .25); scale: 0; animation: pg-more-in .7s cubic-bezier(.34, 1.56, .64, 1) .9s forwards; transition: background-color .2s ease; }
+.pg-player__more i { width: 0; height: 0; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent currentColor; margin-left: 4px; transition: translate .25s ease; }
+.pg-player__more:hover { background: #fff; }
+.pg-player__more:hover i { translate: 3px 0; }
+@keyframes pg-more-in { 0% { scale: 0; rotate: -20deg; } 100% { scale: 1; rotate: 0deg; } }
+@media (max-width: 700px) { .pg-player__more { right: 10px; top: auto; bottom: 10px; margin-top: 0; width: 96px; height: 96px; font-size: 12.5px; gap: 6px; } }
+@media (prefers-reduced-motion: reduce) { .pg-player__more { animation: none; scale: 1; } }
+/* Nachtmodus: het bijschrift onder het open werk volgt de themakleuren, anders valt donkere tekst weg op het donkere vlak. */
+html[data-theme="night"] :is(.pg-player__label, .pg-expanded-label), html[data-theme="night"] :is(.pg-player__label, .pg-expanded-label) :is(.pg-who, .pg-label-line, > span) { color: var(--dark); }

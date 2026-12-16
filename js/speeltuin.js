@@ -232,8 +232,11 @@
                             const client = items[item].client;
                             const beside = (byClient.get(client) || []).some(([c, cy]) => c !== col && Math.abs(c - col) <= 1 && Math.abs(cy - here[1]) < colWidth * 0.9);
                             const below = above >= 0 && item !== above && client === items[above].client;
-                            const same = below ? run < 1 && !beside : beside && !(above >= 0 && client === items[above].client);
-                            const count = list.length * 1000 + own.length;
+                            // Hetzelfde werk niet binnen ruim een scherm van zichzelf (het vlak is maar zo groot): liever een klant die een keer vaker staat.
+                            const twin = own.length ? Math.min(...own.map(spot => apart(spot, here))) : Infinity;
+                            const twinNear = twin < 1.15;
+                            const same = !twinNear && (below ? run < 1 && !beside : beside && !(above >= 0 && client === items[above].client));
+                            const count = list.length * 1000 + own.length + (twinNear ? 1500 : 0);
                             if (count < fewest || (count === fewest && ((same && !close) || (same === close && d > best)))) { fewest = count; best = d; pick = item; close = same; }
                         });
                     }
@@ -298,7 +301,7 @@
             };
             put(heart, heroes[0]);
             restack();
-            for (let round = 0; round < 6; round++) {
+            for (let round = 0; round < 8; round++) {
                 // Precies zoals render het straks neerzet, met het hart in het midden (zie de start onderaan).
                 const x0 = W / (2 * zoom) - colWidth / 2 - heart.col * colStep, y0 = H / (2 * zoom) - heart.h / 2 - heart.top - shift(heart.col);
                 const far = s => {
@@ -307,14 +310,25 @@
                     const sx = (left + colWidth / 2) * zoom - W / 2, sy = (top + s.h / 2) * zoom - H / 2;
                     return Math.max(Math.abs(sx) / W, Math.abs(sy) / H) + Math.hypot(sx / W, sy / H) * 0.01;
                 };
+                // Afstand tussen twee plekken in schermen, met het rondom doorlopen van het vlak meegerekend.
+                const gap = (a, b) => {
+                    let dx = Math.abs(a.col - b.col) * colStep; dx = Math.min(dx, patternWidth - dx);
+                    const ya = a.top + shift(a.col) + a.h / 2, yb = b.top + shift(b.col) + b.h / 2;
+                    let dy = Math.abs(ya - yb); const loop = Math.max(loopOf(a.col), loopOf(b.col)); dy = Math.min(dy, loop - dy);
+                    return Math.max(dx * zoom / W, dy * zoom / H);
+                };
+                const twinOf = (item, slot) => slots.some(other => other !== slot && at(other) === item && gap(other, slot) < 1.15);
                 const ranked = slots.filter(s => s !== heart).sort((a, b) => far(a) - far(b));
                 const front = ranked.slice(0, heroes.length - 1);
                 const around = ranked.slice(0, heroes.length + 14);
                 let changed = false;
+                // Staat een case vooraan twee keer, dan is de tweede plek vrij.
+                const doubles = new Set(), had = new Set();
+                [heart, ...front].forEach(slot => { if (had.has(at(slot))) doubles.add(slot); had.add(at(slot)); });
                 // Elke case die nog niet vooraan staat, krijgt de voorste plek zonder case; liefst een met dezelfde maat.
                 heroes.slice(1).forEach(hero => {
                     if (front.some(slot => at(slot) === hero)) return;
-                    const free = front.filter(slot => !heroes.includes(at(slot)));
+                    const free = front.filter(slot => !heroes.includes(at(slot)) || doubles.has(slot));
                     const slot = free.find(s => Math.abs(ratioOf(at(s)) - ratioOf(hero)) < 0.02) || free[0];
                     if (slot) { put(slot, hero); changed = true; }
                 });
@@ -325,9 +339,21 @@
                     const client = items[at(slot)].client;
                     if (!heroClients.has(client) && !seen.has(client)) { seen.add(client); return; }
                     const ratio = Number(tiles[slot.index].dataset.ratio);
-                    const swap = mixed.filter(item => !heroClients.has(items[item].client) && !seen.has(items[item].client) && Math.abs(ratioOf(item) - ratio) < 0.02)
+                    const swap = mixed.filter(item => !heroClients.has(items[item].client) && !seen.has(items[item].client) && Math.abs(ratioOf(item) - ratio) < 0.02 && !twinOf(item, slot))
                         .sort((a, b) => (count.get(items[a].client) || 0) - (count.get(items[b].client) || 0))[0];
                     if (swap !== undefined) { put(slot, swap); seen.add(items[swap].client); changed = true; }
+                });
+                // Overal op het vlak: hetzelfde werk niet binnen ruim een scherm van zichzelf. De tegel verder van het hart
+                // krijgt ander werk met dezelfde maat.
+                const pinned = new Set([heart, ...front].filter(slot => !doubles.has(slot) && heroes.includes(at(slot))));
+                slots.forEach(slot => {
+                    if (pinned.has(slot)) return;
+                    const item = at(slot);
+                    if (!twinOf(item, slot)) return;
+                    const ratio = Number(tiles[slot.index].dataset.ratio);
+                    const swap = mixed.filter(other => other !== item && !heroClients.has(items[other].client) && Math.abs(ratioOf(other) - ratio) < 0.02 && !twinOf(other, slot))
+                        .sort((a, b) => (count.get(items[a].client) || 0) - (count.get(items[b].client) || 0))[0];
+                    if (swap !== undefined) { put(slot, swap); changed = true; }
                 });
                 if (!changed) break;
                 restack();

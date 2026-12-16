@@ -318,3 +318,7 @@
 }
 /* Logo's in verhouding: kleiner op middelgrote schermen */
 @media (max-width: 1200px) and (min-width: 761px) { .home-clients__grid { --logo-scale: .82; } }
+/* Optische correctie per logo: Universiteit van Nederland en Greenpeace iets kleiner, HUMAN, Polarsteps en VPRO een fractie, NTR een stukje omhoog. */
+.home-clients__mark:is([aria-label="Universiteit van Nederland"], [aria-label="Greenpeace"]) svg { scale: .93; }
+.home-clients__mark:is([aria-label="HUMAN"], [aria-label="Polarsteps"], [aria-label="VPRO"]) svg { scale: .98; }
+.home-clients__mark[aria-label="NTR"] svg { translate: 0 -9px; }

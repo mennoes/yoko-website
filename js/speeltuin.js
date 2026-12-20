@@ -161,6 +161,12 @@
     let dragging = false, moved = 0, lastX = 0, lastY = 0, lastTime = 0;
     const pointers = new Map();
     let pinchDistance = 0, hovered = null;
+    // Werk onder de muis: iets groter, en het bijschrift op een vaste, leesbare maat, hoe ver je ook uitgezoomd bent.
+    const setHover = tile => {
+        hovered?.classList.remove('is-hover');
+        hovered = tile;
+        tile?.classList.add('is-hover');
+    };
 
     const mod = (value, size) => ((value % size) + size) % size;
 
@@ -446,6 +452,7 @@
             const shownLeft = (sx + W / 2) / zoom - colWidth / 2, shownTop = (sy + H / 2) / zoom - tileH / 2;
             const bendCss = (rx || ry) && tile !== expanded?.tile && tile !== leaving?.tile ? ` perspective(${Math.round(colWidth * 4)}px) rotateX(${rx.toFixed(3)}rad) rotateY(${ry.toFixed(3)}rad)` : '';
             tile.style.transform = `translate3d(${shownLeft.toFixed(1)}px, ${shownTop.toFixed(1)}px, 0)${bendCss} scale(${scale.toFixed(3)})`;
+            if (tile === hovered) tile.style.setProperty('--ink', Math.min(2.4, Math.max(1, 1 / (zoom * scale * 1.06))).toFixed(3));
             const w = colWidth * zoom * scale, h = entry.h * zoom * scale;
             const visible = W / 2 + sx + w / 2 > 0 && W / 2 + sx - w / 2 < W && H / 2 + sy + h / 2 > 0 && H / 2 + sy - h / 2 < H;
             tile.style.visibility = visible ? 'visible' : 'hidden';
@@ -991,7 +998,7 @@
             dragging = false; moved = 99;
             return;
         }
-        dragging = true; moved = 0; vx = vy = 0; autoOpen = true; clearFocus();
+        dragging = true; moved = 0; vx = vy = 0; autoOpen = true; clearFocus(); setHover(null);
         lastX = event.clientX; lastY = event.clientY; lastTime = performance.now();
         stage.classList.add('is-dragging');
     });
@@ -1006,8 +1013,8 @@
         }
         if (!dragging) {
             // Ver uitgezoomd: de tegel onder de muis komt tot leven.
-            const tile = event.target.closest?.('.pg-tile') || null;
-            if (tile !== hovered) { hovered = tile; if (zoom < PLAY_FROM) render(); }
+            const tile = event.pointerType === 'mouse' ? event.target.closest?.('.pg-tile') || null : null;
+            if (tile !== hovered) { setHover(tile); if (zoom < PLAY_FROM) render(); }
             return;
         }
         if (expanded && moved > 6) collapse();
@@ -1036,6 +1043,7 @@
         }
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) frame = requestAnimationFrame(glide);
     };
+    stage.addEventListener('pointerleave', () => { if (hovered) { setHover(null); render(); } });
     stage.addEventListener('pointerup', release);
     stage.addEventListener('pointercancel', release);
     // Als header op de homepage: verticaal scrollen scrolt de pagina, alleen opzij scrollen en slepen bewegen het vlak.

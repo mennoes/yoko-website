@@ -161,7 +161,7 @@
     let dragging = false, moved = 0, lastX = 0, lastY = 0, lastTime = 0;
     const pointers = new Map();
     let pinchDistance = 0, hovered = null;
-    // Werk onder de muis: iets groter, en het bijschrift op een vaste, leesbare maat, hoe ver je ook uitgezoomd bent.
+    // Werk onder de muis: het bijschrift komt in beeld.
     const setHover = tile => {
         hovered?.classList.remove('is-hover');
         hovered = tile;
@@ -452,7 +452,6 @@
             const shownLeft = (sx + W / 2) / zoom - colWidth / 2, shownTop = (sy + H / 2) / zoom - tileH / 2;
             const bendCss = (rx || ry) && tile !== expanded?.tile && tile !== leaving?.tile ? ` perspective(${Math.round(colWidth * 4)}px) rotateX(${rx.toFixed(3)}rad) rotateY(${ry.toFixed(3)}rad)` : '';
             tile.style.transform = `translate3d(${shownLeft.toFixed(1)}px, ${shownTop.toFixed(1)}px, 0)${bendCss} scale(${scale.toFixed(3)})`;
-            if (tile === hovered) tile.style.setProperty('--ink', Math.min(2.4, Math.max(1, 1 / (zoom * scale * 1.06))).toFixed(3));
             const w = colWidth * zoom * scale, h = entry.h * zoom * scale;
             const visible = W / 2 + sx + w / 2 > 0 && W / 2 + sx - w / 2 < W && H / 2 + sy + h / 2 > 0 && H / 2 + sy - h / 2 < H;
             tile.style.visibility = visible ? 'visible' : 'hidden';

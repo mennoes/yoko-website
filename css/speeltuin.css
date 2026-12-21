@@ -397,10 +397,6 @@ html[data-theme="night"] :is(.pg-player__label, .pg-expanded-label), html[data-t
 /* Mobiel: Overzicht ook links in het midden, net als op desktop. */
 @media (max-width: 700px) { .pg__return { top: 50svh; bottom: auto; translate: 0 -50%; left: 14px; } }
 
-/* Werk onder de muis: iets groter en het bijschrift leesbaar */
-.is-canvas .pg-tile.is-hover:not(.is-expanded) { z-index: 6; scale: 1.06; }
-.is-canvas .pg-tile.is-hover:not(.is-expanded) .pg-tile__media { opacity: 1; }
-.is-canvas .pg .pg-tile.is-hover:not(.is-expanded) figcaption { opacity: 1 !important; transition: opacity .25s ease; font-size: calc(18px * var(--ink, 1)); padding: calc(9px * var(--ink, 1)) 0 calc(8px * var(--ink, 1)); background: var(--cream); }
-.is-canvas .pg-tile.is-hover:not(.is-expanded) figcaption span { font-size: calc(15px * var(--ink, 1)); opacity: .85; }
-.is-canvas .pg-tile.is-hover:not(.is-expanded) figcaption :is(strong, span) { white-space: normal; overflow: visible; }
-@media (prefers-reduced-motion: reduce) { .is-canvas .pg-tile.is-hover { scale: 1; } }
+/* Werk onder de muis: het bijschrift fadet in */
+.is-canvas .pg-tile.is-hover:not(.is-expanded) { z-index: 6; }
+.is-canvas .pg .pg-tile.is-hover:not(.is-expanded) figcaption { opacity: 1 !important; transition: opacity .25s ease; background: var(--cream); }

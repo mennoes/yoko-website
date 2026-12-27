@@ -75,3 +75,5 @@ html[data-theme="night"] .studio__do { background: #323234 !important; color: va
 
 /* Nachtmodus: ook het gele rijvlak houdt donkere tekst */
 @media (hover: hover) { html[data-theme="night"] .exp-row:hover :is(.exp-row__title, .exp-row__text, .exp-row__n, .exp-row__arrow) { color: #dcb83e; } }
+/* Wat we doen op de home: de rij wordt bij hover een geel vlak, dus de tekst erop is donker. */
+@media (hover: hover) { html[data-theme="night"] .pgh-split .exp-row:hover :is(.exp-row__title, .exp-row__text, .exp-row__n, .exp-row__arrow, .exp-row__num) { color: #28282a; } }

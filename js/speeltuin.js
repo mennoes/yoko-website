@@ -1069,8 +1069,8 @@
             if (!document.hidden && inView && !expanded && !player && !pointers.size && now - touched > IDLE) {
                 speed = Math.min(1, speed + dt / 900);
                 t += dt / 1000;
-                x += speed * dt * 0.045 / zoom;
-                y += speed * Math.sin(t * 0.7) * dt * 0.018 / zoom;
+                x += speed * dt * 0.034 / zoom;
+                y += speed * Math.sin(t * 0.7) * dt * 0.0135 / zoom;
                 render();
             }
             requestAnimationFrame(drift);

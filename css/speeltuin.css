@@ -400,3 +400,14 @@ html[data-theme="night"] :is(.pg-player__label, .pg-expanded-label), html[data-t
 /* Werk onder de muis: het bijschrift fadet in */
 .is-canvas .pg-tile.is-hover:not(.is-expanded) { z-index: 6; }
 .is-canvas .pg .pg-tile.is-hover:not(.is-expanded) figcaption { opacity: 1 !important; transition: opacity .25s ease; background: var(--cream); }
+
+/* Bekijk case valt op: groter en geel. De tags eronder zijn kleiner en rustiger, zodat ze als tags lezen. */
+.pg-case, html[data-theme="night"] .pg-case { padding: .55em 1.15em .6em; background: #dcb83e; color: #28282a; font-size: .72em; font-weight: 700; box-shadow: 0 4px 14px rgba(0, 0, 0, .14); transition: translate .2s ease, box-shadow .2s ease; }
+.pg-case:hover, html[data-theme="night"] .pg-case:hover { background: #dcb83e; color: #28282a; translate: 0 -2px; box-shadow: 0 8px 20px rgba(0, 0, 0, .2); }
+.pg-expanded-label .pg-case { font-size: 1em; }
+.pg-tags { gap: 5px; margin-top: 8px; }
+.pg-tag, html[data-theme="night"] .pg-tag { padding: .28em .6em .32em; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 5px; background: transparent; color: inherit; font-size: 14px; font-weight: 500; box-shadow: none; opacity: .85; }
+button.pg-tag:hover { background: #dcb83e; border-color: #dcb83e; color: #28282a; opacity: 1; translate: none; }
+.pg-tag.is-static { color: inherit; opacity: .55; }
+html[data-theme="night"] .pg-tag:not(:hover) { color: var(--dark); }
+@media (max-width: 700px) { .pg-case { font-size: .8em; } }
